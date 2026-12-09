@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nftables-lark-prototype"
+version = "0.1.0"
+description = "Limited parser and emitter for native nftables command-file syntax"
+requires-python = ">=3.10"
+dependencies = ["lark>=1.1,<2"]
+
+[tool.setuptools.package-data]
+nftables_lark = ["grammar/*.lark"]

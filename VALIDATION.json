@@ -1,0 +1,9 @@
+{
+  "reference": "Library parser_bison.y",
+  "upstream_version": "nftables v1.1.7",
+  "reference_sha256": "b3190e336d2497ffeee1f2faba8c4e247a2a07d743316fea2acb9d795b9e81a8",
+  "tests": 5,
+  "result": "passed",
+  "nft_check": "not run: nft executable unavailable in build container",
+  "scope": "limited native nft command-file subset"
+}
