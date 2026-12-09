@@ -1,0 +1,18 @@
+table inet filter {
+    chain input {
+        type filter hook input priority 0;
+        policy drop;
+
+        ct state established,related accept
+        ct state new counter accept
+        iifname "lo" counter accept
+        ip saddr { 1.2.3.4, 5.6.7.8 } accept
+        tcp dport 1000-2000 accept
+        log prefix "drop: " level info flags all group 1 snaplen 64 queue-threshold 2 drop
+        limit rate 10/second burst 5 packets accept
+        quota over 1 mbytes accept
+        reject with icmp type port-unreachable
+        jump other
+        return
+    }
+}

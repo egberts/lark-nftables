@@ -1,0 +1,35 @@
+table inet filter {
+    flags dormant;
+
+    set trusted {
+        type ipv4_addr;
+        flags interval;
+        elements = { 1.2.3.0/24, 5.6.7.0/24 }
+    }
+
+    map ports {
+        type inet_service : verdict;
+        elements = { 80 : accept, 443 : drop }
+    }
+
+    flowtable f {
+        hook ingress priority 0;
+        devices = { eth0, eth1 };
+    }
+
+    counter c1 { packets 1 bytes 2; }
+    quota q1 { over 1 mbytes; }
+    limit l1 { rate 10/second; }
+
+    chain input {
+        type filter hook input priority -100;
+        policy accept;
+        flags offload;
+        devices = { eth0 };
+        ip saddr 1.2.3.4 accept
+    }
+
+    chain output {
+        policy drop;
+    }
+}

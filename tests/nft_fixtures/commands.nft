@@ -1,0 +1,10 @@
+add table inet commanddemo
+add chain inet commanddemo input { type filter hook input priority 0; policy accept; }
+add rule inet commanddemo input ip saddr 192.0.2.1 accept
+add set inet commanddemo s { type ipv4_addr; flags interval; }
+add element inet commanddemo s { 192.0.2.0/24 }
+flush chain inet commanddemo input
+delete element inet commanddemo s { 192.0.2.0/24 }
+delete set inet commanddemo s
+delete chain inet commanddemo input
+delete table inet commanddemo
