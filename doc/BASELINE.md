@@ -14,8 +14,8 @@ From the repository root:
 
 ```sh
 # parser/emitter/AST/CLI tests
-nftables_lark_prototype/.venv/bin/python -m pytest \
-    nftables_lark_prototype/tests -q
+.venv/bin/python -m pytest \
+    tests -q
 
 # coverage matrix against EBNF, Bison, scanner, and the Vim syntax file
 python3 tools/coverage_matrix.py
@@ -32,8 +32,8 @@ state 1. It also parses, emits, and reparses a sample for each literal
 first-token keyword. Run the focused check after changing token support:
 
 ```sh
-nftables_lark_prototype/.venv/bin/python -m pytest \
-    nftables_lark_prototype/tests/test_first_tokens.py -q
+.venv/bin/python -m pytest \
+    tests/test_first_tokens.py -q
 ```
 
 The DOT is the reference for dispatch. Regenerate its first-level PNG with
@@ -43,10 +43,10 @@ Rendering uses Graphviz. Verifying the checked-in PNG requires only Python.
 The canonical standalone CLI remains:
 
 ```sh
-./lark_nft nftables_lark_prototype/tests/sample.nft --check
-./lark_nft nftables_lark_prototype/tests/sample.nft --tree
-./lark_nft nftables_lark_prototype/tests/sample.nft --emit -
-./lark_nft nftables_lark_prototype/tests/sample.nft --first-tokens
+./lark_nft tests/sample.nft --check
+./lark_nft tests/sample.nft --tree
+./lark_nft tests/sample.nft --emit -
+./lark_nft tests/sample.nft --first-tokens
 ```
 
 ## Original milestone (frozen)

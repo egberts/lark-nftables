@@ -30,14 +30,14 @@ From the workspace root, print scoped definitions, identifier occurrences,
 bindings, and diagnostics for the sample.
 
 ```sh
-./lark_nft nftables_lark_prototype/tests/sample.nft --precompile
+./lark_nft tests/sample.nft --precompile
 ```
 
 Use `--dump-pass1` to stop after collection and see scoped definitions,
 every identifier site, collection diagnostics, and source-based `list` views.
 
 ```sh
-./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass1
+./lark_nft tests/sample.nft --dump-pass1
 ```
 
 The views cover the supported plural `list` forms. Each resource appears once
@@ -59,7 +59,7 @@ collection elements` shows the original and folded forms of changed element
 lists. The JSON fields are `constants` and `evaluated_elements`.
 
 ```sh
-./lark_nft nftables_lark_prototype/tests/maintainers/large-file.nft --dump-pass2
+./lark_nft tests/maintainers/large-file.nft --dump-pass2
 ```
 
 Add `--json` for a structured report. Pass 2 JSON embeds each use under
@@ -102,8 +102,8 @@ The thread assumes full syntax coverage. The checked-in baseline documents a
 supported subset, which is the starting point for this milestone.
 [Baseline](../BASELINE.md) ·
 [CST and AST notes](../EXTENSIBILITY.md#two-different-meanings-of-syntax-tree),
-[AST classes](../../nftables_lark_prototype/nftables_lark/ast.py), and
-[AST builder](../../nftables_lark_prototype/nftables_lark/ast_builder.py).
+[AST classes](../../nftables_lark/ast.py), and
+[AST builder](../../nftables_lark/ast_builder.py).
 
 `IDENTIFIER` here means a name in a declaration or reference position. The
 Lark `identifier` production wraps `IDENT`. Upstream Bison's `identifier`
@@ -113,9 +113,9 @@ bare expression value has different semantics from a table or chain name.
 The AST builder attaches ordered identifier syntax to each top-level entry,
 including structured names inside flattened commands and rule bodies. Each
 occurrence carries its identifier span and its top-level AST entry index.
-[Lark grammar](../../nftables_lark_prototype/nftables_lark/grammar/nftables.lark) ·
+[Lark grammar](../../nftables_lark/grammar/nftables.lark) ·
 [Bison reference](../parser_bison.y) ·
-[Identifier lowering](../../nftables_lark_prototype/nftables_lark/identifier_syntax.py)
+[Identifier lowering](../../nftables_lark/identifier_syntax.py)
 
 ## Pass 1 · Collect declarations and scopes
 
@@ -212,7 +212,7 @@ and command targets absent from the input are returned as `pending-ruleset`.
 The other statuses are `resolved`, `ambiguous`, `wrong-kind`, `unresolved`,
 and `unsupported`. Ambiguity requires multiple scoped candidates, such as a
 set and map with the same name in one table. Resolved bindings expose the
-chosen symbol and its declaration occurrences. [Pre-compilation implementation](../../nftables_lark_prototype/nftables_lark/precompile.py)
+chosen symbol and its declaration occurrences. [Pre-compilation implementation](../../nftables_lark/precompile.py)
 
 The binder records computed targets such as `jump $target` as unsupported
 and still binds the `$target` variable occurrence. A hand-built AST without
@@ -231,7 +231,7 @@ and the verdict result required by `vmap`. Named collections and
 members are checked in the context of their selector and consumer.
 
 ```sh
-./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass3
+./lark_nft tests/sample.nft --dump-pass3
 ```
 
 Add `--json` for rule and operation counts and source spans. The report
@@ -242,7 +242,7 @@ unresolved lookups, and selectors without a known datatype may leave checks
 inconclusive.
 
 To exercise collection types and lookups at maintainer-file scale, run both
-dumps on [large-file-typed.nft](../../nftables_lark_prototype/tests/maintainers/large-file-typed.nft).
+dumps on [large-file-typed.nft](../../tests/maintainers/large-file-typed.nft).
 It includes the original ruleset and adds sets and maps with `type` and
 `typeof` clauses.
 
@@ -256,8 +256,8 @@ endpoints, prefix semantics, and concatenation order. Lookups in named sets
 and maps still depend on the ruleset at runtime.
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft --dump-pass4
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft --dump-pass4
 ```
 
 The report shows each changed operand with its original and folded values.
@@ -275,8 +275,8 @@ applies the entry base-chain policy. The report also shows what `continue`,
 `accept`, `drop`, and `queue` do at each site.
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft --dump-pass5
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft --dump-pass5
 ```
 
 Add `--json` for structured rule, target, continuation, and diagnostic spans.
@@ -293,8 +293,8 @@ which rules a chain contains, the destination chains named by verdict-map
 entries, and named object values stored in typed maps.
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft --dump-pass6
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft --dump-pass6
 ```
 
 Add `--json` for subject IDs, dependency roles, source spans, and the
@@ -312,8 +312,8 @@ Identical verdict behavior in a later rule without side effects is reported
 as redundant. Other fully covered rules are reported as unreachable.
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft --dump-pass7
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft --dump-pass7
 ```
 
 Add `--json` for the rule, finding, and related source spans. Coverage uses
@@ -333,8 +333,8 @@ to a constant, the IR records the folded value alongside the original
 expression.
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft --dump-pass8
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft --dump-pass8
 ```
 
 Add `--json` for all IR records, including command tokens, operand trees,
@@ -352,8 +352,8 @@ literals. The pass keeps packet reads, rule order, statements, and verdicts
 in place. Statements and commands retain their original source tokens.
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft --dump-pass9
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft --dump-pass9
 ```
 
 Each opportunity records the expression before and after the rewrite, its

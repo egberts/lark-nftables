@@ -26,9 +26,10 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PROTOTYPE = REPO_ROOT / "nftables_lark_prototype"
+DEFAULT_PROTOTYPE = REPO_ROOT
 DEFAULT_DOC = REPO_ROOT / "doc"
 DEFAULT_VIM_CANDIDATES = (
+    REPO_ROOT / "doc" / "developer-notes" / "vim-syntax-nftables" / "syntax" / "nftables",
     REPO_ROOT / "vim-syntax-nftables" / "syntax" / "nftables",
     REPO_ROOT / "vim-syntax-nftables" / "syntax",
     Path("/home/wolfe/work/github/vim-syntax-nftables/syntax"),

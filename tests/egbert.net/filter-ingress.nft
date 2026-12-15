@@ -1,0 +1,22 @@
+#!/usr/sbin/nft -f   # ignored if included directly by 'nft -f'
+# File: filter-ingress.nft
+# Path: filter/ingress/
+# Description:
+#   The stage of packet is at INGRESS for ALL interfaces
+#
+#   Ideal place to put DDoS mechanism 
+#
+add counter netdev filter filter_ingress
+add counter netdev filter filter_ingress_skipped
+
+add chain netdev filter ingress { type filter hook ingress priority 1; }
+
+add rule netdev filter ingress counter;
+add rule netdev filter ingress counter name filter_ingress;
+
+# Your rules goes here
+
+add rule netdev filter ingress counter name filter_ingress_skipped ;
+add rule netdev filter ingress log prefix "ingress_skipped " comment ingress;
+
+# goes out to filter_input as AS-IS (not drop nor accept)

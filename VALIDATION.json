@@ -1,0 +1,19 @@
+{
+  "reference": "Library parser_bison.y",
+  "upstream_version": "nftables v1.1.7",
+  "reference_sha256": "b3190e336d2497ffeee1f2faba8c4e247a2a07d743316fea2acb9d795b9e81a8",
+  "tests": 109,
+  "skipped": 4,
+  "result": "passed",
+  "syntax_corpus": 79,
+  "coverage": {
+    "ebnf_productions": "66/433 (15.2%)",
+    "bison_rules": "75/486 (15.4%)",
+    "ebnf_terminals": "145/359 (40.4%)",
+    "bison_tokens": "146/398 (36.7%)",
+    "scanner_tokens": "146/398 (36.7%)",
+    "note": "Name-based matches; see reports/coverage_matrix.md"
+  },
+  "nft_check": "not run: nft executable unavailable in build container; tools/nft_fidelity.py exits 3 and tests skip",
+  "scope": "broad native nft command-file syntax with syntax-only rule expression preservation"
+}

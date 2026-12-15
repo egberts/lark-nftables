@@ -1,0 +1,9 @@
+table inet filter {
+    chain input {
+        type filter hook input priority 0;
+        policy drop;
+        iifname "lo" accept
+        ct state established,related accept
+        ip saddr 192.0.2.0/24 drop
+    }
+}

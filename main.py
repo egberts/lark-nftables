@@ -4,7 +4,7 @@
 This script is deliberately *not* an installed entry point.  It locates the
 ``nftables_lark`` package relative to itself and runs it in place, so a plain
 
-    ./lark_nft nftables_lark_prototype/tests/sample.nft --tree
+    ./lark_nft tests/sample.nft --tree
 
 works from a source checkout without ``pip install``-ing the project.
 
@@ -27,26 +27,7 @@ SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parent
 REEXEC_ENV = "NFTABLES_LARK_REEXEC"
 
-# Directories that may contain the ``nftables_lark`` package.  The first entry
-# supports copying main.py into the prototype directory; the second supports
-# running it from the repository root.
-PACKAGE_PARENTS = (
-    ROOT,
-    ROOT / "nftables_lark_prototype",
-)
-
-VENV_PYTHONS = (
-    ROOT / ".venv" / "bin" / "python",
-    ROOT / "nftables_lark_prototype" / ".venv" / "bin" / "python",
-)
-
-
-def _find_package_parent() -> Path:
-    for candidate in PACKAGE_PARENTS:
-        if (candidate / "nftables_lark" / "__init__.py").is_file():
-            return candidate
-    searched = ", ".join(str(path) for path in PACKAGE_PARENTS)
-    raise RuntimeError(f"cannot find the nftables_lark package (searched: {searched})")
+VENV_PYTHON = ROOT / ".venv" / "bin" / "python"
 
 
 def _venv_has_lark(python: Path) -> bool:
@@ -66,14 +47,13 @@ def _reexec_with_lark(argv: list[str]) -> None:
         raise RuntimeError(
             "the Python interpreter still cannot import lark; install it with "
             "'python3 -m pip install \"lark>=1.1,<2\"' or run this script with "
-            "nftables_lark_prototype/.venv/bin/python"
+            ".venv/bin/python"
         )
 
-    for python in VENV_PYTHONS:
-        if _venv_has_lark(python):
-            env = dict(os.environ)
-            env[REEXEC_ENV] = "1"
-            os.execve(str(python), [str(python), sys.argv[0], *argv], env)
+    if _venv_has_lark(VENV_PYTHON):
+        env = dict(os.environ)
+        env[REEXEC_ENV] = "1"
+        os.execve(str(VENV_PYTHON), [str(VENV_PYTHON), sys.argv[0], *argv], env)
 
     raise RuntimeError(
         "the Python interpreter cannot import lark and no project virtualenv "
@@ -82,9 +62,9 @@ def _reexec_with_lark(argv: list[str]) -> None:
     )
 
 
-def _ensure_runtime(package_parent: Path, argv: list[str]) -> None:
-    if str(package_parent) not in sys.path:
-        sys.path.insert(0, str(package_parent))
+def _ensure_runtime(argv: list[str]) -> None:
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
 
     try:
         import lark  # noqa: F401
@@ -659,21 +639,21 @@ def build_arg_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "examples:\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --tree\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --json\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --precompile\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass1\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass2\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass3\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass4\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass5\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass6\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass7\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass8\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --dump-pass9\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --emit /tmp/generated.nft\n"
-            "  ./lark_nft nftables_lark_prototype/tests/sample.nft --check\n"
-            "  cat nftables_lark_prototype/tests/sample.nft | ./lark_nft - --tree\n"
+            "  ./lark_nft tests/sample.nft --tree\n"
+            "  ./lark_nft tests/sample.nft --json\n"
+            "  ./lark_nft tests/sample.nft --precompile\n"
+            "  ./lark_nft tests/sample.nft --dump-pass1\n"
+            "  ./lark_nft tests/sample.nft --dump-pass2\n"
+            "  ./lark_nft tests/sample.nft --dump-pass3\n"
+            "  ./lark_nft tests/sample.nft --dump-pass4\n"
+            "  ./lark_nft tests/sample.nft --dump-pass5\n"
+            "  ./lark_nft tests/sample.nft --dump-pass6\n"
+            "  ./lark_nft tests/sample.nft --dump-pass7\n"
+            "  ./lark_nft tests/sample.nft --dump-pass8\n"
+            "  ./lark_nft tests/sample.nft --dump-pass9\n"
+            "  ./lark_nft tests/sample.nft --emit /tmp/generated.nft\n"
+            "  ./lark_nft tests/sample.nft --check\n"
+            "  cat tests/sample.nft | ./lark_nft - --tree\n"
         ),
     )
     parser.add_argument("files", nargs="*", metavar="FILE", help="input file; use '-' for stdin (default)")
@@ -786,8 +766,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"{compiler_mode} cannot be combined with --precompile")
 
     try:
-        package_parent = _find_package_parent()
-        _ensure_runtime(package_parent, argv)
+        _ensure_runtime(argv)
     except RuntimeError as exc:
         print(f"main.py: {exc}", file=sys.stderr)
         return 2
@@ -806,7 +785,7 @@ def main(argv: list[str] | None = None) -> int:
         import lark
 
         print(f"interpreter: {sys.executable}", file=sys.stderr)
-        print(f"package:     {package_parent / 'nftables_lark'}", file=sys.stderr)
+        print(f"package:     {ROOT / 'nftables_lark'}", file=sys.stderr)
         print(f"lark:        {lark.__version__}", file=sys.stderr)
 
     inputs = args.files or ["-"]

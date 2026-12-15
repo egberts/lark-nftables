@@ -31,7 +31,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOT = REPO_ROOT / "doc" / "nftables-tokens-first-level.dot"
 DEFAULT_REPORTS = REPO_ROOT / "reports"
-RUNTIME_MODULE = REPO_ROOT / "nftables_lark_prototype" / "nftables_lark" / "first_tokens.py"
+RUNTIME_MODULE = REPO_ROOT / "nftables_lark" / "first_tokens.py"
 
 # Destination kernel productions identify the dispatch groups in the Bison DOT.
 DISPATCH_GROUPS = {

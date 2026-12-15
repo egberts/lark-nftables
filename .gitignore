@@ -1,0 +1,46 @@
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.pyre/
+.hypothesis/
+
+# Virtual environments and local secrets
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Packaging and build output, including build/checkpoints/
+/build/
+/dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.tox/
+.nox/
+
+# Test coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local editors and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Legacy local checkpoints from older runs
+/work/
+
+# Archived prototypes
+/prototypes/

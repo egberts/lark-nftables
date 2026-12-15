@@ -30,13 +30,10 @@ from pathlib import Path
 
 SCRIPT = Path(__file__).resolve()
 REPO_ROOT = SCRIPT.parent.parent
-DEFAULT_PROTOTYPE = REPO_ROOT / "nftables_lark_prototype"
+DEFAULT_PROTOTYPE = REPO_ROOT
 DEFAULT_FIXTURES = DEFAULT_PROTOTYPE / "tests" / "nft_fixtures"
 REEXEC_ENV = "NFT_FIDELITY_REEXEC"
-VENV_PYTHONS = (
-    REPO_ROOT / ".venv" / "bin" / "python",
-    DEFAULT_PROTOTYPE / ".venv" / "bin" / "python",
-)
+VENV_PYTHON = REPO_ROOT / ".venv" / "bin" / "python"
 
 PERMISSION_MARKERS = (
     "operation not permitted",
@@ -67,13 +64,12 @@ def ensure_lark() -> None:
     if os.environ.get(REEXEC_ENV) == "1":
         raise RuntimeError(
             "cannot import lark; install it with 'python3 -m pip install "
-            "\"lark>=1.1,<2\"' or run this script with the prototype virtualenv"
+            "\"lark>=1.1,<2\"' or run this script with the project virtualenv"
         )
-    for python in VENV_PYTHONS:
-        if _venv_has_lark(python):
-            env = dict(os.environ)
-            env[REEXEC_ENV] = "1"
-            os.execve(str(python), [str(python), str(SCRIPT), *sys.argv[1:]], env)
+    if _venv_has_lark(VENV_PYTHON):
+        env = dict(os.environ)
+        env[REEXEC_ENV] = "1"
+        os.execve(str(VENV_PYTHON), [str(VENV_PYTHON), str(SCRIPT), *sys.argv[1:]], env)
     raise RuntimeError(
         "cannot import lark and no project virtualenv with lark was found"
     )

@@ -1,16 +1,16 @@
 # Extensibility of the Lark prototype to a full nftables syntax tree
 
-This is an analysis of `nftables_lark_prototype/` against:
+This is an analysis of the `nftables_lark/` package against these references.
 
 - `doc/parser_bison.y` (nftables v1.1.7, 6,682 lines)
 - `doc/scanner.l` (1,420 lines)
 - `doc/nftables.ebnf` (801 lines)
 - `doc/nftables-railroad-chart.xhtml.pdf`
 - `doc/nftables-tokens-first-level.dot` and `.png` (the Bison LALR automaton)
-- `nftables_lark_prototype/production_inventory.{csv,json}`
+- `production_inventory.{csv,json}`
 - the egberts Vim syntax reference (`doc/Vimscript.url` →
   https://github.com/egberts/vim-syntax-nftables; local copy at
-  `vim-syntax-nftables/`), which documents a 2,400-state / ~280-keyword/token
+  `doc/developer-notes/vim-syntax-nftables/`), which documents a 2,400-state / ~280-keyword/token
   LL(1)-style lexical/state machine mirroring `parser_bison.y`.
 
 > Path note: all reference copies live in the repository-root `doc/` directory.
@@ -450,12 +450,12 @@ static lexer and token-list rules are the ceilings that have to be removed.
 python3 main.py FILE [FILE ...] [--tree | --tokens | --json | --emit [OUTPUT]]
                     [--check] [--verbose]
 
-python3 main.py nftables_lark_prototype/tests/sample.nft --tree
-python3 main.py nftables_lark_prototype/tests/sample.nft --tokens
-python3 main.py nftables_lark_prototype/tests/sample.nft --json
-python3 main.py nftables_lark_prototype/tests/sample.nft --emit /tmp/generated.nft
-python3 main.py nftables_lark_prototype/tests/sample.nft --check
-cat nftables_lark_prototype/tests/sample.nft | python3 main.py - --tree
+python3 main.py tests/sample.nft --tree
+python3 main.py tests/sample.nft --tokens
+python3 main.py tests/sample.nft --json
+python3 main.py tests/sample.nft --emit /tmp/generated.nft
+python3 main.py tests/sample.nft --check
+cat tests/sample.nft | python3 main.py - --tree
 ```
 
 Use `--` before a filename that looks like an option.

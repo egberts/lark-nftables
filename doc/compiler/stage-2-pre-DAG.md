@@ -29,8 +29,8 @@ Hits whose entries depend on runtime state or unresolved updates have an
 explicit boundary and a diagnostic.
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft \
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft \
   --dump-cfg --cfg-table inet datatype_verification --cfg-hook forward
 ```
 

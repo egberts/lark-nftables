@@ -1,0 +1,2924 @@
+{
+  "upstream_file": "parser_bison.y",
+  "upstream_version": "nftables v1.1.7 (user-provided reference)",
+  "source_sha256": "b3190e336d2497ffeee1f2faba8c4e247a2a07d743316fea2acb9d795b9e81a8",
+  "production_count": 486,
+  "productions": [
+    {
+      "bison_name": "input",
+      "lark_name": "input",
+      "source_line": 1070,
+      "production_header": "input\t\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "stmt_separator",
+      "lark_name": "stmt_separator",
+      "source_line": 1080,
+      "production_header": "stmt_separator\t\t:\tNEWLINE"
+    },
+    {
+      "bison_name": "opt_newline",
+      "lark_name": "",
+      "source_line": 1084,
+      "production_header": "opt_newline\t\t:\tNEWLINE"
+    },
+    {
+      "bison_name": "close_scope_ah",
+      "lark_name": "",
+      "source_line": 1088,
+      "production_header": "close_scope_ah\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_AH); };"
+    },
+    {
+      "bison_name": "close_scope_arp",
+      "lark_name": "",
+      "source_line": 1089,
+      "production_header": "close_scope_arp\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_ARP); };"
+    },
+    {
+      "bison_name": "close_scope_at",
+      "lark_name": "",
+      "source_line": 1090,
+      "production_header": "close_scope_at\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_AT); };"
+    },
+    {
+      "bison_name": "close_scope_comp",
+      "lark_name": "",
+      "source_line": 1091,
+      "production_header": "close_scope_comp\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_COMP); };"
+    },
+    {
+      "bison_name": "close_scope_ct",
+      "lark_name": "",
+      "source_line": 1092,
+      "production_header": "close_scope_ct\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CT); };"
+    },
+    {
+      "bison_name": "close_scope_counter",
+      "lark_name": "",
+      "source_line": 1093,
+      "production_header": "close_scope_counter\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_COUNTER); };"
+    },
+    {
+      "bison_name": "close_scope_last",
+      "lark_name": "",
+      "source_line": 1094,
+      "production_header": "close_scope_last\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_LAST); };"
+    },
+    {
+      "bison_name": "close_scope_dccp",
+      "lark_name": "",
+      "source_line": 1095,
+      "production_header": "close_scope_dccp\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_DCCP); };"
+    },
+    {
+      "bison_name": "close_scope_destroy",
+      "lark_name": "",
+      "source_line": 1096,
+      "production_header": "close_scope_destroy\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_DESTROY); };"
+    },
+    {
+      "bison_name": "close_scope_dst",
+      "lark_name": "",
+      "source_line": 1097,
+      "production_header": "close_scope_dst\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_DST); };"
+    },
+    {
+      "bison_name": "close_scope_dup",
+      "lark_name": "",
+      "source_line": 1098,
+      "production_header": "close_scope_dup\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_DUP); };"
+    },
+    {
+      "bison_name": "close_scope_esp",
+      "lark_name": "",
+      "source_line": 1099,
+      "production_header": "close_scope_esp\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_ESP); };"
+    },
+    {
+      "bison_name": "close_scope_eth",
+      "lark_name": "",
+      "source_line": 1100,
+      "production_header": "close_scope_eth\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_ETH); };"
+    },
+    {
+      "bison_name": "close_scope_export",
+      "lark_name": "",
+      "source_line": 1101,
+      "production_header": "close_scope_export\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_EXPORT); };"
+    },
+    {
+      "bison_name": "close_scope_fib",
+      "lark_name": "",
+      "source_line": 1102,
+      "production_header": "close_scope_fib\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_FIB); };"
+    },
+    {
+      "bison_name": "close_scope_frag",
+      "lark_name": "",
+      "source_line": 1103,
+      "production_header": "close_scope_frag\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_FRAG); };"
+    },
+    {
+      "bison_name": "close_scope_fwd",
+      "lark_name": "",
+      "source_line": 1104,
+      "production_header": "close_scope_fwd\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_FWD); };"
+    },
+    {
+      "bison_name": "close_scope_gre",
+      "lark_name": "",
+      "source_line": 1105,
+      "production_header": "close_scope_gre\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_GRE); };"
+    },
+    {
+      "bison_name": "close_scope_hash",
+      "lark_name": "",
+      "source_line": 1106,
+      "production_header": "close_scope_hash\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_HASH); };"
+    },
+    {
+      "bison_name": "close_scope_hbh",
+      "lark_name": "",
+      "source_line": 1107,
+      "production_header": "close_scope_hbh\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_HBH); };"
+    },
+    {
+      "bison_name": "close_scope_ip",
+      "lark_name": "",
+      "source_line": 1108,
+      "production_header": "close_scope_ip\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_IP); };"
+    },
+    {
+      "bison_name": "close_scope_ip6",
+      "lark_name": "",
+      "source_line": 1109,
+      "production_header": "close_scope_ip6\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_IP6); };"
+    },
+    {
+      "bison_name": "close_scope_vlan",
+      "lark_name": "",
+      "source_line": 1110,
+      "production_header": "close_scope_vlan\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_VLAN); };"
+    },
+    {
+      "bison_name": "close_scope_icmp",
+      "lark_name": "",
+      "source_line": 1111,
+      "production_header": "close_scope_icmp\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_ICMP); };"
+    },
+    {
+      "bison_name": "close_scope_igmp",
+      "lark_name": "",
+      "source_line": 1112,
+      "production_header": "close_scope_igmp\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_IGMP); };"
+    },
+    {
+      "bison_name": "close_scope_import",
+      "lark_name": "",
+      "source_line": 1113,
+      "production_header": "close_scope_import\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_IMPORT); };"
+    },
+    {
+      "bison_name": "close_scope_ipsec",
+      "lark_name": "",
+      "source_line": 1114,
+      "production_header": "close_scope_ipsec\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_IPSEC); };"
+    },
+    {
+      "bison_name": "close_scope_list",
+      "lark_name": "",
+      "source_line": 1115,
+      "production_header": "close_scope_list\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_LIST); };"
+    },
+    {
+      "bison_name": "close_scope_limit",
+      "lark_name": "",
+      "source_line": 1116,
+      "production_header": "close_scope_limit\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_LIMIT); };"
+    },
+    {
+      "bison_name": "close_scope_meta",
+      "lark_name": "",
+      "source_line": 1117,
+      "production_header": "close_scope_meta\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_META); };"
+    },
+    {
+      "bison_name": "close_scope_mh",
+      "lark_name": "",
+      "source_line": 1118,
+      "production_header": "close_scope_mh\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_MH); };"
+    },
+    {
+      "bison_name": "close_scope_monitor",
+      "lark_name": "",
+      "source_line": 1119,
+      "production_header": "close_scope_monitor\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_MONITOR); };"
+    },
+    {
+      "bison_name": "close_scope_nat",
+      "lark_name": "",
+      "source_line": 1120,
+      "production_header": "close_scope_nat\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_NAT); };"
+    },
+    {
+      "bison_name": "close_scope_numgen",
+      "lark_name": "",
+      "source_line": 1121,
+      "production_header": "close_scope_numgen\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_NUMGEN); };"
+    },
+    {
+      "bison_name": "close_scope_osf",
+      "lark_name": "",
+      "source_line": 1122,
+      "production_header": "close_scope_osf\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_OSF); };"
+    },
+    {
+      "bison_name": "close_scope_policy",
+      "lark_name": "",
+      "source_line": 1123,
+      "production_header": "close_scope_policy\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_POLICY); };"
+    },
+    {
+      "bison_name": "close_scope_quota",
+      "lark_name": "",
+      "source_line": 1124,
+      "production_header": "close_scope_quota\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_QUOTA); };"
+    },
+    {
+      "bison_name": "close_scope_queue",
+      "lark_name": "",
+      "source_line": 1125,
+      "production_header": "close_scope_queue\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_QUEUE); };"
+    },
+    {
+      "bison_name": "close_scope_rate",
+      "lark_name": "",
+      "source_line": 1126,
+      "production_header": "close_scope_rate\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_RATE); };"
+    },
+    {
+      "bison_name": "close_scope_reject",
+      "lark_name": "",
+      "source_line": 1127,
+      "production_header": "close_scope_reject\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_REJECT); };"
+    },
+    {
+      "bison_name": "close_scope_reset",
+      "lark_name": "",
+      "source_line": 1128,
+      "production_header": "close_scope_reset\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_RESET); };"
+    },
+    {
+      "bison_name": "close_scope_rt",
+      "lark_name": "",
+      "source_line": 1129,
+      "production_header": "close_scope_rt\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_RT); };"
+    },
+    {
+      "bison_name": "close_scope_sctp",
+      "lark_name": "",
+      "source_line": 1130,
+      "production_header": "close_scope_sctp\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_SCTP); };"
+    },
+    {
+      "bison_name": "close_scope_sctp_chunk",
+      "lark_name": "",
+      "source_line": 1131,
+      "production_header": "close_scope_sctp_chunk\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_SCTP_CHUNK); };"
+    },
+    {
+      "bison_name": "close_scope_secmark",
+      "lark_name": "",
+      "source_line": 1132,
+      "production_header": "close_scope_secmark\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_SECMARK); };"
+    },
+    {
+      "bison_name": "close_scope_socket",
+      "lark_name": "",
+      "source_line": 1133,
+      "production_header": "close_scope_socket\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_SOCKET); }"
+    },
+    {
+      "bison_name": "close_scope_tcp",
+      "lark_name": "",
+      "source_line": 1134,
+      "production_header": "close_scope_tcp\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_TCP); };"
+    },
+    {
+      "bison_name": "close_scope_tproxy",
+      "lark_name": "",
+      "source_line": 1135,
+      "production_header": "close_scope_tproxy\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_TPROXY); };"
+    },
+    {
+      "bison_name": "close_scope_type",
+      "lark_name": "",
+      "source_line": 1136,
+      "production_header": "close_scope_type\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_TYPE); };"
+    },
+    {
+      "bison_name": "close_scope_th",
+      "lark_name": "",
+      "source_line": 1137,
+      "production_header": "close_scope_th\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_TH); };"
+    },
+    {
+      "bison_name": "close_scope_udp",
+      "lark_name": "",
+      "source_line": 1138,
+      "production_header": "close_scope_udp\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_UDP); };"
+    },
+    {
+      "bison_name": "close_scope_udplite",
+      "lark_name": "",
+      "source_line": 1139,
+      "production_header": "close_scope_udplite\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_UDPLITE); };"
+    },
+    {
+      "bison_name": "close_scope_log",
+      "lark_name": "",
+      "source_line": 1141,
+      "production_header": "close_scope_log\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_LOG); }"
+    },
+    {
+      "bison_name": "close_scope_synproxy",
+      "lark_name": "",
+      "source_line": 1142,
+      "production_header": "close_scope_synproxy\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_SYNPROXY); }"
+    },
+    {
+      "bison_name": "close_scope_tunnel",
+      "lark_name": "",
+      "source_line": 1143,
+      "production_header": "close_scope_tunnel\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_TUNNEL); }"
+    },
+    {
+      "bison_name": "close_scope_xt",
+      "lark_name": "",
+      "source_line": 1144,
+      "production_header": "close_scope_xt\t\t: { scanner_pop_start_cond(nft->scanner, PARSER_SC_XT); }"
+    },
+    {
+      "bison_name": "common_block",
+      "lark_name": "",
+      "source_line": 1146,
+      "production_header": "common_block\t\t:\tINCLUDE\t\tQUOTED_STRING\tstmt_separator"
+    },
+    {
+      "bison_name": "line",
+      "lark_name": "line",
+      "source_line": 1196,
+      "production_header": "line\t\t\t:\tcommon_block\t\t\t{ $$ = NULL; }"
+    },
+    {
+      "bison_name": "base_cmd",
+      "lark_name": "base_cmd",
+      "source_line": 1219,
+      "production_header": "base_cmd\t\t:\t/* empty */\tadd_cmd\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "add_cmd",
+      "lark_name": "add_cmd",
+      "source_line": 1237,
+      "production_header": "add_cmd\t\t\t:\tTABLE\t\ttable_spec"
+    },
+    {
+      "bison_name": "replace_cmd",
+      "lark_name": "replace_cmd",
+      "source_line": 1370,
+      "production_header": "replace_cmd\t\t:\tRULE\t\truleid_spec\trule"
+    },
+    {
+      "bison_name": "create_cmd",
+      "lark_name": "create_cmd",
+      "source_line": 1376,
+      "production_header": "create_cmd\t\t:\tTABLE\t\ttable_spec"
+    },
+    {
+      "bison_name": "insert_cmd",
+      "lark_name": "insert_cmd",
+      "source_line": 1481,
+      "production_header": "insert_cmd\t\t:\tRULE\t\trule_position\trule"
+    },
+    {
+      "bison_name": "table_or_id_spec",
+      "lark_name": "",
+      "source_line": 1487,
+      "production_header": "table_or_id_spec\t:\ttable_spec"
+    },
+    {
+      "bison_name": "chain_or_id_spec",
+      "lark_name": "",
+      "source_line": 1491,
+      "production_header": "chain_or_id_spec\t:\tchain_spec"
+    },
+    {
+      "bison_name": "set_or_id_spec",
+      "lark_name": "",
+      "source_line": 1495,
+      "production_header": "set_or_id_spec\t\t:\tset_spec"
+    },
+    {
+      "bison_name": "obj_or_id_spec",
+      "lark_name": "",
+      "source_line": 1499,
+      "production_header": "obj_or_id_spec\t\t:\tobj_spec"
+    },
+    {
+      "bison_name": "delete_cmd",
+      "lark_name": "",
+      "source_line": 1503,
+      "production_header": "delete_cmd\t\t:\tTABLE\t\ttable_or_id_spec"
+    },
+    {
+      "bison_name": "destroy_cmd",
+      "lark_name": "",
+      "source_line": 1586,
+      "production_header": "destroy_cmd\t\t:\tTABLE\t\ttable_or_id_spec"
+    },
+    {
+      "bison_name": "get_cmd",
+      "lark_name": "",
+      "source_line": 1662,
+      "production_header": "get_cmd\t\t\t:\tELEMENT\t\tset_spec\tset_block_expr"
+    },
+    {
+      "bison_name": "list_cmd_spec_table",
+      "lark_name": "",
+      "source_line": 1668,
+      "production_header": "list_cmd_spec_table\t:\tTABLE\ttable_spec\t{ $$ = $2; }"
+    },
+    {
+      "bison_name": "list_cmd_spec_any",
+      "lark_name": "",
+      "source_line": 1671,
+      "production_header": "list_cmd_spec_any\t:\tlist_cmd_spec_table"
+    },
+    {
+      "bison_name": "list_cmd",
+      "lark_name": "",
+      "source_line": 1675,
+      "production_header": "list_cmd\t\t:\tTABLE\t\ttable_spec"
+    },
+    {
+      "bison_name": "basehook_device_name",
+      "lark_name": "",
+      "source_line": 1806,
+      "production_header": "basehook_device_name\t:\tDEVICE STRING"
+    },
+    {
+      "bison_name": "basehook_spec",
+      "lark_name": "",
+      "source_line": 1812,
+      "production_header": "basehook_spec\t\t:\truleset_spec"
+    },
+    {
+      "bison_name": "reset_cmd",
+      "lark_name": "",
+      "source_line": 1826,
+      "production_header": "reset_cmd\t\t:\tCOUNTERS\tlist_cmd_spec_any"
+    },
+    {
+      "bison_name": "flush_cmd",
+      "lark_name": "",
+      "source_line": 1877,
+      "production_header": "flush_cmd\t\t:\tTABLE\t\ttable_spec"
+    },
+    {
+      "bison_name": "rename_cmd",
+      "lark_name": "",
+      "source_line": 1907,
+      "production_header": "rename_cmd\t\t:\tCHAIN\t\tchain_spec\tidentifier"
+    },
+    {
+      "bison_name": "import_cmd",
+      "lark_name": "",
+      "source_line": 1914,
+      "production_header": "import_cmd\t\t\t:       RULESET         markup_format"
+    },
+    {
+      "bison_name": "export_cmd",
+      "lark_name": "",
+      "source_line": 1928,
+      "production_header": "export_cmd\t\t:\tRULESET\t\tmarkup_format"
+    },
+    {
+      "bison_name": "monitor_cmd",
+      "lark_name": "",
+      "source_line": 1942,
+      "production_header": "monitor_cmd\t\t:\tmonitor_event\tmonitor_object\tmonitor_format"
+    },
+    {
+      "bison_name": "monitor_event",
+      "lark_name": "",
+      "source_line": 1951,
+      "production_header": "monitor_event\t\t:\t/* empty */\t{ $$ = CMD_MONITOR_EVENT_ANY; }"
+    },
+    {
+      "bison_name": "monitor_object",
+      "lark_name": "",
+      "source_line": 1956,
+      "production_header": "monitor_object\t\t:\t/* empty */\t{ $$ = CMD_MONITOR_OBJ_ANY; }"
+    },
+    {
+      "bison_name": "monitor_format",
+      "lark_name": "",
+      "source_line": 1966,
+      "production_header": "monitor_format\t\t:\t/* empty */\t{ $$ = NFTNL_OUTPUT_DEFAULT; }"
+    },
+    {
+      "bison_name": "markup_format",
+      "lark_name": "",
+      "source_line": 1970,
+      "production_header": "markup_format\t\t: \tXML \t\t{ $$ = __NFT_OUTPUT_NOTSUPP; }"
+    },
+    {
+      "bison_name": "describe_cmd",
+      "lark_name": "",
+      "source_line": 1975,
+      "production_header": "describe_cmd\t\t:\tprimary_expr"
+    },
+    {
+      "bison_name": "table_block_alloc",
+      "lark_name": "",
+      "source_line": 1983,
+      "production_header": "table_block_alloc\t:\t/* empty */"
+    },
+    {
+      "bison_name": "table_options",
+      "lark_name": "",
+      "source_line": 1994,
+      "production_header": "table_options\t\t:\tFLAGS\t\ttable_flags"
+    },
+    {
+      "bison_name": "table_flags",
+      "lark_name": "",
+      "source_line": 2008,
+      "production_header": "table_flags\t\t:\ttable_flag"
+    },
+    {
+      "bison_name": "table_flag",
+      "lark_name": "",
+      "source_line": 2014,
+      "production_header": "table_flag\t\t:\tSTRING"
+    },
+    {
+      "bison_name": "table_block",
+      "lark_name": "table_block",
+      "source_line": 2028,
+      "production_header": "table_block\t\t:\t/* empty */\t{ $$ = $<table>-1; }"
+    },
+    {
+      "bison_name": "chain_block_alloc",
+      "lark_name": "",
+      "source_line": 2180,
+      "production_header": "chain_block_alloc\t:\t/* empty */"
+    },
+    {
+      "bison_name": "chain_block",
+      "lark_name": "chain_block",
+      "source_line": 2191,
+      "production_header": "chain_block\t\t:\t/* empty */\t{ $$ = $<chain>-1; }"
+    },
+    {
+      "bison_name": "subchain_block",
+      "lark_name": "",
+      "source_line": 2221,
+      "production_header": "subchain_block\t\t:\t/* empty */\t{ $$ = $<chain>-1; }"
+    },
+    {
+      "bison_name": "typeof_verdict_expr",
+      "lark_name": "",
+      "source_line": 2230,
+      "production_header": "typeof_verdict_expr\t:\tselector_expr"
+    },
+    {
+      "bison_name": "typeof_data_expr",
+      "lark_name": "",
+      "source_line": 2253,
+      "production_header": "typeof_data_expr\t:\tINTERVAL\ttypeof_expr"
+    },
+    {
+      "bison_name": "primary_typeof_expr",
+      "lark_name": "",
+      "source_line": 2283,
+      "production_header": "primary_typeof_expr\t:\tselector_expr"
+    },
+    {
+      "bison_name": "typeof_expr",
+      "lark_name": "",
+      "source_line": 2296,
+      "production_header": "typeof_expr\t\t:\tprimary_typeof_expr"
+    },
+    {
+      "bison_name": "set_block_alloc",
+      "lark_name": "",
+      "source_line": 2312,
+      "production_header": "set_block_alloc\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "typeof_key_expr",
+      "lark_name": "",
+      "source_line": 2318,
+      "production_header": "typeof_key_expr\t\t:\tTYPEOF\ttypeof_expr { $$ = $2; }"
+    },
+    {
+      "bison_name": "set_block",
+      "lark_name": "",
+      "source_line": 2322,
+      "production_header": "set_block\t\t:\t/* empty */\t{ $$ = $<set>-1; }"
+    },
+    {
+      "bison_name": "set_block_expr",
+      "lark_name": "",
+      "source_line": 2382,
+      "production_header": "set_block_expr\t\t:\tset_expr"
+    },
+    {
+      "bison_name": "set_flag_list",
+      "lark_name": "",
+      "source_line": 2386,
+      "production_header": "set_flag_list\t\t:\tset_flag_list\tCOMMA\t\tset_flag"
+    },
+    {
+      "bison_name": "set_flag",
+      "lark_name": "",
+      "source_line": 2393,
+      "production_header": "set_flag\t\t:\tCONSTANT\t{ $$ = NFT_SET_CONSTANT; }"
+    },
+    {
+      "bison_name": "map_block_alloc",
+      "lark_name": "",
+      "source_line": 2399,
+      "production_header": "map_block_alloc\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "ct_obj_type_map",
+      "lark_name": "",
+      "source_line": 2405,
+      "production_header": "ct_obj_type_map\t\t: \tTIMEOUT\t\t{ $$ = NFT_OBJECT_CT_TIMEOUT; }"
+    },
+    {
+      "bison_name": "map_block_obj_type",
+      "lark_name": "",
+      "source_line": 2410,
+      "production_header": "map_block_obj_type\t:\tCOUNTER\tclose_scope_counter { $$ = NFT_OBJECT_COUNTER; }"
+    },
+    {
+      "bison_name": "map_block_obj_typeof",
+      "lark_name": "",
+      "source_line": 2417,
+      "production_header": "map_block_obj_typeof\t:\tmap_block_obj_type"
+    },
+    {
+      "bison_name": "map_block_data_interval",
+      "lark_name": "",
+      "source_line": 2421,
+      "production_header": "map_block_data_interval :\tINTERVAL { $$ = EXPR_F_INTERVAL; }"
+    },
+    {
+      "bison_name": "map_block",
+      "lark_name": "",
+      "source_line": 2425,
+      "production_header": "map_block\t\t:\t/* empty */\t{ $$ = $<set>-1; }"
+    },
+    {
+      "bison_name": "set_mechanism",
+      "lark_name": "",
+      "source_line": 2529,
+      "production_header": "set_mechanism\t\t:\tPOLICY\t\tset_policy_spec\tclose_scope_policy"
+    },
+    {
+      "bison_name": "set_policy_spec",
+      "lark_name": "",
+      "source_line": 2539,
+      "production_header": "set_policy_spec\t\t:\tPERFORMANCE\t{ $$ = NFT_SET_POL_PERFORMANCE; }"
+    },
+    {
+      "bison_name": "flowtable_block_alloc",
+      "lark_name": "",
+      "source_line": 2543,
+      "production_header": "flowtable_block_alloc\t:\t/* empty */"
+    },
+    {
+      "bison_name": "flowtable_block",
+      "lark_name": "",
+      "source_line": 2549,
+      "production_header": "flowtable_block\t\t:\t/* empty */\t{ $$ = $<flowtable>-1; }"
+    },
+    {
+      "bison_name": "flowtable_expr",
+      "lark_name": "",
+      "source_line": 2581,
+      "production_header": "flowtable_expr\t\t:\t'{'\tflowtable_list_expr\t'}'"
+    },
+    {
+      "bison_name": "flowtable_list_expr",
+      "lark_name": "",
+      "source_line": 2593,
+      "production_header": "flowtable_list_expr\t:\tflowtable_expr_member"
+    },
+    {
+      "bison_name": "flowtable_expr_member",
+      "lark_name": "",
+      "source_line": 2606,
+      "production_header": "flowtable_expr_member\t:\tstring"
+    },
+    {
+      "bison_name": "data_type_atom_expr",
+      "lark_name": "",
+      "source_line": 2622,
+      "production_header": "data_type_atom_expr\t:\ttype_identifier"
+    },
+    {
+      "bison_name": "data_type_expr",
+      "lark_name": "",
+      "source_line": 2642,
+      "production_header": "data_type_expr\t\t:\tdata_type_atom_expr"
+    },
+    {
+      "bison_name": "obj_block_alloc",
+      "lark_name": "",
+      "source_line": 2654,
+      "production_header": "obj_block_alloc\t\t:       /* empty */"
+    },
+    {
+      "bison_name": "counter_block",
+      "lark_name": "",
+      "source_line": 2660,
+      "production_header": "counter_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "quota_block",
+      "lark_name": "",
+      "source_line": 2677,
+      "production_header": "quota_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "ct_helper_block",
+      "lark_name": "",
+      "source_line": 2694,
+      "production_header": "ct_helper_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "ct_timeout_block",
+      "lark_name": "",
+      "source_line": 2711,
+      "production_header": "ct_timeout_block\t:\t/*empty */"
+    },
+    {
+      "bison_name": "ct_expect_block",
+      "lark_name": "",
+      "source_line": 2733,
+      "production_header": "ct_expect_block\t\t:\t/*empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "connlimit_block",
+      "lark_name": "",
+      "source_line": 2750,
+      "production_header": "connlimit_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "limit_block",
+      "lark_name": "",
+      "source_line": 2767,
+      "production_header": "limit_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "secmark_block",
+      "lark_name": "",
+      "source_line": 2784,
+      "production_header": "secmark_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "synproxy_block",
+      "lark_name": "",
+      "source_line": 2801,
+      "production_header": "synproxy_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "type_identifier",
+      "lark_name": "",
+      "source_line": 2818,
+      "production_header": "type_identifier\t\t:\tSTRING\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "hook_spec",
+      "lark_name": "",
+      "source_line": 2825,
+      "production_header": "hook_spec\t\t:\tTYPE\t\tchain_type\tclose_scope_type\tHOOK\t\tSTRING\t\tdev_spec\tprio_spec"
+    },
+    {
+      "bison_name": "chain_type",
+      "lark_name": "",
+      "source_line": 2849,
+      "production_header": "chain_type\t\t:\tFILTER\t{ $$ = xstrdup(\"filter\"); }"
+    },
+    {
+      "bison_name": "prio_spec",
+      "lark_name": "",
+      "source_line": 2854,
+      "production_header": "prio_spec\t\t:\tPRIORITY extended_prio_spec"
+    },
+    {
+      "bison_name": "extended_prio_name",
+      "lark_name": "",
+      "source_line": 2861,
+      "production_header": "extended_prio_name\t:\tOUT"
+    },
+    {
+      "bison_name": "extended_prio_spec",
+      "lark_name": "",
+      "source_line": 2868,
+      "production_header": "extended_prio_spec\t:\tint_num"
+    },
+    {
+      "bison_name": "int_num",
+      "lark_name": "",
+      "source_line": 2924,
+      "production_header": "int_num\t\t\t:\tNUM\t\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "dev_spec",
+      "lark_name": "",
+      "source_line": 2928,
+      "production_header": "dev_spec\t\t:\tDEVICE\tstring"
+    },
+    {
+      "bison_name": "flags_spec",
+      "lark_name": "",
+      "source_line": 2952,
+      "production_header": "flags_spec\t\t:\tFLAGS\t\tOFFLOAD"
+    },
+    {
+      "bison_name": "policy_spec",
+      "lark_name": "",
+      "source_line": 2958,
+      "production_header": "policy_spec\t\t:\tPOLICY\t\tpolicy_expr\tclose_scope_policy"
+    },
+    {
+      "bison_name": "policy_expr",
+      "lark_name": "",
+      "source_line": 2972,
+      "production_header": "policy_expr\t\t:\tvariable_expr"
+    },
+    {
+      "bison_name": "chain_policy",
+      "lark_name": "",
+      "source_line": 2986,
+      "production_header": "chain_policy\t\t:\tACCEPT\t\t{ $$ = NF_ACCEPT; }"
+    },
+    {
+      "bison_name": "identifier",
+      "lark_name": "",
+      "source_line": 2990,
+      "production_header": "identifier\t\t:\tSTRING"
+    },
+    {
+      "bison_name": "string",
+      "lark_name": "",
+      "source_line": 2994,
+      "production_header": "string\t\t\t:\tSTRING"
+    },
+    {
+      "bison_name": "time_spec",
+      "lark_name": "",
+      "source_line": 2999,
+      "production_header": "time_spec\t\t:\tSTRING"
+    },
+    {
+      "bison_name": "time_spec_or_num_s",
+      "lark_name": "",
+      "source_line": 3015,
+      "production_header": "time_spec_or_num_s\t:\tNUM"
+    },
+    {
+      "bison_name": "family_spec",
+      "lark_name": "family_spec",
+      "source_line": 3019,
+      "production_header": "family_spec\t\t:\t/* empty */\t\t{ $$ = NFPROTO_IPV4; }"
+    },
+    {
+      "bison_name": "family_spec_explicit",
+      "lark_name": "",
+      "source_line": 3023,
+      "production_header": "family_spec_explicit\t:\tIP\tclose_scope_ip \t{ $$ = NFPROTO_IPV4; }"
+    },
+    {
+      "bison_name": "table_spec",
+      "lark_name": "table_spec",
+      "source_line": 3031,
+      "production_header": "table_spec\t\t:\tfamily_spec\tidentifier"
+    },
+    {
+      "bison_name": "tableid_spec",
+      "lark_name": "",
+      "source_line": 3040,
+      "production_header": "tableid_spec \t\t: \tfamily_spec \tHANDLE NUM"
+    },
+    {
+      "bison_name": "chain_spec",
+      "lark_name": "chain_spec",
+      "source_line": 3049,
+      "production_header": "chain_spec\t\t:\ttable_spec\tidentifier"
+    },
+    {
+      "bison_name": "chainid_spec",
+      "lark_name": "",
+      "source_line": 3057,
+      "production_header": "chainid_spec \t\t: \ttable_spec \tHANDLE NUM"
+    },
+    {
+      "bison_name": "chain_identifier",
+      "lark_name": "",
+      "source_line": 3065,
+      "production_header": "chain_identifier\t:\tidentifier"
+    },
+    {
+      "bison_name": "set_spec",
+      "lark_name": "",
+      "source_line": 3073,
+      "production_header": "set_spec\t\t:\ttable_spec\tidentifier"
+    },
+    {
+      "bison_name": "setid_spec",
+      "lark_name": "",
+      "source_line": 3081,
+      "production_header": "setid_spec \t\t: \ttable_spec \tHANDLE NUM"
+    },
+    {
+      "bison_name": "set_identifier",
+      "lark_name": "",
+      "source_line": 3089,
+      "production_header": "set_identifier\t\t:\tidentifier"
+    },
+    {
+      "bison_name": "flowtable_spec",
+      "lark_name": "",
+      "source_line": 3097,
+      "production_header": "flowtable_spec\t\t:\ttable_spec\tidentifier"
+    },
+    {
+      "bison_name": "flowtableid_spec",
+      "lark_name": "",
+      "source_line": 3105,
+      "production_header": "flowtableid_spec\t:\ttable_spec\tHANDLE NUM"
+    },
+    {
+      "bison_name": "flowtable_identifier",
+      "lark_name": "",
+      "source_line": 3113,
+      "production_header": "flowtable_identifier\t:\tidentifier"
+    },
+    {
+      "bison_name": "obj_spec",
+      "lark_name": "",
+      "source_line": 3121,
+      "production_header": "obj_spec\t\t:\ttable_spec\tidentifier"
+    },
+    {
+      "bison_name": "objid_spec",
+      "lark_name": "",
+      "source_line": 3129,
+      "production_header": "objid_spec\t\t:\ttable_spec\tHANDLE NUM"
+    },
+    {
+      "bison_name": "obj_identifier",
+      "lark_name": "",
+      "source_line": 3137,
+      "production_header": "obj_identifier\t\t:\tidentifier"
+    },
+    {
+      "bison_name": "handle_spec",
+      "lark_name": "",
+      "source_line": 3145,
+      "production_header": "handle_spec\t\t:\tHANDLE\t\tNUM"
+    },
+    {
+      "bison_name": "position_spec",
+      "lark_name": "",
+      "source_line": 3153,
+      "production_header": "position_spec\t\t:\tPOSITION\tNUM"
+    },
+    {
+      "bison_name": "index_spec",
+      "lark_name": "",
+      "source_line": 3161,
+      "production_header": "index_spec\t\t:\tINDEX\t\tNUM"
+    },
+    {
+      "bison_name": "rule_position",
+      "lark_name": "",
+      "source_line": 3169,
+      "production_header": "rule_position\t\t:\tchain_spec"
+    },
+    {
+      "bison_name": "ruleid_spec",
+      "lark_name": "",
+      "source_line": 3193,
+      "production_header": "ruleid_spec\t\t:\tchain_spec\thandle_spec"
+    },
+    {
+      "bison_name": "comment_spec",
+      "lark_name": "",
+      "source_line": 3200,
+      "production_header": "comment_spec\t\t:\tCOMMENT\t\tstring"
+    },
+    {
+      "bison_name": "ruleset_spec",
+      "lark_name": "",
+      "source_line": 3213,
+      "production_header": "ruleset_spec\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "rule",
+      "lark_name": "rule",
+      "source_line": 3225,
+      "production_header": "rule\t\t\t:\trule_alloc"
+    },
+    {
+      "bison_name": "rule_alloc",
+      "lark_name": "",
+      "source_line": 3235,
+      "production_header": "rule_alloc\t\t:\tstmt_list"
+    },
+    {
+      "bison_name": "stmt_list",
+      "lark_name": "stmt_list",
+      "source_line": 3247,
+      "production_header": "stmt_list\t\t:\tstmt"
+    },
+    {
+      "bison_name": "stateful_stmt_list",
+      "lark_name": "",
+      "source_line": 3260,
+      "production_header": "stateful_stmt_list\t:\tstateful_stmt"
+    },
+    {
+      "bison_name": "objref_stmt_counter",
+      "lark_name": "",
+      "source_line": 3273,
+      "production_header": "objref_stmt_counter\t:\tCOUNTER\t\tNAME\tstmt_expr\tclose_scope_counter"
+    },
+    {
+      "bison_name": "objref_stmt_limit",
+      "lark_name": "",
+      "source_line": 3281,
+      "production_header": "objref_stmt_limit\t: \tLIMIT\tNAME\tstmt_expr\tclose_scope_limit"
+    },
+    {
+      "bison_name": "objref_stmt_quota",
+      "lark_name": "",
+      "source_line": 3289,
+      "production_header": "objref_stmt_quota\t:\tQUOTA\tNAME\tstmt_expr\tclose_scope_quota"
+    },
+    {
+      "bison_name": "objref_stmt_synproxy",
+      "lark_name": "",
+      "source_line": 3297,
+      "production_header": "objref_stmt_synproxy\t: \tSYNPROXY\tNAME\tstmt_expr close_scope_synproxy"
+    },
+    {
+      "bison_name": "objref_stmt_tunnel",
+      "lark_name": "",
+      "source_line": 3305,
+      "production_header": "objref_stmt_tunnel\t:\tTUNNEL\tNAME\tstmt_expr\tclose_scope_tunnel"
+    },
+    {
+      "bison_name": "objref_stmt_ct",
+      "lark_name": "",
+      "source_line": 3313,
+      "production_header": "objref_stmt_ct\t\t:\tCT\tTIMEOUT\t\tSET\tstmt_expr\tclose_scope_ct"
+    },
+    {
+      "bison_name": "objref_stmt",
+      "lark_name": "",
+      "source_line": 3334,
+      "production_header": "objref_stmt\t\t:\tobjref_stmt_counter"
+    },
+    {
+      "bison_name": "stateful_stmt",
+      "lark_name": "",
+      "source_line": 3342,
+      "production_header": "stateful_stmt\t\t:\tcounter_stmt\tclose_scope_counter"
+    },
+    {
+      "bison_name": "stmt",
+      "lark_name": "stmt",
+      "source_line": 3349,
+      "production_header": "stmt\t\t\t:\tverdict_stmt"
+    },
+    {
+      "bison_name": "xt_stmt",
+      "lark_name": "",
+      "source_line": 3374,
+      "production_header": "xt_stmt\t\t\t:\tXT\tSTRING\tstring"
+    },
+    {
+      "bison_name": "chain_stmt_type",
+      "lark_name": "",
+      "source_line": 3385,
+      "production_header": "chain_stmt_type\t\t:\tJUMP\t{ $$ = NFT_JUMP; }"
+    },
+    {
+      "bison_name": "chain_stmt",
+      "lark_name": "",
+      "source_line": 3389,
+      "production_header": "chain_stmt\t\t:\tchain_stmt_type\tchain_block_alloc '{'\tsubchain_block\t'}'"
+    },
+    {
+      "bison_name": "verdict_stmt",
+      "lark_name": "verdict_stmt",
+      "source_line": 3398,
+      "production_header": "verdict_stmt\t\t:\tverdict_expr"
+    },
+    {
+      "bison_name": "verdict_map_stmt",
+      "lark_name": "",
+      "source_line": 3408,
+      "production_header": "verdict_map_stmt\t:\tconcat_expr\tVMAP\tverdict_map_expr"
+    },
+    {
+      "bison_name": "verdict_map_expr",
+      "lark_name": "",
+      "source_line": 3414,
+      "production_header": "verdict_map_expr\t:\t'{'\tverdict_map_list_expr\t'}'"
+    },
+    {
+      "bison_name": "verdict_map_list_expr",
+      "lark_name": "",
+      "source_line": 3422,
+      "production_header": "verdict_map_list_expr\t:\tverdict_map_list_member_expr"
+    },
+    {
+      "bison_name": "verdict_map_list_member_expr",
+      "lark_name": "",
+      "source_line": 3435,
+      "production_header": "verdict_map_list_member_expr:\topt_newline\tset_elem_expr\tCOLON\tverdict_expr\topt_newline"
+    },
+    {
+      "bison_name": "ct_limit_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3444,
+      "production_header": "ct_limit_stmt_alloc\t:\tCT\tCOUNT"
+    },
+    {
+      "bison_name": "connlimit_obj",
+      "lark_name": "",
+      "source_line": 3450,
+      "production_header": "connlimit_obj\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "connlimit_config",
+      "lark_name": "",
+      "source_line": 3457,
+      "production_header": "connlimit_config\t:\tUNTIL\tNUM"
+    },
+    {
+      "bison_name": "connlimit_stmt",
+      "lark_name": "",
+      "source_line": 3476,
+      "production_header": "connlimit_stmt\t\t:\tct_limit_stmt_alloc\tct_limit_args"
+    },
+    {
+      "bison_name": "ct_limit_args",
+      "lark_name": "",
+      "source_line": 3479,
+      "production_header": "ct_limit_args\t\t:\tNUM"
+    },
+    {
+      "bison_name": "counter_stmt",
+      "lark_name": "",
+      "source_line": 3494,
+      "production_header": "counter_stmt\t\t:\tcounter_stmt_alloc"
+    },
+    {
+      "bison_name": "counter_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3497,
+      "production_header": "counter_stmt_alloc\t:\tCOUNTER"
+    },
+    {
+      "bison_name": "counter_args",
+      "lark_name": "",
+      "source_line": 3503,
+      "production_header": "counter_args\t\t:\tcounter_arg"
+    },
+    {
+      "bison_name": "counter_arg",
+      "lark_name": "",
+      "source_line": 3510,
+      "production_header": "counter_arg\t\t:\tPACKETS\t\t\tNUM"
+    },
+    {
+      "bison_name": "last_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3522,
+      "production_header": "last_stmt_alloc\t\t:\tLAST"
+    },
+    {
+      "bison_name": "last_stmt",
+      "lark_name": "",
+      "source_line": 3528,
+      "production_header": "last_stmt\t\t:\tlast_stmt_alloc"
+    },
+    {
+      "bison_name": "last_args",
+      "lark_name": "",
+      "source_line": 3532,
+      "production_header": "last_args\t\t:\tUSED NEVER"
+    },
+    {
+      "bison_name": "log_stmt",
+      "lark_name": "",
+      "source_line": 3544,
+      "production_header": "log_stmt\t\t:\tlog_stmt_alloc"
+    },
+    {
+      "bison_name": "log_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3548,
+      "production_header": "log_stmt_alloc\t\t:\tLOG"
+    },
+    {
+      "bison_name": "log_args",
+      "lark_name": "",
+      "source_line": 3554,
+      "production_header": "log_args\t\t:\tlog_arg"
+    },
+    {
+      "bison_name": "log_arg",
+      "lark_name": "",
+      "source_line": 3561,
+      "production_header": "log_arg\t\t\t:\tPREFIX\t\t\tstring"
+    },
+    {
+      "bison_name": "level_type",
+      "lark_name": "",
+      "source_line": 3604,
+      "production_header": "level_type\t\t:\tEMERG\t\t{ $$ = NFT_LOGLEVEL_EMERG; }"
+    },
+    {
+      "bison_name": "log_flags",
+      "lark_name": "",
+      "source_line": 3615,
+      "production_header": "log_flags\t\t:\tTCP\tlog_flags_tcp\tclose_scope_tcp"
+    },
+    {
+      "bison_name": "log_flags_tcp",
+      "lark_name": "",
+      "source_line": 3637,
+      "production_header": "log_flags_tcp\t\t:\tlog_flags_tcp\tCOMMA\tlog_flag_tcp"
+    },
+    {
+      "bison_name": "log_flag_tcp",
+      "lark_name": "",
+      "source_line": 3644,
+      "production_header": "log_flag_tcp\t\t:\tSEQUENCE"
+    },
+    {
+      "bison_name": "limit_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3654,
+      "production_header": "limit_stmt_alloc\t:\tLIMIT\tRATE"
+    },
+    {
+      "bison_name": "limit_stmt",
+      "lark_name": "",
+      "source_line": 3660,
+      "production_header": "limit_stmt\t\t:\tlimit_stmt_alloc limit_args close_scope_rate"
+    },
+    {
+      "bison_name": "limit_args",
+      "lark_name": "",
+      "source_line": 3663,
+      "production_header": "limit_args\t\t:\tlimit_mode\tlimit_rate_pkts\tlimit_burst_pkts"
+    },
+    {
+      "bison_name": "quota_mode",
+      "lark_name": "",
+      "source_line": 3696,
+      "production_header": "quota_mode\t\t:\tOVER\t\t{ $$ = NFT_QUOTA_F_INV; }"
+    },
+    {
+      "bison_name": "bytes_unit",
+      "lark_name": "",
+      "source_line": 3701,
+      "production_header": "bytes_unit\t\t:\tBYTES\t\t{ $$ = 1; }"
+    },
+    {
+      "bison_name": "quota_used",
+      "lark_name": "",
+      "source_line": 3706,
+      "production_header": "quota_used\t\t:\t/* empty */\t{ $$ = 0; }"
+    },
+    {
+      "bison_name": "quota_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3713,
+      "production_header": "quota_stmt_alloc\t:\tQUOTA"
+    },
+    {
+      "bison_name": "quota_stmt",
+      "lark_name": "",
+      "source_line": 3719,
+      "production_header": "quota_stmt\t\t:\tquota_stmt_alloc quota_args"
+    },
+    {
+      "bison_name": "quota_args",
+      "lark_name": "",
+      "source_line": 3722,
+      "production_header": "quota_args\t\t:\tquota_mode NUM bytes_unit quota_used"
+    },
+    {
+      "bison_name": "limit_mode",
+      "lark_name": "",
+      "source_line": 3735,
+      "production_header": "limit_mode\t\t:\tOVER\t\t\t\t{ $$ = NFT_LIMIT_F_INV; }"
+    },
+    {
+      "bison_name": "limit_burst_pkts",
+      "lark_name": "",
+      "source_line": 3740,
+      "production_header": "limit_burst_pkts\t:\t/* empty */\t\t\t{ $$ = 5; }"
+    },
+    {
+      "bison_name": "limit_rate_pkts",
+      "lark_name": "",
+      "source_line": 3744,
+      "production_header": "limit_rate_pkts\t\t:\tNUM     SLASH\ttime_unit"
+    },
+    {
+      "bison_name": "limit_burst_bytes",
+      "lark_name": "",
+      "source_line": 3751,
+      "production_header": "limit_burst_bytes\t:\t/* empty */\t\t\t{ $$ = 0; }"
+    },
+    {
+      "bison_name": "limit_rate_bytes",
+      "lark_name": "",
+      "source_line": 3755,
+      "production_header": "limit_rate_bytes\t:\tNUM bytes_unit SLASH time_unit"
+    },
+    {
+      "bison_name": "time_unit",
+      "lark_name": "",
+      "source_line": 3762,
+      "production_header": "time_unit\t\t:\tSECOND\t\t{ $$ = 1ULL; }"
+    },
+    {
+      "bison_name": "reject_stmt",
+      "lark_name": "",
+      "source_line": 3769,
+      "production_header": "reject_stmt\t\t:\treject_stmt_alloc\treject_opts"
+    },
+    {
+      "bison_name": "reject_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3772,
+      "production_header": "reject_stmt_alloc\t:\t_REJECT"
+    },
+    {
+      "bison_name": "reject_with_expr",
+      "lark_name": "",
+      "source_line": 3778,
+      "production_header": "reject_with_expr\t:\tSTRING"
+    },
+    {
+      "bison_name": "reject_opts",
+      "lark_name": "",
+      "source_line": 3787,
+      "production_header": "reject_opts\t\t:       /* empty */"
+    },
+    {
+      "bison_name": "nat_stmt",
+      "lark_name": "",
+      "source_line": 3838,
+      "production_header": "nat_stmt\t\t:\tnat_stmt_alloc\tnat_stmt_args"
+    },
+    {
+      "bison_name": "nat_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3841,
+      "production_header": "nat_stmt_alloc\t\t:\tSNAT\t{ $$ = nat_stmt_alloc(&@$, __NFT_NAT_SNAT); }"
+    },
+    {
+      "bison_name": "tproxy_stmt",
+      "lark_name": "",
+      "source_line": 3845,
+      "production_header": "tproxy_stmt\t\t:\tTPROXY TO stmt_expr"
+    },
+    {
+      "bison_name": "synproxy_stmt",
+      "lark_name": "",
+      "source_line": 3885,
+      "production_header": "synproxy_stmt\t\t:\tsynproxy_stmt_alloc"
+    },
+    {
+      "bison_name": "synproxy_stmt_alloc",
+      "lark_name": "",
+      "source_line": 3889,
+      "production_header": "synproxy_stmt_alloc\t:\tSYNPROXY"
+    },
+    {
+      "bison_name": "synproxy_args",
+      "lark_name": "",
+      "source_line": 3895,
+      "production_header": "synproxy_args\t\t:\tsynproxy_arg"
+    },
+    {
+      "bison_name": "synproxy_wscale",
+      "lark_name": "",
+      "source_line": 3902,
+      "production_header": "synproxy_wscale\t\t:\tWSCALE \tNUM"
+    },
+    {
+      "bison_name": "synproxy_arg",
+      "lark_name": "",
+      "source_line": 3913,
+      "production_header": "synproxy_arg\t\t:\tMSS\tNUM"
+    },
+    {
+      "bison_name": "synproxy_config",
+      "lark_name": "",
+      "source_line": 3933,
+      "production_header": "synproxy_config\t\t:\tMSS\tNUM\tsynproxy_wscale synproxy_ts\tsynproxy_sack"
+    },
+    {
+      "bison_name": "synproxy_obj",
+      "lark_name": "",
+      "source_line": 3967,
+      "production_header": "synproxy_obj\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "synproxy_ts",
+      "lark_name": "",
+      "source_line": 3974,
+      "production_header": "synproxy_ts\t\t:\t/* empty */\t{ $$ = 0; }"
+    },
+    {
+      "bison_name": "synproxy_sack",
+      "lark_name": "",
+      "source_line": 3981,
+      "production_header": "synproxy_sack\t\t:\t/* empty */\t{ $$ = 0; }"
+    },
+    {
+      "bison_name": "primary_stmt_expr",
+      "lark_name": "",
+      "source_line": 3988,
+      "production_header": "primary_stmt_expr\t:\tsymbol_expr\t\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "shift_stmt_expr",
+      "lark_name": "",
+      "source_line": 4005,
+      "production_header": "shift_stmt_expr\t\t:\tprimary_stmt_expr"
+    },
+    {
+      "bison_name": "and_stmt_expr",
+      "lark_name": "",
+      "source_line": 4016,
+      "production_header": "and_stmt_expr\t\t:\tshift_stmt_expr"
+    },
+    {
+      "bison_name": "exclusive_or_stmt_expr",
+      "lark_name": "",
+      "source_line": 4023,
+      "production_header": "exclusive_or_stmt_expr\t:\tand_stmt_expr"
+    },
+    {
+      "bison_name": "inclusive_or_stmt_expr",
+      "lark_name": "",
+      "source_line": 4030,
+      "production_header": "inclusive_or_stmt_expr\t:\texclusive_or_stmt_expr"
+    },
+    {
+      "bison_name": "basic_stmt_expr",
+      "lark_name": "",
+      "source_line": 4037,
+      "production_header": "basic_stmt_expr\t\t:\tinclusive_or_stmt_expr"
+    },
+    {
+      "bison_name": "concat_stmt_expr",
+      "lark_name": "",
+      "source_line": 4040,
+      "production_header": "concat_stmt_expr\t:\tbasic_stmt_expr"
+    },
+    {
+      "bison_name": "map_stmt_expr_set",
+      "lark_name": "",
+      "source_line": 4052,
+      "production_header": "map_stmt_expr_set\t:\tset_expr"
+    },
+    {
+      "bison_name": "map_stmt_expr",
+      "lark_name": "",
+      "source_line": 4056,
+      "production_header": "map_stmt_expr\t\t:\tconcat_stmt_expr\tMAP\tmap_stmt_expr_set"
+    },
+    {
+      "bison_name": "prefix_stmt_expr",
+      "lark_name": "",
+      "source_line": 4063,
+      "production_header": "prefix_stmt_expr\t:\tbasic_stmt_expr\tSLASH\tNUM"
+    },
+    {
+      "bison_name": "range_stmt_expr",
+      "lark_name": "",
+      "source_line": 4069,
+      "production_header": "range_stmt_expr\t\t:\tbasic_stmt_expr\tDASH\tbasic_stmt_expr"
+    },
+    {
+      "bison_name": "multiton_stmt_expr",
+      "lark_name": "",
+      "source_line": 4075,
+      "production_header": "multiton_stmt_expr\t:\tprefix_stmt_expr"
+    },
+    {
+      "bison_name": "stmt_expr",
+      "lark_name": "",
+      "source_line": 4079,
+      "production_header": "stmt_expr\t\t:\tmap_stmt_expr"
+    },
+    {
+      "bison_name": "nat_stmt_args",
+      "lark_name": "",
+      "source_line": 4084,
+      "production_header": "nat_stmt_args\t\t:\tstmt_expr"
+    },
+    {
+      "bison_name": "masq_stmt",
+      "lark_name": "",
+      "source_line": 4157,
+      "production_header": "masq_stmt\t\t:\tmasq_stmt_alloc\t\tmasq_stmt_args"
+    },
+    {
+      "bison_name": "masq_stmt_alloc",
+      "lark_name": "",
+      "source_line": 4161,
+      "production_header": "masq_stmt_alloc\t\t:\tMASQUERADE\t{ $$ = nat_stmt_alloc(&@$, NFT_NAT_MASQ); }"
+    },
+    {
+      "bison_name": "masq_stmt_args",
+      "lark_name": "",
+      "source_line": 4164,
+      "production_header": "masq_stmt_args\t\t:\tTO \tCOLON\tstmt_expr"
+    },
+    {
+      "bison_name": "redir_stmt",
+      "lark_name": "",
+      "source_line": 4179,
+      "production_header": "redir_stmt\t\t:\tredir_stmt_alloc\tredir_stmt_arg"
+    },
+    {
+      "bison_name": "redir_stmt_alloc",
+      "lark_name": "",
+      "source_line": 4183,
+      "production_header": "redir_stmt_alloc\t:\tREDIRECT\t{ $$ = nat_stmt_alloc(&@$, NFT_NAT_REDIR); }"
+    },
+    {
+      "bison_name": "redir_stmt_arg",
+      "lark_name": "",
+      "source_line": 4186,
+      "production_header": "redir_stmt_arg\t\t:\tTO\tstmt_expr"
+    },
+    {
+      "bison_name": "dup_stmt",
+      "lark_name": "",
+      "source_line": 4210,
+      "production_header": "dup_stmt\t\t:\tDUP\tTO\tstmt_expr"
+    },
+    {
+      "bison_name": "fwd_stmt",
+      "lark_name": "",
+      "source_line": 4223,
+      "production_header": "fwd_stmt\t\t:\tFWD\tTO\tstmt_expr"
+    },
+    {
+      "bison_name": "nf_nat_flags",
+      "lark_name": "",
+      "source_line": 4237,
+      "production_header": "nf_nat_flags\t\t:\tnf_nat_flag"
+    },
+    {
+      "bison_name": "nf_nat_flag",
+      "lark_name": "",
+      "source_line": 4244,
+      "production_header": "nf_nat_flag\t\t:\tRANDOM\t\t{ $$ = NF_NAT_RANGE_PROTO_RANDOM; }"
+    },
+    {
+      "bison_name": "queue_stmt",
+      "lark_name": "",
+      "source_line": 4249,
+      "production_header": "queue_stmt\t\t:\tqueue_stmt_compat\tclose_scope_queue"
+    },
+    {
+      "bison_name": "queue_stmt_compat",
+      "lark_name": "",
+      "source_line": 4264,
+      "production_header": "queue_stmt_compat\t:\tqueue_stmt_alloc"
+    },
+    {
+      "bison_name": "queue_stmt_alloc",
+      "lark_name": "",
+      "source_line": 4268,
+      "production_header": "queue_stmt_alloc\t:\tQUEUE"
+    },
+    {
+      "bison_name": "queue_stmt_args",
+      "lark_name": "",
+      "source_line": 4274,
+      "production_header": "queue_stmt_args\t\t:\tqueue_stmt_arg"
+    },
+    {
+      "bison_name": "queue_stmt_arg",
+      "lark_name": "",
+      "source_line": 4281,
+      "production_header": "queue_stmt_arg\t\t:\tQUEUENUM\tqueue_stmt_expr_simple"
+    },
+    {
+      "bison_name": "queue_expr",
+      "lark_name": "",
+      "source_line": 4292,
+      "production_header": "queue_expr\t\t:\tvariable_expr"
+    },
+    {
+      "bison_name": "queue_stmt_expr_simple",
+      "lark_name": "",
+      "source_line": 4296,
+      "production_header": "queue_stmt_expr_simple\t:\tinteger_expr"
+    },
+    {
+      "bison_name": "queue_stmt_expr",
+      "lark_name": "",
+      "source_line": 4304,
+      "production_header": "queue_stmt_expr\t\t:\tnumgen_expr"
+    },
+    {
+      "bison_name": "queue_stmt_flags",
+      "lark_name": "",
+      "source_line": 4310,
+      "production_header": "queue_stmt_flags\t:\tqueue_stmt_flag"
+    },
+    {
+      "bison_name": "queue_stmt_flag",
+      "lark_name": "",
+      "source_line": 4317,
+      "production_header": "queue_stmt_flag\t\t:\tBYPASS\t{ $$ = NFT_QUEUE_FLAG_BYPASS; }"
+    },
+    {
+      "bison_name": "set_elem_expr_stmt",
+      "lark_name": "",
+      "source_line": 4321,
+      "production_header": "set_elem_expr_stmt\t:\tset_elem_expr_stmt_alloc"
+    },
+    {
+      "bison_name": "set_elem_expr_stmt_alloc",
+      "lark_name": "",
+      "source_line": 4325,
+      "production_header": "set_elem_expr_stmt_alloc:\tconcat_expr"
+    },
+    {
+      "bison_name": "set_stmt",
+      "lark_name": "",
+      "source_line": 4331,
+      "production_header": "set_stmt\t\t:\tSET\tset_stmt_op\tset_elem_expr_stmt\tset_ref_expr"
+    },
+    {
+      "bison_name": "set_stmt_op",
+      "lark_name": "",
+      "source_line": 4356,
+      "production_header": "set_stmt_op\t\t:\tADD\t{ $$ = NFT_DYNSET_OP_ADD; }"
+    },
+    {
+      "bison_name": "map_stmt",
+      "lark_name": "",
+      "source_line": 4361,
+      "production_header": "map_stmt\t\t:\tset_stmt_op\tset_ref_expr '{' set_elem_expr_stmt\tCOLON\tset_elem_expr_stmt\t'}'"
+    },
+    {
+      "bison_name": "meter_stmt",
+      "lark_name": "",
+      "source_line": 4381,
+      "production_header": "meter_stmt \t\t:\tMETER\tidentifier\t\t'{' meter_key_expr stmt '}'"
+    },
+    {
+      "bison_name": "match_stmt",
+      "lark_name": "match_stmt",
+      "source_line": 4401,
+      "production_header": "match_stmt\t\t:\trelational_expr"
+    },
+    {
+      "bison_name": "variable_expr",
+      "lark_name": "",
+      "source_line": 4407,
+      "production_header": "variable_expr\t\t:\t'$'\tidentifier"
+    },
+    {
+      "bison_name": "symbol_expr",
+      "lark_name": "",
+      "source_line": 4433,
+      "production_header": "symbol_expr\t\t:\tvariable_expr"
+    },
+    {
+      "bison_name": "set_ref_expr",
+      "lark_name": "",
+      "source_line": 4443,
+      "production_header": "set_ref_expr\t\t:\tset_ref_symbol_expr"
+    },
+    {
+      "bison_name": "set_ref_symbol_expr",
+      "lark_name": "",
+      "source_line": 4447,
+      "production_header": "set_ref_symbol_expr\t:\tAT\tidentifier\tclose_scope_at"
+    },
+    {
+      "bison_name": "integer_expr",
+      "lark_name": "",
+      "source_line": 4456,
+      "production_header": "integer_expr\t\t:\tNUM"
+    },
+    {
+      "bison_name": "selector_expr",
+      "lark_name": "",
+      "source_line": 4467,
+      "production_header": "selector_expr\t\t:\tpayload_expr\t\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "primary_expr",
+      "lark_name": "",
+      "source_line": 4482,
+      "production_header": "primary_expr\t\t:\tsymbol_expr\t\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "fib_expr",
+      "lark_name": "",
+      "source_line": 4488,
+      "production_header": "fib_expr\t\t:\tFIB\tfib_tuple\tfib_result\tclose_scope_fib"
+    },
+    {
+      "bison_name": "fib_result",
+      "lark_name": "",
+      "source_line": 4518,
+      "production_header": "fib_result\t\t:\tOIF\t{ $$ =NFT_FIB_RESULT_OIF; }"
+    },
+    {
+      "bison_name": "fib_flag",
+      "lark_name": "",
+      "source_line": 4524,
+      "production_header": "fib_flag\t\t:       SADDR\t{ $$ = NFTA_FIB_F_SADDR; }"
+    },
+    {
+      "bison_name": "fib_tuple",
+      "lark_name": "",
+      "source_line": 4531,
+      "production_header": "fib_tuple\t\t:  \tfib_flag\tDOT\tfib_tuple"
+    },
+    {
+      "bison_name": "osf_expr",
+      "lark_name": "",
+      "source_line": 4538,
+      "production_header": "osf_expr\t\t:\tOSF\tosf_ttl\t\tHDRVERSION\tclose_scope_osf"
+    },
+    {
+      "bison_name": "osf_ttl",
+      "lark_name": "",
+      "source_line": 4548,
+      "production_header": "osf_ttl\t\t\t:\t/* empty */\t{ $$ = NF_OSF_TTL_TRUE; }"
+    },
+    {
+      "bison_name": "shift_expr",
+      "lark_name": "",
+      "source_line": 4553,
+      "production_header": "shift_expr\t\t:\tprimary_expr"
+    },
+    {
+      "bison_name": "and_expr",
+      "lark_name": "",
+      "source_line": 4564,
+      "production_header": "and_expr\t\t:\tshift_expr"
+    },
+    {
+      "bison_name": "exclusive_or_expr",
+      "lark_name": "",
+      "source_line": 4571,
+      "production_header": "exclusive_or_expr\t:\tand_expr"
+    },
+    {
+      "bison_name": "inclusive_or_expr",
+      "lark_name": "",
+      "source_line": 4578,
+      "production_header": "inclusive_or_expr\t:\texclusive_or_expr"
+    },
+    {
+      "bison_name": "basic_expr",
+      "lark_name": "",
+      "source_line": 4585,
+      "production_header": "basic_expr\t\t:\tinclusive_or_expr"
+    },
+    {
+      "bison_name": "concat_expr",
+      "lark_name": "",
+      "source_line": 4588,
+      "production_header": "concat_expr\t\t:\tbasic_expr"
+    },
+    {
+      "bison_name": "prefix_rhs_expr",
+      "lark_name": "",
+      "source_line": 4600,
+      "production_header": "prefix_rhs_expr\t\t:\tbasic_rhs_expr\tSLASH\tNUM"
+    },
+    {
+      "bison_name": "range_rhs_expr",
+      "lark_name": "",
+      "source_line": 4606,
+      "production_header": "range_rhs_expr\t\t:\tbasic_rhs_expr\tDASH\tbasic_rhs_expr"
+    },
+    {
+      "bison_name": "multiton_rhs_expr",
+      "lark_name": "",
+      "source_line": 4619,
+      "production_header": "multiton_rhs_expr\t:\tprefix_rhs_expr"
+    },
+    {
+      "bison_name": "map_expr",
+      "lark_name": "",
+      "source_line": 4623,
+      "production_header": "map_expr\t\t:\tconcat_expr\tMAP\trhs_expr"
+    },
+    {
+      "bison_name": "expr",
+      "lark_name": "",
+      "source_line": 4629,
+      "production_header": "expr\t\t\t:\tconcat_expr"
+    },
+    {
+      "bison_name": "set_expr",
+      "lark_name": "",
+      "source_line": 4634,
+      "production_header": "set_expr\t\t:\t'{'\tset_list_expr\t\t'}'"
+    },
+    {
+      "bison_name": "set_list_expr",
+      "lark_name": "",
+      "source_line": 4641,
+      "production_header": "set_list_expr\t\t:\tset_list_member_expr"
+    },
+    {
+      "bison_name": "set_list_member_expr",
+      "lark_name": "",
+      "source_line": 4654,
+      "production_header": "set_list_member_expr\t:\topt_newline\tset_expr\topt_newline"
+    },
+    {
+      "bison_name": "meter_key_expr",
+      "lark_name": "",
+      "source_line": 4671,
+      "production_header": "meter_key_expr\t\t:\tmeter_key_expr_alloc"
+    },
+    {
+      "bison_name": "meter_key_expr_alloc",
+      "lark_name": "",
+      "source_line": 4679,
+      "production_header": "meter_key_expr_alloc\t:\tconcat_expr"
+    },
+    {
+      "bison_name": "set_elem_expr",
+      "lark_name": "",
+      "source_line": 4685,
+      "production_header": "set_elem_expr\t\t:\tset_elem_expr_alloc"
+    },
+    {
+      "bison_name": "set_elem_key_expr",
+      "lark_name": "",
+      "source_line": 4695,
+      "production_header": "set_elem_key_expr\t:\tset_lhs_expr\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "set_elem_expr_alloc",
+      "lark_name": "",
+      "source_line": 4699,
+      "production_header": "set_elem_expr_alloc\t:\tset_elem_key_expr\tset_elem_stmt_list"
+    },
+    {
+      "bison_name": "set_elem_options",
+      "lark_name": "",
+      "source_line": 4711,
+      "production_header": "set_elem_options\t:\tset_elem_option"
+    },
+    {
+      "bison_name": "set_elem_time_spec",
+      "lark_name": "",
+      "source_line": 4718,
+      "production_header": "set_elem_time_spec\t:\tSTRING"
+    },
+    {
+      "bison_name": "set_elem_option",
+      "lark_name": "",
+      "source_line": 4739,
+      "production_header": "set_elem_option\t\t:\tTIMEOUT\t\ttime_spec"
+    },
+    {
+      "bison_name": "set_elem_expr_options",
+      "lark_name": "",
+      "source_line": 4757,
+      "production_header": "set_elem_expr_options\t:\tset_elem_expr_option"
+    },
+    {
+      "bison_name": "set_elem_stmt_list",
+      "lark_name": "",
+      "source_line": 4764,
+      "production_header": "set_elem_stmt_list\t:\tset_elem_stmt"
+    },
+    {
+      "bison_name": "set_elem_stmt",
+      "lark_name": "",
+      "source_line": 4777,
+      "production_header": "set_elem_stmt\t\t:\tcounter_stmt\tclose_scope_counter"
+    },
+    {
+      "bison_name": "set_elem_expr_option",
+      "lark_name": "",
+      "source_line": 4784,
+      "production_header": "set_elem_expr_option\t:\tTIMEOUT\t\tset_elem_time_spec"
+    },
+    {
+      "bison_name": "set_lhs_expr",
+      "lark_name": "",
+      "source_line": 4802,
+      "production_header": "set_lhs_expr\t\t:\tconcat_rhs_expr"
+    },
+    {
+      "bison_name": "set_rhs_expr",
+      "lark_name": "",
+      "source_line": 4805,
+      "production_header": "set_rhs_expr\t\t:\tconcat_rhs_expr"
+    },
+    {
+      "bison_name": "initializer_expr",
+      "lark_name": "",
+      "source_line": 4809,
+      "production_header": "initializer_expr\t:\trhs_expr"
+    },
+    {
+      "bison_name": "counter_config",
+      "lark_name": "",
+      "source_line": 4823,
+      "production_header": "counter_config\t\t:\tPACKETS\t\tNUM\tBYTES\tNUM"
+    },
+    {
+      "bison_name": "counter_obj",
+      "lark_name": "",
+      "source_line": 4833,
+      "production_header": "counter_obj\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "quota_config",
+      "lark_name": "",
+      "source_line": 4840,
+      "production_header": "quota_config\t\t:\tquota_mode NUM bytes_unit quota_used"
+    },
+    {
+      "bison_name": "quota_obj",
+      "lark_name": "",
+      "source_line": 4851,
+      "production_header": "quota_obj\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "secmark_config",
+      "lark_name": "",
+      "source_line": 4858,
+      "production_header": "secmark_config\t\t:\tstring"
+    },
+    {
+      "bison_name": "secmark_obj",
+      "lark_name": "",
+      "source_line": 4874,
+      "production_header": "secmark_obj\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "ct_obj_type",
+      "lark_name": "",
+      "source_line": 4881,
+      "production_header": "ct_obj_type\t\t:\tHELPER\t\t{ $$ = NFT_OBJECT_CT_HELPER; }"
+    },
+    {
+      "bison_name": "ct_cmd_type",
+      "lark_name": "",
+      "source_line": 4886,
+      "production_header": "ct_cmd_type\t\t:\tHELPERS\t\t{ $$ = CMD_OBJ_CT_HELPERS; }"
+    },
+    {
+      "bison_name": "ct_l4protoname",
+      "lark_name": "",
+      "source_line": 4891,
+      "production_header": "ct_l4protoname\t\t:\tTCP\tclose_scope_tcp\t{ $$ = IPPROTO_TCP; }"
+    },
+    {
+      "bison_name": "ct_helper_config",
+      "lark_name": "",
+      "source_line": 4895,
+      "production_header": "ct_helper_config\t:\tTYPE\tQUOTED_STRING\tPROTOCOL\tct_l4protoname\tstmt_separator\tclose_scope_type"
+    },
+    {
+      "bison_name": "timeout_states",
+      "lark_name": "",
+      "source_line": 4924,
+      "production_header": "timeout_states\t\t:\ttimeout_state"
+    },
+    {
+      "bison_name": "timeout_state",
+      "lark_name": "",
+      "source_line": 4937,
+      "production_header": "timeout_state\t\t:\tSTRING\tCOLON\ttime_spec_or_num_s"
+    },
+    {
+      "bison_name": "ct_timeout_config",
+      "lark_name": "",
+      "source_line": 4950,
+      "production_header": "ct_timeout_config\t:\tPROTOCOL\tct_l4protoname\tstmt_separator"
+    },
+    {
+      "bison_name": "ct_expect_config",
+      "lark_name": "",
+      "source_line": 4972,
+      "production_header": "ct_expect_config\t:\tPROTOCOL\tct_l4protoname\tstmt_separator"
+    },
+    {
+      "bison_name": "ct_obj_alloc",
+      "lark_name": "",
+      "source_line": 4994,
+      "production_header": "ct_obj_alloc\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "limit_config",
+      "lark_name": "",
+      "source_line": 5000,
+      "production_header": "limit_config\t\t:\tRATE\tlimit_mode\tlimit_rate_pkts\tlimit_burst_pkts\tclose_scope_rate"
+    },
+    {
+      "bison_name": "limit_obj",
+      "lark_name": "",
+      "source_line": 5024,
+      "production_header": "limit_obj\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "erspan_block",
+      "lark_name": "",
+      "source_line": 5031,
+      "production_header": "erspan_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "erspan_block_alloc",
+      "lark_name": "",
+      "source_line": 5040,
+      "production_header": "erspan_block_alloc\t:\t/* empty */"
+    },
+    {
+      "bison_name": "erspan_config",
+      "lark_name": "",
+      "source_line": 5049,
+      "production_header": "erspan_config\t\t:\tHDRVERSION\tNUM"
+    },
+    {
+      "bison_name": "geneve_block",
+      "lark_name": "",
+      "source_line": 5072,
+      "production_header": "geneve_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "geneve_block_alloc",
+      "lark_name": "",
+      "source_line": 5081,
+      "production_header": "geneve_block_alloc\t:\t/* empty */"
+    },
+    {
+      "bison_name": "geneve_config",
+      "lark_name": "",
+      "source_line": 5091,
+      "production_header": "geneve_config\t\t:\tCLASS\tNUM\tOPTTYPE\tNUM\tDATA\tstring"
+    },
+    {
+      "bison_name": "vxlan_block",
+      "lark_name": "",
+      "source_line": 5112,
+      "production_header": "vxlan_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "vxlan_block_alloc",
+      "lark_name": "",
+      "source_line": 5121,
+      "production_header": "vxlan_block_alloc\t:\t/* empty */"
+    },
+    {
+      "bison_name": "vxlan_config",
+      "lark_name": "",
+      "source_line": 5130,
+      "production_header": "vxlan_config\t\t:\tGBP\tNUM"
+    },
+    {
+      "bison_name": "tunnel_config",
+      "lark_name": "",
+      "source_line": 5137,
+      "production_header": "tunnel_config\t\t:\tID\tNUM"
+    },
+    {
+      "bison_name": "tunnel_block",
+      "lark_name": "",
+      "source_line": 5208,
+      "production_header": "tunnel_block\t\t:\t/* empty */\t{ $$ = $<obj>-1; }"
+    },
+    {
+      "bison_name": "tunnel_obj",
+      "lark_name": "",
+      "source_line": 5225,
+      "production_header": "tunnel_obj\t\t:\t/* empty */"
+    },
+    {
+      "bison_name": "relational_expr",
+      "lark_name": "relational_expr",
+      "source_line": 5232,
+      "production_header": "relational_expr\t\t:\texpr\t/* implicit */\trhs_expr"
+    },
+    {
+      "bison_name": "list_rhs_expr",
+      "lark_name": "",
+      "source_line": 5280,
+      "production_header": "list_rhs_expr\t\t:\tbasic_rhs_expr\t\tCOMMA\t\tbasic_rhs_expr"
+    },
+    {
+      "bison_name": "rhs_expr",
+      "lark_name": "",
+      "source_line": 5294,
+      "production_header": "rhs_expr\t\t:\tconcat_rhs_expr\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "shift_rhs_expr",
+      "lark_name": "",
+      "source_line": 5299,
+      "production_header": "shift_rhs_expr\t\t:\tprimary_rhs_expr"
+    },
+    {
+      "bison_name": "and_rhs_expr",
+      "lark_name": "",
+      "source_line": 5310,
+      "production_header": "and_rhs_expr\t\t:\tshift_rhs_expr"
+    },
+    {
+      "bison_name": "exclusive_or_rhs_expr",
+      "lark_name": "",
+      "source_line": 5317,
+      "production_header": "exclusive_or_rhs_expr\t:\tand_rhs_expr"
+    },
+    {
+      "bison_name": "inclusive_or_rhs_expr",
+      "lark_name": "",
+      "source_line": 5324,
+      "production_header": "inclusive_or_rhs_expr\t:\texclusive_or_rhs_expr"
+    },
+    {
+      "bison_name": "basic_rhs_expr",
+      "lark_name": "",
+      "source_line": 5331,
+      "production_header": "basic_rhs_expr\t\t:\tinclusive_or_rhs_expr"
+    },
+    {
+      "bison_name": "concat_rhs_expr",
+      "lark_name": "",
+      "source_line": 5334,
+      "production_header": "concat_rhs_expr\t\t:\tbasic_rhs_expr"
+    },
+    {
+      "bison_name": "boolean_keys",
+      "lark_name": "",
+      "source_line": 5356,
+      "production_header": "boolean_keys\t\t:\tEXISTS\t\t{ $$ = true; }"
+    },
+    {
+      "bison_name": "boolean_expr",
+      "lark_name": "",
+      "source_line": 5360,
+      "production_header": "boolean_expr\t\t:\tboolean_keys"
+    },
+    {
+      "bison_name": "keyword_expr",
+      "lark_name": "",
+      "source_line": 5368,
+      "production_header": "keyword_expr\t\t:\tETHER   close_scope_eth { $$ = symbol_value(&@$, \"ether\"); }"
+    },
+    {
+      "bison_name": "primary_rhs_expr",
+      "lark_name": "",
+      "source_line": 5384,
+      "production_header": "primary_rhs_expr\t:\tsymbol_expr\t\t{ $$ = $1; }"
+    },
+    {
+      "bison_name": "relational_op",
+      "lark_name": "",
+      "source_line": 5482,
+      "production_header": "relational_op\t\t:\tEQ\t\t{ $$ = OP_EQ; }"
+    },
+    {
+      "bison_name": "verdict_expr",
+      "lark_name": "",
+      "source_line": 5491,
+      "production_header": "verdict_expr\t\t:\tACCEPT"
+    },
+    {
+      "bison_name": "chain_expr",
+      "lark_name": "",
+      "source_line": 5517,
+      "production_header": "chain_expr\t\t:\tvariable_expr"
+    },
+    {
+      "bison_name": "meta_expr",
+      "lark_name": "meta_expr",
+      "source_line": 5528,
+      "production_header": "meta_expr\t\t:\tMETA\tmeta_key\tclose_scope_meta"
+    },
+    {
+      "bison_name": "meta_key",
+      "lark_name": "",
+      "source_line": 5538,
+      "production_header": "meta_key\t\t:\tmeta_key_qualified"
+    },
+    {
+      "bison_name": "meta_key_qualified",
+      "lark_name": "",
+      "source_line": 5542,
+      "production_header": "meta_key_qualified\t:\tLENGTH\t\t{ $$ = NFT_META_LEN; }"
+    },
+    {
+      "bison_name": "meta_key_unqualified",
+      "lark_name": "",
+      "source_line": 5559,
+      "production_header": "meta_key_unqualified\t:\tMARK\t\t{ $$ = NFT_META_MARK; }"
+    },
+    {
+      "bison_name": "meta_stmt",
+      "lark_name": "",
+      "source_line": 5583,
+      "production_header": "meta_stmt\t\t:\tMETA\tmeta_key\tSET\tstmt_expr\tclose_scope_meta"
+    },
+    {
+      "bison_name": "socket_expr",
+      "lark_name": "",
+      "source_line": 5621,
+      "production_header": "socket_expr\t\t:\tSOCKET\tsocket_key\tclose_scope_socket"
+    },
+    {
+      "bison_name": "socket_key",
+      "lark_name": "",
+      "source_line": 5631,
+      "production_header": "socket_key \t\t: \tTRANSPARENT\t{ $$ = NFT_SOCKET_TRANSPARENT; }"
+    },
+    {
+      "bison_name": "tunnel_key",
+      "lark_name": "",
+      "source_line": 5636,
+      "production_header": "tunnel_key\t\t:\tPATH\t\t{ $$ = NFT_TUNNEL_PATH; }"
+    },
+    {
+      "bison_name": "tunnel_expr",
+      "lark_name": "",
+      "source_line": 5640,
+      "production_header": "tunnel_expr\t\t:\tTUNNEL\ttunnel_key"
+    },
+    {
+      "bison_name": "offset_opt",
+      "lark_name": "",
+      "source_line": 5646,
+      "production_header": "offset_opt\t\t:\t/* empty */\t{ $$ = 0; }"
+    },
+    {
+      "bison_name": "numgen_type",
+      "lark_name": "",
+      "source_line": 5650,
+      "production_header": "numgen_type\t\t:\tINC\t\t{ $$ = NFT_NG_INCREMENTAL; }"
+    },
+    {
+      "bison_name": "numgen_expr",
+      "lark_name": "",
+      "source_line": 5654,
+      "production_header": "numgen_expr\t\t:\tNUMGEN\tnumgen_type\tMOD\tNUM\toffset_opt\tclose_scope_numgen"
+    },
+    {
+      "bison_name": "xfrm_spnum",
+      "lark_name": "",
+      "source_line": 5660,
+      "production_header": "xfrm_spnum\t\t:\tSPNUM\tNUM { $$ = $2; }"
+    },
+    {
+      "bison_name": "xfrm_dir",
+      "lark_name": "",
+      "source_line": 5664,
+      "production_header": "xfrm_dir\t\t:\tIN\t{ $$ = XFRM_POLICY_IN; }"
+    },
+    {
+      "bison_name": "xfrm_state_key",
+      "lark_name": "",
+      "source_line": 5668,
+      "production_header": "xfrm_state_key\t\t:\tSPI { $$ = NFT_XFRM_KEY_SPI; }"
+    },
+    {
+      "bison_name": "xfrm_state_proto_key",
+      "lark_name": "",
+      "source_line": 5672,
+      "production_header": "xfrm_state_proto_key\t:\tDADDR\t\t{ $$ = NFT_XFRM_KEY_DADDR_IP4; }"
+    },
+    {
+      "bison_name": "xfrm_expr",
+      "lark_name": "",
+      "source_line": 5676,
+      "production_header": "xfrm_expr\t\t:\tIPSEC\txfrm_dir\txfrm_spnum\txfrm_state_key\tclose_scope_ipsec"
+    },
+    {
+      "bison_name": "hash_expr",
+      "lark_name": "",
+      "source_line": 5711,
+      "production_header": "hash_expr\t\t:\tJHASH\t\texpr\tMOD\tNUM\tSEED\tNUM\toffset_opt\tclose_scope_hash"
+    },
+    {
+      "bison_name": "nf_key_proto",
+      "lark_name": "",
+      "source_line": 5727,
+      "production_header": "nf_key_proto\t\t:\tIP\tclose_scope_ip { $$ = NFPROTO_IPV4; }"
+    },
+    {
+      "bison_name": "rt_expr",
+      "lark_name": "",
+      "source_line": 5731,
+      "production_header": "rt_expr\t\t\t:\tRT\trt_key\tclose_scope_rt"
+    },
+    {
+      "bison_name": "rt_key",
+      "lark_name": "",
+      "source_line": 5755,
+      "production_header": "rt_key\t\t\t:\tCLASSID\t\t{ $$ = NFT_RT_CLASSID; }"
+    },
+    {
+      "bison_name": "ct_expr",
+      "lark_name": "",
+      "source_line": 5761,
+      "production_header": "ct_expr\t\t\t: \tCT\tct_key\tclose_scope_ct"
+    },
+    {
+      "bison_name": "ct_dir",
+      "lark_name": "",
+      "source_line": 5775,
+      "production_header": "ct_dir\t\t\t:\tORIGINAL\t{ $$ = IP_CT_DIR_ORIGINAL; }"
+    },
+    {
+      "bison_name": "ct_key",
+      "lark_name": "",
+      "source_line": 5779,
+      "production_header": "ct_key\t\t\t:\tL3PROTOCOL\t{ $$ = NFT_CT_L3PROTOCOL; }"
+    },
+    {
+      "bison_name": "ct_key_dir",
+      "lark_name": "",
+      "source_line": 5798,
+      "production_header": "ct_key_dir\t\t:\tSADDR\t\t{ $$ = NFT_CT_SRC; }"
+    },
+    {
+      "bison_name": "ct_key_proto_field",
+      "lark_name": "",
+      "source_line": 5807,
+      "production_header": "ct_key_proto_field\t:\tIP\tSADDR\tclose_scope_ip { $$ = NFT_CT_SRC_IP; }"
+    },
+    {
+      "bison_name": "ct_key_dir_optional",
+      "lark_name": "",
+      "source_line": 5813,
+      "production_header": "ct_key_dir_optional\t:\tBYTES\t\t{ $$ = NFT_CT_BYTES; }"
+    },
+    {
+      "bison_name": "symbol_stmt_expr",
+      "lark_name": "",
+      "source_line": 5819,
+      "production_header": "symbol_stmt_expr\t\t:\tsymbol_expr"
+    },
+    {
+      "bison_name": "list_stmt_expr",
+      "lark_name": "",
+      "source_line": 5823,
+      "production_header": "list_stmt_expr\t\t:\tsymbol_stmt_expr\tCOMMA\tsymbol_stmt_expr"
+    },
+    {
+      "bison_name": "ct_stmt",
+      "lark_name": "",
+      "source_line": 5837,
+      "production_header": "ct_stmt\t\t\t:\tCT\tct_key\t\tSET\tstmt_expr\tclose_scope_ct"
+    },
+    {
+      "bison_name": "payload_stmt",
+      "lark_name": "",
+      "source_line": 5856,
+      "production_header": "payload_stmt\t\t:\tpayload_expr\t\tSET\tstmt_expr"
+    },
+    {
+      "bison_name": "payload_expr",
+      "lark_name": "payload_expr",
+      "source_line": 5865,
+      "production_header": "payload_expr\t\t:\tpayload_raw_expr"
+    },
+    {
+      "bison_name": "payload_raw_len",
+      "lark_name": "",
+      "source_line": 5889,
+      "production_header": "payload_raw_len\t\t:\tNUM"
+    },
+    {
+      "bison_name": "payload_raw_expr",
+      "lark_name": "",
+      "source_line": 5907,
+      "production_header": "payload_raw_expr\t:\tAT\tpayload_base_spec\tCOMMA\tNUM\tCOMMA\tpayload_raw_len\tclose_scope_at"
+    },
+    {
+      "bison_name": "payload_base_spec",
+      "lark_name": "",
+      "source_line": 5916,
+      "production_header": "payload_base_spec\t:\tLL_HDR\t\t{ $$ = PROTO_BASE_LL_HDR; }"
+    },
+    {
+      "bison_name": "eth_hdr_expr",
+      "lark_name": "",
+      "source_line": 5932,
+      "production_header": "eth_hdr_expr\t\t:\tETHER\teth_hdr_field\tclose_scope_eth"
+    },
+    {
+      "bison_name": "eth_hdr_field",
+      "lark_name": "",
+      "source_line": 5938,
+      "production_header": "eth_hdr_field\t\t:\tSADDR\t\t{ $$ = ETHHDR_SADDR; }"
+    },
+    {
+      "bison_name": "vlan_hdr_expr",
+      "lark_name": "",
+      "source_line": 5943,
+      "production_header": "vlan_hdr_expr\t\t:\tVLAN\tvlan_hdr_field\tclose_scope_vlan"
+    },
+    {
+      "bison_name": "vlan_hdr_field",
+      "lark_name": "",
+      "source_line": 5949,
+      "production_header": "vlan_hdr_field\t\t:\tID\t\t{ $$ = VLANHDR_VID; }"
+    },
+    {
+      "bison_name": "arp_hdr_expr",
+      "lark_name": "",
+      "source_line": 5956,
+      "production_header": "arp_hdr_expr\t\t:\tARP\tarp_hdr_field\tclose_scope_arp"
+    },
+    {
+      "bison_name": "arp_hdr_field",
+      "lark_name": "",
+      "source_line": 5962,
+      "production_header": "arp_hdr_field\t\t:\tHTYPE\t\t{ $$ = ARPHDR_HRD; }"
+    },
+    {
+      "bison_name": "ip_hdr_expr",
+      "lark_name": "",
+      "source_line": 5973,
+      "production_header": "ip_hdr_expr\t\t:\tIP\tip_hdr_field\tclose_scope_ip"
+    },
+    {
+      "bison_name": "ip_hdr_field",
+      "lark_name": "",
+      "source_line": 5995,
+      "production_header": "ip_hdr_field\t\t:\tHDRVERSION\t{ $$ = IPHDR_VERSION; }"
+    },
+    {
+      "bison_name": "ip_option_type",
+      "lark_name": "",
+      "source_line": 6009,
+      "production_header": "ip_option_type\t\t:\tLSRR\t\t{ $$ = IPOPT_LSRR; }"
+    },
+    {
+      "bison_name": "ip_option_field",
+      "lark_name": "",
+      "source_line": 6015,
+      "production_header": "ip_option_field\t\t:\tTYPE\t\tclose_scope_type\t{ $$ = IPOPT_FIELD_TYPE; }"
+    },
+    {
+      "bison_name": "icmp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6022,
+      "production_header": "icmp_hdr_expr\t\t:\tICMP\ticmp_hdr_field\tclose_scope_icmp"
+    },
+    {
+      "bison_name": "icmp_hdr_field",
+      "lark_name": "",
+      "source_line": 6028,
+      "production_header": "icmp_hdr_field\t\t:\tTYPE\t\tclose_scope_type\t{ $$ = ICMPHDR_TYPE; }"
+    },
+    {
+      "bison_name": "igmp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6037,
+      "production_header": "igmp_hdr_expr\t\t:\tIGMP\tigmp_hdr_field\tclose_scope_igmp"
+    },
+    {
+      "bison_name": "igmp_hdr_field",
+      "lark_name": "",
+      "source_line": 6043,
+      "production_header": "igmp_hdr_field\t\t:\tTYPE\t\tclose_scope_type\t{ $$ = IGMPHDR_TYPE; }"
+    },
+    {
+      "bison_name": "ip6_hdr_expr",
+      "lark_name": "",
+      "source_line": 6049,
+      "production_header": "ip6_hdr_expr\t\t:\tIP6\tip6_hdr_field\tclose_scope_ip6"
+    },
+    {
+      "bison_name": "ip6_hdr_field",
+      "lark_name": "",
+      "source_line": 6055,
+      "production_header": "ip6_hdr_field\t\t:\tHDRVERSION\t{ $$ = IP6HDR_VERSION; }"
+    },
+    {
+      "bison_name": "icmp6_hdr_expr",
+      "lark_name": "",
+      "source_line": 6065,
+      "production_header": "icmp6_hdr_expr\t\t:\tICMP6\ticmp6_hdr_field\tclose_scope_icmp"
+    },
+    {
+      "bison_name": "icmp6_hdr_field",
+      "lark_name": "",
+      "source_line": 6071,
+      "production_header": "icmp6_hdr_field\t\t:\tTYPE\t\tclose_scope_type\t{ $$ = ICMP6HDR_TYPE; }"
+    },
+    {
+      "bison_name": "auth_hdr_expr",
+      "lark_name": "",
+      "source_line": 6083,
+      "production_header": "auth_hdr_expr\t\t:\tAH\tauth_hdr_field\tclose_scope_ah"
+    },
+    {
+      "bison_name": "auth_hdr_field",
+      "lark_name": "",
+      "source_line": 6089,
+      "production_header": "auth_hdr_field\t\t:\tNEXTHDR\t\t{ $$ = AHHDR_NEXTHDR; }"
+    },
+    {
+      "bison_name": "esp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6096,
+      "production_header": "esp_hdr_expr\t\t:\tESP\tesp_hdr_field\tclose_scope_esp"
+    },
+    {
+      "bison_name": "esp_hdr_field",
+      "lark_name": "",
+      "source_line": 6102,
+      "production_header": "esp_hdr_field\t\t:\tSPI\t\t{ $$ = ESPHDR_SPI; }"
+    },
+    {
+      "bison_name": "comp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6106,
+      "production_header": "comp_hdr_expr\t\t:\tCOMP\tcomp_hdr_field\tclose_scope_comp"
+    },
+    {
+      "bison_name": "comp_hdr_field",
+      "lark_name": "",
+      "source_line": 6112,
+      "production_header": "comp_hdr_field\t\t:\tNEXTHDR\t\t{ $$ = COMPHDR_NEXTHDR; }"
+    },
+    {
+      "bison_name": "udp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6117,
+      "production_header": "udp_hdr_expr\t\t:\tUDP\tudp_hdr_field\tclose_scope_udp"
+    },
+    {
+      "bison_name": "udp_hdr_field",
+      "lark_name": "",
+      "source_line": 6123,
+      "production_header": "udp_hdr_field\t\t:\tSPORT\t\t{ $$ = UDPHDR_SPORT; }"
+    },
+    {
+      "bison_name": "udplite_hdr_expr",
+      "lark_name": "",
+      "source_line": 6129,
+      "production_header": "udplite_hdr_expr\t:\tUDPLITE\tudplite_hdr_field\tclose_scope_udplite"
+    },
+    {
+      "bison_name": "udplite_hdr_field",
+      "lark_name": "",
+      "source_line": 6135,
+      "production_header": "udplite_hdr_field\t:\tSPORT\t\t{ $$ = UDPHDR_SPORT; }"
+    },
+    {
+      "bison_name": "tcp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6141,
+      "production_header": "tcp_hdr_expr\t\t:\tTCP\ttcp_hdr_field"
+    },
+    {
+      "bison_name": "inner_inet_expr",
+      "lark_name": "",
+      "source_line": 6165,
+      "production_header": "inner_inet_expr\t\t:\tip_hdr_expr"
+    },
+    {
+      "bison_name": "inner_eth_expr",
+      "lark_name": "",
+      "source_line": 6181,
+      "production_header": "inner_eth_expr\t\t:\teth_hdr_expr"
+    },
+    {
+      "bison_name": "inner_expr",
+      "lark_name": "",
+      "source_line": 6186,
+      "production_header": "inner_expr\t\t:\tinner_eth_expr"
+    },
+    {
+      "bison_name": "vxlan_hdr_expr",
+      "lark_name": "",
+      "source_line": 6190,
+      "production_header": "vxlan_hdr_expr\t\t:\tVXLAN\tvxlan_hdr_field"
+    },
+    {
+      "bison_name": "vxlan_hdr_field",
+      "lark_name": "",
+      "source_line": 6206,
+      "production_header": "vxlan_hdr_field\t\t:\tVNI\t\t\t{ $$ = VXLANHDR_VNI; }"
+    },
+    {
+      "bison_name": "geneve_hdr_expr",
+      "lark_name": "",
+      "source_line": 6210,
+      "production_header": "geneve_hdr_expr\t\t:\tGENEVE\tgeneve_hdr_field"
+    },
+    {
+      "bison_name": "geneve_hdr_field",
+      "lark_name": "",
+      "source_line": 6226,
+      "production_header": "geneve_hdr_field\t:\tVNI\t\t\t{ $$ = GNVHDR_VNI; }"
+    },
+    {
+      "bison_name": "gre_hdr_expr",
+      "lark_name": "",
+      "source_line": 6230,
+      "production_header": "gre_hdr_expr\t\t:\tGRE\tgre_hdr_field\tclose_scope_gre"
+    },
+    {
+      "bison_name": "gre_hdr_field",
+      "lark_name": "",
+      "source_line": 6241,
+      "production_header": "gre_hdr_field\t\t:\tHDRVERSION\t\t{ $$ = GREHDR_VERSION;\t}"
+    },
+    {
+      "bison_name": "gretap_hdr_expr",
+      "lark_name": "",
+      "source_line": 6246,
+      "production_header": "gretap_hdr_expr\t\t:\tGRETAP\tclose_scope_gre inner_expr"
+    },
+    {
+      "bison_name": "optstrip_stmt",
+      "lark_name": "",
+      "source_line": 6253,
+      "production_header": "optstrip_stmt\t\t:\tRESET\tTCP\tOPTION\ttcp_hdr_option_type\tclose_scope_tcp"
+    },
+    {
+      "bison_name": "tcp_hdr_field",
+      "lark_name": "",
+      "source_line": 6260,
+      "production_header": "tcp_hdr_field\t\t:\tSPORT\t\t{ $$ = TCPHDR_SPORT; }"
+    },
+    {
+      "bison_name": "tcp_hdr_option_kind_and_field",
+      "lark_name": "",
+      "source_line": 6272,
+      "production_header": "tcp_hdr_option_kind_and_field\t:\tMSS\ttcpopt_field_maxseg"
+    },
+    {
+      "bison_name": "tcp_hdr_option_sack",
+      "lark_name": "",
+      "source_line": 6304,
+      "production_header": "tcp_hdr_option_sack\t:\tSACK\t\t{ $$ = TCPOPT_KIND_SACK; }"
+    },
+    {
+      "bison_name": "tcp_hdr_option_type",
+      "lark_name": "",
+      "source_line": 6311,
+      "production_header": "tcp_hdr_option_type\t:\tECHO\t\t\t{ $$ = TCPOPT_KIND_ECHO; }"
+    },
+    {
+      "bison_name": "tcpopt_field_sack",
+      "lark_name": "",
+      "source_line": 6331,
+      "production_header": "tcpopt_field_sack\t: \tLEFT\t\t{ $$ = TCPOPT_SACK_LEFT; }"
+    },
+    {
+      "bison_name": "tcpopt_field_window",
+      "lark_name": "",
+      "source_line": 6335,
+      "production_header": "tcpopt_field_window\t:\tCOUNT           { $$ = TCPOPT_WINDOW_COUNT; }"
+    },
+    {
+      "bison_name": "tcpopt_field_tsopt",
+      "lark_name": "",
+      "source_line": 6338,
+      "production_header": "tcpopt_field_tsopt\t:\tTSVAL           { $$ = TCPOPT_TS_TSVAL; }"
+    },
+    {
+      "bison_name": "tcpopt_field_maxseg",
+      "lark_name": "",
+      "source_line": 6342,
+      "production_header": "tcpopt_field_maxseg\t:\tSIZE\t\t{ $$ = TCPOPT_MAXSEG_SIZE; }"
+    },
+    {
+      "bison_name": "tcpopt_field_mptcp",
+      "lark_name": "",
+      "source_line": 6345,
+      "production_header": "tcpopt_field_mptcp\t:\tSUBTYPE\t\t{ $$ = TCPOPT_MPTCP_SUBTYPE; }"
+    },
+    {
+      "bison_name": "dccp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6348,
+      "production_header": "dccp_hdr_expr\t\t:\tDCCP\tdccp_hdr_field\tclose_scope_dccp"
+    },
+    {
+      "bison_name": "dccp_hdr_field",
+      "lark_name": "",
+      "source_line": 6363,
+      "production_header": "dccp_hdr_field\t\t:\tSPORT\t\t{ $$ = DCCPHDR_SPORT; }"
+    },
+    {
+      "bison_name": "sctp_chunk_type",
+      "lark_name": "",
+      "source_line": 6368,
+      "production_header": "sctp_chunk_type\t\t:\tDATA\t\t{ $$ = SCTP_CHUNK_TYPE_DATA; }"
+    },
+    {
+      "bison_name": "sctp_chunk_common_field",
+      "lark_name": "",
+      "source_line": 6388,
+      "production_header": "sctp_chunk_common_field\t:\tTYPE\tclose_scope_type\t{ $$ = SCTP_CHUNK_COMMON_TYPE; }"
+    },
+    {
+      "bison_name": "sctp_chunk_data_field",
+      "lark_name": "",
+      "source_line": 6393,
+      "production_header": "sctp_chunk_data_field\t:\tTSN\t{ $$ = SCTP_CHUNK_DATA_TSN; }"
+    },
+    {
+      "bison_name": "sctp_chunk_init_field",
+      "lark_name": "",
+      "source_line": 6399,
+      "production_header": "sctp_chunk_init_field\t:\tINIT_TAG\t{ $$ = SCTP_CHUNK_INIT_TAG; }"
+    },
+    {
+      "bison_name": "sctp_chunk_sack_field",
+      "lark_name": "",
+      "source_line": 6406,
+      "production_header": "sctp_chunk_sack_field\t:\tCUM_TSN_ACK\t{ $$ = SCTP_CHUNK_SACK_CTSN_ACK; }"
+    },
+    {
+      "bison_name": "sctp_chunk_alloc",
+      "lark_name": "",
+      "source_line": 6412,
+      "production_header": "sctp_chunk_alloc\t:\tsctp_chunk_type"
+    },
+    {
+      "bison_name": "sctp_hdr_expr",
+      "lark_name": "",
+      "source_line": 6469,
+      "production_header": "sctp_hdr_expr\t\t:\tSCTP\tsctp_hdr_field\tclose_scope_sctp"
+    },
+    {
+      "bison_name": "sctp_hdr_field",
+      "lark_name": "",
+      "source_line": 6479,
+      "production_header": "sctp_hdr_field\t\t:\tSPORT\t\t{ $$ = SCTPHDR_SPORT; }"
+    },
+    {
+      "bison_name": "th_hdr_expr",
+      "lark_name": "",
+      "source_line": 6485,
+      "production_header": "th_hdr_expr\t\t:\tTRANSPORT_HDR\tth_hdr_field\tclose_scope_th"
+    },
+    {
+      "bison_name": "th_hdr_field",
+      "lark_name": "",
+      "source_line": 6493,
+      "production_header": "th_hdr_field\t\t:\tSPORT\t\t{ $$ = THDR_SPORT; }"
+    },
+    {
+      "bison_name": "exthdr_expr",
+      "lark_name": "",
+      "source_line": 6497,
+      "production_header": "exthdr_expr\t\t:\thbh_hdr_expr"
+    },
+    {
+      "bison_name": "hbh_hdr_expr",
+      "lark_name": "",
+      "source_line": 6507,
+      "production_header": "hbh_hdr_expr\t\t:\tHBH\thbh_hdr_field\tclose_scope_hbh"
+    },
+    {
+      "bison_name": "hbh_hdr_field",
+      "lark_name": "",
+      "source_line": 6513,
+      "production_header": "hbh_hdr_field\t\t:\tNEXTHDR\t\t{ $$ = HBHHDR_NEXTHDR; }"
+    },
+    {
+      "bison_name": "rt_hdr_expr",
+      "lark_name": "",
+      "source_line": 6517,
+      "production_header": "rt_hdr_expr\t\t:\tRT\trt_hdr_field\tclose_scope_rt"
+    },
+    {
+      "bison_name": "rt_hdr_field",
+      "lark_name": "",
+      "source_line": 6523,
+      "production_header": "rt_hdr_field\t\t:\tNEXTHDR\t\t{ $$ = RTHDR_NEXTHDR; }"
+    },
+    {
+      "bison_name": "rt0_hdr_expr",
+      "lark_name": "",
+      "source_line": 6529,
+      "production_header": "rt0_hdr_expr\t\t:\tRT0\trt0_hdr_field\tclose_scope_rt"
+    },
+    {
+      "bison_name": "rt0_hdr_field",
+      "lark_name": "",
+      "source_line": 6535,
+      "production_header": "rt0_hdr_field\t\t:\tADDR\t'['\tNUM\t']'"
+    },
+    {
+      "bison_name": "rt2_hdr_expr",
+      "lark_name": "",
+      "source_line": 6541,
+      "production_header": "rt2_hdr_expr\t\t:\tRT2\trt2_hdr_field\tclose_scope_rt"
+    },
+    {
+      "bison_name": "rt2_hdr_field",
+      "lark_name": "",
+      "source_line": 6547,
+      "production_header": "rt2_hdr_field\t\t:\tADDR\t\t{ $$ = RT2HDR_ADDR; }"
+    },
+    {
+      "bison_name": "rt4_hdr_expr",
+      "lark_name": "",
+      "source_line": 6550,
+      "production_header": "rt4_hdr_expr\t\t:\tRT4\trt4_hdr_field\tclose_scope_rt"
+    },
+    {
+      "bison_name": "rt4_hdr_field",
+      "lark_name": "",
+      "source_line": 6556,
+      "production_header": "rt4_hdr_field\t\t:\tLAST_ENT\t{ $$ = RT4HDR_LASTENT; }"
+    },
+    {
+      "bison_name": "frag_hdr_expr",
+      "lark_name": "",
+      "source_line": 6565,
+      "production_header": "frag_hdr_expr\t\t:\tFRAG\tfrag_hdr_field\tclose_scope_frag"
+    },
+    {
+      "bison_name": "frag_hdr_field",
+      "lark_name": "",
+      "source_line": 6571,
+      "production_header": "frag_hdr_field\t\t:\tNEXTHDR\t\t{ $$ = FRAGHDR_NEXTHDR; }"
+    },
+    {
+      "bison_name": "dst_hdr_expr",
+      "lark_name": "",
+      "source_line": 6579,
+      "production_header": "dst_hdr_expr\t\t:\tDST\tdst_hdr_field\tclose_scope_dst"
+    },
+    {
+      "bison_name": "dst_hdr_field",
+      "lark_name": "",
+      "source_line": 6585,
+      "production_header": "dst_hdr_field\t\t:\tNEXTHDR\t\t{ $$ = DSTHDR_NEXTHDR; }"
+    },
+    {
+      "bison_name": "mh_hdr_expr",
+      "lark_name": "",
+      "source_line": 6589,
+      "production_header": "mh_hdr_expr\t\t:\tMH\tmh_hdr_field\tclose_scope_mh"
+    },
+    {
+      "bison_name": "mh_hdr_field",
+      "lark_name": "",
+      "source_line": 6595,
+      "production_header": "mh_hdr_field\t\t:\tNEXTHDR\t\t{ $$ = MHHDR_NEXTHDR; }"
+    },
+    {
+      "bison_name": "exthdr_exists_expr",
+      "lark_name": "",
+      "source_line": 6602,
+      "production_header": "exthdr_exists_expr\t:\tEXTHDR\texthdr_key"
+    },
+    {
+      "bison_name": "exthdr_key",
+      "lark_name": "",
+      "source_line": 6616,
+      "production_header": "exthdr_key\t\t:\tHBH\tclose_scope_hbh\t{ $$ = IPPROTO_HOPOPTS; }"
+    }
+  ]
+}

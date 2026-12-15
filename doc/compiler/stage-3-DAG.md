@@ -7,8 +7,8 @@ The DAG stage follows the [pre-DAG control-flow work](stage-2-pre-DAG.md).
 ## Step 1. Expand reachable execution states
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft \
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft \
   --dump-states --cfg-table inet datatype_verification --cfg-hook forward
 ```
 
@@ -42,8 +42,8 @@ The dump retains those states, transitions, and the original CFG diagnostic.
 ## Step 3. Order the acyclic graph
 
 ```sh
-./lark_nft -I nftables_lark_prototype/tests/maintainers \
-  nftables_lark_prototype/tests/maintainers/large-file-typed.nft \
+./lark_nft -I tests/maintainers \
+  tests/maintainers/large-file-typed.nft \
   --dump-dag --cfg-table inet datatype_verification --cfg-hook forward
 ```
 

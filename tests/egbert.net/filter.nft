@@ -1,0 +1,18 @@
+#!/usr/sbin/nft -f
+# File: filter.nft
+# Path: filter/filter.nft
+# Description:
+#   The main forks in the road for IP routing
+
+add table inet filter
+
+include "./filter-bad-packets.nft"
+
+include "./filter-ingress.nft"
+include "./filter-prerouting.nft"
+include "./filter-input.nft"
+
+include "./filter-forward.nft"
+
+include "./filter-output.nft"
+include "./filter-postrouting.nft"

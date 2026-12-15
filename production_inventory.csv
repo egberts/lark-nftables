@@ -1,0 +1,487 @@
+bison_name,lark_name,source_line,production_header
+input,input,1070,input			:	/* empty */
+stmt_separator,stmt_separator,1080,stmt_separator		:	NEWLINE
+opt_newline,,1084,opt_newline		:	NEWLINE
+close_scope_ah,,1088,"close_scope_ah		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_AH); };"
+close_scope_arp,,1089,"close_scope_arp		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_ARP); };"
+close_scope_at,,1090,"close_scope_at		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_AT); };"
+close_scope_comp,,1091,"close_scope_comp	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_COMP); };"
+close_scope_ct,,1092,"close_scope_ct		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CT); };"
+close_scope_counter,,1093,"close_scope_counter	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_COUNTER); };"
+close_scope_last,,1094,"close_scope_last	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_LAST); };"
+close_scope_dccp,,1095,"close_scope_dccp	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_DCCP); };"
+close_scope_destroy,,1096,"close_scope_destroy	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_DESTROY); };"
+close_scope_dst,,1097,"close_scope_dst		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_DST); };"
+close_scope_dup,,1098,"close_scope_dup		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_DUP); };"
+close_scope_esp,,1099,"close_scope_esp		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_ESP); };"
+close_scope_eth,,1100,"close_scope_eth		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_ETH); };"
+close_scope_export,,1101,"close_scope_export	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_EXPORT); };"
+close_scope_fib,,1102,"close_scope_fib		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_FIB); };"
+close_scope_frag,,1103,"close_scope_frag	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_FRAG); };"
+close_scope_fwd,,1104,"close_scope_fwd		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_FWD); };"
+close_scope_gre,,1105,"close_scope_gre		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_GRE); };"
+close_scope_hash,,1106,"close_scope_hash	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_HASH); };"
+close_scope_hbh,,1107,"close_scope_hbh		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_HBH); };"
+close_scope_ip,,1108,"close_scope_ip		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_IP); };"
+close_scope_ip6,,1109,"close_scope_ip6		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_IP6); };"
+close_scope_vlan,,1110,"close_scope_vlan	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_VLAN); };"
+close_scope_icmp,,1111,"close_scope_icmp	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_ICMP); };"
+close_scope_igmp,,1112,"close_scope_igmp	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_IGMP); };"
+close_scope_import,,1113,"close_scope_import	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_IMPORT); };"
+close_scope_ipsec,,1114,"close_scope_ipsec	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_IPSEC); };"
+close_scope_list,,1115,"close_scope_list	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_LIST); };"
+close_scope_limit,,1116,"close_scope_limit	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_LIMIT); };"
+close_scope_meta,,1117,"close_scope_meta	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_META); };"
+close_scope_mh,,1118,"close_scope_mh		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_MH); };"
+close_scope_monitor,,1119,"close_scope_monitor	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_MONITOR); };"
+close_scope_nat,,1120,"close_scope_nat		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_NAT); };"
+close_scope_numgen,,1121,"close_scope_numgen	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_NUMGEN); };"
+close_scope_osf,,1122,"close_scope_osf		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_OSF); };"
+close_scope_policy,,1123,"close_scope_policy	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_POLICY); };"
+close_scope_quota,,1124,"close_scope_quota	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_QUOTA); };"
+close_scope_queue,,1125,"close_scope_queue	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_QUEUE); };"
+close_scope_rate,,1126,"close_scope_rate	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_RATE); };"
+close_scope_reject,,1127,"close_scope_reject	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_REJECT); };"
+close_scope_reset,,1128,"close_scope_reset	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_CMD_RESET); };"
+close_scope_rt,,1129,"close_scope_rt		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_RT); };"
+close_scope_sctp,,1130,"close_scope_sctp	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_SCTP); };"
+close_scope_sctp_chunk,,1131,"close_scope_sctp_chunk	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_SCTP_CHUNK); };"
+close_scope_secmark,,1132,"close_scope_secmark	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_SECMARK); };"
+close_scope_socket,,1133,"close_scope_socket	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_SOCKET); }"
+close_scope_tcp,,1134,"close_scope_tcp		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_TCP); };"
+close_scope_tproxy,,1135,"close_scope_tproxy	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_TPROXY); };"
+close_scope_type,,1136,"close_scope_type	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_TYPE); };"
+close_scope_th,,1137,"close_scope_th		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_TH); };"
+close_scope_udp,,1138,"close_scope_udp		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_UDP); };"
+close_scope_udplite,,1139,"close_scope_udplite	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_EXPR_UDPLITE); };"
+close_scope_log,,1141,"close_scope_log		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_LOG); }"
+close_scope_synproxy,,1142,"close_scope_synproxy	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_STMT_SYNPROXY); }"
+close_scope_tunnel,,1143,"close_scope_tunnel	: { scanner_pop_start_cond(nft->scanner, PARSER_SC_TUNNEL); }"
+close_scope_xt,,1144,"close_scope_xt		: { scanner_pop_start_cond(nft->scanner, PARSER_SC_XT); }"
+common_block,,1146,common_block		:	INCLUDE		QUOTED_STRING	stmt_separator
+line,line,1196,line			:	common_block			{ $$ = NULL; }
+base_cmd,base_cmd,1219,base_cmd		:	/* empty */	add_cmd		{ $$ = $1; }
+add_cmd,add_cmd,1237,add_cmd			:	TABLE		table_spec
+replace_cmd,replace_cmd,1370,replace_cmd		:	RULE		ruleid_spec	rule
+create_cmd,create_cmd,1376,create_cmd		:	TABLE		table_spec
+insert_cmd,insert_cmd,1481,insert_cmd		:	RULE		rule_position	rule
+table_or_id_spec,,1487,table_or_id_spec	:	table_spec
+chain_or_id_spec,,1491,chain_or_id_spec	:	chain_spec
+set_or_id_spec,,1495,set_or_id_spec		:	set_spec
+obj_or_id_spec,,1499,obj_or_id_spec		:	obj_spec
+delete_cmd,,1503,delete_cmd		:	TABLE		table_or_id_spec
+destroy_cmd,,1586,destroy_cmd		:	TABLE		table_or_id_spec
+get_cmd,,1662,get_cmd			:	ELEMENT		set_spec	set_block_expr
+list_cmd_spec_table,,1668,list_cmd_spec_table	:	TABLE	table_spec	{ $$ = $2; }
+list_cmd_spec_any,,1671,list_cmd_spec_any	:	list_cmd_spec_table
+list_cmd,,1675,list_cmd		:	TABLE		table_spec
+basehook_device_name,,1806,basehook_device_name	:	DEVICE STRING
+basehook_spec,,1812,basehook_spec		:	ruleset_spec
+reset_cmd,,1826,reset_cmd		:	COUNTERS	list_cmd_spec_any
+flush_cmd,,1877,flush_cmd		:	TABLE		table_spec
+rename_cmd,,1907,rename_cmd		:	CHAIN		chain_spec	identifier
+import_cmd,,1914,import_cmd			:       RULESET         markup_format
+export_cmd,,1928,export_cmd		:	RULESET		markup_format
+monitor_cmd,,1942,monitor_cmd		:	monitor_event	monitor_object	monitor_format
+monitor_event,,1951,monitor_event		:	/* empty */	{ $$ = CMD_MONITOR_EVENT_ANY; }
+monitor_object,,1956,monitor_object		:	/* empty */	{ $$ = CMD_MONITOR_OBJ_ANY; }
+monitor_format,,1966,monitor_format		:	/* empty */	{ $$ = NFTNL_OUTPUT_DEFAULT; }
+markup_format,,1970,markup_format		: 	XML 		{ $$ = __NFT_OUTPUT_NOTSUPP; }
+describe_cmd,,1975,describe_cmd		:	primary_expr
+table_block_alloc,,1983,table_block_alloc	:	/* empty */
+table_options,,1994,table_options		:	FLAGS		table_flags
+table_flags,,2008,table_flags		:	table_flag
+table_flag,,2014,table_flag		:	STRING
+table_block,table_block,2028,table_block		:	/* empty */	{ $$ = $<table>-1; }
+chain_block_alloc,,2180,chain_block_alloc	:	/* empty */
+chain_block,chain_block,2191,chain_block		:	/* empty */	{ $$ = $<chain>-1; }
+subchain_block,,2221,subchain_block		:	/* empty */	{ $$ = $<chain>-1; }
+typeof_verdict_expr,,2230,typeof_verdict_expr	:	selector_expr
+typeof_data_expr,,2253,typeof_data_expr	:	INTERVAL	typeof_expr
+primary_typeof_expr,,2283,primary_typeof_expr	:	selector_expr
+typeof_expr,,2296,typeof_expr		:	primary_typeof_expr
+set_block_alloc,,2312,set_block_alloc		:	/* empty */
+typeof_key_expr,,2318,typeof_key_expr		:	TYPEOF	typeof_expr { $$ = $2; }
+set_block,,2322,set_block		:	/* empty */	{ $$ = $<set>-1; }
+set_block_expr,,2382,set_block_expr		:	set_expr
+set_flag_list,,2386,set_flag_list		:	set_flag_list	COMMA		set_flag
+set_flag,,2393,set_flag		:	CONSTANT	{ $$ = NFT_SET_CONSTANT; }
+map_block_alloc,,2399,map_block_alloc		:	/* empty */
+ct_obj_type_map,,2405,ct_obj_type_map		: 	TIMEOUT		{ $$ = NFT_OBJECT_CT_TIMEOUT; }
+map_block_obj_type,,2410,map_block_obj_type	:	COUNTER	close_scope_counter { $$ = NFT_OBJECT_COUNTER; }
+map_block_obj_typeof,,2417,map_block_obj_typeof	:	map_block_obj_type
+map_block_data_interval,,2421,map_block_data_interval :	INTERVAL { $$ = EXPR_F_INTERVAL; }
+map_block,,2425,map_block		:	/* empty */	{ $$ = $<set>-1; }
+set_mechanism,,2529,set_mechanism		:	POLICY		set_policy_spec	close_scope_policy
+set_policy_spec,,2539,set_policy_spec		:	PERFORMANCE	{ $$ = NFT_SET_POL_PERFORMANCE; }
+flowtable_block_alloc,,2543,flowtable_block_alloc	:	/* empty */
+flowtable_block,,2549,flowtable_block		:	/* empty */	{ $$ = $<flowtable>-1; }
+flowtable_expr,,2581,flowtable_expr		:	'{'	flowtable_list_expr	'}'
+flowtable_list_expr,,2593,flowtable_list_expr	:	flowtable_expr_member
+flowtable_expr_member,,2606,flowtable_expr_member	:	string
+data_type_atom_expr,,2622,data_type_atom_expr	:	type_identifier
+data_type_expr,,2642,data_type_expr		:	data_type_atom_expr
+obj_block_alloc,,2654,obj_block_alloc		:       /* empty */
+counter_block,,2660,counter_block		:	/* empty */	{ $$ = $<obj>-1; }
+quota_block,,2677,quota_block		:	/* empty */	{ $$ = $<obj>-1; }
+ct_helper_block,,2694,ct_helper_block		:	/* empty */	{ $$ = $<obj>-1; }
+ct_timeout_block,,2711,ct_timeout_block	:	/*empty */
+ct_expect_block,,2733,ct_expect_block		:	/*empty */	{ $$ = $<obj>-1; }
+connlimit_block,,2750,connlimit_block		:	/* empty */	{ $$ = $<obj>-1; }
+limit_block,,2767,limit_block		:	/* empty */	{ $$ = $<obj>-1; }
+secmark_block,,2784,secmark_block		:	/* empty */	{ $$ = $<obj>-1; }
+synproxy_block,,2801,synproxy_block		:	/* empty */	{ $$ = $<obj>-1; }
+type_identifier,,2818,type_identifier		:	STRING	{ $$ = $1; }
+hook_spec,,2825,hook_spec		:	TYPE		chain_type	close_scope_type	HOOK		STRING		dev_spec	prio_spec
+chain_type,,2849,"chain_type		:	FILTER	{ $$ = xstrdup(""filter""); }"
+prio_spec,,2854,prio_spec		:	PRIORITY extended_prio_spec
+extended_prio_name,,2861,extended_prio_name	:	OUT
+extended_prio_spec,,2868,extended_prio_spec	:	int_num
+int_num,,2924,int_num			:	NUM			{ $$ = $1; }
+dev_spec,,2928,dev_spec		:	DEVICE	string
+flags_spec,,2952,flags_spec		:	FLAGS		OFFLOAD
+policy_spec,,2958,policy_spec		:	POLICY		policy_expr	close_scope_policy
+policy_expr,,2972,policy_expr		:	variable_expr
+chain_policy,,2986,chain_policy		:	ACCEPT		{ $$ = NF_ACCEPT; }
+identifier,,2990,identifier		:	STRING
+string,,2994,string			:	STRING
+time_spec,,2999,time_spec		:	STRING
+time_spec_or_num_s,,3015,time_spec_or_num_s	:	NUM
+family_spec,family_spec,3019,family_spec		:	/* empty */		{ $$ = NFPROTO_IPV4; }
+family_spec_explicit,,3023,family_spec_explicit	:	IP	close_scope_ip 	{ $$ = NFPROTO_IPV4; }
+table_spec,table_spec,3031,table_spec		:	family_spec	identifier
+tableid_spec,,3040,tableid_spec 		: 	family_spec 	HANDLE NUM
+chain_spec,chain_spec,3049,chain_spec		:	table_spec	identifier
+chainid_spec,,3057,chainid_spec 		: 	table_spec 	HANDLE NUM
+chain_identifier,,3065,chain_identifier	:	identifier
+set_spec,,3073,set_spec		:	table_spec	identifier
+setid_spec,,3081,setid_spec 		: 	table_spec 	HANDLE NUM
+set_identifier,,3089,set_identifier		:	identifier
+flowtable_spec,,3097,flowtable_spec		:	table_spec	identifier
+flowtableid_spec,,3105,flowtableid_spec	:	table_spec	HANDLE NUM
+flowtable_identifier,,3113,flowtable_identifier	:	identifier
+obj_spec,,3121,obj_spec		:	table_spec	identifier
+objid_spec,,3129,objid_spec		:	table_spec	HANDLE NUM
+obj_identifier,,3137,obj_identifier		:	identifier
+handle_spec,,3145,handle_spec		:	HANDLE		NUM
+position_spec,,3153,position_spec		:	POSITION	NUM
+index_spec,,3161,index_spec		:	INDEX		NUM
+rule_position,,3169,rule_position		:	chain_spec
+ruleid_spec,,3193,ruleid_spec		:	chain_spec	handle_spec
+comment_spec,,3200,comment_spec		:	COMMENT		string
+ruleset_spec,,3213,ruleset_spec		:	/* empty */
+rule,rule,3225,rule			:	rule_alloc
+rule_alloc,,3235,rule_alloc		:	stmt_list
+stmt_list,stmt_list,3247,stmt_list		:	stmt
+stateful_stmt_list,,3260,stateful_stmt_list	:	stateful_stmt
+objref_stmt_counter,,3273,objref_stmt_counter	:	COUNTER		NAME	stmt_expr	close_scope_counter
+objref_stmt_limit,,3281,objref_stmt_limit	: 	LIMIT	NAME	stmt_expr	close_scope_limit
+objref_stmt_quota,,3289,objref_stmt_quota	:	QUOTA	NAME	stmt_expr	close_scope_quota
+objref_stmt_synproxy,,3297,objref_stmt_synproxy	: 	SYNPROXY	NAME	stmt_expr close_scope_synproxy
+objref_stmt_tunnel,,3305,objref_stmt_tunnel	:	TUNNEL	NAME	stmt_expr	close_scope_tunnel
+objref_stmt_ct,,3313,objref_stmt_ct		:	CT	TIMEOUT		SET	stmt_expr	close_scope_ct
+objref_stmt,,3334,objref_stmt		:	objref_stmt_counter
+stateful_stmt,,3342,stateful_stmt		:	counter_stmt	close_scope_counter
+stmt,stmt,3349,stmt			:	verdict_stmt
+xt_stmt,,3374,xt_stmt			:	XT	STRING	string
+chain_stmt_type,,3385,chain_stmt_type		:	JUMP	{ $$ = NFT_JUMP; }
+chain_stmt,,3389,chain_stmt		:	chain_stmt_type	chain_block_alloc '{'	subchain_block	'}'
+verdict_stmt,verdict_stmt,3398,verdict_stmt		:	verdict_expr
+verdict_map_stmt,,3408,verdict_map_stmt	:	concat_expr	VMAP	verdict_map_expr
+verdict_map_expr,,3414,verdict_map_expr	:	'{'	verdict_map_list_expr	'}'
+verdict_map_list_expr,,3422,verdict_map_list_expr	:	verdict_map_list_member_expr
+verdict_map_list_member_expr,,3435,verdict_map_list_member_expr:	opt_newline	set_elem_expr	COLON	verdict_expr	opt_newline
+ct_limit_stmt_alloc,,3444,ct_limit_stmt_alloc	:	CT	COUNT
+connlimit_obj,,3450,connlimit_obj		:	/* empty */
+connlimit_config,,3457,connlimit_config	:	UNTIL	NUM
+connlimit_stmt,,3476,connlimit_stmt		:	ct_limit_stmt_alloc	ct_limit_args
+ct_limit_args,,3479,ct_limit_args		:	NUM
+counter_stmt,,3494,counter_stmt		:	counter_stmt_alloc
+counter_stmt_alloc,,3497,counter_stmt_alloc	:	COUNTER
+counter_args,,3503,counter_args		:	counter_arg
+counter_arg,,3510,counter_arg		:	PACKETS			NUM
+last_stmt_alloc,,3522,last_stmt_alloc		:	LAST
+last_stmt,,3528,last_stmt		:	last_stmt_alloc
+last_args,,3532,last_args		:	USED NEVER
+log_stmt,,3544,log_stmt		:	log_stmt_alloc
+log_stmt_alloc,,3548,log_stmt_alloc		:	LOG
+log_args,,3554,log_args		:	log_arg
+log_arg,,3561,log_arg			:	PREFIX			string
+level_type,,3604,level_type		:	EMERG		{ $$ = NFT_LOGLEVEL_EMERG; }
+log_flags,,3615,log_flags		:	TCP	log_flags_tcp	close_scope_tcp
+log_flags_tcp,,3637,log_flags_tcp		:	log_flags_tcp	COMMA	log_flag_tcp
+log_flag_tcp,,3644,log_flag_tcp		:	SEQUENCE
+limit_stmt_alloc,,3654,limit_stmt_alloc	:	LIMIT	RATE
+limit_stmt,,3660,limit_stmt		:	limit_stmt_alloc limit_args close_scope_rate
+limit_args,,3663,limit_args		:	limit_mode	limit_rate_pkts	limit_burst_pkts
+quota_mode,,3696,quota_mode		:	OVER		{ $$ = NFT_QUOTA_F_INV; }
+bytes_unit,,3701,bytes_unit		:	BYTES		{ $$ = 1; }
+quota_used,,3706,quota_used		:	/* empty */	{ $$ = 0; }
+quota_stmt_alloc,,3713,quota_stmt_alloc	:	QUOTA
+quota_stmt,,3719,quota_stmt		:	quota_stmt_alloc quota_args
+quota_args,,3722,quota_args		:	quota_mode NUM bytes_unit quota_used
+limit_mode,,3735,limit_mode		:	OVER				{ $$ = NFT_LIMIT_F_INV; }
+limit_burst_pkts,,3740,limit_burst_pkts	:	/* empty */			{ $$ = 5; }
+limit_rate_pkts,,3744,limit_rate_pkts		:	NUM     SLASH	time_unit
+limit_burst_bytes,,3751,limit_burst_bytes	:	/* empty */			{ $$ = 0; }
+limit_rate_bytes,,3755,limit_rate_bytes	:	NUM bytes_unit SLASH time_unit
+time_unit,,3762,time_unit		:	SECOND		{ $$ = 1ULL; }
+reject_stmt,,3769,reject_stmt		:	reject_stmt_alloc	reject_opts
+reject_stmt_alloc,,3772,reject_stmt_alloc	:	_REJECT
+reject_with_expr,,3778,reject_with_expr	:	STRING
+reject_opts,,3787,reject_opts		:       /* empty */
+nat_stmt,,3838,nat_stmt		:	nat_stmt_alloc	nat_stmt_args
+nat_stmt_alloc,,3841,"nat_stmt_alloc		:	SNAT	{ $$ = nat_stmt_alloc(&@$, __NFT_NAT_SNAT); }"
+tproxy_stmt,,3845,tproxy_stmt		:	TPROXY TO stmt_expr
+synproxy_stmt,,3885,synproxy_stmt		:	synproxy_stmt_alloc
+synproxy_stmt_alloc,,3889,synproxy_stmt_alloc	:	SYNPROXY
+synproxy_args,,3895,synproxy_args		:	synproxy_arg
+synproxy_wscale,,3902,synproxy_wscale		:	WSCALE 	NUM
+synproxy_arg,,3913,synproxy_arg		:	MSS	NUM
+synproxy_config,,3933,synproxy_config		:	MSS	NUM	synproxy_wscale synproxy_ts	synproxy_sack
+synproxy_obj,,3967,synproxy_obj		:	/* empty */
+synproxy_ts,,3974,synproxy_ts		:	/* empty */	{ $$ = 0; }
+synproxy_sack,,3981,synproxy_sack		:	/* empty */	{ $$ = 0; }
+primary_stmt_expr,,3988,primary_stmt_expr	:	symbol_expr			{ $$ = $1; }
+shift_stmt_expr,,4005,shift_stmt_expr		:	primary_stmt_expr
+and_stmt_expr,,4016,and_stmt_expr		:	shift_stmt_expr
+exclusive_or_stmt_expr,,4023,exclusive_or_stmt_expr	:	and_stmt_expr
+inclusive_or_stmt_expr,,4030,inclusive_or_stmt_expr	:	exclusive_or_stmt_expr
+basic_stmt_expr,,4037,basic_stmt_expr		:	inclusive_or_stmt_expr
+concat_stmt_expr,,4040,concat_stmt_expr	:	basic_stmt_expr
+map_stmt_expr_set,,4052,map_stmt_expr_set	:	set_expr
+map_stmt_expr,,4056,map_stmt_expr		:	concat_stmt_expr	MAP	map_stmt_expr_set
+prefix_stmt_expr,,4063,prefix_stmt_expr	:	basic_stmt_expr	SLASH	NUM
+range_stmt_expr,,4069,range_stmt_expr		:	basic_stmt_expr	DASH	basic_stmt_expr
+multiton_stmt_expr,,4075,multiton_stmt_expr	:	prefix_stmt_expr
+stmt_expr,,4079,stmt_expr		:	map_stmt_expr
+nat_stmt_args,,4084,nat_stmt_args		:	stmt_expr
+masq_stmt,,4157,masq_stmt		:	masq_stmt_alloc		masq_stmt_args
+masq_stmt_alloc,,4161,"masq_stmt_alloc		:	MASQUERADE	{ $$ = nat_stmt_alloc(&@$, NFT_NAT_MASQ); }"
+masq_stmt_args,,4164,masq_stmt_args		:	TO 	COLON	stmt_expr
+redir_stmt,,4179,redir_stmt		:	redir_stmt_alloc	redir_stmt_arg
+redir_stmt_alloc,,4183,"redir_stmt_alloc	:	REDIRECT	{ $$ = nat_stmt_alloc(&@$, NFT_NAT_REDIR); }"
+redir_stmt_arg,,4186,redir_stmt_arg		:	TO	stmt_expr
+dup_stmt,,4210,dup_stmt		:	DUP	TO	stmt_expr
+fwd_stmt,,4223,fwd_stmt		:	FWD	TO	stmt_expr
+nf_nat_flags,,4237,nf_nat_flags		:	nf_nat_flag
+nf_nat_flag,,4244,nf_nat_flag		:	RANDOM		{ $$ = NF_NAT_RANGE_PROTO_RANDOM; }
+queue_stmt,,4249,queue_stmt		:	queue_stmt_compat	close_scope_queue
+queue_stmt_compat,,4264,queue_stmt_compat	:	queue_stmt_alloc
+queue_stmt_alloc,,4268,queue_stmt_alloc	:	QUEUE
+queue_stmt_args,,4274,queue_stmt_args		:	queue_stmt_arg
+queue_stmt_arg,,4281,queue_stmt_arg		:	QUEUENUM	queue_stmt_expr_simple
+queue_expr,,4292,queue_expr		:	variable_expr
+queue_stmt_expr_simple,,4296,queue_stmt_expr_simple	:	integer_expr
+queue_stmt_expr,,4304,queue_stmt_expr		:	numgen_expr
+queue_stmt_flags,,4310,queue_stmt_flags	:	queue_stmt_flag
+queue_stmt_flag,,4317,queue_stmt_flag		:	BYPASS	{ $$ = NFT_QUEUE_FLAG_BYPASS; }
+set_elem_expr_stmt,,4321,set_elem_expr_stmt	:	set_elem_expr_stmt_alloc
+set_elem_expr_stmt_alloc,,4325,set_elem_expr_stmt_alloc:	concat_expr
+set_stmt,,4331,set_stmt		:	SET	set_stmt_op	set_elem_expr_stmt	set_ref_expr
+set_stmt_op,,4356,set_stmt_op		:	ADD	{ $$ = NFT_DYNSET_OP_ADD; }
+map_stmt,,4361,map_stmt		:	set_stmt_op	set_ref_expr '{' set_elem_expr_stmt	COLON	set_elem_expr_stmt	'}'
+meter_stmt,,4381,meter_stmt 		:	METER	identifier		'{' meter_key_expr stmt '}'
+match_stmt,match_stmt,4401,match_stmt		:	relational_expr
+variable_expr,,4407,variable_expr		:	'$'	identifier
+symbol_expr,,4433,symbol_expr		:	variable_expr
+set_ref_expr,,4443,set_ref_expr		:	set_ref_symbol_expr
+set_ref_symbol_expr,,4447,set_ref_symbol_expr	:	AT	identifier	close_scope_at
+integer_expr,,4456,integer_expr		:	NUM
+selector_expr,,4467,selector_expr		:	payload_expr			{ $$ = $1; }
+primary_expr,,4482,primary_expr		:	symbol_expr			{ $$ = $1; }
+fib_expr,,4488,fib_expr		:	FIB	fib_tuple	fib_result	close_scope_fib
+fib_result,,4518,fib_result		:	OIF	{ $$ =NFT_FIB_RESULT_OIF; }
+fib_flag,,4524,fib_flag		:       SADDR	{ $$ = NFTA_FIB_F_SADDR; }
+fib_tuple,,4531,fib_tuple		:  	fib_flag	DOT	fib_tuple
+osf_expr,,4538,osf_expr		:	OSF	osf_ttl		HDRVERSION	close_scope_osf
+osf_ttl,,4548,osf_ttl			:	/* empty */	{ $$ = NF_OSF_TTL_TRUE; }
+shift_expr,,4553,shift_expr		:	primary_expr
+and_expr,,4564,and_expr		:	shift_expr
+exclusive_or_expr,,4571,exclusive_or_expr	:	and_expr
+inclusive_or_expr,,4578,inclusive_or_expr	:	exclusive_or_expr
+basic_expr,,4585,basic_expr		:	inclusive_or_expr
+concat_expr,,4588,concat_expr		:	basic_expr
+prefix_rhs_expr,,4600,prefix_rhs_expr		:	basic_rhs_expr	SLASH	NUM
+range_rhs_expr,,4606,range_rhs_expr		:	basic_rhs_expr	DASH	basic_rhs_expr
+multiton_rhs_expr,,4619,multiton_rhs_expr	:	prefix_rhs_expr
+map_expr,,4623,map_expr		:	concat_expr	MAP	rhs_expr
+expr,,4629,expr			:	concat_expr
+set_expr,,4634,set_expr		:	'{'	set_list_expr		'}'
+set_list_expr,,4641,set_list_expr		:	set_list_member_expr
+set_list_member_expr,,4654,set_list_member_expr	:	opt_newline	set_expr	opt_newline
+meter_key_expr,,4671,meter_key_expr		:	meter_key_expr_alloc
+meter_key_expr_alloc,,4679,meter_key_expr_alloc	:	concat_expr
+set_elem_expr,,4685,set_elem_expr		:	set_elem_expr_alloc
+set_elem_key_expr,,4695,set_elem_key_expr	:	set_lhs_expr		{ $$ = $1; }
+set_elem_expr_alloc,,4699,set_elem_expr_alloc	:	set_elem_key_expr	set_elem_stmt_list
+set_elem_options,,4711,set_elem_options	:	set_elem_option
+set_elem_time_spec,,4718,set_elem_time_spec	:	STRING
+set_elem_option,,4739,set_elem_option		:	TIMEOUT		time_spec
+set_elem_expr_options,,4757,set_elem_expr_options	:	set_elem_expr_option
+set_elem_stmt_list,,4764,set_elem_stmt_list	:	set_elem_stmt
+set_elem_stmt,,4777,set_elem_stmt		:	counter_stmt	close_scope_counter
+set_elem_expr_option,,4784,set_elem_expr_option	:	TIMEOUT		set_elem_time_spec
+set_lhs_expr,,4802,set_lhs_expr		:	concat_rhs_expr
+set_rhs_expr,,4805,set_rhs_expr		:	concat_rhs_expr
+initializer_expr,,4809,initializer_expr	:	rhs_expr
+counter_config,,4823,counter_config		:	PACKETS		NUM	BYTES	NUM
+counter_obj,,4833,counter_obj		:	/* empty */
+quota_config,,4840,quota_config		:	quota_mode NUM bytes_unit quota_used
+quota_obj,,4851,quota_obj		:	/* empty */
+secmark_config,,4858,secmark_config		:	string
+secmark_obj,,4874,secmark_obj		:	/* empty */
+ct_obj_type,,4881,ct_obj_type		:	HELPER		{ $$ = NFT_OBJECT_CT_HELPER; }
+ct_cmd_type,,4886,ct_cmd_type		:	HELPERS		{ $$ = CMD_OBJ_CT_HELPERS; }
+ct_l4protoname,,4891,ct_l4protoname		:	TCP	close_scope_tcp	{ $$ = IPPROTO_TCP; }
+ct_helper_config,,4895,ct_helper_config	:	TYPE	QUOTED_STRING	PROTOCOL	ct_l4protoname	stmt_separator	close_scope_type
+timeout_states,,4924,timeout_states		:	timeout_state
+timeout_state,,4937,timeout_state		:	STRING	COLON	time_spec_or_num_s
+ct_timeout_config,,4950,ct_timeout_config	:	PROTOCOL	ct_l4protoname	stmt_separator
+ct_expect_config,,4972,ct_expect_config	:	PROTOCOL	ct_l4protoname	stmt_separator
+ct_obj_alloc,,4994,ct_obj_alloc		:	/* empty */
+limit_config,,5000,limit_config		:	RATE	limit_mode	limit_rate_pkts	limit_burst_pkts	close_scope_rate
+limit_obj,,5024,limit_obj		:	/* empty */
+erspan_block,,5031,erspan_block		:	/* empty */	{ $$ = $<obj>-1; }
+erspan_block_alloc,,5040,erspan_block_alloc	:	/* empty */
+erspan_config,,5049,erspan_config		:	HDRVERSION	NUM
+geneve_block,,5072,geneve_block		:	/* empty */	{ $$ = $<obj>-1; }
+geneve_block_alloc,,5081,geneve_block_alloc	:	/* empty */
+geneve_config,,5091,geneve_config		:	CLASS	NUM	OPTTYPE	NUM	DATA	string
+vxlan_block,,5112,vxlan_block		:	/* empty */	{ $$ = $<obj>-1; }
+vxlan_block_alloc,,5121,vxlan_block_alloc	:	/* empty */
+vxlan_config,,5130,vxlan_config		:	GBP	NUM
+tunnel_config,,5137,tunnel_config		:	ID	NUM
+tunnel_block,,5208,tunnel_block		:	/* empty */	{ $$ = $<obj>-1; }
+tunnel_obj,,5225,tunnel_obj		:	/* empty */
+relational_expr,relational_expr,5232,relational_expr		:	expr	/* implicit */	rhs_expr
+list_rhs_expr,,5280,list_rhs_expr		:	basic_rhs_expr		COMMA		basic_rhs_expr
+rhs_expr,,5294,rhs_expr		:	concat_rhs_expr		{ $$ = $1; }
+shift_rhs_expr,,5299,shift_rhs_expr		:	primary_rhs_expr
+and_rhs_expr,,5310,and_rhs_expr		:	shift_rhs_expr
+exclusive_or_rhs_expr,,5317,exclusive_or_rhs_expr	:	and_rhs_expr
+inclusive_or_rhs_expr,,5324,inclusive_or_rhs_expr	:	exclusive_or_rhs_expr
+basic_rhs_expr,,5331,basic_rhs_expr		:	inclusive_or_rhs_expr
+concat_rhs_expr,,5334,concat_rhs_expr		:	basic_rhs_expr
+boolean_keys,,5356,boolean_keys		:	EXISTS		{ $$ = true; }
+boolean_expr,,5360,boolean_expr		:	boolean_keys
+keyword_expr,,5368,"keyword_expr		:	ETHER   close_scope_eth { $$ = symbol_value(&@$, ""ether""); }"
+primary_rhs_expr,,5384,primary_rhs_expr	:	symbol_expr		{ $$ = $1; }
+relational_op,,5482,relational_op		:	EQ		{ $$ = OP_EQ; }
+verdict_expr,,5491,verdict_expr		:	ACCEPT
+chain_expr,,5517,chain_expr		:	variable_expr
+meta_expr,meta_expr,5528,meta_expr		:	META	meta_key	close_scope_meta
+meta_key,,5538,meta_key		:	meta_key_qualified
+meta_key_qualified,,5542,meta_key_qualified	:	LENGTH		{ $$ = NFT_META_LEN; }
+meta_key_unqualified,,5559,meta_key_unqualified	:	MARK		{ $$ = NFT_META_MARK; }
+meta_stmt,,5583,meta_stmt		:	META	meta_key	SET	stmt_expr	close_scope_meta
+socket_expr,,5621,socket_expr		:	SOCKET	socket_key	close_scope_socket
+socket_key,,5631,socket_key 		: 	TRANSPARENT	{ $$ = NFT_SOCKET_TRANSPARENT; }
+tunnel_key,,5636,tunnel_key		:	PATH		{ $$ = NFT_TUNNEL_PATH; }
+tunnel_expr,,5640,tunnel_expr		:	TUNNEL	tunnel_key
+offset_opt,,5646,offset_opt		:	/* empty */	{ $$ = 0; }
+numgen_type,,5650,numgen_type		:	INC		{ $$ = NFT_NG_INCREMENTAL; }
+numgen_expr,,5654,numgen_expr		:	NUMGEN	numgen_type	MOD	NUM	offset_opt	close_scope_numgen
+xfrm_spnum,,5660,xfrm_spnum		:	SPNUM	NUM { $$ = $2; }
+xfrm_dir,,5664,xfrm_dir		:	IN	{ $$ = XFRM_POLICY_IN; }
+xfrm_state_key,,5668,xfrm_state_key		:	SPI { $$ = NFT_XFRM_KEY_SPI; }
+xfrm_state_proto_key,,5672,xfrm_state_proto_key	:	DADDR		{ $$ = NFT_XFRM_KEY_DADDR_IP4; }
+xfrm_expr,,5676,xfrm_expr		:	IPSEC	xfrm_dir	xfrm_spnum	xfrm_state_key	close_scope_ipsec
+hash_expr,,5711,hash_expr		:	JHASH		expr	MOD	NUM	SEED	NUM	offset_opt	close_scope_hash
+nf_key_proto,,5727,nf_key_proto		:	IP	close_scope_ip { $$ = NFPROTO_IPV4; }
+rt_expr,,5731,rt_expr			:	RT	rt_key	close_scope_rt
+rt_key,,5755,rt_key			:	CLASSID		{ $$ = NFT_RT_CLASSID; }
+ct_expr,,5761,ct_expr			: 	CT	ct_key	close_scope_ct
+ct_dir,,5775,ct_dir			:	ORIGINAL	{ $$ = IP_CT_DIR_ORIGINAL; }
+ct_key,,5779,ct_key			:	L3PROTOCOL	{ $$ = NFT_CT_L3PROTOCOL; }
+ct_key_dir,,5798,ct_key_dir		:	SADDR		{ $$ = NFT_CT_SRC; }
+ct_key_proto_field,,5807,ct_key_proto_field	:	IP	SADDR	close_scope_ip { $$ = NFT_CT_SRC_IP; }
+ct_key_dir_optional,,5813,ct_key_dir_optional	:	BYTES		{ $$ = NFT_CT_BYTES; }
+symbol_stmt_expr,,5819,symbol_stmt_expr		:	symbol_expr
+list_stmt_expr,,5823,list_stmt_expr		:	symbol_stmt_expr	COMMA	symbol_stmt_expr
+ct_stmt,,5837,ct_stmt			:	CT	ct_key		SET	stmt_expr	close_scope_ct
+payload_stmt,,5856,payload_stmt		:	payload_expr		SET	stmt_expr
+payload_expr,payload_expr,5865,payload_expr		:	payload_raw_expr
+payload_raw_len,,5889,payload_raw_len		:	NUM
+payload_raw_expr,,5907,payload_raw_expr	:	AT	payload_base_spec	COMMA	NUM	COMMA	payload_raw_len	close_scope_at
+payload_base_spec,,5916,payload_base_spec	:	LL_HDR		{ $$ = PROTO_BASE_LL_HDR; }
+eth_hdr_expr,,5932,eth_hdr_expr		:	ETHER	eth_hdr_field	close_scope_eth
+eth_hdr_field,,5938,eth_hdr_field		:	SADDR		{ $$ = ETHHDR_SADDR; }
+vlan_hdr_expr,,5943,vlan_hdr_expr		:	VLAN	vlan_hdr_field	close_scope_vlan
+vlan_hdr_field,,5949,vlan_hdr_field		:	ID		{ $$ = VLANHDR_VID; }
+arp_hdr_expr,,5956,arp_hdr_expr		:	ARP	arp_hdr_field	close_scope_arp
+arp_hdr_field,,5962,arp_hdr_field		:	HTYPE		{ $$ = ARPHDR_HRD; }
+ip_hdr_expr,,5973,ip_hdr_expr		:	IP	ip_hdr_field	close_scope_ip
+ip_hdr_field,,5995,ip_hdr_field		:	HDRVERSION	{ $$ = IPHDR_VERSION; }
+ip_option_type,,6009,ip_option_type		:	LSRR		{ $$ = IPOPT_LSRR; }
+ip_option_field,,6015,ip_option_field		:	TYPE		close_scope_type	{ $$ = IPOPT_FIELD_TYPE; }
+icmp_hdr_expr,,6022,icmp_hdr_expr		:	ICMP	icmp_hdr_field	close_scope_icmp
+icmp_hdr_field,,6028,icmp_hdr_field		:	TYPE		close_scope_type	{ $$ = ICMPHDR_TYPE; }
+igmp_hdr_expr,,6037,igmp_hdr_expr		:	IGMP	igmp_hdr_field	close_scope_igmp
+igmp_hdr_field,,6043,igmp_hdr_field		:	TYPE		close_scope_type	{ $$ = IGMPHDR_TYPE; }
+ip6_hdr_expr,,6049,ip6_hdr_expr		:	IP6	ip6_hdr_field	close_scope_ip6
+ip6_hdr_field,,6055,ip6_hdr_field		:	HDRVERSION	{ $$ = IP6HDR_VERSION; }
+icmp6_hdr_expr,,6065,icmp6_hdr_expr		:	ICMP6	icmp6_hdr_field	close_scope_icmp
+icmp6_hdr_field,,6071,icmp6_hdr_field		:	TYPE		close_scope_type	{ $$ = ICMP6HDR_TYPE; }
+auth_hdr_expr,,6083,auth_hdr_expr		:	AH	auth_hdr_field	close_scope_ah
+auth_hdr_field,,6089,auth_hdr_field		:	NEXTHDR		{ $$ = AHHDR_NEXTHDR; }
+esp_hdr_expr,,6096,esp_hdr_expr		:	ESP	esp_hdr_field	close_scope_esp
+esp_hdr_field,,6102,esp_hdr_field		:	SPI		{ $$ = ESPHDR_SPI; }
+comp_hdr_expr,,6106,comp_hdr_expr		:	COMP	comp_hdr_field	close_scope_comp
+comp_hdr_field,,6112,comp_hdr_field		:	NEXTHDR		{ $$ = COMPHDR_NEXTHDR; }
+udp_hdr_expr,,6117,udp_hdr_expr		:	UDP	udp_hdr_field	close_scope_udp
+udp_hdr_field,,6123,udp_hdr_field		:	SPORT		{ $$ = UDPHDR_SPORT; }
+udplite_hdr_expr,,6129,udplite_hdr_expr	:	UDPLITE	udplite_hdr_field	close_scope_udplite
+udplite_hdr_field,,6135,udplite_hdr_field	:	SPORT		{ $$ = UDPHDR_SPORT; }
+tcp_hdr_expr,,6141,tcp_hdr_expr		:	TCP	tcp_hdr_field
+inner_inet_expr,,6165,inner_inet_expr		:	ip_hdr_expr
+inner_eth_expr,,6181,inner_eth_expr		:	eth_hdr_expr
+inner_expr,,6186,inner_expr		:	inner_eth_expr
+vxlan_hdr_expr,,6190,vxlan_hdr_expr		:	VXLAN	vxlan_hdr_field
+vxlan_hdr_field,,6206,vxlan_hdr_field		:	VNI			{ $$ = VXLANHDR_VNI; }
+geneve_hdr_expr,,6210,geneve_hdr_expr		:	GENEVE	geneve_hdr_field
+geneve_hdr_field,,6226,geneve_hdr_field	:	VNI			{ $$ = GNVHDR_VNI; }
+gre_hdr_expr,,6230,gre_hdr_expr		:	GRE	gre_hdr_field	close_scope_gre
+gre_hdr_field,,6241,gre_hdr_field		:	HDRVERSION		{ $$ = GREHDR_VERSION;	}
+gretap_hdr_expr,,6246,gretap_hdr_expr		:	GRETAP	close_scope_gre inner_expr
+optstrip_stmt,,6253,optstrip_stmt		:	RESET	TCP	OPTION	tcp_hdr_option_type	close_scope_tcp
+tcp_hdr_field,,6260,tcp_hdr_field		:	SPORT		{ $$ = TCPHDR_SPORT; }
+tcp_hdr_option_kind_and_field,,6272,tcp_hdr_option_kind_and_field	:	MSS	tcpopt_field_maxseg
+tcp_hdr_option_sack,,6304,tcp_hdr_option_sack	:	SACK		{ $$ = TCPOPT_KIND_SACK; }
+tcp_hdr_option_type,,6311,tcp_hdr_option_type	:	ECHO			{ $$ = TCPOPT_KIND_ECHO; }
+tcpopt_field_sack,,6331,tcpopt_field_sack	: 	LEFT		{ $$ = TCPOPT_SACK_LEFT; }
+tcpopt_field_window,,6335,tcpopt_field_window	:	COUNT           { $$ = TCPOPT_WINDOW_COUNT; }
+tcpopt_field_tsopt,,6338,tcpopt_field_tsopt	:	TSVAL           { $$ = TCPOPT_TS_TSVAL; }
+tcpopt_field_maxseg,,6342,tcpopt_field_maxseg	:	SIZE		{ $$ = TCPOPT_MAXSEG_SIZE; }
+tcpopt_field_mptcp,,6345,tcpopt_field_mptcp	:	SUBTYPE		{ $$ = TCPOPT_MPTCP_SUBTYPE; }
+dccp_hdr_expr,,6348,dccp_hdr_expr		:	DCCP	dccp_hdr_field	close_scope_dccp
+dccp_hdr_field,,6363,dccp_hdr_field		:	SPORT		{ $$ = DCCPHDR_SPORT; }
+sctp_chunk_type,,6368,sctp_chunk_type		:	DATA		{ $$ = SCTP_CHUNK_TYPE_DATA; }
+sctp_chunk_common_field,,6388,sctp_chunk_common_field	:	TYPE	close_scope_type	{ $$ = SCTP_CHUNK_COMMON_TYPE; }
+sctp_chunk_data_field,,6393,sctp_chunk_data_field	:	TSN	{ $$ = SCTP_CHUNK_DATA_TSN; }
+sctp_chunk_init_field,,6399,sctp_chunk_init_field	:	INIT_TAG	{ $$ = SCTP_CHUNK_INIT_TAG; }
+sctp_chunk_sack_field,,6406,sctp_chunk_sack_field	:	CUM_TSN_ACK	{ $$ = SCTP_CHUNK_SACK_CTSN_ACK; }
+sctp_chunk_alloc,,6412,sctp_chunk_alloc	:	sctp_chunk_type
+sctp_hdr_expr,,6469,sctp_hdr_expr		:	SCTP	sctp_hdr_field	close_scope_sctp
+sctp_hdr_field,,6479,sctp_hdr_field		:	SPORT		{ $$ = SCTPHDR_SPORT; }
+th_hdr_expr,,6485,th_hdr_expr		:	TRANSPORT_HDR	th_hdr_field	close_scope_th
+th_hdr_field,,6493,th_hdr_field		:	SPORT		{ $$ = THDR_SPORT; }
+exthdr_expr,,6497,exthdr_expr		:	hbh_hdr_expr
+hbh_hdr_expr,,6507,hbh_hdr_expr		:	HBH	hbh_hdr_field	close_scope_hbh
+hbh_hdr_field,,6513,hbh_hdr_field		:	NEXTHDR		{ $$ = HBHHDR_NEXTHDR; }
+rt_hdr_expr,,6517,rt_hdr_expr		:	RT	rt_hdr_field	close_scope_rt
+rt_hdr_field,,6523,rt_hdr_field		:	NEXTHDR		{ $$ = RTHDR_NEXTHDR; }
+rt0_hdr_expr,,6529,rt0_hdr_expr		:	RT0	rt0_hdr_field	close_scope_rt
+rt0_hdr_field,,6535,rt0_hdr_field		:	ADDR	'['	NUM	']'
+rt2_hdr_expr,,6541,rt2_hdr_expr		:	RT2	rt2_hdr_field	close_scope_rt
+rt2_hdr_field,,6547,rt2_hdr_field		:	ADDR		{ $$ = RT2HDR_ADDR; }
+rt4_hdr_expr,,6550,rt4_hdr_expr		:	RT4	rt4_hdr_field	close_scope_rt
+rt4_hdr_field,,6556,rt4_hdr_field		:	LAST_ENT	{ $$ = RT4HDR_LASTENT; }
+frag_hdr_expr,,6565,frag_hdr_expr		:	FRAG	frag_hdr_field	close_scope_frag
+frag_hdr_field,,6571,frag_hdr_field		:	NEXTHDR		{ $$ = FRAGHDR_NEXTHDR; }
+dst_hdr_expr,,6579,dst_hdr_expr		:	DST	dst_hdr_field	close_scope_dst
+dst_hdr_field,,6585,dst_hdr_field		:	NEXTHDR		{ $$ = DSTHDR_NEXTHDR; }
+mh_hdr_expr,,6589,mh_hdr_expr		:	MH	mh_hdr_field	close_scope_mh
+mh_hdr_field,,6595,mh_hdr_field		:	NEXTHDR		{ $$ = MHHDR_NEXTHDR; }
+exthdr_exists_expr,,6602,exthdr_exists_expr	:	EXTHDR	exthdr_key
+exthdr_key,,6616,exthdr_key		:	HBH	close_scope_hbh	{ $$ = IPPROTO_HOPOPTS; }
