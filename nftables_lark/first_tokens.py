@@ -73,6 +73,7 @@ IMPLICIT_COMMAND_KEYWORDS = frozenset(
         "limit",
         "secmark",
         "synproxy",
+        "tunnel",
         "ct",
     }
 )

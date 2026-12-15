@@ -1,0 +1,67 @@
+# Extend the maintainer fixture with collection declarations and typed rule operands.
+include "large-file.nft"
+
+define CHECK_BASE = 20
+define CHECK_HOST = 192.0.2.1
+define CHECK_PEERS = { $CHECK_HOST . ($CHECK_BASE + 2) }
+define CHECK_MAP = { $CHECK_HOST . ((1 << 8) | 187) : accept }
+define CHECK_HITS = seen_hits
+
+table inet datatype_verification {
+    set peers {
+        type ipv4_addr . inet_service;
+        elements = $CHECK_PEERS;
+    }
+    set destinations {
+        typeof ip6 daddr;
+        elements = { 2001:db8::1 };
+    }
+    map decisions {
+        typeof ip saddr . tcp dport : verdict;
+        elements = $CHECK_MAP;
+    }
+    map routes {
+        typeof tcp dport : interval ip6 daddr . udp dport;
+        elements = { ($CHECK_BASE + 2) : 2001:db8::1 . 80-90 };
+    }
+    map marks {
+        type ipv4_addr : mark;
+        elements = { $CHECK_HOST : 32 };
+    }
+    map object_refs {
+        type inet_service : counter;
+        elements = { ($CHECK_BASE + 2) : $CHECK_HITS };
+    }
+    flowtable fast {
+        hook ingress priority 0;
+        devices = { eth0 };
+    }
+    counter seen_hits { }
+    quota max_bytes { over 1 mbytes; }
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        jump inspect;
+        tcp dport 22 accept;
+        return;
+    }
+    chain inspect {
+        ip saddr . tcp dport @peers counter name seen_hits;
+        quota name max_bytes;
+        flow add @fast;
+        ip saddr . tcp dport vmap @decisions;
+        meta nfproto ipv6 ip6 nexthdr 44 udp dport 53 accept;
+        ip6 daddr @destinations accept;
+        meta mark set ip saddr map @marks;
+        meta mark set ((1 << 8) | ($CHECK_BASE + 2));
+        ct mark set (meta mark | ($CHECK_BASE + 2));
+        tcp dport { 80, ((1 << 8) | 187) } accept;
+        udp dport vmap { 53 : goto finish, 123 : drop };
+        goto finish;
+    }
+    chain finish {
+        return;
+    }
+}
+
+redefine CHECK_BASE = 65534
+add element inet datatype_verification peers { $CHECK_HOST . ($CHECK_BASE + 1) }

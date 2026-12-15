@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from nftables_lark import parse
+from helpers import assert_round_trip
+from nftables_lark import parse_tree
 from nftables_lark.first_tokens import (
     COMMON_BLOCK_KEYWORDS,
     EXPLICIT_COMMAND_KEYWORDS,
@@ -29,9 +30,12 @@ from nftables_lark.first_tokens import (
     iter_first_tokens,
 )
 
+from nftables_lark.parser import build_parser
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MAIN = REPO_ROOT / "main.py"
-FIRST_TOKENS_TOOL = REPO_ROOT / "tools" / "first_tokens.py"
+FIRST_TOKENS_TOOL = REPO_ROOT / "tools" / "first_tokens_base_cmd.py"
+FIRST_LEVEL_PNG = REPO_ROOT / "doc" / "nftables-tokens-first-level.png"
 
 # Every literal token leaving Bison state 1, with one minimal line that is
 # accepted by the Lark grammar.  ``newline`` and ``semicolon`` are separators
@@ -63,9 +67,9 @@ FIRST_TOKEN_LINES = {
     "reset": "reset counters",
     "flush": "flush ruleset",
     "rename": "rename chain inet t c c2",
-    "describe": "describe table inet t",
-    "import": "import ruleset",
-    "export": "export ruleset",
+    "describe": "describe tcp dport",
+    "import": "import ruleset json",
+    "export": "export ruleset json",
     "destroy": "destroy table inet t",
     "monitor": "monitor",
     "bridge": "bridge t c accept",
@@ -77,11 +81,11 @@ FIRST_TOKEN_LINES = {
     "limit": "limit inet t l",
     "quota": "quota inet t q",
     "secmark": 'secmark inet t s "x"',
+    "tunnel": "tunnel inet t overlay { id 42; }",
 }
 
 
-def test_keyword_sets_match_bison_state_1():
-    """The runtime sets must match doc/nftables-tokens-first-level.dot."""
+def test_first_level_references_and_runtime_match_bison():
     completed = subprocess.run(
         [sys.executable, str(FIRST_TOKENS_TOOL), "--check"],
         capture_output=True,
@@ -106,9 +110,63 @@ def test_keyword_sets_are_partitioned():
     assert IDENTIFIER_LOOKAHEADS == {"string", "last"}
 
 
+def test_stale_first_level_png_fails_the_check(tmp_path):
+    png = bytearray(FIRST_LEVEL_PNG.read_bytes())
+    png[40] ^= 1
+    stale_path = tmp_path / "stale.png"
+    stale_path.write_bytes(png)
+    completed = subprocess.run(
+        [sys.executable, str(FIRST_TOKENS_TOOL), "--check", "--png", str(stale_path)],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert completed.returncode == 1
+    assert "PNG differs from the dispatcher diagram" in completed.stderr
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        "", "\n", ";", "insert rule inet t c accept;", "delete rule inet t c handle 1;",
+        "delete table t\n", "destroy table t;",
+        "get element inet t s { 1 };", "list hooks ip;",
+        "reset rules inet;", "flush ruleset inet;",
+        "rename chain inet t c c2;", "import ruleset json;", "export vm json;",
+        "describe tcp dport;", "monitor destroy rules json;",
+        "tunnel inet t overlay { id 42; };",
+    ],
+)
+def test_lark_first_level_accepts_exactly_the_bison_tokens(prefix):
+    # The DOT check ties FIRST_TOKEN_KEYWORDS to Bison; compare actual LALR
+    # lookaheads here so a new grammar branch cannot silently widen dispatch.
+    parser = build_parser().parse_interactive(prefix)
+    parser.exhaust_lexer()
+    expected = {word.upper() for word in FIRST_TOKEN_KEYWORDS} | {"IDENT", "$END"}
+    assert parser.accepts() == expected
+
+
+def test_examples_cover_every_literal_first_token():
+    assert set(FIRST_TOKEN_LINES) == FIRST_TOKEN_KEYWORDS - SEPARATOR_KEYWORDS
+
+
 @pytest.mark.parametrize("value", sorted(FIRST_TOKEN_LINES))
-def test_literal_first_token_parses(value):
-    parse(FIRST_TOKEN_LINES[value])
+def test_literal_first_token_dispatches_and_round_trips(value):
+    sample = FIRST_TOKEN_LINES[value]
+    # Also exercise the same statement after a keyword-specific command and
+    # before a different top-level construct.
+    source = f"destroy table t; {sample}\ninclude \"end.nft\"\n"
+    _, generated = assert_round_trip(source)
+    assert [item.value for item in first_statement_tokens(generated)] == [
+        "destroy", value, "include",
+    ]
+    start_node, = parse_tree(sample).children
+    if value in EXPLICIT_COMMAND_KEYWORDS:
+        assert start_node.data == "command"
+    elif value in FAMILY_KEYWORDS:
+        assert start_node.data == "implicit_rule"
+    else:
+        assert start_node.data not in {"command", "implicit_rule"}
 
 
 @pytest.mark.parametrize(
@@ -135,11 +193,16 @@ def test_keyword_remains_an_identifier_in_other_positions():
     assert classify_first_token("my_table", is_identifier=True) == KIND_IDENTIFIER
 
 
-def test_arbitrary_identifier_can_start_a_shorthand_rule():
-    detected = first_token("filter input accept")
+@pytest.mark.parametrize("table_name", ["filter", "last"])
+def test_identifier_lookaheads_start_shorthand_rules(table_name):
+    source = f"{table_name} input accept"
+    detected = first_token(source)
     assert detected is not None
     assert detected.kind == KIND_IDENTIFIER
-    assert detected.value == "filter"
+    assert detected.value == table_name
+    ast, generated = assert_round_trip(source)
+    assert ast.statements[0].kind == "implicit_rule"
+    assert generated == source + "\n"
 
 
 def test_scanner_ignores_comments_strings_and_nested_blocks():

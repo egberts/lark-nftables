@@ -1,128 +1,921 @@
-// Native nft command-file subset, based on nftables v1.1.7 parser_bison.y.
-// Lowercase rules retain upstream Bison production names where practical.
+// Expanded nft command-file grammar.
+// Production names follow nftables parser_bison.y where practical.
+// Scope: syntax acceptance for common nft command files; semantic validation is
+// deliberately out of scope.
 
-input: line*
-?line: table_cmd | NEWLINE
+// Require a separator or EOF after target-specific commands so trailing
+// arguments cannot be parsed as a separate implicit rule.
+input: (line | delimited_command stmt_separator)* delimited_command?
 
-table_cmd: TABLE family_spec identifier LBRACE table_block RBRACE
+// Top-level line dispatch mirrors parser_bison.y ``line`` and the Bison
+// automaton state 1 (doc/nftables-tokens-first-level.dot).  ``base_cmd`` has an
+// implicit (empty) verb, so declarations such as ``table inet t { ... }``,
+// object commands such as ``counter inet t c { ... }`` and shorthand rules
+// such as ``inet t c accept`` are all top-level lines.
+?line: table_cmd
+     | implicit_cmd
+     | command
+     | define_cmd
+     | redefine_cmd
+     | undefine_cmd
+     | stmt_separator
 
-table_block: table_block_item*
-?table_block_item: NEWLINE | chain_decl | set_decl | map_decl
+stmt_separator: NEWLINE | SEMICOLON
+identifier: IDENT
+
+// Implicit ``add`` forms (base_cmd: /* empty */ add_cmd ...).
+?implicit_cmd: chain_cmd
+             | set_cmd
+             | map_cmd
+             | flowtable_cmd
+             | element_cmd
+             | rule_cmd
+             | object_cmd
+             | ct_object_cmd
+             | secmark_object_cmd
+             | synproxy_object_cmd
+             | implicit_rule
+
+// A declaration without a block is a valid ``add table``/``add chain``.
+chain_cmd: CHAIN chain_spec (LBRACE chain_block RBRACE)?
+set_cmd: SET set_spec LBRACE set_block RBRACE
+map_cmd: MAP set_spec LBRACE set_block RBRACE
+flowtable_cmd: FLOWTABLE flowtable_spec LBRACE flowtable_block RBRACE
+element_cmd: ELEMENT set_spec _element_initializer
+rule_cmd: RULE chain_spec rule
+object_cmd: (COUNTER | QUOTA | LIMIT) obj_spec (LBRACE object_block RBRACE)?
+ct_object_cmd: CT HELPER obj_spec (LBRACE ct_helper_block RBRACE)?
+             | CT TIMEOUT obj_spec (LBRACE ct_timeout_block RBRACE)?
+             | CT EXPECTATION obj_spec (LBRACE ct_expect_block RBRACE)?
+             | CT COUNT obj_spec (LBRACE connlimit_block RBRACE)?
+secmark_object_cmd: SECMARK obj_spec secmark_config
+                  | SECMARK obj_spec LBRACE secmark_block RBRACE
+synproxy_object_cmd: SYNPROXY obj_spec synproxy_config
+                   | SYNPROXY obj_spec LBRACE synproxy_block RBRACE
+
+// ``add_cmd: /* empty */ rule_position rule``.  rule_position is chain_spec,
+// whose family_spec may be empty, hence ``<table> <chain> <stmt...>``.
+implicit_rule: chain_spec rule
+
+// ---------------------------------------------------------------------------
+// Top-level declarations and commands
+// ---------------------------------------------------------------------------
+
+// The implicit add and the explicit add/create verbs use the same table syntax.
+table_cmd: _table_syntax
+_table_syntax: TABLE table_spec (LBRACE table_block RBRACE)?
+
+table_block: (stmt_separator | table_item | common_block stmt_separator)*
+?table_item: table_option
+           | chain_decl
+           | set_decl
+           | map_decl
+           | flowtable_decl
+           | object_decl
+           | comment_option
+
+table_option: FLAGS set_flags
 
 chain_decl: CHAIN identifier LBRACE chain_block RBRACE
-chain_block: chain_block_item*
-?chain_block_item: NEWLINE | chain_config | rule_stmt
-chain_config: type_spec SEMICOLON | policy_spec SEMICOLON
 
-type_spec: TYPE chain_type HOOK hook_name PRIORITY priority_spec
-chain_type: FILTER | NAT | ROUTE
-hook_name: INPUT | OUTPUT | FORWARD | PREROUTING | POSTROUTING | INGRESS | EGRESS
-priority_spec: SIGNED_NUMBER | IDENT
+chain_block: (stmt_separator | chain_item | common_block stmt_separator)*
+?chain_item: chain_config | rule
+?chain_config: hook_spec | policy_spec | chain_flags_spec | devices_spec | comment_option
+
+hook_spec: TYPE chain_type HOOK hook_name hook_device? PRIORITY priority_spec
+hook_device: DEVICE (identifier | STRING | variable_expr) | devices_spec
+chain_type: identifier
+hook_name: identifier
+priority_spec: DASH? (NUMBER | identifier)
+
 policy_spec: POLICY chain_policy
 chain_policy: ACCEPT | DROP
 
-rule_stmt: rule NEWLINE?
-rule: stmt_list
-stmt_list: stmt+
-?stmt: match_stmt | verdict_stmt | counter_stmt | ct_stmt
-match_stmt: relational_expr
-relational_expr: expr relational_op? rhs_expr
-relational_op: EQ | NEQ | LT | GT | LTE | GTE
-?expr: meta_expr | payload_expr | ct_expr
-meta_expr: meta_key | META meta_key
-meta_key: IIFNAME | OIFNAME | IIF | OIF | L4PROTO | NFPROTO | MARK
-payload_expr: IP payload_field | IP6 payload_field | TCP payload_field | UDP payload_field | ICMP payload_field | ICMP6 payload_field
-payload_field: SADDR | DADDR | PROTOCOL | NEXTHDR | SPORT | DPORT | FLAGS | TYPE | CODE
-ct_expr: CT STATE
-rhs_expr: rhs_value (COMMA rhs_value)*
-?rhs_value: STRING | SIGNED_NUMBER | CIDR | IP_ADDRESS | IDENT
-verdict_stmt: verdict_expr
-verdict_expr: ACCEPT | DROP | REJECT | RETURN | CONTINUE
-counter_stmt: COUNTER
-ct_stmt: CT STATE ct_state_list
-ct_state_list: IDENT (COMMA IDENT)*
+chain_flags_spec: FLAGS set_flags
+devices_spec: DEVICES ASSIGN flowtable_expr
 
+// Bison attaches a trailing comment_spec to the rule it follows.
+rule: stmt+ comment_option?
+
+comment_option: COMMENT _statement_string
+_statement_string: STRING | DELETE_STRING
+
+// Sets and maps
 set_decl: SET identifier LBRACE set_block RBRACE
 map_decl: MAP identifier LBRACE set_block RBRACE
-set_block: set_block_item*
-?set_block_item: NEWLINE | set_option SEMICOLON
-set_option: TYPE set_type_spec | FLAGS identifier
-set_type_spec: identifier (COLON identifier)?
+set_block: (stmt_separator | set_option | common_block stmt_separator)*
 
-chain_spec: family_spec identifier identifier
+set_option: TYPE set_type_spec
+          | TYPEOF typeof_expr
+          | FLAGS set_flags
+          | ELEMENTS ASSIGN _element_initializer
+          | TIMEOUT time_spec
+          | GC_INTERVAL time_spec
+          | SIZE NUMBER
+          | AUTOMERGE
+          | CONSTANT
+          | COMMENT STRING
+
+set_type_spec: datatype_names (COLON TYPE_INTERVAL? datatype_names)?
+datatype_names: identifier (DOT identifier)*
+typeof_expr: expr (COLON TYPE_INTERVAL? expr)?
+time_spec: NUMBER unit?
+
+// Flowtables
+flowtable_decl: FLOWTABLE identifier LBRACE flowtable_block RBRACE
+flowtable_block: (stmt_separator | flowtable_option | common_block stmt_separator)*
+flowtable_option: HOOK hook_name PRIORITY priority_spec
+                | DEVICES ASSIGN flowtable_expr
+                | FLAGS set_flags
+                | COMMENT STRING
+flowtable_expr: set_literal | identifier
+
+// Named stateful objects
+object_decl: (COUNTER | QUOTA | LIMIT) identifier LBRACE object_block RBRACE
+           | CT HELPER identifier LBRACE ct_helper_block RBRACE
+           | CT TIMEOUT identifier LBRACE ct_timeout_block RBRACE
+           | CT EXPECTATION identifier LBRACE ct_expect_block RBRACE
+           | CT COUNT identifier LBRACE connlimit_block RBRACE
+           | SECMARK identifier (secmark_config | LBRACE secmark_block RBRACE)
+           | SYNPROXY identifier (synproxy_config | LBRACE synproxy_block RBRACE)
+           | TUNNEL tunnel_identifier LBRACE tunnel_block RBRACE
+
+tunnel_identifier: command_name -> identifier
+tunnel_block: (stmt_separator | common_block stmt_separator | tunnel_config stmt_separator | tunnel_comment)*
+tunnel_config: (ID | SPORT | DPORT | TTL | TOS) TUNNEL_NUMBER
+             | (IP | IP6) ADDRESS_FIELD tunnel_address
+             | ERSPAN LBRACE erspan_block RBRACE
+             | VXLAN LBRACE vxlan_block RBRACE
+             | GENEVE LBRACE geneve_block RBRACE
+tunnel_comment: COMMENT tunnel_string -> tunnel_config
+?tunnel_address: tunnel_string | delete_variable
+?tunnel_string: STRING | DELETE_STRING | IPV4 | IPV6 | MAC | TUNNEL_IP6_BRACKET
+
+erspan_block: (stmt_separator | common_block stmt_separator | erspan_config stmt_separator)*
+erspan_config: (HDRVERSION | INDEX | ID) TUNNEL_NUMBER
+             | DIRECTION (INGRESS | EGRESS)
+
+vxlan_block: (stmt_separator | common_block stmt_separator | vxlan_config stmt_separator)*
+vxlan_config: GBP TUNNEL_NUMBER
+
+geneve_block: (stmt_separator | common_block stmt_separator | geneve_config stmt_separator)*
+geneve_config: CLASS TUNNEL_NUMBER OPTTYPE TUNNEL_NUMBER DATA tunnel_string
+object_block: (stmt_separator | object_option | common_block stmt_separator)*
+object_option: PACKETS NUMBER BYTES NUMBER
+             | PACKETS NUMBER
+             | BYTES NUMBER
+             | OVER NUMBER unit?
+             | RATE rate_spec
+             | BURST NUMBER PACKETS?
+             | COMMENT STRING
+
+ct_l4proto: TCP | UDP
+
+ct_helper_block: (stmt_separator | ct_helper_option | common_block stmt_separator)*
+ct_helper_option: TYPE STRING PROTOCOL ct_l4proto
+                | L3PROTOCOL family_spec_explicit
+                | COMMENT STRING
+
+ct_timeout_block: (stmt_separator | ct_timeout_option | common_block stmt_separator)*
+ct_timeout_option: PROTOCOL ct_l4proto
+                 | POLICY ASSIGN LBRACE timeout_states RBRACE
+                 | L3PROTOCOL family_spec_explicit
+                 | COMMENT STRING
+timeout_states: timeout_state (COMMA timeout_state)*
+timeout_state: (identifier | STRING) COLON time_spec
+
+ct_expect_block: (stmt_separator | ct_expect_option | common_block stmt_separator)*
+ct_expect_option: PROTOCOL ct_l4proto
+                | DPORT NUMBER
+                | TIMEOUT time_spec
+                | SIZE NUMBER
+                | L3PROTOCOL family_spec_explicit
+                | COMMENT STRING
+
+connlimit_block: (stmt_separator | connlimit_option | common_block stmt_separator)*
+connlimit_option: UNTIL NUMBER
+                | OVER NUMBER
+                | COMMENT STRING
+
+secmark_block: (stmt_separator | secmark_option | common_block stmt_separator)*
+secmark_option: secmark_config
+              | COMMENT STRING
+secmark_config: STRING | identifier
+
+synproxy_block: (stmt_separator | synproxy_option | common_block stmt_separator)*
+synproxy_option: synproxy_config
+               | WSCALE NUMBER
+               | TIMESTAMP
+               | SACK_PERM
+               | COMMENT STRING
+synproxy_config: MSS NUMBER synproxy_option_arg*
+synproxy_option_arg: WSCALE NUMBER
+                   | TIMESTAMP
+                   | SACK_PERM
+
+// Command layer (common read/write verbs and targets)
+command: command_verb command_target
+command_verb: ADD | CREATE | REPLACE
+
+?delimited_command: removal_command
+                  | include_cmd
+                  | tunnel_cmd
+                  | (ADD | CREATE) tunnel_cmd -> command
+                  | INSERT insert_cmd -> command
+                  | GET get_cmd -> command
+                  | LIST list_cmd -> command
+                  | RESET reset_cmd -> command
+                  | FLUSH flush_cmd -> command
+                  | RENAME rename_cmd -> command
+                  | IMPORT import_cmd -> command
+                  | EXPORT export_cmd -> command
+                  | MONITOR monitor_cmd -> command
+                  | DESCRIBE describe_cmd -> command
+
+// The rule position and body use the existing rule syntax for now.
+insert_cmd: RULE chain_spec rule
+
+tunnel_cmd: TUNNEL list_named_ref LBRACE tunnel_block RBRACE
+
+get_cmd: ELEMENT list_named_ref set_block_expr
+
+// The plural targets use three distinct scopes in parser_bison.y: ruleset,
+// ruleset or table, and (for CT helpers/timeouts/expectations) explicit TABLE.
+list_cmd: TABLE list_table_ref
+        | (TABLES | RULESET | METERS) ruleset_spec
+        | FLOW TABLES ruleset_spec
+        | (CHAIN | SET | COUNTER | QUOTA | LIMIT | SECMARK | SYNPROXY
+          | METER | FLOWTABLE | MAP | TUNNEL) list_named_ref
+        | FLOW TABLE list_named_ref
+        | (CHAINS | SETS | COUNTERS | QUOTAS | LIMITS | SECMARKS | SYNPROXYS
+          | FLOWTABLES | MAPS | TUNNELS) list_cmd_spec_any
+        | CT (HELPER | TIMEOUT | EXPECTATION | COUNT) list_named_ref
+        | CT (HELPERS | TIMEOUT | EXPECTATION) TABLE list_table_ref
+        | CT COUNTS list_cmd_spec_any
+        | HOOKS basehook_spec
+
+list_cmd_spec_any: list_cmd_spec_table | ruleset_spec
+list_cmd_spec_table: TABLE? list_table_ref
+list_table_ref: family_spec command_name
+list_named_ref: list_table_ref command_name
+ruleset_spec: family_spec_explicit?
+basehook_spec: ruleset_spec (DEVICE command_name)?
+
+reset_cmd: (COUNTERS | QUOTAS) list_cmd_spec_any
+         | (COUNTER | QUOTA | SET | MAP) list_named_ref
+         | RULES (list_cmd_spec_any | CHAIN? list_named_ref)
+         | RULE list_named_ref handle_spec
+         | ELEMENT list_named_ref set_block_expr
+
+flush_cmd: TABLE list_table_ref
+         | (CHAIN | SET | MAP | METER) list_named_ref
+         | FLOW TABLE list_named_ref
+         | RULESET ruleset_spec
+
+// Keep the verb-specific alternatives from parser_bison.y distinct.
+removal_command: DELETE delete_cmd -> command
+               | DESTROY destroy_cmd -> command
+delete_cmd: CHAIN (delete_named_ref (LBRACE delete_chain_block RBRACE)? | delete_table_ref handle_spec)
+          | (SET | MAP) delete_name_or_handle
+          | _removal_target
+destroy_cmd: (CHAIN | SET) delete_name_or_handle
+           | MAP delete_named_ref
+           | _removal_target
+
+_removal_target: TABLE (delete_table_ref | family_spec handle_spec)
+               | RULE delete_named_ref handle_spec
+               | ELEMENT delete_named_ref set_block_expr
+               | FLOWTABLE (delete_named_ref (LBRACE delete_flowtable_block RBRACE)? | delete_table_ref handle_spec)
+               | (COUNTER | QUOTA | LIMIT | SECMARK | SYNPROXY | TUNNEL) delete_name_or_handle
+               | CT (HELPER | TIMEOUT | EXPECTATION) delete_named_ref
+               | CT COUNT delete_name_or_handle
+
+handle_spec: HANDLE HANDLE_NUMBER
+delete_table_ref: family_spec command_name
+delete_named_ref: delete_table_ref command_name
+delete_name_or_handle: delete_named_ref | delete_table_ref handle_spec
+delete_variable: DOLLAR command_name
+?command_name: identifier | DELETE_NAME
+
+delete_chain_block: (stmt_separator | delete_chain_item stmt_separator)*
+?delete_chain_item: common_block
+                  | TYPE DELETE_CHAIN_TYPE HOOK command_name delete_device_spec? PRIORITY delete_priority
+                  | POLICY (chain_policy | delete_variable)
+                  | FLAGS OFFLOAD
+                  | DEVICES ASSIGN delete_devices
+                  | COMMENT delete_string
+                  | rule
+
+delete_flowtable_block: (stmt_separator | COUNTER | delete_flowtable_item stmt_separator)*
+?delete_flowtable_item: common_block
+                      | HOOK command_name PRIORITY delete_priority
+                      | DEVICES ASSIGN delete_devices
+                      | FLAGS OFFLOAD
+
+delete_priority: DASH? NUMBER | command_name ((PLUS | DASH) NUMBER)? | delete_variable
+?delete_device_spec: DEVICE delete_device | DEVICES ASSIGN delete_devices
+?delete_devices: delete_variable
+               | LBRACE delete_device (COMMA delete_device)* (COMMA NEWLINE?)? RBRACE
+?delete_device: delete_string | delete_variable
+?delete_string: STRING | DELETE_STRING
+
+// Upstream requires a nonempty comma-separated list, or a variable standing
+// for a complete list. Element options precede a mapping's colon.
+?set_block_expr: delete_set_expr | delete_variable
+delete_set_expr: LBRACE NEWLINE? _delete_set_members (COMMA NEWLINE?)? RBRACE
+_delete_set_members: delete_set_member NEWLINE?
+                   | _delete_set_members COMMA NEWLINE? delete_set_member NEWLINE?
+delete_set_member: value_expr delete_elem_attr* delete_elem_stmt* (COLON (value_expr | verdict_expr))?
+delete_elem_attr: TIMEOUT (DELETE_DURATION | NEVER)
+                | EXPIRES DELETE_DURATION
+                | COMMENT delete_string
+?delete_elem_stmt: COUNTER ((PACKETS | BYTES) NUMBER)*
+                 | limit_stmt
+                 | quota_stmt
+                 | CT COUNT OVER? NUMBER
+                 | LAST (USED (NEVER | DELETE_DURATION))?
+
+rename_cmd: CHAIN list_named_ref command_name
+import_cmd: RULESET? markup_format
+export_cmd: RULESET? markup_format
+markup_format: XML | JSON | VM JSON
+
+monitor_cmd: monitor_event? monitor_object? markup_format?
+monitor_event: NEW | DESTROY
+monitor_object: TABLES | CHAINS | SETS | RULES | ELEMENTS | RULESET | TRACE
+
+// Bison accepts a single primary expression. Binary operators need parentheses
+// unless they are part of a selector's own argument (for example a hash key).
+describe_cmd: describe_primary
+?describe_primary: describe_symbol
+                 | describe_selector
+                 | LPAREN describe_basic_expr RPAREN
+?describe_symbol: command_name | delete_variable | NUMBER | STRING | IPV4 | IPV6 | MAC | DESCRIBE_GLOB
+describe_basic_expr: describe_primary ((LSHIFT | RSHIFT | AMPERSAND | CARET | PIPE) describe_rhs)*
+?describe_rhs: describe_symbol | protocol_value | RESET | DESTROY | DESCRIBE_BOOLEAN
+             | LPAREN describe_basic_expr RPAREN
+
+?describe_selector: describe_packet_field
+                  | (VXLAN | GENEVE | GRE | GRETAP) describe_packet_field
+                  | AT describe_payload_base COMMA NUMBER COMMA NUMBER
+                  | DESCRIBE_EXT_HEADER identifier
+                  | DESCRIBE_RT0 DESCRIBE_HEADER_ADDR LBRACKET NUMBER RBRACKET
+                  | DESCRIBE_RT2 DESCRIBE_HEADER_ADDR
+                  | DESCRIBE_RT4 (DESCRIBE_RT4_FIELD | DESCRIBE_SID LBRACKET NUMBER RBRACKET)
+                  | EXTHDR (DESCRIBE_EXT_HEADER | RT)
+                  | meta_expr
+                  | CT (DESCRIBE_CT_DIR describe_ct_field | identifier)
+                  | TUNNEL DESCRIBE_TUNNEL_KEY
+                  | SOCKET (DESCRIBE_SOCKET_KEY | DESCRIBE_CGROUPV2 LEVEL NUMBER)
+                  | RT (DESCRIBE_RT_KEY | DESCRIBE_RT_FIELD | (IP | IP6) DESCRIBE_RT_KEY)
+                  | fib_expr
+                  | OSF (TTL (LOOSE | SKIP))? DESCRIBE_OSF_KEY
+                  | NUMGEN DESCRIBE_NUMGEN_TYPE MOD NUMBER describe_offset?
+                  | DESCRIBE_IPSEC (DESCRIBE_DIRECTION (DESCRIBE_SPNUM NUMBER)? describe_xfrm_field)?
+                  | JHASH describe_hash_input MOD NUMBER (DESCRIBE_SEED NUMBER)? describe_offset?
+                  | SYMHASH MOD NUMBER describe_offset?
+
+?describe_packet_field: wire_header payload_field
+                      | ARP ADDRESS_FIELD (ETHER | IP)
+                      | IP DESCRIBE_OPTION DESCRIBE_IP_OPTION DESCRIBE_IP_OPTION_FIELD?
+                      | TCP DESCRIBE_OPTION describe_tcp_option
+                      | DCCP DESCRIBE_OPTION NUMBER
+                      | SCTP DESCRIBE_CHUNK DESCRIBE_SCTP_CHUNK identifier?
+?describe_payload_base: DESCRIBE_RAW_BASE | TH
+?describe_ct_field: (IP | IP6) ADDRESS_FIELD | identifier
+?describe_xfrm_field: (IP | IP6) ADDRESS_FIELD | DESCRIBE_XFRM_KEY
+describe_offset: OFFSET NUMBER
+describe_hash_input: describe_basic_expr (DOT describe_basic_expr)* (MAP value_expr)?
+                   | set_literal
+describe_tcp_option: describe_tcp_kind DESCRIBE_TCP_OPTION_FIELD?
+                   | AT describe_tcp_kind COMMA NUMBER COMMA NUMBER
+?describe_tcp_kind: DESCRIBE_TCP_OPTION | NUMBER
+
+command_target: RULESET
+              | command_object
+command_object: _table_syntax
+              | CHAIN chain_spec (LBRACE chain_block RBRACE)?
+              | SET set_spec (LBRACE set_block RBRACE)?
+              | MAP map_spec (LBRACE set_block RBRACE)?
+              | FLOWTABLE flowtable_spec (LBRACE flowtable_block RBRACE)?
+              | COUNTER obj_spec (LBRACE object_block RBRACE)?
+              | QUOTA obj_spec (LBRACE object_block RBRACE)?
+              | LIMIT obj_spec (LBRACE object_block RBRACE)?
+              | TABLES | CHAINS | SETS | MAPS | COUNTERS | QUOTAS | LIMITS | FLOWTABLES
+              | ELEMENT set_spec _element_initializer
+              | RULE chain_spec rule?
+
 table_spec: family_spec identifier
-family_spec: IP | IP6 | INET | ARP | BRIDGE | NETDEV
-identifier: IDENT
+chain_spec: table_spec identifier
+set_spec: table_spec identifier
+map_spec: table_spec identifier
+flowtable_spec: table_spec identifier
+obj_spec: table_spec identifier
 
-INET: "inet"
-ARP: "arp"
-BRIDGE: "bridge"
-NETDEV: "netdev"
-TABLE: "table"
-CHAIN: "chain"
-SET: "set"
-MAP: "map"
-TYPE: "type"
-HOOK: "hook"
-PRIORITY: "priority"
-POLICY: "policy"
-FILTER: "filter"
-NAT: "nat"
-ROUTE: "route"
-INPUT: "input"
-OUTPUT: "output"
-FORWARD: "forward"
-PREROUTING: "prerouting"
-POSTROUTING: "postrouting"
-INGRESS: "ingress"
-EGRESS: "egress"
-ACCEPT: "accept"
-DROP: "drop"
-REJECT: "reject"
-RETURN: "return"
-CONTINUE: "continue"
-COUNTER: "counter"
-META: "meta"
-IIFNAME: "iifname"
-OIFNAME: "oifname"
-IIF: "iif"
-OIF: "oif"
-L4PROTO: "l4proto"
-NFPROTO: "nfproto"
-MARK: "mark"
-CT: "ct"
-STATE: "state"
-IP: "ip"
-IP6: "ip6"
-TCP: "tcp"
-UDP: "udp"
-ICMP: "icmp"
-ICMP6: "icmpv6"
-SADDR: "saddr"
-DADDR: "daddr"
-PROTOCOL: "protocol"
-NEXTHDR: "nexthdr"
-SPORT: "sport"
-DPORT: "dport"
-FLAGS: "flags"
-CODE: "code"
-EQ: "=="
-NEQ: "!="
-LTE: "<="
-GTE: ">="
-LT: "<"
-GT: ">"
-COLON: ":"
-COMMA: ","
-SEMICOLON: ";"
-LBRACE: "{"
-RBRACE: "}"
-CIDR.3: /(?:\d{1,3}\.){3}\d{1,3}\/\d{1,2}/
-IP_ADDRESS.2: /(?:\d{1,3}\.){3}\d{1,3}/
-SIGNED_NUMBER: /-?\d+/
-STRING: /"(?:[^"\\]|\\.)*"/
-IDENT: /[A-Za-z_][A-Za-z0-9_.:-]*/
-%import common.NEWLINE
-%import common.WS_INLINE
-%ignore WS_INLINE
+// family_spec may be empty (Bison reduces the empty production on an
+// identifier lookahead), which is what makes ``table t`` and the shorthand
+// ``t c accept`` rule legal.  Explicit family keywords are terminals so the
+// omitted-family case is unambiguous.
+family_spec: family_spec_explicit?
+family_spec_explicit: INET | NETDEV | BRIDGE | ARP | IP | IP6
+
+define_cmd: DEFINE identifier ASSIGN value_expr
+redefine_cmd: REDEFINE identifier ASSIGN value_expr
+undefine_cmd: UNDEFINE identifier
+include_cmd: INCLUDE STRING
+?common_block: include_cmd | define_cmd | redefine_cmd | undefine_cmd
+
+// ---------------------------------------------------------------------------
+// Statements
+// ---------------------------------------------------------------------------
+
+?stmt: verdict_stmt
+     | match_stmt
+     | counter_stmt
+     | limit_stmt
+     | quota_stmt
+     | log_stmt
+     | reject_stmt
+     | nat_stmt
+     | masq_stmt
+     | redir_stmt
+     | queue_stmt
+     | dup_stmt
+     | fwd_stmt
+     | tproxy_stmt
+     | synproxy_stmt
+     | tunnel_stmt
+     | notrack_stmt
+     | flow_stmt
+     | ct_stmt
+     | meta_stmt
+     | payload_stmt
+     | set_stmt
+     | map_stmt
+     | meter_stmt
+     | chain_stmt
+     | optstrip_stmt
+
+verdict_stmt: verdict_expr
+verdict_expr: ACCEPT | DROP | RETURN | CONTINUE
+            | (JUMP | GOTO) (concat_expr | anonymous_chain)
+anonymous_chain: LBRACE chain_stmt_block RBRACE
+
+match_stmt: relational_expr
+relational_expr: expr relational_op? rhs_expr?
+relational_op: EQ | NEQ | LT | GT | LTE | GTE
+rhs_expr: rhs_value (COMMA rhs_value)*
+?rhs_value: value_expr | vmap_rhs | map_rhs
+vmap_rhs: VMAP (set_literal | at_expr | variable_expr)
+map_rhs: MAP (set_literal | at_expr | variable_expr)
+
+counter_stmt: COUNTER (identifier? counter_args? | named_object_ref)
+counter_args: PACKETS NUMBER BYTES NUMBER
+
+limit_stmt: LIMIT identifier | LIMIT identifier? rate_spec | LIMIT named_object_ref
+rate_spec: RATE OVER? NUMBER unit? (SLASH unit)? (BURST NUMBER PACKETS?)?
+         | OVER? NUMBER unit? (SLASH unit)? (BURST NUMBER PACKETS?)?
+
+quota_stmt: QUOTA identifier | QUOTA identifier? OVER? NUMBER unit? | QUOTA named_object_ref
+named_object_ref: NAME (identifier | STRING | variable_expr)?
+
+log_stmt: LOG log_args*
+log_args: PREFIX _statement_string
+        | LEVEL identifier
+        | FLAGS identifier (COMMA identifier)*
+        | GROUP NUMBER
+        | SNAPLEN NUMBER
+        | QUEUE_THRESHOLD NUMBER
+
+reject_stmt: REJECT reject_args?
+reject_args: WITH reject_type
+reject_type: reject_word (reject_word | STRING | NUMBER)*
+?reject_word: identifier | TYPE | TCP | UDP | SCTP | DCCP | ICMP | ICMP6 | IP | IP6 | ARP | ETHER | AH | ESP | COMP
+
+nat_stmt: (SNAT | DNAT) nat_args
+nat_args: (IP | IP6)? TO nat_target
+nat_target: value_expr (COLON NUMBER)? | COLON NUMBER
+masq_stmt: MASQ (IP | IP6)? (TO nat_target)?
+redir_stmt: REDIR (IP | IP6)? (TO nat_target)?
+
+queue_stmt: QUEUE queue_args*
+queue_args: NUM value_expr | TO value_expr | FLAGS identifier (COMMA identifier)*
+dup_stmt: DUP TO? value_expr
+fwd_stmt: FWD TO? value_expr
+tproxy_stmt: TPROXY (TO nat_target)?
+synproxy_stmt: SYNPROXY (synproxy_args* | named_object_ref)
+synproxy_args: MSS NUMBER | WSCALE NUMBER | TIMESTAMP | SACK_PERM
+tunnel_stmt: TUNNEL_REF named_object_ref
+notrack_stmt: NOTRACK
+flow_stmt: FLOW (ADD | OFFLOAD) at_expr
+
+ct_stmt: CT identifier SET assignment_expr
+         | CT (HELPER | TIMEOUT | EXPECTATION) (STRING | SET stmt_expr)
+         | CT CT_COUNT_REF NAME stmt_expr
+meta_stmt: META identifier SET assignment_expr
+         | identifier SET assignment_expr
+payload_stmt: payload_expr SET assignment_expr
+
+set_stmt: SET set_stmt_op expr (AT identifier)? set_literal?
+map_stmt: MAP_UPDATE? set_stmt_op at_expr set_literal?
+set_stmt_op: ADD | UPDATE | DELETE
+
+meter_stmt: METER identifier LBRACE stmt+ RBRACE
+chain_stmt: CHAIN LBRACE chain_stmt_block RBRACE
+chain_stmt_block: (stmt_separator | rule)*
+optstrip_stmt: OPTSTRIP (TCP | IP | IP6)?
+
+stmt_expr: expr
+assignment_expr: expr map_rhs?
+
+// ---------------------------------------------------------------------------
+// Expressions
+// ---------------------------------------------------------------------------
+
+?expr: concat_expr
+     | set_literal
+
+concat_expr: basic_expr (DOT basic_expr)*
+basic_expr: inclusive_or_expr
+inclusive_or_expr: exclusive_or_expr (PIPE exclusive_or_expr)*
+exclusive_or_expr: and_expr (CARET and_expr)*
+and_expr: shift_expr (AMPERSAND shift_expr)*
+shift_expr: additive_expr ((LSHIFT | RSHIFT) additive_expr)*
+additive_expr: multiplicative_expr ((PLUS | DASH) multiplicative_expr)*
+multiplicative_expr: unary_expr ((ASTERISK | SLASH) unary_expr)*
+unary_expr: NOT unary_expr
+          | DASH unary_expr
+          | primary_expr
+
+primary_expr: atom
+            | LPAREN expr RPAREN
+
+?atom: payload_expr
+     | ct_expr
+     | meta_expr
+     | at_expr
+     | variable_expr
+     | symbol_expr
+     | integer_expr
+     | string_expr
+     | ipv4_expr
+     | ipv4_cidr_expr
+     | ipv6_expr
+     | mac_expr
+     | wildcard_expr
+     | fib_expr
+     | osf_expr
+     | socket_expr
+     | numgen_expr
+
+// Values are deliberately separate from match expressions: payload/ct/meta
+// headers are only valid on the left-hand side.  This also keeps protocol
+// names on the right-hand side lexed as ordinary identifiers.
+value_expr: value_concat
+value_concat: value_basic (DOT value_basic)*
+value_basic: value_inclusive_or
+value_inclusive_or: value_exclusive_or (PIPE value_exclusive_or)*
+value_exclusive_or: value_and (CARET value_and)*
+value_and: value_shift (AMPERSAND value_shift)*
+value_shift: value_additive ((LSHIFT | RSHIFT) value_additive)*
+value_additive: value_multiplicative ((PLUS | DASH) value_multiplicative)*
+value_multiplicative: value_unary ((ASTERISK | SLASH) value_unary)*
+value_unary: NOT value_unary
+           | DASH value_unary
+           | value_primary
+value_primary: value_atom
+             | LPAREN value_expr RPAREN
+?value_atom: variable_expr
+           | symbol_expr
+           | integer_expr
+           | string_expr
+           | ipv4_expr
+           | ipv4_cidr_expr
+           | ipv6_expr
+           | mac_expr
+           | wildcard_expr
+           | at_expr
+           | set_literal
+           | protocol_value
+           | RESET | DESTROY         // keyword_expr in parser_bison.y
+
+// A keyword can also name a protocol field value, as in "icmp type redirect".
+protocol_value: TCP | UDP | UDPLITE | DCCP | SCTP | ICMP | ICMP6 | IGMP
+              | AH | ESP | COMP | IP | IP6 | ARP | REDIR
+
+payload_expr: payload_header payload_field
+payload_header: wire_header | RT | EXTHDR
+?wire_header: ETHER | VLAN | ARP | IP | IP6 | ICMP | ICMP6 | IGMP | TCP | UDP
+            | UDPLITE | DCCP | SCTP | AH | ESP | COMP | TH | VXLAN | GENEVE
+            | GRE | GRETAP
+payload_field: identifier
+ct_expr: CT identifier | CT CT_TUPLE_DIR ((IP | IP6)? identifier)?
+meta_expr: META identifier
+at_expr: AT identifier (COMMA NUMBER)*
+variable_expr: DOLLAR identifier
+symbol_expr: identifier
+integer_expr: NUMBER
+string_expr: STRING
+ipv4_expr: IPV4
+ipv4_cidr_expr: IPV4_CIDR
+ipv6_expr: IPV6
+mac_expr: MAC
+wildcard_expr: ASTERISK
+
+fib_expr: FIB fib_tuple fib_result
+fib_tuple: identifier (DOT identifier)*
+fib_result: identifier | TYPE
+
+osf_expr: OSF ttl_spec? identifier (STRING | identifier)?
+ttl_spec: TTL (LOOSE | SKIP)?
+
+socket_expr: SOCKET identifier expr?
+numgen_expr: NUMGEN identifier MOD NUMBER (OFFSET NUMBER)?
+
+_element_initializer: set_literal | variable_expr
+set_literal: LBRACE set_elem_list? RBRACE
+set_elem_list: list_sep* set_elem ((COMMA | list_sep)+ set_elem)* (COMMA | list_sep)*
+set_elem: set_elem_value (COLON set_elem_value)? set_elem_attr*
+?set_elem_value: value_expr | verdict_expr
+set_elem_attr: TIMEOUT time_spec | EXPIRES time_spec | COMMENT STRING
+list_sep: NEWLINE | SEMICOLON
+
+set_flags: identifier (COMMA identifier)*
+unit: identifier
+
+// ---------------------------------------------------------------------------
+// Terminals
+// ---------------------------------------------------------------------------
+
+// Structural keywords.  Contextual lexing means these are only keywords where
+// the grammar expects them; elsewhere the same spelling is IDENT.
+INET.10: /inet(?![A-Za-z0-9_-])/
+NETDEV.10: /netdev(?![A-Za-z0-9_-])/
+BRIDGE.10: /bridge(?![A-Za-z0-9_-])/
+TABLE.10: /table(?![A-Za-z0-9_-])/
+CHAIN.10: /chain(?![A-Za-z0-9_-])/
+SET.10: /set(?![A-Za-z0-9_-])/
+MAP.10: /map(?![A-Za-z0-9_-])/
+// A map update can follow an assignment without becoming its lookup suffix.
+MAP_UPDATE.11: /map(?=(?:[ \t\f]|\\\r?\n)+(?:add|update|delete)(?![A-Za-z0-9_-]))/
+FLOWTABLE.10: /flowtable(?![A-Za-z0-9_-])/
+ELEMENTS.10: /elements(?![A-Za-z0-9_-])/
+TYPE.10: /type(?![A-Za-z0-9_-])/
+HOOK.10: /hook(?![A-Za-z0-9_-])/
+PRIORITY.10: /priority(?![A-Za-z0-9_-])/
+POLICY.10: /policy(?![A-Za-z0-9_-])/
+FLAGS.10: /flags(?![A-Za-z0-9_-])/
+DEVICES.10: /devices(?![A-Za-z0-9_-])/
+COMMENT.10: /comment(?![A-Za-z0-9_-])/
+TYPEOF.10: /typeof(?![A-Za-z0-9_-])/
+SIZE.10: /size(?![A-Za-z0-9_-])/
+TIMEOUT.10: /timeout(?![A-Za-z0-9_-])/
+EXPIRES.10: /expires(?![A-Za-z0-9_-])/
+HELPER.10: /helper(?![A-Za-z0-9_-])/
+EXPECTATION.10: /expectation(?![A-Za-z0-9_-])/
+GC_INTERVAL.10: /gc\-interval(?![A-Za-z0-9_-])/
+AUTOMERGE.10: /auto\-merge(?![A-Za-z0-9_-])/
+CONSTANT.10: /constant(?![A-Za-z0-9_-])/
+COUNTER.10: /counter(?![A-Za-z0-9_-])/
+QUOTA.10: /quota(?![A-Za-z0-9_-])/
+LIMIT.10: /limit(?![A-Za-z0-9_-])/
+LOG.10: /log(?![A-Za-z0-9_-])/
+REJECT.10: /reject(?![A-Za-z0-9_-])/
+SNAT.10: /snat(?![A-Za-z0-9_-])/
+DNAT.10: /dnat(?![A-Za-z0-9_-])/
+MASQ.10: /masquerade(?![A-Za-z0-9_-])/
+REDIR.10: /redirect(?![A-Za-z0-9_-])/
+QUEUE.10: /queue(?![A-Za-z0-9_-])/
+DUP.10: /dup(?![A-Za-z0-9_-])/
+FWD.10: /fwd(?![A-Za-z0-9_-])/
+TPROXY.10: /tproxy(?![A-Za-z0-9_-])/
+SYNPROXY.10: /synproxy(?![A-Za-z0-9_-])/
+NOTRACK.10: /notrack(?![A-Za-z0-9_-])/
+FLOW.10: /flow(?![A-Za-z0-9_-])/
+METER.10: /meter(?![A-Za-z0-9_-])/
+JUMP.10: /jump(?![A-Za-z0-9_-])/
+GOTO.10: /goto(?![A-Za-z0-9_-])/
+RETURN.10: /return(?![A-Za-z0-9_-])/
+CONTINUE.10: /continue(?![A-Za-z0-9_-])/
+ACCEPT.10: /accept(?![A-Za-z0-9_-])/
+DROP.10: /drop(?![A-Za-z0-9_-])/
+ADD.10: /add(?![A-Za-z0-9_-])/
+CREATE.10: /create(?![A-Za-z0-9_-])/
+INSERT.10: /insert(?![A-Za-z0-9_-])/
+REPLACE.10: /replace(?![A-Za-z0-9_-])/
+HANDLE.10: /handle(?![A-Za-z0-9_-])/
+ID.10: /id(?![A-Za-z0-9_-])/
+SPORT.10: /sport(?![A-Za-z0-9_-])/
+TOS.10: /tos(?![A-Za-z0-9_-])/
+ERSPAN.10: /erspan(?![A-Za-z0-9_-])/
+HDRVERSION.10: /version(?![A-Za-z0-9_-])/
+INDEX.10: /index(?![A-Za-z0-9_-])/
+DIRECTION.10: /direction(?![A-Za-z0-9_-])/
+INGRESS.10: /ingress(?![A-Za-z0-9_-])/
+EGRESS.10: /egress(?![A-Za-z0-9_-])/
+GBP.10: /gbp(?![A-Za-z0-9_-])/
+CLASS.10: /class(?![A-Za-z0-9_-])/
+OPTTYPE.10: /opt-type(?![A-Za-z0-9_-])/
+DATA.10: /data(?![A-Za-z0-9_-])/
+TUNNEL.10: /tunnel(?![A-Za-z0-9_-])/
+DEVICE.10: /device(?![A-Za-z0-9_-])/
+// Prefer IDENT where last has the same role as any ordinary name.
+LAST.0: /last(?![A-Za-z0-9_-])/
+NAME.10: /name(?![A-Za-z0-9_-])/
+// Keep ordinary tunnel selectors and anonymous ct count expressions in the
+// existing expression grammar. These tokens introduce only a named object use.
+TUNNEL_REF.11: /tunnel(?=(?:[ \t\f]|\\\r?\n)+name(?![A-Za-z0-9_-]))/
+CT_COUNT_REF.11: /count(?=(?:[ \t\f]|\\\r?\n)+name(?![A-Za-z0-9_-]))/
+USED.10: /used(?![A-Za-z0-9_-])/
+NEVER.10: /never(?![A-Za-z0-9_-])/
+DELETE_CHAIN_TYPE: /(?:filter|nat|route)(?![A-Za-z0-9_-])/
+HANDLE_NUMBER: /(?:0[xX][0-9A-Fa-f]+|0[0-7]*|[1-9][0-9]*)(?![A-Za-z0-9_-])/
+TUNNEL_NUMBER: HANDLE_NUMBER
+DELETE_DURATION: /[0-9]+(?:ms|[dhms])(?:[0-9]+(?:ms|[dhms]))*(?![A-Za-z0-9_-])/
+DELETE_NAME.2: /(?:\.|[A-Za-z_][A-Za-z0-9_-]*[\/.])[A-Za-z0-9_\/.\-]*/
+DELETE_STRING: /(?:[A-Za-z_.][A-Za-z0-9_\/.\-]*(?:\\\*[A-Za-z0-9_\/.\-]*)?\*?|\\\*)/
+DELETE.10: /delete(?![A-Za-z0-9_-])/
+GET.10: /get(?![A-Za-z0-9_-])/
+METERS.10: /meters(?![A-Za-z0-9_-])/
+SECMARKS.10: /secmarks(?![A-Za-z0-9_-])/
+SYNPROXYS.10: /synproxys(?![A-Za-z0-9_-])/
+TUNNELS.10: /tunnels(?![A-Za-z0-9_-])/
+HELPERS.10: /helpers(?![A-Za-z0-9_-])/
+COUNTS.10: /counts(?![A-Za-z0-9_-])/
+HOOKS.10: /hooks(?![A-Za-z0-9_-])/
+LIST.10: /list(?![A-Za-z0-9_-])/
+RESET.10: /reset(?![A-Za-z0-9_-])/
+FLUSH.10: /flush(?![A-Za-z0-9_-])/
+RENAME.10: /rename(?![A-Za-z0-9_-])/
+EXPORT.10: /export(?![A-Za-z0-9_-])/
+XML.10: /xml(?![A-Za-z0-9_-])/
+JSON.10: /json(?![A-Za-z0-9_-])/
+VM.10: /vm(?![A-Za-z0-9_-])/
+IMPORT.10: /import(?![A-Za-z0-9_-])/
+NEW.10: /new(?![A-Za-z0-9_-])/
+TRACE.10: /trace(?![A-Za-z0-9_-])/
+MONITOR.10: /monitor(?![A-Za-z0-9_-])/
+DESCRIBE.10: /describe(?![A-Za-z0-9_-])/
+DESTROY.10: /destroy(?![A-Za-z0-9_-])/
+DEFINE.10: /define(?![A-Za-z0-9_-])/
+REDEFINE.10: /redefine(?![A-Za-z0-9_-])/
+UNDEFINE.10: /undefine(?![A-Za-z0-9_-])/
+SECMARK.10: /secmark(?![A-Za-z0-9_-])/
+PROTOCOL.10: /protocol(?![A-Za-z0-9_-])/
+L3PROTOCOL.10: /l3protocol(?![A-Za-z0-9_-])/
+DPORT.10: /dport(?![A-Za-z0-9_-])/
+COUNT.10: /count(?![A-Za-z0-9_-])/
+UNTIL.10: /until(?![A-Za-z0-9_-])/
+INCLUDE.10: /include(?![A-Za-z0-9_-])/
+META.10: /meta(?![A-Za-z0-9_-])/
+CT.10: /ct(?![A-Za-z0-9_-])/
+RATE.10: /rate(?![A-Za-z0-9_-])/
+BURST.10: /burst(?![A-Za-z0-9_-])/
+OVER.10: /over(?![A-Za-z0-9_-])/
+PACKETS.10: /packets(?![A-Za-z0-9_-])/
+BYTES.10: /bytes(?![A-Za-z0-9_-])/
+TO.10: /to(?![A-Za-z0-9_-])/
+WITH.10: /with(?![A-Za-z0-9_-])/
+NUM.10: /num(?![A-Za-z0-9_-])/
+LEVEL.10: /level(?![A-Za-z0-9_-])/
+PREFIX.10: /prefix(?![A-Za-z0-9_-])/
+SNAPLEN.10: /snaplen(?![A-Za-z0-9_-])/
+GROUP.10: /group(?![A-Za-z0-9_-])/
+QUEUE_THRESHOLD.10: /queue\-threshold(?![A-Za-z0-9_-])/
+UPDATE.10: /update(?![A-Za-z0-9_-])/
+OFFLOAD.10: /offload(?![A-Za-z0-9_-])/
+RULESET.10: /ruleset(?![A-Za-z0-9_-])/
+TABLES.10: /tables(?![A-Za-z0-9_-])/
+CHAINS.10: /chains(?![A-Za-z0-9_-])/
+SETS.10: /sets(?![A-Za-z0-9_-])/
+MAPS.10: /maps(?![A-Za-z0-9_-])/
+COUNTERS.10: /counters(?![A-Za-z0-9_-])/
+QUOTAS.10: /quotas(?![A-Za-z0-9_-])/
+LIMITS.10: /limits(?![A-Za-z0-9_-])/
+FLOWTABLES.10: /flowtables(?![A-Za-z0-9_-])/
+ELEMENT.10: /element(?![A-Za-z0-9_-])/
+RULE.10: /rule(?![A-Za-z0-9_-])/
+RULES.10: /rules(?![A-Za-z0-9_-])/
+MSS.10: /mss(?![A-Za-z0-9_-])/
+WSCALE.10: /wscale(?![A-Za-z0-9_-])/
+TIMESTAMP.10: /timestamp(?![A-Za-z0-9_-])/
+SACK_PERM.10: /sack\-perm(?![A-Za-z0-9_-])/
+TCP.10: /tcp(?![A-Za-z0-9_-])/
+UDP.10: /udp(?![A-Za-z0-9_-])/
+UDPLITE.10: /udplite(?![A-Za-z0-9_-])/
+ICMP.10: /icmp(?![A-Za-z0-9_-])/
+ICMP6.10: /(?:icmpv6|icmp6)(?![A-Za-z0-9_-])/
+IGMP.10: /igmp(?![A-Za-z0-9_-])/
+ETHER.10: /ether(?![A-Za-z0-9_-])/
+VLAN.10: /vlan(?![A-Za-z0-9_-])/
+ARP.10: /arp(?![A-Za-z0-9_-])/
+DCCP.10: /dccp(?![A-Za-z0-9_-])/
+SCTP.10: /sctp(?![A-Za-z0-9_-])/
+AH.10: /ah(?![A-Za-z0-9_-])/
+ESP.10: /esp(?![A-Za-z0-9_-])/
+COMP.10: /comp(?![A-Za-z0-9_-])/
+TH.10: /th(?![A-Za-z0-9_-])/
+VXLAN.10: /vxlan(?![A-Za-z0-9_-])/
+GENEVE.10: /geneve(?![A-Za-z0-9_-])/
+GRE.10: /gre(?![A-Za-z0-9_-])/
+GRETAP.10: /gretap(?![A-Za-z0-9_-])/
+RT.10: /rt(?![A-Za-z0-9_-])/
+EXTHDR.10: /exthdr(?![A-Za-z0-9_-])/
+IP.10: /ip(?![A-Za-z0-9_-])/
+IP6.10: /ip6(?![A-Za-z0-9_-])/
+VMAP.10: /vmap(?![A-Za-z0-9_-])/
+OPTSTRIP.10: /optstrip(?![A-Za-z0-9_-])/
+FIB.10: /fib(?![A-Za-z0-9_-])/
+OSF.10: /osf(?![A-Za-z0-9_-])/
+TTL.10: /ttl(?![A-Za-z0-9_-])/
+LOOSE.10: /loose(?![A-Za-z0-9_-])/
+SKIP.10: /skip(?![A-Za-z0-9_-])/
+SOCKET.10: /socket(?![A-Za-z0-9_-])/
+NUMGEN.10: /numgen(?![A-Za-z0-9_-])/
+MOD.10: /mod(?![A-Za-z0-9_-])/
+OFFSET.10: /offset(?![A-Za-z0-9_-])/
+
+// Selector keywords used by describe, scoped through the contextual lexer.
+DESCRIBE_RAW_BASE.10: /(?:ll|nh|ih)(?![A-Za-z0-9_-])/
+DESCRIBE_EXT_HEADER.10: /(?:hbh|frag|dst|mh)(?![A-Za-z0-9_-])/
+DESCRIBE_RT_FIELD.10: /(?:nexthdr|hdrlength|type|seg-left)(?![A-Za-z0-9_-])/
+DESCRIBE_RT0.10: /rt0(?![A-Za-z0-9_-])/
+DESCRIBE_RT2.10: /rt2(?![A-Za-z0-9_-])/
+DESCRIBE_RT4.10: /rt4(?![A-Za-z0-9_-])/
+DESCRIBE_RT4_FIELD.10: /(?:last-entry|flags|tag)(?![A-Za-z0-9_-])/
+DESCRIBE_HEADER_ADDR.10: /addr(?![A-Za-z0-9_-])/
+DESCRIBE_SID.10: /sid(?![A-Za-z0-9_-])/
+DESCRIBE_GLOB.3: /(?:[A-Za-z_.][A-Za-z0-9_\/.\-]*(?:\*|\\\*[A-Za-z0-9_\/.\-]*)|\\\*)/
+DESCRIBE_CT_DIR.10: /(?:original|reply)(?![A-Za-z0-9_-])/
+ADDRESS_FIELD.10: /(?:saddr|daddr)(?![A-Za-z0-9_-])/
+DESCRIBE_TUNNEL_KEY.10: /(?:path|id)(?![A-Za-z0-9_-])/
+DESCRIBE_SOCKET_KEY.10: /(?:transparent|mark|wildcard)(?![A-Za-z0-9_-])/
+DESCRIBE_CGROUPV2.10: /cgroupv2(?![A-Za-z0-9_-])/
+DESCRIBE_RT_KEY.10: /(?:classid|nexthop|mtu|ipsec|secpath)(?![A-Za-z0-9_-])/
+DESCRIBE_OSF_KEY.10: /(?:name|version)(?![A-Za-z0-9_-])/
+DESCRIBE_NUMGEN_TYPE.10: /(?:inc|random)(?![A-Za-z0-9_-])/
+DESCRIBE_IPSEC.10: /(?:ipsec|secpath)(?![A-Za-z0-9_-])/
+DESCRIBE_DIRECTION.10: /(?:in|out)(?![A-Za-z0-9_-])/
+DESCRIBE_SPNUM.10: /spnum(?![A-Za-z0-9_-])/
+DESCRIBE_XFRM_KEY.10: /(?:spi|reqid)(?![A-Za-z0-9_-])/
+JHASH.10: /jhash(?![A-Za-z0-9_-])/
+SYMHASH.10: /symhash(?![A-Za-z0-9_-])/
+DESCRIBE_SEED.10: /seed(?![A-Za-z0-9_-])/
+DESCRIBE_BOOLEAN.10: /(?:exists|missing)(?![A-Za-z0-9_-])/
+DESCRIBE_OPTION.10: /option(?![A-Za-z0-9_-])/
+DESCRIBE_IP_OPTION.10: /(?:lsrr|rr|ssrr|ra)(?![A-Za-z0-9_-])/
+DESCRIBE_IP_OPTION_FIELD.10: /(?:type|length|value|ptr|addr)(?![A-Za-z0-9_-])/
+DESCRIBE_TCP_OPTION.10: /(?:echo|eol|maxseg|mss|noop|nop|sack[0-3]?|sack-permitted|sack-perm|timestamp|window|fastopen|mptcp|md5sig)(?![A-Za-z0-9_-])/
+DESCRIBE_TCP_OPTION_FIELD.10: /(?:left|right|count|tsval|tsecr|subtype|size|length)(?![A-Za-z0-9_-])/
+DESCRIBE_CHUNK.10: /chunk(?![A-Za-z0-9_-])/
+DESCRIBE_SCTP_CHUNK.10: /(?:data|init|init-ack|sack|heartbeat|heartbeat-ack|abort|shutdown|shutdown-ack|error|cookie-echo|cookie-ack|ecne|cwr|shutdown-complete|asconf-ack|forward-tsn|asconf)(?![A-Za-z0-9_-])/
+
+// Operators and punctuation
+EQ.4: /==|\beq\b/
+ASSIGN.2: "="
+NEQ.4: /!=|\bne\b/
+LTE.4: /<=|\ble\b/
+GTE.4: />=|\bge\b/
+LSHIFT.4: /<<|\blshift\b/
+RSHIFT.4: />>|\brshift\b/
+LT.3: /<|\blt\b/
+GT.3: />|\bgt\b/
+NOT.3: /!|\bnot\b/
+AMPERSAND.3: /&|\band\b/
+CARET.3: /\^|\bxor\b/
+PIPE.3: /\||\bor\b/
+PLUS.2: "+"
+ASTERISK.2: "*"
+DASH.2: "-"
+SLASH.2: "/"
+DOT.2: "."
+AT.2: "@"
+DOLLAR.2: "$"
+COMMA.2: ","
+COLON.2: ":"
+TYPE_INTERVAL.10: /interval(?![A-Za-z0-9_-])/
+CT_TUPLE_DIR.10: /(?:original|reply)(?![A-Za-z0-9_-])/
+SEMICOLON.2: ";"
+LBRACE.2: "{"
+RBRACE.2: "}"
+LPAREN.2: "("
+RPAREN.2: ")"
+LBRACKET.2: "["
+RBRACKET.2: "]"
+QUESTION.2: "?"
+
+// Literals
+IPV4_CIDR.5: /(?:\d{1,3}\.){3}\d{1,3}\/\d{1,2}/
+IPV4.4: /(?:\d{1,3}\.){3}\d{1,3}/
+MAC.4: /(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/
+IPV6.3: /(?:(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f]{0,4})(?:\/\d{1,3})?/
+TUNNEL_IP6_BRACKET: LBRACKET IPV6 RBRACKET
+NUMBER.2: /0[xX][0-9A-Fa-f]+|\d+/
+STRING.3: /"(?:[^"\\]|\\.)*"/
+IDENT.1: /[A-Za-z_][A-Za-z0-9_-]*/
+
+LINE_CONT: /\\\r?\n/
+%ignore LINE_CONT
+%ignore /[ \t\f]+/
 %ignore /#[^\n]*/
+%import common.NEWLINE
