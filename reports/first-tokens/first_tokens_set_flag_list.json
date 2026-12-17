@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_flag_list",
+  "source_line": 2386,
+  "nullable": false,
+  "first_tokens": [
+    "CONSTANT",
+    "DYNAMIC",
+    "INTERVAL",
+    "TIMEOUT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 323,
+      "children": [
+        "set_flag_list",
+        "COMMA",
+        "set_flag"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CONSTANT",
+        "DYNAMIC",
+        "INTERVAL",
+        "TIMEOUT"
+      ]
+    },
+    {
+      "bison_rule": 324,
+      "children": [
+        "set_flag"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CONSTANT",
+        "DYNAMIC",
+        "INTERVAL",
+        "TIMEOUT"
+      ]
+    }
+  ],
+  "terminals": {
+    "CONSTANT": {
+      "bison_symbol": "\"constant\"",
+      "label": "constant",
+      "token_number": 345,
+      "kind": "literal",
+      "spellings": [
+        "constant"
+      ]
+    },
+    "DYNAMIC": {
+      "bison_symbol": "\"dynamic\"",
+      "label": "dynamic",
+      "token_number": 347,
+      "kind": "literal",
+      "spellings": [
+        "dynamic"
+      ]
+    },
+    "INTERVAL": {
+      "bison_symbol": "\"interval\"",
+      "label": "interval",
+      "token_number": 346,
+      "kind": "literal",
+      "spellings": [
+        "interval"
+      ]
+    },
+    "TIMEOUT": {
+      "bison_symbol": "\"timeout\"",
+      "label": "timeout",
+      "token_number": 349,
+      "kind": "literal",
+      "spellings": [
+        "timeout"
+      ]
+    }
+  }
+}

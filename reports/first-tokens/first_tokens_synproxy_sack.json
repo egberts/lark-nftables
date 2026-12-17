@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "synproxy_sack",
+  "source_line": 3981,
+  "nullable": true,
+  "first_tokens": [
+    "SACK_PERM"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 670,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 671,
+      "children": [
+        "SACK_PERM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK_PERM"
+      ]
+    }
+  ],
+  "terminals": {
+    "SACK_PERM": {
+      "bison_symbol": "\"sack-permitted\"",
+      "label": "sack-permitted",
+      "token_number": 447,
+      "kind": "literal",
+      "spellings": [
+        "sack-permitted",
+        "sack-perm"
+      ]
+    }
+  }
+}

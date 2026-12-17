@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "vxlan_hdr_field",
+  "source_line": 6206,
+  "nullable": false,
+  "first_tokens": [
+    "FLAGS",
+    "VNI"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1314,
+      "children": [
+        "VNI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VNI"
+      ]
+    },
+    {
+      "bison_rule": 1315,
+      "children": [
+        "FLAGS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    }
+  ],
+  "terminals": {
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "VNI": {
+      "bison_symbol": "\"vni\"",
+      "label": "vni",
+      "token_number": 459,
+      "kind": "literal",
+      "spellings": [
+        "vni"
+      ]
+    }
+  }
+}

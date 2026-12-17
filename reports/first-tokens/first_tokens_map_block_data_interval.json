@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "map_block_data_interval",
+  "source_line": 2421,
+  "nullable": true,
+  "first_tokens": [
+    "INTERVAL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 340,
+      "children": [
+        "INTERVAL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INTERVAL"
+      ]
+    },
+    {
+      "bison_rule": 341,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    }
+  ],
+  "terminals": {
+    "INTERVAL": {
+      "bison_symbol": "\"interval\"",
+      "label": "interval",
+      "token_number": 346,
+      "kind": "literal",
+      "spellings": [
+        "interval"
+      ]
+    }
+  }
+}

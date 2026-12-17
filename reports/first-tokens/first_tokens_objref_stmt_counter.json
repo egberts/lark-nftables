@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "objref_stmt_counter",
+  "source_line": 3273,
+  "nullable": false,
+  "first_tokens": [
+    "COUNTER"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 502,
+      "children": [
+        "COUNTER",
+        "NAME",
+        "stmt_expr",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    }
+  }
+}

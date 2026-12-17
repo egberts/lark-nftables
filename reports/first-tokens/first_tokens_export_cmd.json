@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "export_cmd",
+  "source_line": 1928,
+  "nullable": false,
+  "first_tokens": [
+    "JSON",
+    "RULESET",
+    "VM",
+    "XML"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 240,
+      "children": [
+        "RULESET",
+        "markup_format"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULESET"
+      ]
+    },
+    {
+      "bison_rule": 241,
+      "children": [
+        "markup_format"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "JSON",
+        "VM",
+        "XML"
+      ]
+    }
+  ],
+  "terminals": {
+    "JSON": {
+      "bison_symbol": "\"json\"",
+      "label": "json",
+      "token_number": 639,
+      "kind": "literal",
+      "spellings": [
+        "json"
+      ]
+    },
+    "RULESET": {
+      "bison_symbol": "\"ruleset\"",
+      "label": "ruleset",
+      "token_number": 315,
+      "kind": "literal",
+      "spellings": [
+        "ruleset"
+      ]
+    },
+    "VM": {
+      "bison_symbol": "\"vm\"",
+      "label": "vm",
+      "token_number": 640,
+      "kind": "literal",
+      "spellings": [
+        "vm"
+      ]
+    },
+    "XML": {
+      "bison_symbol": "\"xml\"",
+      "label": "xml",
+      "token_number": 638,
+      "kind": "literal",
+      "spellings": [
+        "xml"
+      ]
+    }
+  }
+}

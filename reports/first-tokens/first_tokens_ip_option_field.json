@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ip_option_field",
+  "source_line": 6015,
+  "nullable": false,
+  "first_tokens": [
+    "ADDR",
+    "LENGTH",
+    "PTR",
+    "TYPE",
+    "VALUE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1227,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 1228,
+      "children": [
+        "LENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LENGTH"
+      ]
+    },
+    {
+      "bison_rule": 1229,
+      "children": [
+        "VALUE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VALUE"
+      ]
+    },
+    {
+      "bison_rule": 1230,
+      "children": [
+        "PTR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PTR"
+      ]
+    },
+    {
+      "bison_rule": 1231,
+      "children": [
+        "ADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "ADDR": {
+      "bison_symbol": "\"addr\"",
+      "label": "addr",
+      "token_number": 503,
+      "kind": "literal",
+      "spellings": [
+        "addr"
+      ]
+    },
+    "LENGTH": {
+      "bison_symbol": "\"length\"",
+      "label": "length",
+      "token_number": 390,
+      "kind": "literal",
+      "spellings": [
+        "length"
+      ]
+    },
+    "PTR": {
+      "bison_symbol": "\"ptr\"",
+      "label": "ptr",
+      "token_number": 396,
+      "kind": "literal",
+      "spellings": [
+        "ptr"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    },
+    "VALUE": {
+      "bison_symbol": "\"value\"",
+      "label": "value",
+      "token_number": 397,
+      "kind": "literal",
+      "spellings": [
+        "value"
+      ]
+    }
+  }
+}

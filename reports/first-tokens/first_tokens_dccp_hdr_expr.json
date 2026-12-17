@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "dccp_hdr_expr",
+  "source_line": 6348,
+  "nullable": false,
+  "first_tokens": [
+    "DCCP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1367,
+      "children": [
+        "DCCP",
+        "dccp_hdr_field",
+        "close_scope_dccp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DCCP"
+      ]
+    },
+    {
+      "bison_rule": 1368,
+      "children": [
+        "DCCP",
+        "OPTION",
+        "NUM",
+        "close_scope_dccp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DCCP"
+      ]
+    }
+  ],
+  "terminals": {
+    "DCCP": {
+      "bison_symbol": "\"dccp\"",
+      "label": "dccp",
+      "token_number": 457,
+      "kind": "literal",
+      "spellings": [
+        "dccp"
+      ]
+    }
+  }
+}

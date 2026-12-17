@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "secmark_block",
+  "source_line": 2784,
+  "nullable": true,
+  "first_tokens": [
+    "ASTERISK_STRING",
+    "COMMENT",
+    "DEFINE",
+    "INCLUDE",
+    "NEWLINE",
+    "QUOTED_STRING",
+    "REDEFINE",
+    "SEMICOLON",
+    "STRING",
+    "UNDEFINE",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 415,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 416,
+      "children": [
+        "secmark_block",
+        "common_block"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ASTERISK_STRING",
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "QUOTED_STRING",
+        "REDEFINE",
+        "SEMICOLON",
+        "STRING",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 417,
+      "children": [
+        "secmark_block",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ASTERISK_STRING",
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "QUOTED_STRING",
+        "REDEFINE",
+        "SEMICOLON",
+        "STRING",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 418,
+      "children": [
+        "secmark_block",
+        "secmark_config"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ASTERISK_STRING",
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "QUOTED_STRING",
+        "REDEFINE",
+        "SEMICOLON",
+        "STRING",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 419,
+      "children": [
+        "secmark_block",
+        "comment_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ASTERISK_STRING",
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "QUOTED_STRING",
+        "REDEFINE",
+        "SEMICOLON",
+        "STRING",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "ASTERISK_STRING": {
+      "bison_symbol": "\"string with a trailing asterisk\"",
+      "label": "string with a trailing asterisk",
+      "token_number": 365,
+      "kind": "value",
+      "spellings": []
+    },
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "QUOTED_STRING": {
+      "bison_symbol": "\"quoted string\"",
+      "label": "quoted string",
+      "token_number": 364,
+      "kind": "value",
+      "spellings": []
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

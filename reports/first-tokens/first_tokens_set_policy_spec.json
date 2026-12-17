@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_policy_spec",
+  "source_line": 2539,
+  "nullable": false,
+  "first_tokens": [
+    "MEMORY",
+    "PERFORMANCE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 358,
+      "children": [
+        "PERFORMANCE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "bison_rule": 359,
+      "children": [
+        "MEMORY"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MEMORY"
+      ]
+    }
+  ],
+  "terminals": {
+    "MEMORY": {
+      "bison_symbol": "\"memory\"",
+      "label": "memory",
+      "token_number": 354,
+      "kind": "literal",
+      "spellings": [
+        "memory"
+      ]
+    },
+    "PERFORMANCE": {
+      "bison_symbol": "\"performance\"",
+      "label": "performance",
+      "token_number": 355,
+      "kind": "literal",
+      "spellings": [
+        "performance"
+      ]
+    }
+  }
+}

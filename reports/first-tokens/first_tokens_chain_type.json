@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "chain_type",
+  "source_line": 2849,
+  "nullable": false,
+  "first_tokens": [
+    "FILTER",
+    "NAT",
+    "ROUTE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 431,
+      "children": [
+        "FILTER"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FILTER"
+      ]
+    },
+    {
+      "bison_rule": 432,
+      "children": [
+        "NAT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NAT"
+      ]
+    },
+    {
+      "bison_rule": 433,
+      "children": [
+        "ROUTE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ROUTE"
+      ]
+    }
+  ],
+  "terminals": {
+    "FILTER": {
+      "bison_symbol": "\"filter\"",
+      "label": "filter",
+      "token_number": 651,
+      "kind": "literal",
+      "spellings": [
+        "filter"
+      ]
+    },
+    "NAT": {
+      "bison_symbol": "\"nat\"",
+      "label": "nat",
+      "token_number": 652,
+      "kind": "literal",
+      "spellings": [
+        "nat"
+      ]
+    },
+    "ROUTE": {
+      "bison_symbol": "\"route\"",
+      "label": "route",
+      "token_number": 653,
+      "kind": "literal",
+      "spellings": [
+        "route"
+      ]
+    }
+  }
+}

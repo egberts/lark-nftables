@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "gretap_hdr_expr",
+  "source_line": 6246,
+  "nullable": false,
+  "first_tokens": [
+    "GRETAP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1325,
+      "children": [
+        "GRETAP",
+        "close_scope_gre",
+        "inner_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GRETAP"
+      ]
+    }
+  ],
+  "terminals": {
+    "GRETAP": {
+      "bison_symbol": "\"gretap\"",
+      "label": "gretap",
+      "token_number": 461,
+      "kind": "literal",
+      "spellings": [
+        "gretap"
+      ]
+    }
+  }
+}

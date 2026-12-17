@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "numgen_type",
+  "source_line": 5650,
+  "nullable": false,
+  "first_tokens": [
+    "INC",
+    "RANDOM"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1092,
+      "children": [
+        "INC"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INC"
+      ]
+    },
+    {
+      "bison_rule": 1093,
+      "children": [
+        "RANDOM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RANDOM"
+      ]
+    }
+  ],
+  "terminals": {
+    "INC": {
+      "bison_symbol": "\"inc\"",
+      "label": "inc",
+      "token_number": 629,
+      "kind": "literal",
+      "spellings": [
+        "inc"
+      ]
+    },
+    "RANDOM": {
+      "bison_symbol": "\"random\"",
+      "label": "random",
+      "token_number": 619,
+      "kind": "literal",
+      "spellings": [
+        "random"
+      ]
+    }
+  }
+}

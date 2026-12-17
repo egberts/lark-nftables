@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "map_block_obj_type",
+  "source_line": 2410,
+  "nullable": false,
+  "first_tokens": [
+    "COUNTER",
+    "LIMIT",
+    "QUOTA",
+    "SECMARK",
+    "SYNPROXY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 333,
+      "children": [
+        "COUNTER",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    },
+    {
+      "bison_rule": 334,
+      "children": [
+        "QUOTA",
+        "close_scope_quota"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTA"
+      ]
+    },
+    {
+      "bison_rule": 335,
+      "children": [
+        "LIMIT",
+        "close_scope_limit"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LIMIT"
+      ]
+    },
+    {
+      "bison_rule": 336,
+      "children": [
+        "SECMARK",
+        "close_scope_secmark"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SECMARK"
+      ]
+    },
+    {
+      "bison_rule": 337,
+      "children": [
+        "SYNPROXY",
+        "close_scope_synproxy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXY"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "SECMARK": {
+      "bison_symbol": "\"secmark\"",
+      "label": "secmark",
+      "token_number": 605,
+      "kind": "literal",
+      "spellings": [
+        "secmark"
+      ]
+    },
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    }
+  }
+}

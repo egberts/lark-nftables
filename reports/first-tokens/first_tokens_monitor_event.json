@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "monitor_event",
+  "source_line": 1951,
+  "nullable": true,
+  "first_tokens": [
+    "DESTROY",
+    "NEW"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 243,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 244,
+      "children": [
+        "NEW"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEW"
+      ]
+    },
+    {
+      "bison_rule": 245,
+      "children": [
+        "DESTROY"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DESTROY"
+      ]
+    }
+  ],
+  "terminals": {
+    "DESTROY": {
+      "bison_symbol": "\"destroy\"",
+      "label": "destroy",
+      "token_number": 335,
+      "kind": "literal",
+      "spellings": [
+        "destroy"
+      ]
+    },
+    "NEW": {
+      "bison_symbol": "\"new\"",
+      "label": "new",
+      "token_number": 334,
+      "kind": "literal",
+      "spellings": [
+        "new"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "synproxy_args",
+  "source_line": 3895,
+  "nullable": false,
+  "first_tokens": [
+    "MSS",
+    "SACK_PERM",
+    "TIMESTAMP",
+    "WSCALE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 658,
+      "children": [
+        "synproxy_arg"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MSS",
+        "SACK_PERM",
+        "TIMESTAMP",
+        "WSCALE"
+      ]
+    },
+    {
+      "bison_rule": 659,
+      "children": [
+        "synproxy_args",
+        "synproxy_arg"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MSS",
+        "SACK_PERM",
+        "TIMESTAMP",
+        "WSCALE"
+      ]
+    }
+  ],
+  "terminals": {
+    "MSS": {
+      "bison_symbol": "\"mss\"",
+      "label": "mss",
+      "token_number": 295,
+      "kind": "literal",
+      "spellings": [
+        "maxseg",
+        "mss"
+      ]
+    },
+    "SACK_PERM": {
+      "bison_symbol": "\"sack-permitted\"",
+      "label": "sack-permitted",
+      "token_number": 447,
+      "kind": "literal",
+      "spellings": [
+        "sack-permitted",
+        "sack-perm"
+      ]
+    },
+    "TIMESTAMP": {
+      "bison_symbol": "\"timestamp\"",
+      "label": "timestamp",
+      "token_number": 450,
+      "kind": "literal",
+      "spellings": [
+        "timestamp"
+      ]
+    },
+    "WSCALE": {
+      "bison_symbol": "\"wscale\"",
+      "label": "wscale",
+      "token_number": 296,
+      "kind": "literal",
+      "spellings": [
+        "wscale"
+      ]
+    }
+  }
+}

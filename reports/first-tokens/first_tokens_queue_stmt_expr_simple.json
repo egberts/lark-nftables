@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "queue_stmt_expr_simple",
+  "source_line": 4296,
+  "nullable": false,
+  "first_tokens": [
+    "'$'",
+    "NUM"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 760,
+      "children": [
+        "integer_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM"
+      ]
+    },
+    {
+      "bison_rule": 761,
+      "children": [
+        "variable_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'"
+      ]
+    },
+    {
+      "bison_rule": 762,
+      "children": [
+        "queue_expr",
+        "DASH",
+        "queue_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'",
+        "NUM"
+      ]
+    }
+  ],
+  "terminals": {
+    "'$'": {
+      "bison_symbol": "'$'",
+      "label": "$",
+      "token_number": 36,
+      "kind": "literal",
+      "spellings": [
+        "$"
+      ]
+    },
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "sctp_chunk_type",
+  "source_line": 6368,
+  "nullable": false,
+  "first_tokens": [
+    "ABORT",
+    "ASCONF",
+    "ASCONF_ACK",
+    "COOKIE_ACK",
+    "COOKIE_ECHO",
+    "CWR",
+    "DATA",
+    "ECNE",
+    "ERROR",
+    "FORWARD_TSN",
+    "HEARTBEAT",
+    "HEARTBEAT_ACK",
+    "INIT",
+    "INIT_ACK",
+    "SACK",
+    "SHUTDOWN",
+    "SHUTDOWN_ACK",
+    "SHUTDOWN_COMPLETE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1372,
+      "children": [
+        "DATA"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DATA"
+      ]
+    },
+    {
+      "bison_rule": 1373,
+      "children": [
+        "INIT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INIT"
+      ]
+    },
+    {
+      "bison_rule": 1374,
+      "children": [
+        "INIT_ACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INIT_ACK"
+      ]
+    },
+    {
+      "bison_rule": 1375,
+      "children": [
+        "SACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK"
+      ]
+    },
+    {
+      "bison_rule": 1376,
+      "children": [
+        "HEARTBEAT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HEARTBEAT"
+      ]
+    },
+    {
+      "bison_rule": 1377,
+      "children": [
+        "HEARTBEAT_ACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HEARTBEAT_ACK"
+      ]
+    },
+    {
+      "bison_rule": 1378,
+      "children": [
+        "ABORT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ABORT"
+      ]
+    },
+    {
+      "bison_rule": 1379,
+      "children": [
+        "SHUTDOWN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SHUTDOWN"
+      ]
+    },
+    {
+      "bison_rule": 1380,
+      "children": [
+        "SHUTDOWN_ACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SHUTDOWN_ACK"
+      ]
+    },
+    {
+      "bison_rule": 1381,
+      "children": [
+        "ERROR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ERROR"
+      ]
+    },
+    {
+      "bison_rule": 1382,
+      "children": [
+        "COOKIE_ECHO"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COOKIE_ECHO"
+      ]
+    },
+    {
+      "bison_rule": 1383,
+      "children": [
+        "COOKIE_ACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COOKIE_ACK"
+      ]
+    },
+    {
+      "bison_rule": 1384,
+      "children": [
+        "ECNE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ECNE"
+      ]
+    },
+    {
+      "bison_rule": 1385,
+      "children": [
+        "CWR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CWR"
+      ]
+    },
+    {
+      "bison_rule": 1386,
+      "children": [
+        "SHUTDOWN_COMPLETE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SHUTDOWN_COMPLETE"
+      ]
+    },
+    {
+      "bison_rule": 1387,
+      "children": [
+        "ASCONF_ACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ASCONF_ACK"
+      ]
+    },
+    {
+      "bison_rule": 1388,
+      "children": [
+        "FORWARD_TSN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FORWARD_TSN"
+      ]
+    },
+    {
+      "bison_rule": 1389,
+      "children": [
+        "ASCONF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ASCONF"
+      ]
+    }
+  ],
+  "terminals": {
+    "ABORT": {
+      "bison_symbol": "\"abort\"",
+      "label": "abort",
+      "token_number": 470,
+      "kind": "literal",
+      "spellings": [
+        "abort"
+      ]
+    },
+    "ASCONF": {
+      "bison_symbol": "\"asconf\"",
+      "label": "asconf",
+      "token_number": 481,
+      "kind": "literal",
+      "spellings": [
+        "asconf"
+      ]
+    },
+    "ASCONF_ACK": {
+      "bison_symbol": "\"asconf-ack\"",
+      "label": "asconf-ack",
+      "token_number": 479,
+      "kind": "literal",
+      "spellings": [
+        "asconf-ack"
+      ]
+    },
+    "COOKIE_ACK": {
+      "bison_symbol": "\"cookie-ack\"",
+      "label": "cookie-ack",
+      "token_number": 475,
+      "kind": "literal",
+      "spellings": [
+        "cookie-ack"
+      ]
+    },
+    "COOKIE_ECHO": {
+      "bison_symbol": "\"cookie-echo\"",
+      "label": "cookie-echo",
+      "token_number": 474,
+      "kind": "literal",
+      "spellings": [
+        "cookie-echo"
+      ]
+    },
+    "CWR": {
+      "bison_symbol": "\"cwr\"",
+      "label": "cwr",
+      "token_number": 477,
+      "kind": "literal",
+      "spellings": [
+        "cwr"
+      ]
+    },
+    "DATA": {
+      "bison_symbol": "\"data\"",
+      "label": "data",
+      "token_number": 465,
+      "kind": "literal",
+      "spellings": [
+        "data"
+      ]
+    },
+    "ECNE": {
+      "bison_symbol": "\"ecne\"",
+      "label": "ecne",
+      "token_number": 476,
+      "kind": "literal",
+      "spellings": [
+        "ecne"
+      ]
+    },
+    "ERROR": {
+      "bison_symbol": "\"error\"",
+      "label": "error",
+      "token_number": 473,
+      "kind": "literal",
+      "spellings": [
+        "error"
+      ]
+    },
+    "FORWARD_TSN": {
+      "bison_symbol": "\"forward-tsn\"",
+      "label": "forward-tsn",
+      "token_number": 480,
+      "kind": "literal",
+      "spellings": [
+        "forward-tsn"
+      ]
+    },
+    "HEARTBEAT": {
+      "bison_symbol": "\"heartbeat\"",
+      "label": "heartbeat",
+      "token_number": 468,
+      "kind": "literal",
+      "spellings": [
+        "heartbeat"
+      ]
+    },
+    "HEARTBEAT_ACK": {
+      "bison_symbol": "\"heartbeat-ack\"",
+      "label": "heartbeat-ack",
+      "token_number": 469,
+      "kind": "literal",
+      "spellings": [
+        "heartbeat-ack"
+      ]
+    },
+    "INIT": {
+      "bison_symbol": "\"init\"",
+      "label": "init",
+      "token_number": 466,
+      "kind": "literal",
+      "spellings": [
+        "init"
+      ]
+    },
+    "INIT_ACK": {
+      "bison_symbol": "\"init-ack\"",
+      "label": "init-ack",
+      "token_number": 467,
+      "kind": "literal",
+      "spellings": [
+        "init-ack"
+      ]
+    },
+    "SACK": {
+      "bison_symbol": "\"sack\"",
+      "label": "sack",
+      "token_number": 442,
+      "kind": "literal",
+      "spellings": [
+        "sack"
+      ]
+    },
+    "SHUTDOWN": {
+      "bison_symbol": "\"shutdown\"",
+      "label": "shutdown",
+      "token_number": 471,
+      "kind": "literal",
+      "spellings": [
+        "shutdown"
+      ]
+    },
+    "SHUTDOWN_ACK": {
+      "bison_symbol": "\"shutdown-ack\"",
+      "label": "shutdown-ack",
+      "token_number": 472,
+      "kind": "literal",
+      "spellings": [
+        "shutdown-ack"
+      ]
+    },
+    "SHUTDOWN_COMPLETE": {
+      "bison_symbol": "\"shutdown-complete\"",
+      "label": "shutdown-complete",
+      "token_number": 478,
+      "kind": "literal",
+      "spellings": [
+        "shutdown-complete"
+      ]
+    }
+  }
+}

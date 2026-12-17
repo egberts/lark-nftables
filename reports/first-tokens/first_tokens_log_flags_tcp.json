@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "log_flags_tcp",
+  "source_line": 3637,
+  "nullable": false,
+  "first_tokens": [
+    "OPTIONS",
+    "SEQUENCE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 601,
+      "children": [
+        "log_flags_tcp",
+        "COMMA",
+        "log_flag_tcp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OPTIONS",
+        "SEQUENCE"
+      ]
+    },
+    {
+      "bison_rule": 602,
+      "children": [
+        "log_flag_tcp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OPTIONS",
+        "SEQUENCE"
+      ]
+    }
+  ],
+  "terminals": {
+    "OPTIONS": {
+      "bison_symbol": "\"options\"",
+      "label": "options",
+      "token_number": 409,
+      "kind": "literal",
+      "spellings": [
+        "options"
+      ]
+    },
+    "SEQUENCE": {
+      "bison_symbol": "\"seq\"",
+      "label": "seq",
+      "token_number": 404,
+      "kind": "literal",
+      "spellings": [
+        "sequence"
+      ]
+    }
+  }
+}

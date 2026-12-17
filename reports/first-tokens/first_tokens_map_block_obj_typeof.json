@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "map_block_obj_typeof",
+  "source_line": 2417,
+  "nullable": false,
+  "first_tokens": [
+    "COUNTER",
+    "CT",
+    "LIMIT",
+    "QUOTA",
+    "SECMARK",
+    "SYNPROXY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 338,
+      "children": [
+        "map_block_obj_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "LIMIT",
+        "QUOTA",
+        "SECMARK",
+        "SYNPROXY"
+      ]
+    },
+    {
+      "bison_rule": 339,
+      "children": [
+        "CT",
+        "ct_obj_type_map",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "SECMARK": {
+      "bison_symbol": "\"secmark\"",
+      "label": "secmark",
+      "token_number": 605,
+      "kind": "literal",
+      "spellings": [
+        "secmark"
+      ]
+    },
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    }
+  }
+}

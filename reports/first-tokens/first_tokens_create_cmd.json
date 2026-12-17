@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "create_cmd",
+  "source_line": 1376,
+  "nullable": false,
+  "first_tokens": [
+    "CHAIN",
+    "COUNTER",
+    "CT",
+    "ELEMENT",
+    "FLOWTABLE",
+    "LIMIT",
+    "MAP",
+    "QUOTA",
+    "SECMARK",
+    "SET",
+    "SYNPROXY",
+    "TABLE",
+    "TUNNEL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 115,
+      "children": [
+        "TABLE",
+        "table_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TABLE"
+      ]
+    },
+    {
+      "bison_rule": 116,
+      "children": [
+        "TABLE",
+        "table_spec",
+        "table_block_alloc",
+        "'{'",
+        "table_block",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TABLE"
+      ]
+    },
+    {
+      "bison_rule": 117,
+      "children": [
+        "CHAIN",
+        "chain_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN"
+      ]
+    },
+    {
+      "bison_rule": 118,
+      "children": [
+        "CHAIN",
+        "chain_spec",
+        "chain_block_alloc",
+        "'{'",
+        "chain_block",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN"
+      ]
+    },
+    {
+      "bison_rule": 119,
+      "children": [
+        "SET",
+        "set_spec",
+        "set_block_alloc",
+        "'{'",
+        "set_block",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SET"
+      ]
+    },
+    {
+      "bison_rule": 120,
+      "children": [
+        "MAP",
+        "set_spec",
+        "map_block_alloc",
+        "'{'",
+        "map_block",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MAP"
+      ]
+    },
+    {
+      "bison_rule": 121,
+      "children": [
+        "ELEMENT",
+        "set_spec",
+        "set_block_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ELEMENT"
+      ]
+    },
+    {
+      "bison_rule": 122,
+      "children": [
+        "FLOWTABLE",
+        "flowtable_spec",
+        "flowtable_block_alloc",
+        "'{'",
+        "flowtable_block",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLOWTABLE"
+      ]
+    },
+    {
+      "bison_rule": 123,
+      "children": [
+        "COUNTER",
+        "obj_spec",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    },
+    {
+      "bison_rule": 124,
+      "children": [
+        "COUNTER",
+        "obj_spec",
+        "counter_obj",
+        "counter_config",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    },
+    {
+      "bison_rule": 125,
+      "children": [
+        "QUOTA",
+        "obj_spec",
+        "quota_obj",
+        "quota_config",
+        "close_scope_quota"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTA"
+      ]
+    },
+    {
+      "bison_rule": 126,
+      "children": [
+        "CT",
+        "HELPER",
+        "obj_spec",
+        "ct_obj_alloc",
+        "'{'",
+        "ct_helper_block",
+        "'}'",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 127,
+      "children": [
+        "CT",
+        "TIMEOUT",
+        "obj_spec",
+        "ct_obj_alloc",
+        "'{'",
+        "ct_timeout_block",
+        "'}'",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 128,
+      "children": [
+        "CT",
+        "EXPECTATION",
+        "obj_spec",
+        "ct_obj_alloc",
+        "'{'",
+        "ct_expect_block",
+        "'}'",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 129,
+      "children": [
+        "LIMIT",
+        "obj_spec",
+        "limit_obj",
+        "limit_config",
+        "close_scope_limit"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LIMIT"
+      ]
+    },
+    {
+      "bison_rule": 130,
+      "children": [
+        "SECMARK",
+        "obj_spec",
+        "secmark_obj",
+        "secmark_config",
+        "close_scope_secmark"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SECMARK"
+      ]
+    },
+    {
+      "bison_rule": 131,
+      "children": [
+        "SYNPROXY",
+        "obj_spec",
+        "synproxy_obj",
+        "synproxy_config",
+        "close_scope_synproxy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXY"
+      ]
+    },
+    {
+      "bison_rule": 132,
+      "children": [
+        "TUNNEL",
+        "obj_spec",
+        "tunnel_obj",
+        "'{'",
+        "tunnel_block",
+        "'}'",
+        "close_scope_tunnel"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TUNNEL"
+      ]
+    },
+    {
+      "bison_rule": 133,
+      "children": [
+        "CT",
+        "COUNT",
+        "obj_spec",
+        "connlimit_obj",
+        "'{'",
+        "connlimit_block",
+        "'}'",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHAIN": {
+      "bison_symbol": "\"chain\"",
+      "label": "chain",
+      "token_number": 304,
+      "kind": "literal",
+      "spellings": [
+        "chain"
+      ]
+    },
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "ELEMENT": {
+      "bison_symbol": "\"element\"",
+      "label": "element",
+      "token_number": 310,
+      "kind": "literal",
+      "spellings": [
+        "element"
+      ]
+    },
+    "FLOWTABLE": {
+      "bison_symbol": "\"flowtable\"",
+      "label": "flowtable",
+      "token_number": 313,
+      "kind": "literal",
+      "spellings": [
+        "flowtable"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "MAP": {
+      "bison_symbol": "\"map\"",
+      "label": "map",
+      "token_number": 311,
+      "kind": "literal",
+      "spellings": [
+        "map"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "SECMARK": {
+      "bison_symbol": "\"secmark\"",
+      "label": "secmark",
+      "token_number": 605,
+      "kind": "literal",
+      "spellings": [
+        "secmark"
+      ]
+    },
+    "SET": {
+      "bison_symbol": "\"set\"",
+      "label": "set",
+      "token_number": 309,
+      "kind": "literal",
+      "spellings": [
+        "set"
+      ]
+    },
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    },
+    "TABLE": {
+      "bison_symbol": "\"table\"",
+      "label": "table",
+      "token_number": 302,
+      "kind": "literal",
+      "spellings": [
+        "table"
+      ]
+    },
+    "TUNNEL": {
+      "bison_symbol": "\"tunnel\"",
+      "label": "tunnel",
+      "token_number": 569,
+      "kind": "literal",
+      "spellings": [
+        "tunnel"
+      ]
+    }
+  }
+}

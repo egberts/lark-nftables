@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "stateful_stmt_list",
+  "source_line": 3260,
+  "nullable": false,
+  "first_tokens": [
+    "COUNTER",
+    "CT",
+    "LAST",
+    "LIMIT",
+    "QUOTA"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 500,
+      "children": [
+        "stateful_stmt"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "CT",
+        "LAST",
+        "LIMIT",
+        "QUOTA"
+      ]
+    },
+    {
+      "bison_rule": 501,
+      "children": [
+        "stateful_stmt_list",
+        "stateful_stmt"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "CT",
+        "LAST",
+        "LIMIT",
+        "QUOTA"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "LAST": {
+      "bison_symbol": "\"last\"",
+      "label": "last",
+      "token_number": 567,
+      "kind": "literal",
+      "spellings": [
+        "last"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    }
+  }
+}

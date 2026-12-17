@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "quota_stmt",
+  "source_line": 3719,
+  "nullable": false,
+  "first_tokens": [
+    "QUOTA"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 618,
+      "children": [
+        "quota_stmt_alloc",
+        "quota_args"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTA"
+      ]
+    }
+  ],
+  "terminals": {
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    }
+  }
+}

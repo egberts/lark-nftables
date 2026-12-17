@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "stmt_separator",
+  "source_line": 1080,
+  "nullable": false,
+  "first_tokens": [
+    "NEWLINE",
+    "SEMICOLON"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 3,
+      "children": [
+        "NEWLINE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEWLINE"
+      ]
+    },
+    {
+      "bison_rule": 4,
+      "children": [
+        "SEMICOLON"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SEMICOLON"
+      ]
+    }
+  ],
+  "terminals": {
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    }
+  }
+}

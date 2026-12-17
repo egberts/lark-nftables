@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "comment_spec",
+  "source_line": 3200,
+  "nullable": false,
+  "first_tokens": [
+    "COMMENT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 492,
+      "children": [
+        "COMMENT",
+        "string"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT"
+      ]
+    }
+  ],
+  "terminals": {
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    }
+  }
+}

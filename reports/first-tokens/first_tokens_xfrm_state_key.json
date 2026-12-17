@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "xfrm_state_key",
+  "source_line": 5668,
+  "nullable": false,
+  "first_tokens": [
+    "REQID",
+    "SPI"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1099,
+      "children": [
+        "SPI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SPI"
+      ]
+    },
+    {
+      "bison_rule": 1100,
+      "children": [
+        "REQID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "REQID"
+      ]
+    }
+  ],
+  "terminals": {
+    "REQID": {
+      "bison_symbol": "\"reqid\"",
+      "label": "reqid",
+      "token_number": 646,
+      "kind": "literal",
+      "spellings": [
+        "reqid"
+      ]
+    },
+    "SPI": {
+      "bison_symbol": "\"spi\"",
+      "label": "spi",
+      "token_number": 421,
+      "kind": "literal",
+      "spellings": [
+        "spi"
+      ]
+    }
+  }
+}

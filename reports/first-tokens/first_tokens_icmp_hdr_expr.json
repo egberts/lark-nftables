@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "icmp_hdr_expr",
+  "source_line": 6022,
+  "nullable": false,
+  "first_tokens": [
+    "ICMP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1232,
+      "children": [
+        "ICMP",
+        "icmp_hdr_field",
+        "close_scope_icmp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ICMP"
+      ]
+    }
+  ],
+  "terminals": {
+    "ICMP": {
+      "bison_symbol": "\"icmp\"",
+      "label": "icmp",
+      "token_number": 402,
+      "kind": "literal",
+      "spellings": [
+        "icmp"
+      ]
+    }
+  }
+}

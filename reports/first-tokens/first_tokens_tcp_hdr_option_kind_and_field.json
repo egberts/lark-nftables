@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcp_hdr_option_kind_and_field",
+  "source_line": 6272,
+  "nullable": false,
+  "first_tokens": [
+    "ECHO",
+    "EOL",
+    "FASTOPEN",
+    "MD5SIG",
+    "MPTCP",
+    "MSS",
+    "NOP",
+    "NUM",
+    "SACK",
+    "SACK0",
+    "SACK1",
+    "SACK2",
+    "SACK3",
+    "SACK_PERM",
+    "TIMESTAMP",
+    "WINDOW"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1337,
+      "children": [
+        "MSS",
+        "tcpopt_field_maxseg"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MSS"
+      ]
+    },
+    {
+      "bison_rule": 1338,
+      "children": [
+        "tcp_hdr_option_sack",
+        "tcpopt_field_sack"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK",
+        "SACK0",
+        "SACK1",
+        "SACK2",
+        "SACK3"
+      ]
+    },
+    {
+      "bison_rule": 1339,
+      "children": [
+        "WINDOW",
+        "tcpopt_field_window"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WINDOW"
+      ]
+    },
+    {
+      "bison_rule": 1340,
+      "children": [
+        "TIMESTAMP",
+        "tcpopt_field_tsopt"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TIMESTAMP"
+      ]
+    },
+    {
+      "bison_rule": 1341,
+      "children": [
+        "tcp_hdr_option_type",
+        "LENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ECHO",
+        "EOL",
+        "FASTOPEN",
+        "MD5SIG",
+        "MPTCP",
+        "MSS",
+        "NOP",
+        "NUM",
+        "SACK",
+        "SACK0",
+        "SACK1",
+        "SACK2",
+        "SACK3",
+        "SACK_PERM",
+        "TIMESTAMP",
+        "WINDOW"
+      ]
+    },
+    {
+      "bison_rule": 1342,
+      "children": [
+        "MPTCP",
+        "tcpopt_field_mptcp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MPTCP"
+      ]
+    }
+  ],
+  "terminals": {
+    "ECHO": {
+      "bison_symbol": "\"echo\"",
+      "label": "echo",
+      "token_number": 438,
+      "kind": "literal",
+      "spellings": [
+        "echo"
+      ]
+    },
+    "EOL": {
+      "bison_symbol": "\"eol\"",
+      "label": "eol",
+      "token_number": 439,
+      "kind": "literal",
+      "spellings": [
+        "eol"
+      ]
+    },
+    "FASTOPEN": {
+      "bison_symbol": "\"fastopen\"",
+      "label": "fastopen",
+      "token_number": 448,
+      "kind": "literal",
+      "spellings": [
+        "fastopen"
+      ]
+    },
+    "MD5SIG": {
+      "bison_symbol": "\"md5sig\"",
+      "label": "md5sig",
+      "token_number": 449,
+      "kind": "literal",
+      "spellings": [
+        "md5sig"
+      ]
+    },
+    "MPTCP": {
+      "bison_symbol": "\"mptcp\"",
+      "label": "mptcp",
+      "token_number": 440,
+      "kind": "literal",
+      "spellings": [
+        "mptcp"
+      ]
+    },
+    "MSS": {
+      "bison_symbol": "\"mss\"",
+      "label": "mss",
+      "token_number": 295,
+      "kind": "literal",
+      "spellings": [
+        "maxseg",
+        "mss"
+      ]
+    },
+    "NOP": {
+      "bison_symbol": "\"nop\"",
+      "label": "nop",
+      "token_number": 441,
+      "kind": "literal",
+      "spellings": [
+        "nop",
+        "noop"
+      ]
+    },
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    },
+    "SACK": {
+      "bison_symbol": "\"sack\"",
+      "label": "sack",
+      "token_number": 442,
+      "kind": "literal",
+      "spellings": [
+        "sack"
+      ]
+    },
+    "SACK0": {
+      "bison_symbol": "\"sack0\"",
+      "label": "sack0",
+      "token_number": 443,
+      "kind": "literal",
+      "spellings": [
+        "sack0"
+      ]
+    },
+    "SACK1": {
+      "bison_symbol": "\"sack1\"",
+      "label": "sack1",
+      "token_number": 444,
+      "kind": "literal",
+      "spellings": [
+        "sack1"
+      ]
+    },
+    "SACK2": {
+      "bison_symbol": "\"sack2\"",
+      "label": "sack2",
+      "token_number": 445,
+      "kind": "literal",
+      "spellings": [
+        "sack2"
+      ]
+    },
+    "SACK3": {
+      "bison_symbol": "\"sack3\"",
+      "label": "sack3",
+      "token_number": 446,
+      "kind": "literal",
+      "spellings": [
+        "sack3"
+      ]
+    },
+    "SACK_PERM": {
+      "bison_symbol": "\"sack-permitted\"",
+      "label": "sack-permitted",
+      "token_number": 447,
+      "kind": "literal",
+      "spellings": [
+        "sack-permitted",
+        "sack-perm"
+      ]
+    },
+    "TIMESTAMP": {
+      "bison_symbol": "\"timestamp\"",
+      "label": "timestamp",
+      "token_number": 450,
+      "kind": "literal",
+      "spellings": [
+        "timestamp"
+      ]
+    },
+    "WINDOW": {
+      "bison_symbol": "\"window\"",
+      "label": "window",
+      "token_number": 435,
+      "kind": "literal",
+      "spellings": [
+        "window"
+      ]
+    }
+  }
+}

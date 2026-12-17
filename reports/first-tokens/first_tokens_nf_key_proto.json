@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "nf_key_proto",
+  "source_line": 5727,
+  "nullable": false,
+  "first_tokens": [
+    "IP",
+    "IP6"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1108,
+      "children": [
+        "IP",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 1109,
+      "children": [
+        "IP6",
+        "close_scope_ip6"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP6"
+      ]
+    }
+  ],
+  "terminals": {
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    }
+  }
+}

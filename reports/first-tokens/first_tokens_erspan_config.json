@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "erspan_config",
+  "source_line": 5049,
+  "nullable": false,
+  "first_tokens": [
+    "DIRECTION",
+    "HDRVERSION",
+    "ID",
+    "INDEX"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 924,
+      "children": [
+        "HDRVERSION",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRVERSION"
+      ]
+    },
+    {
+      "bison_rule": 925,
+      "children": [
+        "INDEX",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INDEX"
+      ]
+    },
+    {
+      "bison_rule": 926,
+      "children": [
+        "DIRECTION",
+        "INGRESS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DIRECTION"
+      ]
+    },
+    {
+      "bison_rule": 927,
+      "children": [
+        "DIRECTION",
+        "EGRESS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DIRECTION"
+      ]
+    },
+    {
+      "bison_rule": 928,
+      "children": [
+        "ID",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    }
+  ],
+  "terminals": {
+    "DIRECTION": {
+      "bison_symbol": "\"direction\"",
+      "label": "direction",
+      "token_number": 550,
+      "kind": "literal",
+      "spellings": [
+        "direction"
+      ]
+    },
+    "HDRVERSION": {
+      "bison_symbol": "\"version\"",
+      "label": "version",
+      "token_number": 386,
+      "kind": "literal",
+      "spellings": [
+        "version"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "INDEX": {
+      "bison_symbol": "\"index\"",
+      "label": "index",
+      "token_number": 636,
+      "kind": "literal",
+      "spellings": [
+        "index"
+      ]
+    }
+  }
+}

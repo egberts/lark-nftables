@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "table_block",
+  "source_line": 2028,
+  "nullable": true,
+  "first_tokens": [
+    "CHAIN",
+    "COMMENT",
+    "COUNTER",
+    "CT",
+    "DEFINE",
+    "FLAGS",
+    "FLOWTABLE",
+    "INCLUDE",
+    "LIMIT",
+    "MAP",
+    "NEWLINE",
+    "QUOTA",
+    "REDEFINE",
+    "SECMARK",
+    "SEMICOLON",
+    "SET",
+    "SYNPROXY",
+    "TUNNEL",
+    "UNDEFINE",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 266,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 267,
+      "children": [
+        "table_block",
+        "common_block"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 268,
+      "children": [
+        "table_block",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 269,
+      "children": [
+        "table_block",
+        "table_options",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 270,
+      "children": [
+        "table_block",
+        "CHAIN",
+        "chain_identifier",
+        "chain_block_alloc",
+        "'{'",
+        "chain_block",
+        "'}'",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 271,
+      "children": [
+        "table_block",
+        "SET",
+        "set_identifier",
+        "set_block_alloc",
+        "'{'",
+        "set_block",
+        "'}'",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 272,
+      "children": [
+        "table_block",
+        "MAP",
+        "set_identifier",
+        "map_block_alloc",
+        "'{'",
+        "map_block",
+        "'}'",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 273,
+      "children": [
+        "table_block",
+        "FLOWTABLE",
+        "flowtable_identifier",
+        "flowtable_block_alloc",
+        "'{'",
+        "flowtable_block",
+        "'}'",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 274,
+      "children": [
+        "table_block",
+        "COUNTER",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "counter_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 275,
+      "children": [
+        "table_block",
+        "QUOTA",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "quota_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_quota"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 276,
+      "children": [
+        "table_block",
+        "CT",
+        "HELPER",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "ct_helper_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 277,
+      "children": [
+        "table_block",
+        "CT",
+        "TIMEOUT",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "ct_timeout_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 278,
+      "children": [
+        "table_block",
+        "CT",
+        "EXPECTATION",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "ct_expect_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 279,
+      "children": [
+        "table_block",
+        "LIMIT",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "limit_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_limit"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 280,
+      "children": [
+        "table_block",
+        "SECMARK",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "secmark_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_secmark"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 281,
+      "children": [
+        "table_block",
+        "SYNPROXY",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "synproxy_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_synproxy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 282,
+      "children": [
+        "table_block",
+        "TUNNEL",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "tunnel_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_tunnel"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 283,
+      "children": [
+        "table_block",
+        "CT",
+        "COUNT",
+        "obj_identifier",
+        "obj_block_alloc",
+        "'{'",
+        "connlimit_block",
+        "'}'",
+        "stmt_separator",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "FLAGS",
+        "FLOWTABLE",
+        "INCLUDE",
+        "LIMIT",
+        "MAP",
+        "NEWLINE",
+        "QUOTA",
+        "REDEFINE",
+        "SECMARK",
+        "SEMICOLON",
+        "SET",
+        "SYNPROXY",
+        "TUNNEL",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHAIN": {
+      "bison_symbol": "\"chain\"",
+      "label": "chain",
+      "token_number": 304,
+      "kind": "literal",
+      "spellings": [
+        "chain"
+      ]
+    },
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "FLOWTABLE": {
+      "bison_symbol": "\"flowtable\"",
+      "label": "flowtable",
+      "token_number": 313,
+      "kind": "literal",
+      "spellings": [
+        "flowtable"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "MAP": {
+      "bison_symbol": "\"map\"",
+      "label": "map",
+      "token_number": 311,
+      "kind": "literal",
+      "spellings": [
+        "map"
+      ]
+    },
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "SECMARK": {
+      "bison_symbol": "\"secmark\"",
+      "label": "secmark",
+      "token_number": 605,
+      "kind": "literal",
+      "spellings": [
+        "secmark"
+      ]
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    },
+    "SET": {
+      "bison_symbol": "\"set\"",
+      "label": "set",
+      "token_number": 309,
+      "kind": "literal",
+      "spellings": [
+        "set"
+      ]
+    },
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    },
+    "TUNNEL": {
+      "bison_symbol": "\"tunnel\"",
+      "label": "tunnel",
+      "token_number": 569,
+      "kind": "literal",
+      "spellings": [
+        "tunnel"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "common_block",
+  "source_line": 1146,
+  "nullable": false,
+  "first_tokens": [
+    "DEFINE",
+    "INCLUDE",
+    "REDEFINE",
+    "UNDEFINE",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 63,
+      "children": [
+        "INCLUDE",
+        "QUOTED_STRING",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INCLUDE"
+      ]
+    },
+    {
+      "bison_rule": 64,
+      "children": [
+        "DEFINE",
+        "identifier",
+        "'='",
+        "initializer_expr",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DEFINE"
+      ]
+    },
+    {
+      "bison_rule": 65,
+      "children": [
+        "REDEFINE",
+        "identifier",
+        "'='",
+        "initializer_expr",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "REDEFINE"
+      ]
+    },
+    {
+      "bison_rule": 66,
+      "children": [
+        "UNDEFINE",
+        "identifier",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "UNDEFINE"
+      ]
+    },
+    {
+      "bison_rule": 67,
+      "children": [
+        "YYerror",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "fib_result",
+  "source_line": 4518,
+  "nullable": false,
+  "first_tokens": [
+    "CHECK",
+    "OIF",
+    "OIFNAME",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 810,
+      "children": [
+        "OIF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OIF"
+      ]
+    },
+    {
+      "bison_rule": 811,
+      "children": [
+        "OIFNAME"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OIFNAME"
+      ]
+    },
+    {
+      "bison_rule": 812,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 813,
+      "children": [
+        "CHECK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECK"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHECK": {
+      "bison_symbol": "\"check\"",
+      "label": "check",
+      "token_number": 287,
+      "kind": "literal",
+      "spellings": [
+        "check"
+      ]
+    },
+    "OIF": {
+      "bison_symbol": "\"oif\"",
+      "label": "oif",
+      "token_number": 518,
+      "kind": "literal",
+      "spellings": [
+        "oif"
+      ]
+    },
+    "OIFNAME": {
+      "bison_symbol": "\"oifname\"",
+      "label": "oifname",
+      "token_number": 519,
+      "kind": "literal",
+      "spellings": [
+        "oifname"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

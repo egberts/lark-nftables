@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "bytes_unit",
+  "source_line": 3701,
+  "nullable": false,
+  "first_tokens": [
+    "BYTES",
+    "KBYTES",
+    "MBYTES"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 612,
+      "children": [
+        "BYTES"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "BYTES"
+      ]
+    },
+    {
+      "bison_rule": 613,
+      "children": [
+        "KBYTES"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "KBYTES"
+      ]
+    },
+    {
+      "bison_rule": 614,
+      "children": [
+        "MBYTES"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MBYTES"
+      ]
+    }
+  ],
+  "terminals": {
+    "BYTES": {
+      "bison_symbol": "\"bytes\"",
+      "label": "bytes",
+      "token_number": 563,
+      "kind": "literal",
+      "spellings": [
+        "bytes"
+      ]
+    },
+    "KBYTES": {
+      "bison_symbol": "\"kbytes\"",
+      "label": "kbytes",
+      "token_number": 564,
+      "kind": "literal",
+      "spellings": [
+        "kbytes"
+      ]
+    },
+    "MBYTES": {
+      "bison_symbol": "\"mbytes\"",
+      "label": "mbytes",
+      "token_number": 565,
+      "kind": "literal",
+      "spellings": [
+        "mbytes"
+      ]
+    }
+  }
+}

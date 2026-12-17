@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "limit_mode",
+  "source_line": 3735,
+  "nullable": true,
+  "first_tokens": [
+    "OVER",
+    "UNTIL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 620,
+      "children": [
+        "OVER"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OVER"
+      ]
+    },
+    {
+      "bison_rule": 621,
+      "children": [
+        "UNTIL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "UNTIL"
+      ]
+    },
+    {
+      "bison_rule": 622,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    }
+  ],
+  "terminals": {
+    "OVER": {
+      "bison_symbol": "\"over\"",
+      "label": "over",
+      "token_number": 601,
+      "kind": "literal",
+      "spellings": [
+        "over"
+      ]
+    },
+    "UNTIL": {
+      "bison_symbol": "\"until\"",
+      "label": "until",
+      "token_number": 602,
+      "kind": "literal",
+      "spellings": [
+        "until"
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "sctp_chunk_data_field",
+  "source_line": 6393,
+  "nullable": false,
+  "first_tokens": [
+    "PPID",
+    "SSN",
+    "STREAM",
+    "TSN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1393,
+      "children": [
+        "TSN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TSN"
+      ]
+    },
+    {
+      "bison_rule": 1394,
+      "children": [
+        "STREAM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STREAM"
+      ]
+    },
+    {
+      "bison_rule": 1395,
+      "children": [
+        "SSN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SSN"
+      ]
+    },
+    {
+      "bison_rule": 1396,
+      "children": [
+        "PPID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PPID"
+      ]
+    }
+  ],
+  "terminals": {
+    "PPID": {
+      "bison_symbol": "\"ppid\"",
+      "label": "ppid",
+      "token_number": 485,
+      "kind": "literal",
+      "spellings": [
+        "ppid"
+      ]
+    },
+    "SSN": {
+      "bison_symbol": "\"ssn\"",
+      "label": "ssn",
+      "token_number": 484,
+      "kind": "literal",
+      "spellings": [
+        "ssn"
+      ]
+    },
+    "STREAM": {
+      "bison_symbol": "\"stream\"",
+      "label": "stream",
+      "token_number": 483,
+      "kind": "literal",
+      "spellings": [
+        "stream"
+      ]
+    },
+    "TSN": {
+      "bison_symbol": "\"tsn\"",
+      "label": "tsn",
+      "token_number": 482,
+      "kind": "literal",
+      "spellings": [
+        "tsn"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "udplite_hdr_expr",
+  "source_line": 6129,
+  "nullable": false,
+  "first_tokens": [
+    "UDPLITE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1284,
+      "children": [
+        "UDPLITE",
+        "udplite_hdr_field",
+        "close_scope_udplite"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "UDPLITE"
+      ]
+    }
+  ],
+  "terminals": {
+    "UDPLITE": {
+      "bison_symbol": "\"udplite\"",
+      "label": "udplite",
+      "token_number": 430,
+      "kind": "literal",
+      "spellings": [
+        "udplite"
+      ]
+    }
+  }
+}

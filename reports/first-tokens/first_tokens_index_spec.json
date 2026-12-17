@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "index_spec",
+  "source_line": 3161,
+  "nullable": false,
+  "first_tokens": [
+    "INDEX"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 486,
+      "children": [
+        "INDEX",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INDEX"
+      ]
+    }
+  ],
+  "terminals": {
+    "INDEX": {
+      "bison_symbol": "\"index\"",
+      "label": "index",
+      "token_number": 636,
+      "kind": "literal",
+      "spellings": [
+        "index"
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "exthdr_key",
+  "source_line": 6616,
+  "nullable": false,
+  "first_tokens": [
+    "DST",
+    "FRAG",
+    "HBH",
+    "MH",
+    "RT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1469,
+      "children": [
+        "HBH",
+        "close_scope_hbh"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HBH"
+      ]
+    },
+    {
+      "bison_rule": 1470,
+      "children": [
+        "RT",
+        "close_scope_rt"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT"
+      ]
+    },
+    {
+      "bison_rule": 1471,
+      "children": [
+        "FRAG",
+        "close_scope_frag"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FRAG"
+      ]
+    },
+    {
+      "bison_rule": 1472,
+      "children": [
+        "DST",
+        "close_scope_dst"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DST"
+      ]
+    },
+    {
+      "bison_rule": 1473,
+      "children": [
+        "MH",
+        "close_scope_mh"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MH"
+      ]
+    }
+  ],
+  "terminals": {
+    "DST": {
+      "bison_symbol": "\"dst\"",
+      "label": "dst",
+      "token_number": 511,
+      "kind": "literal",
+      "spellings": [
+        "dst"
+      ]
+    },
+    "FRAG": {
+      "bison_symbol": "\"frag\"",
+      "label": "frag",
+      "token_number": 508,
+      "kind": "literal",
+      "spellings": [
+        "frag"
+      ]
+    },
+    "HBH": {
+      "bison_symbol": "\"hbh\"",
+      "label": "hbh",
+      "token_number": 507,
+      "kind": "literal",
+      "spellings": [
+        "hbh"
+      ]
+    },
+    "MH": {
+      "bison_symbol": "\"mh\"",
+      "label": "mh",
+      "token_number": 512,
+      "kind": "literal",
+      "spellings": [
+        "mh"
+      ]
+    },
+    "RT": {
+      "bison_symbol": "\"rt\"",
+      "label": "rt",
+      "token_number": 498,
+      "kind": "literal",
+      "spellings": [
+        "rt"
+      ]
+    }
+  }
+}

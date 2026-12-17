@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "numgen_expr",
+  "source_line": 5654,
+  "nullable": false,
+  "first_tokens": [
+    "NUMGEN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1094,
+      "children": [
+        "NUMGEN",
+        "numgen_type",
+        "MOD",
+        "NUM",
+        "offset_opt",
+        "close_scope_numgen"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUMGEN"
+      ]
+    }
+  ],
+  "terminals": {
+    "NUMGEN": {
+      "bison_symbol": "\"numgen\"",
+      "label": "numgen",
+      "token_number": 628,
+      "kind": "literal",
+      "spellings": [
+        "numgen"
+      ]
+    }
+  }
+}

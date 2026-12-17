@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "vxlan_hdr_expr",
+  "source_line": 6190,
+  "nullable": false,
+  "first_tokens": [
+    "VXLAN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1312,
+      "children": [
+        "VXLAN",
+        "vxlan_hdr_field"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VXLAN"
+      ]
+    },
+    {
+      "bison_rule": 1313,
+      "children": [
+        "VXLAN",
+        "inner_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VXLAN"
+      ]
+    }
+  ],
+  "terminals": {
+    "VXLAN": {
+      "bison_symbol": "\"vxlan\"",
+      "label": "vxlan",
+      "token_number": 458,
+      "kind": "literal",
+      "spellings": [
+        "vxlan"
+      ]
+    }
+  }
+}

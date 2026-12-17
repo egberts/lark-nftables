@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_key_dir_optional",
+  "source_line": 5813,
+  "nullable": false,
+  "first_tokens": [
+    "AVGPKT",
+    "BYTES",
+    "PACKETS",
+    "ZONE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1149,
+      "children": [
+        "BYTES"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "BYTES"
+      ]
+    },
+    {
+      "bison_rule": 1150,
+      "children": [
+        "PACKETS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PACKETS"
+      ]
+    },
+    {
+      "bison_rule": 1151,
+      "children": [
+        "AVGPKT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AVGPKT"
+      ]
+    },
+    {
+      "bison_rule": 1152,
+      "children": [
+        "ZONE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ZONE"
+      ]
+    }
+  ],
+  "terminals": {
+    "AVGPKT": {
+      "bison_symbol": "\"avgpkt\"",
+      "label": "avgpkt",
+      "token_number": 566,
+      "kind": "literal",
+      "spellings": [
+        "avgpkt"
+      ]
+    },
+    "BYTES": {
+      "bison_symbol": "\"bytes\"",
+      "label": "bytes",
+      "token_number": 563,
+      "kind": "literal",
+      "spellings": [
+        "bytes"
+      ]
+    },
+    "PACKETS": {
+      "bison_symbol": "\"packets\"",
+      "label": "packets",
+      "token_number": 562,
+      "kind": "literal",
+      "spellings": [
+        "packets"
+      ]
+    },
+    "ZONE": {
+      "bison_symbol": "\"zone\"",
+      "label": "zone",
+      "token_number": 549,
+      "kind": "literal",
+      "spellings": [
+        "zone"
+      ]
+    }
+  }
+}

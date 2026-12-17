@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "eth_hdr_field",
+  "source_line": 5938,
+  "nullable": false,
+  "first_tokens": [
+    "DADDR",
+    "SADDR",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1189,
+      "children": [
+        "SADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 1190,
+      "children": [
+        "DADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    },
+    {
+      "bison_rule": 1191,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    }
+  ],
+  "terminals": {
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tproxy_stmt",
+  "source_line": 3845,
+  "nullable": false,
+  "first_tokens": [
+    "TPROXY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 649,
+      "children": [
+        "TPROXY",
+        "TO",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TPROXY"
+      ]
+    },
+    {
+      "bison_rule": 650,
+      "children": [
+        "TPROXY",
+        "nf_key_proto",
+        "TO",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TPROXY"
+      ]
+    },
+    {
+      "bison_rule": 651,
+      "children": [
+        "TPROXY",
+        "TO",
+        "COLON",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TPROXY"
+      ]
+    },
+    {
+      "bison_rule": 652,
+      "children": [
+        "TPROXY",
+        "TO",
+        "stmt_expr",
+        "COLON",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TPROXY"
+      ]
+    },
+    {
+      "bison_rule": 653,
+      "children": [
+        "TPROXY",
+        "nf_key_proto",
+        "TO",
+        "stmt_expr",
+        "COLON",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TPROXY"
+      ]
+    },
+    {
+      "bison_rule": 654,
+      "children": [
+        "TPROXY",
+        "nf_key_proto",
+        "TO",
+        "COLON",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TPROXY"
+      ]
+    }
+  ],
+  "terminals": {
+    "TPROXY": {
+      "bison_symbol": "\"tproxy\"",
+      "label": "tproxy",
+      "token_number": 292,
+      "kind": "literal",
+      "spellings": [
+        "tproxy"
+      ]
+    }
+  }
+}

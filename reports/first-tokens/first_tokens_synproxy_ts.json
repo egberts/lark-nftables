@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "synproxy_ts",
+  "source_line": 3974,
+  "nullable": true,
+  "first_tokens": [
+    "TIMESTAMP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 668,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 669,
+      "children": [
+        "TIMESTAMP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TIMESTAMP"
+      ]
+    }
+  ],
+  "terminals": {
+    "TIMESTAMP": {
+      "bison_symbol": "\"timestamp\"",
+      "label": "timestamp",
+      "token_number": 450,
+      "kind": "literal",
+      "spellings": [
+        "timestamp"
+      ]
+    }
+  }
+}

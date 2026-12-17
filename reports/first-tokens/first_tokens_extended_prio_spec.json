@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "extended_prio_spec",
+  "source_line": 2868,
+  "nullable": false,
+  "first_tokens": [
+    "'$'",
+    "DASH",
+    "NUM",
+    "OUT",
+    "STRING"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 437,
+      "children": [
+        "int_num"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DASH",
+        "NUM"
+      ]
+    },
+    {
+      "bison_rule": 438,
+      "children": [
+        "variable_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'"
+      ]
+    },
+    {
+      "bison_rule": 439,
+      "children": [
+        "extended_prio_name"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OUT",
+        "STRING"
+      ]
+    },
+    {
+      "bison_rule": 440,
+      "children": [
+        "extended_prio_name",
+        "PLUS",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OUT",
+        "STRING"
+      ]
+    },
+    {
+      "bison_rule": 441,
+      "children": [
+        "extended_prio_name",
+        "DASH",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OUT",
+        "STRING"
+      ]
+    }
+  ],
+  "terminals": {
+    "'$'": {
+      "bison_symbol": "'$'",
+      "label": "$",
+      "token_number": 36,
+      "kind": "literal",
+      "spellings": [
+        "$"
+      ]
+    },
+    "DASH": {
+      "bison_symbol": "\"-\"",
+      "label": "-",
+      "token_number": 278,
+      "kind": "literal",
+      "spellings": [
+        "-"
+      ]
+    },
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    },
+    "OUT": {
+      "bison_symbol": "\"out\"",
+      "label": "out",
+      "token_number": 649,
+      "kind": "literal",
+      "spellings": [
+        "out"
+      ]
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    }
+  }
+}

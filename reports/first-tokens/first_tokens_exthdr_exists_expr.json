@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "exthdr_exists_expr",
+  "source_line": 6602,
+  "nullable": false,
+  "first_tokens": [
+    "EXTHDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1468,
+      "children": [
+        "EXTHDR",
+        "exthdr_key"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "EXTHDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "EXTHDR": {
+      "bison_symbol": "\"exthdr\"",
+      "label": "exthdr",
+      "token_number": 644,
+      "kind": "literal",
+      "spellings": [
+        "exthdr"
+      ]
+    }
+  }
+}

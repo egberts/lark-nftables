@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "markup_format",
+  "source_line": 1970,
+  "nullable": false,
+  "first_tokens": [
+    "JSON",
+    "VM",
+    "XML"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 256,
+      "children": [
+        "XML"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "XML"
+      ]
+    },
+    {
+      "bison_rule": 257,
+      "children": [
+        "JSON"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "JSON"
+      ]
+    },
+    {
+      "bison_rule": 258,
+      "children": [
+        "VM",
+        "JSON"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VM"
+      ]
+    }
+  ],
+  "terminals": {
+    "JSON": {
+      "bison_symbol": "\"json\"",
+      "label": "json",
+      "token_number": 639,
+      "kind": "literal",
+      "spellings": [
+        "json"
+      ]
+    },
+    "VM": {
+      "bison_symbol": "\"vm\"",
+      "label": "vm",
+      "token_number": 640,
+      "kind": "literal",
+      "spellings": [
+        "vm"
+      ]
+    },
+    "XML": {
+      "bison_symbol": "\"xml\"",
+      "label": "xml",
+      "token_number": 638,
+      "kind": "literal",
+      "spellings": [
+        "xml"
+      ]
+    }
+  }
+}

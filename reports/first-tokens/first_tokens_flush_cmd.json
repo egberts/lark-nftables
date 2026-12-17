@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "flush_cmd",
+  "source_line": 1877,
+  "nullable": false,
+  "first_tokens": [
+    "CHAIN",
+    "FLOW",
+    "MAP",
+    "METER",
+    "RULESET",
+    "SET",
+    "TABLE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 230,
+      "children": [
+        "TABLE",
+        "table_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TABLE"
+      ]
+    },
+    {
+      "bison_rule": 231,
+      "children": [
+        "CHAIN",
+        "chain_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN"
+      ]
+    },
+    {
+      "bison_rule": 232,
+      "children": [
+        "SET",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SET"
+      ]
+    },
+    {
+      "bison_rule": 233,
+      "children": [
+        "MAP",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MAP"
+      ]
+    },
+    {
+      "bison_rule": 234,
+      "children": [
+        "FLOW",
+        "TABLE",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLOW"
+      ]
+    },
+    {
+      "bison_rule": 235,
+      "children": [
+        "METER",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "METER"
+      ]
+    },
+    {
+      "bison_rule": 236,
+      "children": [
+        "RULESET",
+        "ruleset_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULESET"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHAIN": {
+      "bison_symbol": "\"chain\"",
+      "label": "chain",
+      "token_number": 304,
+      "kind": "literal",
+      "spellings": [
+        "chain"
+      ]
+    },
+    "FLOW": {
+      "bison_symbol": "\"flow\"",
+      "label": "flow",
+      "token_number": 357,
+      "kind": "literal",
+      "spellings": [
+        "flow"
+      ]
+    },
+    "MAP": {
+      "bison_symbol": "\"map\"",
+      "label": "map",
+      "token_number": 311,
+      "kind": "literal",
+      "spellings": [
+        "map"
+      ]
+    },
+    "METER": {
+      "bison_symbol": "\"meter\"",
+      "label": "meter",
+      "token_number": 359,
+      "kind": "literal",
+      "spellings": [
+        "meter"
+      ]
+    },
+    "RULESET": {
+      "bison_symbol": "\"ruleset\"",
+      "label": "ruleset",
+      "token_number": 315,
+      "kind": "literal",
+      "spellings": [
+        "ruleset"
+      ]
+    },
+    "SET": {
+      "bison_symbol": "\"set\"",
+      "label": "set",
+      "token_number": 309,
+      "kind": "literal",
+      "spellings": [
+        "set"
+      ]
+    },
+    "TABLE": {
+      "bison_symbol": "\"table\"",
+      "label": "table",
+      "token_number": 302,
+      "kind": "literal",
+      "spellings": [
+        "table"
+      ]
+    }
+  }
+}

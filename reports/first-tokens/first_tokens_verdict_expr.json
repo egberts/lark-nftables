@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "verdict_expr",
+  "source_line": 5491,
+  "nullable": false,
+  "first_tokens": [
+    "ACCEPT",
+    "CONTINUE",
+    "DROP",
+    "GOTO",
+    "JUMP",
+    "RETURN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1028,
+      "children": [
+        "ACCEPT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ACCEPT"
+      ]
+    },
+    {
+      "bison_rule": 1029,
+      "children": [
+        "DROP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DROP"
+      ]
+    },
+    {
+      "bison_rule": 1030,
+      "children": [
+        "CONTINUE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CONTINUE"
+      ]
+    },
+    {
+      "bison_rule": 1031,
+      "children": [
+        "JUMP",
+        "chain_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "JUMP"
+      ]
+    },
+    {
+      "bison_rule": 1032,
+      "children": [
+        "GOTO",
+        "chain_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GOTO"
+      ]
+    },
+    {
+      "bison_rule": 1033,
+      "children": [
+        "RETURN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RETURN"
+      ]
+    }
+  ],
+  "terminals": {
+    "ACCEPT": {
+      "bison_symbol": "\"accept\"",
+      "label": "accept",
+      "token_number": 338,
+      "kind": "literal",
+      "spellings": [
+        "accept"
+      ]
+    },
+    "CONTINUE": {
+      "bison_symbol": "\"continue\"",
+      "label": "continue",
+      "token_number": 340,
+      "kind": "literal",
+      "spellings": [
+        "continue"
+      ]
+    },
+    "DROP": {
+      "bison_symbol": "\"drop\"",
+      "label": "drop",
+      "token_number": 339,
+      "kind": "literal",
+      "spellings": [
+        "drop"
+      ]
+    },
+    "GOTO": {
+      "bison_symbol": "\"goto\"",
+      "label": "goto",
+      "token_number": 342,
+      "kind": "literal",
+      "spellings": [
+        "goto"
+      ]
+    },
+    "JUMP": {
+      "bison_symbol": "\"jump\"",
+      "label": "jump",
+      "token_number": 341,
+      "kind": "literal",
+      "spellings": [
+        "jump"
+      ]
+    },
+    "RETURN": {
+      "bison_symbol": "\"return\"",
+      "label": "return",
+      "token_number": 343,
+      "kind": "literal",
+      "spellings": [
+        "return"
+      ]
+    }
+  }
+}

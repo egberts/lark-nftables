@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_stmt",
+  "source_line": 4331,
+  "nullable": false,
+  "first_tokens": [
+    "ADD",
+    "DELETE",
+    "SET",
+    "UPDATE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 774,
+      "children": [
+        "SET",
+        "set_stmt_op",
+        "set_elem_expr_stmt",
+        "set_ref_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SET"
+      ]
+    },
+    {
+      "bison_rule": 775,
+      "children": [
+        "set_stmt_op",
+        "set_ref_expr",
+        "'{'",
+        "set_elem_expr_stmt",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ADD",
+        "DELETE",
+        "UPDATE"
+      ]
+    },
+    {
+      "bison_rule": 776,
+      "children": [
+        "set_stmt_op",
+        "set_ref_expr",
+        "'{'",
+        "set_elem_expr_stmt",
+        "stateful_stmt_list",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ADD",
+        "DELETE",
+        "UPDATE"
+      ]
+    }
+  ],
+  "terminals": {
+    "ADD": {
+      "bison_symbol": "\"add\"",
+      "label": "add",
+      "token_number": 320,
+      "kind": "literal",
+      "spellings": [
+        "add"
+      ]
+    },
+    "DELETE": {
+      "bison_symbol": "\"delete\"",
+      "label": "delete",
+      "token_number": 325,
+      "kind": "literal",
+      "spellings": [
+        "delete"
+      ]
+    },
+    "SET": {
+      "bison_symbol": "\"set\"",
+      "label": "set",
+      "token_number": 309,
+      "kind": "literal",
+      "spellings": [
+        "set"
+      ]
+    },
+    "UPDATE": {
+      "bison_symbol": "\"update\"",
+      "label": "update",
+      "token_number": 321,
+      "kind": "literal",
+      "spellings": [
+        "update"
+      ]
+    }
+  }
+}

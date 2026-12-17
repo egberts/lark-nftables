@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcp_hdr_expr",
+  "source_line": 6141,
+  "nullable": false,
+  "first_tokens": [
+    "TCP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1289,
+      "children": [
+        "TCP",
+        "tcp_hdr_field"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TCP"
+      ]
+    },
+    {
+      "bison_rule": 1290,
+      "children": [
+        "TCP",
+        "OPTION",
+        "tcp_hdr_option_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TCP"
+      ]
+    },
+    {
+      "bison_rule": 1291,
+      "children": [
+        "TCP",
+        "OPTION",
+        "tcp_hdr_option_kind_and_field"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TCP"
+      ]
+    },
+    {
+      "bison_rule": 1292,
+      "children": [
+        "TCP",
+        "OPTION",
+        "AT",
+        "close_scope_at",
+        "tcp_hdr_option_type",
+        "COMMA",
+        "NUM",
+        "COMMA",
+        "payload_raw_len"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TCP"
+      ]
+    }
+  ],
+  "terminals": {
+    "TCP": {
+      "bison_symbol": "\"tcp\"",
+      "label": "tcp",
+      "token_number": 432,
+      "kind": "literal",
+      "spellings": [
+        "tcp"
+      ]
+    }
+  }
+}

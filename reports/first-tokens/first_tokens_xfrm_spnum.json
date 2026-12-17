@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "xfrm_spnum",
+  "source_line": 5660,
+  "nullable": true,
+  "first_tokens": [
+    "SPNUM"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1095,
+      "children": [
+        "SPNUM",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SPNUM"
+      ]
+    },
+    {
+      "bison_rule": 1096,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    }
+  ],
+  "terminals": {
+    "SPNUM": {
+      "bison_symbol": "\"spnum\"",
+      "label": "spnum",
+      "token_number": 647,
+      "kind": "literal",
+      "spellings": [
+        "spnum"
+      ]
+    }
+  }
+}

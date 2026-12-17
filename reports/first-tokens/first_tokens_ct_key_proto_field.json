@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_key_proto_field",
+  "source_line": 5807,
+  "nullable": false,
+  "first_tokens": [
+    "IP",
+    "IP6"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1145,
+      "children": [
+        "IP",
+        "SADDR",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 1146,
+      "children": [
+        "IP",
+        "DADDR",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 1147,
+      "children": [
+        "IP6",
+        "SADDR",
+        "close_scope_ip6"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP6"
+      ]
+    },
+    {
+      "bison_rule": 1148,
+      "children": [
+        "IP6",
+        "DADDR",
+        "close_scope_ip6"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP6"
+      ]
+    }
+  ],
+  "terminals": {
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    }
+  }
+}

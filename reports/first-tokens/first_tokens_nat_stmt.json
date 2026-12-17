@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "nat_stmt",
+  "source_line": 3838,
+  "nullable": false,
+  "first_tokens": [
+    "DNAT",
+    "SNAT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 646,
+      "children": [
+        "nat_stmt_alloc",
+        "nat_stmt_args"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DNAT",
+        "SNAT"
+      ]
+    }
+  ],
+  "terminals": {
+    "DNAT": {
+      "bison_symbol": "\"dnat\"",
+      "label": "dnat",
+      "token_number": 616,
+      "kind": "literal",
+      "spellings": [
+        "dnat"
+      ]
+    },
+    "SNAT": {
+      "bison_symbol": "\"snat\"",
+      "label": "snat",
+      "token_number": 615,
+      "kind": "literal",
+      "spellings": [
+        "snat"
+      ]
+    }
+  }
+}

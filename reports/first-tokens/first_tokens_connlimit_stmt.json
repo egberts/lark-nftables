@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "connlimit_stmt",
+  "source_line": 3476,
+  "nullable": false,
+  "first_tokens": [
+    "CT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 561,
+      "children": [
+        "ct_limit_stmt_alloc",
+        "ct_limit_args"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    }
+  ],
+  "terminals": {
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "sctp_chunk_common_field",
+  "source_line": 6388,
+  "nullable": false,
+  "first_tokens": [
+    "FLAGS",
+    "LENGTH",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1390,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 1391,
+      "children": [
+        "FLAGS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    },
+    {
+      "bison_rule": 1392,
+      "children": [
+        "LENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LENGTH"
+      ]
+    }
+  ],
+  "terminals": {
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "LENGTH": {
+      "bison_symbol": "\"length\"",
+      "label": "length",
+      "token_number": 390,
+      "kind": "literal",
+      "spellings": [
+        "length"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

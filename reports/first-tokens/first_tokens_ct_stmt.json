@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_stmt",
+  "source_line": 5837,
+  "nullable": false,
+  "first_tokens": [
+    "CT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1157,
+      "children": [
+        "CT",
+        "ct_key",
+        "SET",
+        "stmt_expr",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 1158,
+      "children": [
+        "CT",
+        "ct_dir",
+        "ct_key_dir_optional",
+        "SET",
+        "stmt_expr",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    }
+  ],
+  "terminals": {
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    }
+  }
+}

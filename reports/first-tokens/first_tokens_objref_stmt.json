@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "objref_stmt",
+  "source_line": 3334,
+  "nullable": false,
+  "first_tokens": [
+    "COUNTER",
+    "CT",
+    "LIMIT",
+    "QUOTA",
+    "SYNPROXY",
+    "TUNNEL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 510,
+      "children": [
+        "objref_stmt_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    },
+    {
+      "bison_rule": 511,
+      "children": [
+        "objref_stmt_limit"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LIMIT"
+      ]
+    },
+    {
+      "bison_rule": 512,
+      "children": [
+        "objref_stmt_quota"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTA"
+      ]
+    },
+    {
+      "bison_rule": 513,
+      "children": [
+        "objref_stmt_synproxy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXY"
+      ]
+    },
+    {
+      "bison_rule": 514,
+      "children": [
+        "objref_stmt_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 515,
+      "children": [
+        "objref_stmt_tunnel"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TUNNEL"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    },
+    "TUNNEL": {
+      "bison_symbol": "\"tunnel\"",
+      "label": "tunnel",
+      "token_number": 569,
+      "kind": "literal",
+      "spellings": [
+        "tunnel"
+      ]
+    }
+  }
+}

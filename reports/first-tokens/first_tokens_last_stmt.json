@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "last_stmt",
+  "source_line": 3528,
+  "nullable": false,
+  "first_tokens": [
+    "LAST"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 572,
+      "children": [
+        "last_stmt_alloc"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LAST"
+      ]
+    },
+    {
+      "bison_rule": 573,
+      "children": [
+        "last_stmt_alloc",
+        "last_args"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LAST"
+      ]
+    }
+  ],
+  "terminals": {
+    "LAST": {
+      "bison_symbol": "\"last\"",
+      "label": "last",
+      "token_number": 567,
+      "kind": "literal",
+      "spellings": [
+        "last"
+      ]
+    }
+  }
+}

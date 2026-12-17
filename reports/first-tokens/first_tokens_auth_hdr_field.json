@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "auth_hdr_field",
+  "source_line": 6089,
+  "nullable": false,
+  "first_tokens": [
+    "HDRLENGTH",
+    "NEXTHDR",
+    "RESERVED",
+    "SEQUENCE",
+    "SPI"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1267,
+      "children": [
+        "NEXTHDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHDR"
+      ]
+    },
+    {
+      "bison_rule": 1268,
+      "children": [
+        "HDRLENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRLENGTH"
+      ]
+    },
+    {
+      "bison_rule": 1269,
+      "children": [
+        "RESERVED"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RESERVED"
+      ]
+    },
+    {
+      "bison_rule": 1270,
+      "children": [
+        "SPI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SPI"
+      ]
+    },
+    {
+      "bison_rule": 1271,
+      "children": [
+        "SEQUENCE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SEQUENCE"
+      ]
+    }
+  ],
+  "terminals": {
+    "HDRLENGTH": {
+      "bison_symbol": "\"hdrlength\"",
+      "label": "hdrlength",
+      "token_number": 387,
+      "kind": "literal",
+      "spellings": [
+        "hdrlength"
+      ]
+    },
+    "NEXTHDR": {
+      "bison_symbol": "\"nexthdr\"",
+      "label": "nexthdr",
+      "token_number": 413,
+      "kind": "literal",
+      "spellings": [
+        "nexthdr"
+      ]
+    },
+    "RESERVED": {
+      "bison_symbol": "\"reserved\"",
+      "label": "reserved",
+      "token_number": 420,
+      "kind": "literal",
+      "spellings": [
+        "reserved"
+      ]
+    },
+    "SEQUENCE": {
+      "bison_symbol": "\"seq\"",
+      "label": "seq",
+      "token_number": 404,
+      "kind": "literal",
+      "spellings": [
+        "sequence"
+      ]
+    },
+    "SPI": {
+      "bison_symbol": "\"spi\"",
+      "label": "spi",
+      "token_number": 421,
+      "kind": "literal",
+      "spellings": [
+        "spi"
+      ]
+    }
+  }
+}

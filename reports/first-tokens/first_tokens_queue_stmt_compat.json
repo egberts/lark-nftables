@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "queue_stmt_compat",
+  "source_line": 4264,
+  "nullable": false,
+  "first_tokens": [
+    "QUEUE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 751,
+      "children": [
+        "queue_stmt_alloc"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUE"
+      ]
+    },
+    {
+      "bison_rule": 752,
+      "children": [
+        "queue_stmt_alloc",
+        "queue_stmt_args"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUE"
+      ]
+    }
+  ],
+  "terminals": {
+    "QUEUE": {
+      "bison_symbol": "\"queue\"",
+      "label": "queue",
+      "token_number": 622,
+      "kind": "literal",
+      "spellings": [
+        "queue"
+      ]
+    }
+  }
+}

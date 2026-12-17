@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "exthdr_expr",
+  "source_line": 6497,
+  "nullable": false,
+  "first_tokens": [
+    "DST",
+    "FRAG",
+    "HBH",
+    "MH",
+    "RT",
+    "RT0",
+    "RT2",
+    "RT4"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1427,
+      "children": [
+        "hbh_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HBH"
+      ]
+    },
+    {
+      "bison_rule": 1428,
+      "children": [
+        "rt_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT"
+      ]
+    },
+    {
+      "bison_rule": 1429,
+      "children": [
+        "rt0_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT0"
+      ]
+    },
+    {
+      "bison_rule": 1430,
+      "children": [
+        "rt2_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT2"
+      ]
+    },
+    {
+      "bison_rule": 1431,
+      "children": [
+        "rt4_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT4"
+      ]
+    },
+    {
+      "bison_rule": 1432,
+      "children": [
+        "frag_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FRAG"
+      ]
+    },
+    {
+      "bison_rule": 1433,
+      "children": [
+        "dst_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DST"
+      ]
+    },
+    {
+      "bison_rule": 1434,
+      "children": [
+        "mh_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MH"
+      ]
+    }
+  ],
+  "terminals": {
+    "DST": {
+      "bison_symbol": "\"dst\"",
+      "label": "dst",
+      "token_number": 511,
+      "kind": "literal",
+      "spellings": [
+        "dst"
+      ]
+    },
+    "FRAG": {
+      "bison_symbol": "\"frag\"",
+      "label": "frag",
+      "token_number": 508,
+      "kind": "literal",
+      "spellings": [
+        "frag"
+      ]
+    },
+    "HBH": {
+      "bison_symbol": "\"hbh\"",
+      "label": "hbh",
+      "token_number": 507,
+      "kind": "literal",
+      "spellings": [
+        "hbh"
+      ]
+    },
+    "MH": {
+      "bison_symbol": "\"mh\"",
+      "label": "mh",
+      "token_number": 512,
+      "kind": "literal",
+      "spellings": [
+        "mh"
+      ]
+    },
+    "RT": {
+      "bison_symbol": "\"rt\"",
+      "label": "rt",
+      "token_number": 498,
+      "kind": "literal",
+      "spellings": [
+        "rt"
+      ]
+    },
+    "RT0": {
+      "bison_symbol": "\"rt0\"",
+      "label": "rt0",
+      "token_number": 499,
+      "kind": "literal",
+      "spellings": [
+        "rt0"
+      ]
+    },
+    "RT2": {
+      "bison_symbol": "\"rt2\"",
+      "label": "rt2",
+      "token_number": 500,
+      "kind": "literal",
+      "spellings": [
+        "rt2"
+      ]
+    },
+    "RT4": {
+      "bison_symbol": "\"srh\"",
+      "label": "srh",
+      "token_number": 501,
+      "kind": "literal",
+      "spellings": [
+        "srh"
+      ]
+    }
+  }
+}

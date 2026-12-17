@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "dev_spec",
+  "source_line": 2928,
+  "nullable": true,
+  "first_tokens": [
+    "DEVICE",
+    "DEVICES"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 444,
+      "children": [
+        "DEVICE",
+        "string"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DEVICE"
+      ]
+    },
+    {
+      "bison_rule": 445,
+      "children": [
+        "DEVICE",
+        "variable_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DEVICE"
+      ]
+    },
+    {
+      "bison_rule": 446,
+      "children": [
+        "DEVICES",
+        "'='",
+        "flowtable_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DEVICES"
+      ]
+    },
+    {
+      "bison_rule": 447,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    }
+  ],
+  "terminals": {
+    "DEVICE": {
+      "bison_symbol": "\"device\"",
+      "label": "device",
+      "token_number": 300,
+      "kind": "literal",
+      "spellings": [
+        "device"
+      ]
+    },
+    "DEVICES": {
+      "bison_symbol": "\"devices\"",
+      "label": "devices",
+      "token_number": 301,
+      "kind": "literal",
+      "spellings": [
+        "devices"
+      ]
+    }
+  }
+}

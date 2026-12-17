@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "secmark_config",
+  "source_line": 4858,
+  "nullable": false,
+  "first_tokens": [
+    "ASTERISK_STRING",
+    "QUOTED_STRING",
+    "STRING"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 892,
+      "children": [
+        "string"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ASTERISK_STRING",
+        "QUOTED_STRING",
+        "STRING"
+      ]
+    }
+  ],
+  "terminals": {
+    "ASTERISK_STRING": {
+      "bison_symbol": "\"string with a trailing asterisk\"",
+      "label": "string with a trailing asterisk",
+      "token_number": 365,
+      "kind": "value",
+      "spellings": []
+    },
+    "QUOTED_STRING": {
+      "bison_symbol": "\"quoted string\"",
+      "label": "quoted string",
+      "token_number": 364,
+      "kind": "value",
+      "spellings": []
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    }
+  }
+}

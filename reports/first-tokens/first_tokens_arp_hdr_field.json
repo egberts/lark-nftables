@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "arp_hdr_field",
+  "source_line": 5962,
+  "nullable": false,
+  "first_tokens": [
+    "DADDR",
+    "HLEN",
+    "HTYPE",
+    "OPERATION",
+    "PLEN",
+    "PTYPE",
+    "SADDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1199,
+      "children": [
+        "HTYPE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HTYPE"
+      ]
+    },
+    {
+      "bison_rule": 1200,
+      "children": [
+        "PTYPE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PTYPE"
+      ]
+    },
+    {
+      "bison_rule": 1201,
+      "children": [
+        "HLEN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HLEN"
+      ]
+    },
+    {
+      "bison_rule": 1202,
+      "children": [
+        "PLEN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PLEN"
+      ]
+    },
+    {
+      "bison_rule": 1203,
+      "children": [
+        "OPERATION"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OPERATION"
+      ]
+    },
+    {
+      "bison_rule": 1204,
+      "children": [
+        "SADDR",
+        "ETHER",
+        "close_scope_eth"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 1205,
+      "children": [
+        "DADDR",
+        "ETHER",
+        "close_scope_eth"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    },
+    {
+      "bison_rule": 1206,
+      "children": [
+        "SADDR",
+        "IP",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 1207,
+      "children": [
+        "DADDR",
+        "IP",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "HLEN": {
+      "bison_symbol": "\"hlen\"",
+      "label": "hlen",
+      "token_number": 382,
+      "kind": "literal",
+      "spellings": [
+        "hlen"
+      ]
+    },
+    "HTYPE": {
+      "bison_symbol": "\"htype\"",
+      "label": "htype",
+      "token_number": 380,
+      "kind": "literal",
+      "spellings": [
+        "htype"
+      ]
+    },
+    "OPERATION": {
+      "bison_symbol": "\"operation\"",
+      "label": "operation",
+      "token_number": 384,
+      "kind": "literal",
+      "spellings": [
+        "operation"
+      ]
+    },
+    "PLEN": {
+      "bison_symbol": "\"plen\"",
+      "label": "plen",
+      "token_number": 383,
+      "kind": "literal",
+      "spellings": [
+        "plen"
+      ]
+    },
+    "PTYPE": {
+      "bison_symbol": "\"ptype\"",
+      "label": "ptype",
+      "token_number": 381,
+      "kind": "literal",
+      "spellings": [
+        "ptype"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    }
+  }
+}

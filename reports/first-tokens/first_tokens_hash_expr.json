@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "hash_expr",
+  "source_line": 5711,
+  "nullable": false,
+  "first_tokens": [
+    "JHASH",
+    "SYMHASH"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1105,
+      "children": [
+        "JHASH",
+        "expr",
+        "MOD",
+        "NUM",
+        "SEED",
+        "NUM",
+        "offset_opt",
+        "close_scope_hash"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "JHASH"
+      ]
+    },
+    {
+      "bison_rule": 1106,
+      "children": [
+        "JHASH",
+        "expr",
+        "MOD",
+        "NUM",
+        "offset_opt",
+        "close_scope_hash"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "JHASH"
+      ]
+    },
+    {
+      "bison_rule": 1107,
+      "children": [
+        "SYMHASH",
+        "MOD",
+        "NUM",
+        "offset_opt",
+        "close_scope_hash"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYMHASH"
+      ]
+    }
+  ],
+  "terminals": {
+    "JHASH": {
+      "bison_symbol": "\"jhash\"",
+      "label": "jhash",
+      "token_number": 632,
+      "kind": "literal",
+      "spellings": [
+        "jhash"
+      ]
+    },
+    "SYMHASH": {
+      "bison_symbol": "\"symhash\"",
+      "label": "symhash",
+      "token_number": 633,
+      "kind": "literal",
+      "spellings": [
+        "symhash"
+      ]
+    }
+  }
+}

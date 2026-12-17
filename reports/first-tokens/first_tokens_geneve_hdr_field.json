@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "geneve_hdr_field",
+  "source_line": 6226,
+  "nullable": false,
+  "first_tokens": [
+    "TYPE",
+    "VNI"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1318,
+      "children": [
+        "VNI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VNI"
+      ]
+    },
+    {
+      "bison_rule": 1319,
+      "children": [
+        "TYPE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    }
+  ],
+  "terminals": {
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    },
+    "VNI": {
+      "bison_symbol": "\"vni\"",
+      "label": "vni",
+      "token_number": 459,
+      "kind": "literal",
+      "spellings": [
+        "vni"
+      ]
+    }
+  }
+}

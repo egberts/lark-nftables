@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_dir",
+  "source_line": 5775,
+  "nullable": false,
+  "first_tokens": [
+    "ORIGINAL",
+    "REPLY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1119,
+      "children": [
+        "ORIGINAL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ORIGINAL"
+      ]
+    },
+    {
+      "bison_rule": 1120,
+      "children": [
+        "REPLY"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "REPLY"
+      ]
+    }
+  ],
+  "terminals": {
+    "ORIGINAL": {
+      "bison_symbol": "\"original\"",
+      "label": "original",
+      "token_number": 558,
+      "kind": "literal",
+      "spellings": [
+        "original"
+      ]
+    },
+    "REPLY": {
+      "bison_symbol": "\"reply\"",
+      "label": "reply",
+      "token_number": 559,
+      "kind": "literal",
+      "spellings": [
+        "reply"
+      ]
+    }
+  }
+}

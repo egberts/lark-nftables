@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "rt4_hdr_expr",
+  "source_line": 6550,
+  "nullable": false,
+  "first_tokens": [
+    "RT4"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1447,
+      "children": [
+        "RT4",
+        "rt4_hdr_field",
+        "close_scope_rt"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT4"
+      ]
+    }
+  ],
+  "terminals": {
+    "RT4": {
+      "bison_symbol": "\"srh\"",
+      "label": "srh",
+      "token_number": 501,
+      "kind": "literal",
+      "spellings": [
+        "srh"
+      ]
+    }
+  }
+}

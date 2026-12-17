@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "map_stmt",
+  "source_line": 4361,
+  "nullable": false,
+  "first_tokens": [
+    "ADD",
+    "DELETE",
+    "UPDATE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 780,
+      "children": [
+        "set_stmt_op",
+        "set_ref_expr",
+        "'{'",
+        "set_elem_expr_stmt",
+        "COLON",
+        "set_elem_expr_stmt",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ADD",
+        "DELETE",
+        "UPDATE"
+      ]
+    },
+    {
+      "bison_rule": 781,
+      "children": [
+        "set_stmt_op",
+        "set_ref_expr",
+        "'{'",
+        "set_elem_expr_stmt",
+        "stateful_stmt_list",
+        "COLON",
+        "set_elem_expr_stmt",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ADD",
+        "DELETE",
+        "UPDATE"
+      ]
+    }
+  ],
+  "terminals": {
+    "ADD": {
+      "bison_symbol": "\"add\"",
+      "label": "add",
+      "token_number": 320,
+      "kind": "literal",
+      "spellings": [
+        "add"
+      ]
+    },
+    "DELETE": {
+      "bison_symbol": "\"delete\"",
+      "label": "delete",
+      "token_number": 325,
+      "kind": "literal",
+      "spellings": [
+        "delete"
+      ]
+    },
+    "UPDATE": {
+      "bison_symbol": "\"update\"",
+      "label": "update",
+      "token_number": 321,
+      "kind": "literal",
+      "spellings": [
+        "update"
+      ]
+    }
+  }
+}

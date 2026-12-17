@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "prio_spec",
+  "source_line": 2854,
+  "nullable": false,
+  "first_tokens": [
+    "PRIORITY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 434,
+      "children": [
+        "PRIORITY",
+        "extended_prio_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PRIORITY"
+      ]
+    }
+  ],
+  "terminals": {
+    "PRIORITY": {
+      "bison_symbol": "\"priority\"",
+      "label": "priority",
+      "token_number": 411,
+      "kind": "literal",
+      "spellings": [
+        "priority"
+      ]
+    }
+  }
+}

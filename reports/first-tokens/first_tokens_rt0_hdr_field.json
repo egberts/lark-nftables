@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "rt0_hdr_field",
+  "source_line": 6535,
+  "nullable": false,
+  "first_tokens": [
+    "ADDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1444,
+      "children": [
+        "ADDR",
+        "'['",
+        "NUM",
+        "']'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "ADDR": {
+      "bison_symbol": "\"addr\"",
+      "label": "addr",
+      "token_number": 503,
+      "kind": "literal",
+      "spellings": [
+        "addr"
+      ]
+    }
+  }
+}

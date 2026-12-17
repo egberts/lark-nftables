@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "fib_expr",
+  "source_line": 4488,
+  "nullable": false,
+  "first_tokens": [
+    "FIB"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 809,
+      "children": [
+        "FIB",
+        "fib_tuple",
+        "fib_result",
+        "close_scope_fib"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FIB"
+      ]
+    }
+  ],
+  "terminals": {
+    "FIB": {
+      "bison_symbol": "\"fib\"",
+      "label": "fib",
+      "token_number": 286,
+      "kind": "literal",
+      "spellings": [
+        "fib"
+      ]
+    }
+  }
+}

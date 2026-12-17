@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "xfrm_state_proto_key",
+  "source_line": 5672,
+  "nullable": false,
+  "first_tokens": [
+    "DADDR",
+    "SADDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1101,
+      "children": [
+        "DADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    },
+    {
+      "bison_rule": 1102,
+      "children": [
+        "SADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    }
+  }
+}

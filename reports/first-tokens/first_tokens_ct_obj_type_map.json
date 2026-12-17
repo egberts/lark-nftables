@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_obj_type_map",
+  "source_line": 2405,
+  "nullable": false,
+  "first_tokens": [
+    "COUNT",
+    "EXPECTATION",
+    "TIMEOUT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 330,
+      "children": [
+        "TIMEOUT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TIMEOUT"
+      ]
+    },
+    {
+      "bison_rule": 331,
+      "children": [
+        "EXPECTATION"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "EXPECTATION"
+      ]
+    },
+    {
+      "bison_rule": 332,
+      "children": [
+        "COUNT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNT"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNT": {
+      "bison_symbol": "\"count\"",
+      "label": "count",
+      "token_number": 451,
+      "kind": "literal",
+      "spellings": [
+        "count"
+      ]
+    },
+    "EXPECTATION": {
+      "bison_symbol": "\"expectation\"",
+      "label": "expectation",
+      "token_number": 552,
+      "kind": "literal",
+      "spellings": [
+        "expectation"
+      ]
+    },
+    "TIMEOUT": {
+      "bison_symbol": "\"timeout\"",
+      "label": "timeout",
+      "token_number": 349,
+      "kind": "literal",
+      "spellings": [
+        "timeout"
+      ]
+    }
+  }
+}

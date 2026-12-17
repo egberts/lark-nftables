@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcpopt_field_tsopt",
+  "source_line": 6338,
+  "nullable": false,
+  "first_tokens": [
+    "TSECR",
+    "TSVAL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1363,
+      "children": [
+        "TSVAL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TSVAL"
+      ]
+    },
+    {
+      "bison_rule": 1364,
+      "children": [
+        "TSECR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TSECR"
+      ]
+    }
+  ],
+  "terminals": {
+    "TSECR": {
+      "bison_symbol": "\"tsecr\"",
+      "label": "tsecr",
+      "token_number": 455,
+      "kind": "literal",
+      "spellings": [
+        "tsecr"
+      ]
+    },
+    "TSVAL": {
+      "bison_symbol": "\"tsval\"",
+      "label": "tsval",
+      "token_number": 454,
+      "kind": "literal",
+      "spellings": [
+        "tsval"
+      ]
+    }
+  }
+}

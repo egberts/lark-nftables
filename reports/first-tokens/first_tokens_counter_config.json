@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "counter_config",
+  "source_line": 4823,
+  "nullable": false,
+  "first_tokens": [
+    "PACKETS"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 888,
+      "children": [
+        "PACKETS",
+        "NUM",
+        "BYTES",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PACKETS"
+      ]
+    }
+  ],
+  "terminals": {
+    "PACKETS": {
+      "bison_symbol": "\"packets\"",
+      "label": "packets",
+      "token_number": 562,
+      "kind": "literal",
+      "spellings": [
+        "packets"
+      ]
+    }
+  }
+}

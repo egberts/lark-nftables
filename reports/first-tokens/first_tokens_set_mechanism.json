@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_mechanism",
+  "source_line": 2529,
+  "nullable": false,
+  "first_tokens": [
+    "POLICY",
+    "SIZE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 356,
+      "children": [
+        "POLICY",
+        "set_policy_spec",
+        "close_scope_policy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "POLICY"
+      ]
+    },
+    {
+      "bison_rule": 357,
+      "children": [
+        "SIZE",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SIZE"
+      ]
+    }
+  ],
+  "terminals": {
+    "POLICY": {
+      "bison_symbol": "\"policy\"",
+      "label": "policy",
+      "token_number": 353,
+      "kind": "literal",
+      "spellings": [
+        "policy"
+      ]
+    },
+    "SIZE": {
+      "bison_symbol": "\"size\"",
+      "label": "size",
+      "token_number": 356,
+      "kind": "literal",
+      "spellings": [
+        "size"
+      ]
+    }
+  }
+}

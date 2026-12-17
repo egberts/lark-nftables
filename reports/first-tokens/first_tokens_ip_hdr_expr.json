@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ip_hdr_expr",
+  "source_line": 5973,
+  "nullable": false,
+  "first_tokens": [
+    "IP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1208,
+      "children": [
+        "IP",
+        "ip_hdr_field",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 1209,
+      "children": [
+        "IP",
+        "OPTION",
+        "ip_option_type",
+        "ip_option_field",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 1210,
+      "children": [
+        "IP",
+        "OPTION",
+        "ip_option_type",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    }
+  ],
+  "terminals": {
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    }
+  }
+}

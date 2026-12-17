@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "icmp_hdr_field",
+  "source_line": 6028,
+  "nullable": false,
+  "first_tokens": [
+    "CHECKSUM",
+    "CODE",
+    "GATEWAY",
+    "ID",
+    "MTU",
+    "SEQUENCE",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1233,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 1234,
+      "children": [
+        "CODE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CODE"
+      ]
+    },
+    {
+      "bison_rule": 1235,
+      "children": [
+        "CHECKSUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECKSUM"
+      ]
+    },
+    {
+      "bison_rule": 1236,
+      "children": [
+        "ID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    },
+    {
+      "bison_rule": 1237,
+      "children": [
+        "SEQUENCE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SEQUENCE"
+      ]
+    },
+    {
+      "bison_rule": 1238,
+      "children": [
+        "GATEWAY"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GATEWAY"
+      ]
+    },
+    {
+      "bison_rule": 1239,
+      "children": [
+        "MTU"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MTU"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHECKSUM": {
+      "bison_symbol": "\"checksum\"",
+      "label": "checksum",
+      "token_number": 395,
+      "kind": "literal",
+      "spellings": [
+        "checksum"
+      ]
+    },
+    "CODE": {
+      "bison_symbol": "\"code\"",
+      "label": "code",
+      "token_number": 403,
+      "kind": "literal",
+      "spellings": [
+        "code"
+      ]
+    },
+    "GATEWAY": {
+      "bison_symbol": "\"gateway\"",
+      "label": "gateway",
+      "token_number": 405,
+      "kind": "literal",
+      "spellings": [
+        "gateway"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "MTU": {
+      "bison_symbol": "\"mtu\"",
+      "label": "mtu",
+      "token_number": 406,
+      "kind": "literal",
+      "spellings": [
+        "mtu"
+      ]
+    },
+    "SEQUENCE": {
+      "bison_symbol": "\"seq\"",
+      "label": "seq",
+      "token_number": 404,
+      "kind": "literal",
+      "spellings": [
+        "sequence"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcpopt_field_window",
+  "source_line": 6335,
+  "nullable": false,
+  "first_tokens": [
+    "COUNT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1362,
+      "children": [
+        "COUNT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNT"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNT": {
+      "bison_symbol": "\"count\"",
+      "label": "count",
+      "token_number": 451,
+      "kind": "literal",
+      "spellings": [
+        "count"
+      ]
+    }
+  }
+}

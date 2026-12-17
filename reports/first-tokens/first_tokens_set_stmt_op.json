@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_stmt_op",
+  "source_line": 4356,
+  "nullable": false,
+  "first_tokens": [
+    "ADD",
+    "DELETE",
+    "UPDATE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 777,
+      "children": [
+        "ADD"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ADD"
+      ]
+    },
+    {
+      "bison_rule": 778,
+      "children": [
+        "UPDATE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "UPDATE"
+      ]
+    },
+    {
+      "bison_rule": 779,
+      "children": [
+        "DELETE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DELETE"
+      ]
+    }
+  ],
+  "terminals": {
+    "ADD": {
+      "bison_symbol": "\"add\"",
+      "label": "add",
+      "token_number": 320,
+      "kind": "literal",
+      "spellings": [
+        "add"
+      ]
+    },
+    "DELETE": {
+      "bison_symbol": "\"delete\"",
+      "label": "delete",
+      "token_number": 325,
+      "kind": "literal",
+      "spellings": [
+        "delete"
+      ]
+    },
+    "UPDATE": {
+      "bison_symbol": "\"update\"",
+      "label": "update",
+      "token_number": 321,
+      "kind": "literal",
+      "spellings": [
+        "update"
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_elem_stmt",
+  "source_line": 4777,
+  "nullable": false,
+  "first_tokens": [
+    "COUNTER",
+    "CT",
+    "LAST",
+    "LIMIT",
+    "QUOTA"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 873,
+      "children": [
+        "counter_stmt",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    },
+    {
+      "bison_rule": 874,
+      "children": [
+        "limit_stmt",
+        "close_scope_limit"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LIMIT"
+      ]
+    },
+    {
+      "bison_rule": 875,
+      "children": [
+        "connlimit_stmt",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 876,
+      "children": [
+        "quota_stmt",
+        "close_scope_quota"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTA"
+      ]
+    },
+    {
+      "bison_rule": 877,
+      "children": [
+        "last_stmt",
+        "close_scope_last"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LAST"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "LAST": {
+      "bison_symbol": "\"last\"",
+      "label": "last",
+      "token_number": 567,
+      "kind": "literal",
+      "spellings": [
+        "last"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    }
+  }
+}

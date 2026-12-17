@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "rt_key",
+  "source_line": 5755,
+  "nullable": false,
+  "first_tokens": [
+    "CLASSID",
+    "IPSEC",
+    "MTU",
+    "NEXTHOP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1112,
+      "children": [
+        "CLASSID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CLASSID"
+      ]
+    },
+    {
+      "bison_rule": 1113,
+      "children": [
+        "NEXTHOP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHOP"
+      ]
+    },
+    {
+      "bison_rule": 1114,
+      "children": [
+        "MTU"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MTU"
+      ]
+    },
+    {
+      "bison_rule": 1115,
+      "children": [
+        "IPSEC",
+        "close_scope_ipsec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IPSEC"
+      ]
+    }
+  ],
+  "terminals": {
+    "CLASSID": {
+      "bison_symbol": "\"classid\"",
+      "label": "classid",
+      "token_number": 543,
+      "kind": "literal",
+      "spellings": [
+        "classid"
+      ]
+    },
+    "IPSEC": {
+      "bison_symbol": "\"ipsec\"",
+      "label": "ipsec",
+      "token_number": 645,
+      "kind": "literal",
+      "spellings": [
+        "secpath",
+        "ipsec"
+      ]
+    },
+    "MTU": {
+      "bison_symbol": "\"mtu\"",
+      "label": "mtu",
+      "token_number": 406,
+      "kind": "literal",
+      "spellings": [
+        "mtu"
+      ]
+    },
+    "NEXTHOP": {
+      "bison_symbol": "\"nexthop\"",
+      "label": "nexthop",
+      "token_number": 544,
+      "kind": "literal",
+      "spellings": [
+        "nexthop"
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "list_cmd_spec_table",
+  "source_line": 1668,
+  "nullable": false,
+  "first_tokens": [
+    "ARP",
+    "BRIDGE",
+    "INET",
+    "IP",
+    "IP6",
+    "LAST",
+    "NETDEV",
+    "STRING",
+    "TABLE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 179,
+      "children": [
+        "TABLE",
+        "table_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TABLE"
+      ]
+    },
+    {
+      "bison_rule": 180,
+      "children": [
+        "table_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ARP",
+        "BRIDGE",
+        "INET",
+        "IP",
+        "IP6",
+        "LAST",
+        "NETDEV",
+        "STRING"
+      ]
+    }
+  ],
+  "terminals": {
+    "ARP": {
+      "bison_symbol": "\"arp\"",
+      "label": "arp",
+      "token_number": 379,
+      "kind": "literal",
+      "spellings": [
+        "arp"
+      ]
+    },
+    "BRIDGE": {
+      "bison_symbol": "\"bridge\"",
+      "label": "bridge",
+      "token_number": 369,
+      "kind": "literal",
+      "spellings": [
+        "bridge"
+      ]
+    },
+    "INET": {
+      "bison_symbol": "\"inet\"",
+      "label": "inet",
+      "token_number": 318,
+      "kind": "literal",
+      "spellings": [
+        "inet"
+      ]
+    },
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    },
+    "LAST": {
+      "bison_symbol": "\"last\"",
+      "label": "last",
+      "token_number": 567,
+      "kind": "literal",
+      "spellings": [
+        "last"
+      ]
+    },
+    "NETDEV": {
+      "bison_symbol": "\"netdev\"",
+      "label": "netdev",
+      "token_number": 319,
+      "kind": "literal",
+      "spellings": [
+        "netdev"
+      ]
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    },
+    "TABLE": {
+      "bison_symbol": "\"table\"",
+      "label": "table",
+      "token_number": 302,
+      "kind": "literal",
+      "spellings": [
+        "table"
+      ]
+    }
+  }
+}

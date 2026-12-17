@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "esp_hdr_expr",
+  "source_line": 6096,
+  "nullable": false,
+  "first_tokens": [
+    "ESP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1272,
+      "children": [
+        "ESP",
+        "esp_hdr_field",
+        "close_scope_esp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ESP"
+      ]
+    }
+  ],
+  "terminals": {
+    "ESP": {
+      "bison_symbol": "\"esp\"",
+      "label": "esp",
+      "token_number": 422,
+      "kind": "literal",
+      "spellings": [
+        "esp"
+      ]
+    }
+  }
+}

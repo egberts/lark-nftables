@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "reject_opts",
+  "source_line": 3787,
+  "nullable": true,
+  "first_tokens": [
+    "WITH"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 638,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 639,
+      "children": [
+        "WITH",
+        "ICMP",
+        "TYPE",
+        "reject_with_expr",
+        "close_scope_type",
+        "close_scope_icmp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WITH"
+      ]
+    },
+    {
+      "bison_rule": 640,
+      "children": [
+        "WITH",
+        "ICMP",
+        "reject_with_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WITH"
+      ]
+    },
+    {
+      "bison_rule": 641,
+      "children": [
+        "WITH",
+        "ICMP6",
+        "TYPE",
+        "reject_with_expr",
+        "close_scope_type",
+        "close_scope_icmp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WITH"
+      ]
+    },
+    {
+      "bison_rule": 642,
+      "children": [
+        "WITH",
+        "ICMP6",
+        "reject_with_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WITH"
+      ]
+    },
+    {
+      "bison_rule": 643,
+      "children": [
+        "WITH",
+        "ICMPX",
+        "TYPE",
+        "reject_with_expr",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WITH"
+      ]
+    },
+    {
+      "bison_rule": 644,
+      "children": [
+        "WITH",
+        "ICMPX",
+        "reject_with_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WITH"
+      ]
+    },
+    {
+      "bison_rule": 645,
+      "children": [
+        "WITH",
+        "TCP",
+        "close_scope_tcp",
+        "RESET",
+        "close_scope_reset"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WITH"
+      ]
+    }
+  ],
+  "terminals": {
+    "WITH": {
+      "bison_symbol": "\"with\"",
+      "label": "with",
+      "token_number": 613,
+      "kind": "literal",
+      "spellings": [
+        "with"
+      ]
+    }
+  }
+}

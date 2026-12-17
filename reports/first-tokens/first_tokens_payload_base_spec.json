@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "payload_base_spec",
+  "source_line": 5916,
+  "nullable": false,
+  "first_tokens": [
+    "LL_HDR",
+    "NETWORK_HDR",
+    "STRING",
+    "TRANSPORT_HDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1184,
+      "children": [
+        "LL_HDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LL_HDR"
+      ]
+    },
+    {
+      "bison_rule": 1185,
+      "children": [
+        "NETWORK_HDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NETWORK_HDR"
+      ]
+    },
+    {
+      "bison_rule": 1186,
+      "children": [
+        "TRANSPORT_HDR",
+        "close_scope_th"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TRANSPORT_HDR"
+      ]
+    },
+    {
+      "bison_rule": 1187,
+      "children": [
+        "STRING"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STRING"
+      ]
+    }
+  ],
+  "terminals": {
+    "LL_HDR": {
+      "bison_symbol": "\"ll\"",
+      "label": "ll",
+      "token_number": 366,
+      "kind": "literal",
+      "spellings": [
+        "ll"
+      ]
+    },
+    "NETWORK_HDR": {
+      "bison_symbol": "\"nh\"",
+      "label": "nh",
+      "token_number": 367,
+      "kind": "literal",
+      "spellings": [
+        "nh"
+      ]
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    },
+    "TRANSPORT_HDR": {
+      "bison_symbol": "\"th\"",
+      "label": "th",
+      "token_number": 368,
+      "kind": "literal",
+      "spellings": [
+        "th"
+      ]
+    }
+  }
+}

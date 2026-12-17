@@ -1,0 +1,919 @@
+table ip libvirt_network {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		counter packets 2951109 bytes 14515312654 jump guest_cross
+		counter packets 2951109 bytes 14515312654 jump guest_input
+		counter packets 1109118 bytes 226376081 jump guest_output
+	}
+
+	chain guest_output {
+		iif "virbr2" counter packets 0 bytes 0 reject
+		ip saddr 192.168.122.0/24 iif "virbr0" counter packets 1076712 bytes 213566895 accept
+		iif "virbr0" counter packets 0 bytes 0 reject
+		iif "virbr1" counter packets 0 bytes 0 reject
+	}
+
+	chain guest_input {
+		oif "virbr2" counter packets 0 bytes 0 reject
+		oif "virbr0" ip daddr 192.168.122.0/24 ct state established,related counter packets 1801727 bytes 13822981883 accept
+		oif "virbr0" counter packets 0 bytes 0 reject
+		oif "virbr1" counter packets 0 bytes 0 reject
+	}
+
+	chain guest_cross {
+		iif "virbr2" oif "virbr2" counter packets 0 bytes 0 accept
+		iif "virbr0" oif "virbr0" counter packets 0 bytes 0 accept
+		iif "virbr1" oif "virbr1" counter packets 0 bytes 0 accept
+	}
+
+	chain guest_nat {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 192.168.122.0/24 ip daddr 224.0.0.0/24 counter packets 633 bytes 46331 return
+		ip saddr 192.168.122.0/24 ip daddr 255.255.255.255 counter packets 0 bytes 0 return
+		meta l4proto tcp ip saddr 192.168.122.0/24 ip daddr != 192.168.122.0/24 counter packets 15401 bytes 847189 masquerade to :1024-65535
+		meta l4proto udp ip saddr 192.168.122.0/24 ip daddr != 192.168.122.0/24 counter packets 1507 bytes 1425184 masquerade to :1024-65535
+		ip saddr 192.168.122.0/24 ip daddr != 192.168.122.0/24 counter packets 5 bytes 420 masquerade
+	}
+}
+table ip6 libvirt_network {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump guest_cross
+		counter packets 0 bytes 0 jump guest_input
+		counter packets 0 bytes 0 jump guest_output
+	}
+
+	chain guest_output {
+	}
+
+	chain guest_input {
+	}
+
+	chain guest_cross {
+	}
+
+	chain guest_nat {
+		type nat hook postrouting priority srcnat; policy accept;
+	}
+}
+table ip nat {
+	counter libvirt_postrouting {
+		packets 0 bytes 0
+	}
+
+	counter postrouting_libvirt {
+		packets 42 bytes 2766
+	}
+
+	chain DOCKER {
+		iifname "docker0" counter packets 0 bytes 0 return
+		iifname "br-c63fe14b8b62" counter packets 0 bytes 0 return
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 0 bytes 0 xt target "MASQUERADE"
+		ip saddr 172.18.0.0/16 oifname != "br-c63fe14b8b62" counter packets 0 bytes 0 xt target "MASQUERADE"
+		counter name "postrouting_libvirt"
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		xt match "addrtype" counter packets 240282 bytes 20324121 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 xt match "addrtype" counter packets 3146 bytes 239120 jump DOCKER
+	}
+
+	chain LIBVIRT_PRT {
+		counter name "libvirt_postrouting"
+	}
+}
+table ip filter {
+	counter libvirt_input {
+		packets 0 bytes 0
+	}
+
+	counter input_libvirt {
+		packets 0 bytes 0
+	}
+
+	counter output_libvirt {
+		packets 0 bytes 0
+	}
+
+	counter libvirt_output {
+		packets 0 bytes 0
+	}
+
+	counter libvirt_forward {
+		packets 0 bytes 0
+	}
+
+	counter forward_libvirt {
+		packets 0 bytes 0
+	}
+
+	counter libvirt_forward_input {
+		packets 0 bytes 0
+	}
+
+	counter libvirt_forward_output {
+		packets 0 bytes 0
+	}
+
+	counter libvirt_forward_forward {
+		packets 0 bytes 0
+	}
+
+	chain DOCKER {
+	}
+
+	chain DOCKER-ISOLATION-STAGE-1 {
+		iifname "docker0" oifname != "docker0" counter packets 0 bytes 0 jump DOCKER-ISOLATION-STAGE-2
+		iifname "br-c63fe14b8b62" oifname != "br-c63fe14b8b62" counter packets 0 bytes 0 jump DOCKER-ISOLATION-STAGE-2
+		counter packets 2216888 bytes 10798253190 return
+	}
+
+	chain DOCKER-ISOLATION-STAGE-2 {
+		oifname "docker0" counter packets 0 bytes 0 drop
+		oifname "br-c63fe14b8b62" counter packets 0 bytes 0 drop
+		counter packets 0 bytes 0 return
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 2216888 bytes 10798253190 jump DOCKER-USER
+		counter packets 2216888 bytes 10798253190 jump DOCKER-ISOLATION-STAGE-1
+		oifname "docker0" xt match "conntrack" counter packets 0 bytes 0 accept
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+		iifname "docker0" oifname != "docker0" counter packets 0 bytes 0 accept
+		iifname "docker0" oifname "docker0" counter packets 0 bytes 0 accept
+		oifname "br-c63fe14b8b62" xt match "conntrack" counter packets 0 bytes 0 accept
+		oifname "br-c63fe14b8b62" counter packets 0 bytes 0 jump DOCKER
+		iifname "br-c63fe14b8b62" oifname != "br-c63fe14b8b62" counter packets 0 bytes 0 accept
+		iifname "br-c63fe14b8b62" oifname "br-c63fe14b8b62" counter packets 0 bytes 0 accept
+		counter name "forward_libvirt"
+	}
+
+	chain DOCKER-USER {
+		counter packets 2216888 bytes 10798253190 return
+	}
+
+	chain LIBVIRT_INP {
+		counter name "libvirt_input"
+	}
+
+	chain INPUT {
+		counter name "input_libvirt"
+	}
+
+	chain LIBVIRT_OUT {
+		counter name "output_libvirt"
+	}
+
+	chain OUTPUT {
+		counter name "libvirt_output"
+	}
+
+	chain LIBVIRT_FWD {
+		counter name "libvirt_forward"
+	}
+
+	chain LIBVIRT_FWI {
+		counter name "libvirt_forward_input"
+	}
+
+	chain LIBVIRT_FWO {
+		counter name "libvirt_forward_output"
+	}
+
+	chain LIBVIRT_FWX {
+		counter name "libvirt_forward_forward"
+	}
+}
+table netdev filter {
+	counter filter_ingress {
+		packets 0 bytes 0
+	}
+
+	counter filter_ingress_skipped {
+		packets 0 bytes 0
+	}
+
+	chain ingress {
+		type filter hook ingress priority filter + 1; policy accept;
+		counter packets 0 bytes 0
+		counter name "filter_ingress"
+		counter name "filter_ingress_skipped"
+		log prefix "ingress_skipped " comment "ingress"
+	}
+}
+table inet filter {
+	counter filter_packets_bad {
+		packets 0 bytes 0
+	}
+
+	counter udp_all {
+		comment "UDP on all interfaces"
+		packets 1 bytes 72
+	}
+
+	counter accepted_udp_all {
+		packets 0 bytes 0
+	}
+
+	counter lo_input {
+		packets 4 bytes 244
+	}
+
+	counter unexpected_lo_input {
+		packets 0 bytes 0
+	}
+
+	counter red_input_tcp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_red_input_tcp {
+		packets 0 bytes 0
+	}
+
+	counter red_input_udp {
+		packets 7 bytes 1942
+	}
+
+	counter red_input_udp_final {
+		packets 0 bytes 0
+	}
+
+	counter red_input_icmp {
+		packets 21 bytes 1764
+	}
+
+	counter unexpected_red_input_icmp {
+		packets 0 bytes 0
+	}
+
+	counter red_input_igmp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_red_input_igmp {
+		packets 0 bytes 0
+	}
+
+	counter red_input {
+		packets 196 bytes 35765
+	}
+
+	counter red_input_final {
+		packets 168 bytes 32059
+	}
+
+	counter green_input_tcp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_input_tcp {
+		packets 0 bytes 0
+	}
+
+	counter green_input_udp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_input_udp {
+		comment "Unexpected UDP for green zone, type filter, hook input"
+		packets 0 bytes 0
+	}
+
+	counter green_input_icmp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_input_icmp {
+		packets 0 bytes 0
+	}
+
+	counter green_input {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_input {
+		packets 0 bytes 0
+	}
+
+	counter blue_input_tcp {
+		packets 0 bytes 0
+	}
+
+	counter blue_input_tcp_final {
+		packets 0 bytes 0
+	}
+
+	counter blue_input_udp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_blue_input_udp {
+		packets 0 bytes 0
+	}
+
+	counter blue_input {
+		packets 0 bytes 0
+	}
+
+	counter blue_input_final {
+		packets 0 bytes 0
+	}
+
+	counter filter_input {
+		packets 212 bytes 37989
+	}
+
+	counter filter_input_dropped {
+		packets 12 bytes 1980
+	}
+
+	counter red_forward_tcp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_red_forward_tcp {
+		packets 0 bytes 0
+	}
+
+	counter red_forward_udp {
+		packets 0 bytes 0
+	}
+
+	counter red_forward_udp_final {
+		packets 0 bytes 0
+	}
+
+	counter red_forward_icmp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_red_forward_icmp {
+		packets 0 bytes 0
+	}
+
+	counter red_forward_igmp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_red_forward_igmp {
+		packets 0 bytes 0
+	}
+
+	counter red_forward {
+		packets 0 bytes 0
+	}
+
+	counter red_forward_final {
+		packets 0 bytes 0
+	}
+
+	counter green_forward_tcp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_forward_tcp {
+		packets 0 bytes 0
+	}
+
+	counter green_forward_udp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_forward_udp {
+		comment "Unexpected UDP for green zone, type filter, hook forward"
+		packets 0 bytes 0
+	}
+
+	counter green_forward_icmp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_forward_icmp {
+		packets 0 bytes 0
+	}
+
+	counter green_forward {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_green_forward {
+		packets 0 bytes 0
+	}
+
+	counter blue_forward_tcp {
+		packets 0 bytes 0
+	}
+
+	counter blue_forward_tcp_final {
+		packets 0 bytes 0
+	}
+
+	counter blue_forward_udp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_blue_forward_udp {
+		packets 0 bytes 0
+	}
+
+	counter blue_forward_icmp {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_blue_forward_icmp {
+		packets 0 bytes 0
+	}
+
+	counter blue_forward {
+		packets 0 bytes 0
+	}
+
+	counter blue_forward_final {
+		packets 0 bytes 0
+	}
+
+	counter filter_forward {
+		packets 0 bytes 0
+	}
+
+	counter unexpected_filter_forward {
+		packets 0 bytes 0
+	}
+
+	chain filter_bad_packets {
+		counter name "filter_packets_bad"
+		counter packets 0 bytes 0 comment "not-so-bad filter packets allowed"
+	}
+
+	chain input_all_udp {
+		counter packets 1 bytes 72
+		counter name "udp_all"
+		ip protocol udp counter packets 1 bytes 72 reject with icmp port-unreachable comment "reject IPv4 UDP input with ICMP port unreachable"
+		ip6 nexthdr udp counter packets 0 bytes 0 reject with icmpv6 port-unreachable comment "reject IPv6 UDP input with ICMPv6 port unreachable"
+		counter name "accepted_udp_all"
+		counter packets 0 bytes 0
+	}
+
+	chain input_lo {
+		counter packets 4 bytes 244
+		counter name "lo_input"
+		counter packets 4 bytes 244 accept
+		counter name "unexpected_lo_input"
+		counter packets 0 bytes 0
+	}
+
+	chain input_red_tcp {
+		counter name "red_input_tcp"
+		tcp sport 443 counter packets 0 bytes 0 accept
+		tcp sport 80 counter packets 0 bytes 0 accept
+		tcp sport 53 counter packets 0 bytes 0 accept
+		tcp dport 53 counter packets 0 bytes 0 accept
+		tcp dport 22 counter packets 0 bytes 0 accept
+		tcp dport 922 counter packets 0 bytes 0 accept
+		tcp dport { 139, 445 } counter packets 0 bytes 0 drop comment "silently drop NetBios"
+		counter name "unexpected_red_input_tcp"
+		log prefix "input_red_tcp" counter packets 0 bytes 0 drop comment "input_red_tcp"
+	}
+
+	chain input_red_udp {
+		counter packets 7 bytes 1942
+		counter name "red_input_udp"
+		udp sport 67 udp dport 68 counter packets 0 bytes 0 accept
+		udp dport 53 counter packets 0 bytes 0 accept
+		udp sport 53 counter packets 0 bytes 0 accept
+		udp sport 123 udp dport 123 counter packets 0 bytes 0 accept
+		ip daddr 224.0.0.251 udp dport 1900 counter packets 0 bytes 0 drop
+		ip daddr 224.0.0.251 udp dport 5353 counter packets 6 bytes 1870 drop
+		udp dport { 137, 138 } counter packets 0 bytes 0 drop comment "silently drop NetBios"
+		counter packets 1 bytes 72 jump input_all_udp
+		counter name "red_input_udp_final"
+		log prefix "input_red_udp" counter packets 0 bytes 0 drop comment "input_red_udp"
+	}
+
+	chain input_red_icmp {
+		counter packets 21 bytes 1764
+		counter name "red_input_icmp"
+		icmpv6 type mld2-listener-report icmpv6 code 0 counter packets 0 bytes 0 drop
+		icmpv6 type nd-neighbor-advert icmpv6 code 0 counter packets 0 bytes 0 drop
+		log prefix "input_red_icmp" counter packets 21 bytes 1764 drop
+		ip protocol icmp limit rate 4/second burst 5 packets accept
+		ip6 nexthdr ipv6-icmp limit rate 4/second burst 5 packets accept
+		counter name "unexpected_red_input_icmp"
+		log prefix "input_red_icmp" counter packets 0 bytes 0 drop
+	}
+
+	chain input_red_igmp {
+		counter packets 0 bytes 0
+		counter name "red_input_igmp"
+		ip protocol igmp counter packets 0 bytes 0 accept comment "Accept IGMP"
+		counter name "unexpected_red_input_igmp"
+		counter packets 0 bytes 0 log prefix "input_red_igmp " drop
+	}
+
+	chain input_red {
+		counter packets 196 bytes 35765
+		counter name "red_input"
+		ip saddr 121.12.242.43 counter packets 0 bytes 0 drop
+		ip daddr 127.0.0.0/8 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip6 daddr ::1 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/24, 192.168.2.0-192.168.255.255 } log prefix "stray_packet" counter packets 0 bytes 0 drop comment "stray packet"
+		ip protocol tcp ct state new counter packets 0 bytes 0 jump input_red_tcp
+		ip protocol udp ct state new counter packets 7 bytes 1942 jump input_red_udp
+		ip protocol icmp counter packets 21 bytes 1764 jump input_red_icmp
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 accept comment "Accept ICMPv6"
+		ip protocol igmp counter packets 0 bytes 0 accept comment "Accept IGMP"
+		counter name "red_input_final"
+		counter packets 168 bytes 32059 log prefix "input_red" drop comment "input_red"
+	}
+
+	chain input_green_tcp {
+		counter packets 0 bytes 0
+		counter name "green_input_tcp"
+		iif "br0" ip daddr != 192.168.132.0/23 ip daddr != 255.255.255.255 counter packets 0 bytes 0 log prefix "input_green_tcp__wrong_subnet " drop
+		tcp dport 22 counter packets 0 bytes 0 accept
+		tcp dport 922 counter packets 0 bytes 0 accept
+		tcp dport 2222 counter packets 0 bytes 0 accept
+		tcp dport 2224 counter packets 0 bytes 0 accept
+		counter name "unexpected_green_input_tcp"
+		counter packets 0 bytes 0 log prefix "green_input_tcp_dropped" drop
+	}
+
+	chain input_green_udp {
+		counter packets 0 bytes 0
+		counter name "green_input_udp"
+		iif "br0" ip daddr != 192.168.132.0/23 ip daddr != 255.255.255.255 counter packets 0 bytes 0 log prefix "input_green_udp__wrong_subnet " drop
+		iif "br0" ip daddr != 192.168.132.0/23 ip daddr != 192.168.1.1-192.168.1.2 counter packets 0 bytes 0 log prefix "input_green_udp__wrong_subnet " drop
+		iif "br0" ip daddr != 192.168.132.0/23 ip daddr != 192.168.1.1 counter packets 0 bytes 0 log prefix "input_green_udp__wrong_subnet " drop
+		udp sport 68 udp dport 67 counter packets 0 bytes 0 accept
+		udp sport 123 udp dport 123 counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 jump input_all_udp
+		counter name "unexpected_green_input_udp"
+		counter packets 0 bytes 0 log prefix "input_green_udp " drop
+	}
+
+	chain input_green_icmp {
+		counter packets 0 bytes 0
+		counter name "green_input_icmp"
+		ip protocol icmp icmp type { destination-unreachable, router-advertisement, time-exceeded, parameter-problem } limit rate 100/second burst 5 packets accept
+		ip protocol icmp icmp type echo-request limit rate over 1/second burst 5 packets counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } limit rate 100/second burst 5 packets accept
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-request limit rate over 1/second burst 5 packets counter packets 0 bytes 0 drop
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-request counter packets 0 bytes 0 accept
+		meta l4proto icmp counter packets 0 bytes 0 accept comment "Accept ICMP"
+		ip6 nexthdr ipv6-icmp icmpv6 type destination-unreachable counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type packet-too-big counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type time-exceeded counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type parameter-problem counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-reply counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-router-advert counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-neighbor-solicit counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-neighbor-advert counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-reply counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type destination-unreachable counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type router-advertisement counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type time-exceeded counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type parameter-problem counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type source-quench counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type redirect counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type router-solicitation counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type timestamp-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type timestamp-reply counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type info-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type info-reply counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type address-mask-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type address-mask-reply counter packets 0 bytes 0 drop
+		counter name "unexpected_green_input_icmp"
+		log prefix "input_green_icmp" drop comment "input_green_icmp"
+	}
+
+	chain input_green {
+		counter packets 0 bytes 0
+		counter name "green_input"
+		ip daddr 127.0.0.0/8 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip6 daddr ::1 counter packets 0 bytes 0 drop
+		ip protocol tcp ct state new counter packets 0 bytes 0 jump input_green_tcp
+		ip protocol udp ct state new counter packets 0 bytes 0 jump input_green_udp
+		ip protocol icmp counter packets 0 bytes 0 jump input_green_icmp
+		counter name "unexpected_green_input"
+		counter packets 0 bytes 0 log prefix "input_green" drop
+	}
+
+	chain input_blue_tcp {
+		counter packets 0 bytes 0
+		counter name "blue_input_tcp"
+		tcp dport 22 counter packets 0 bytes 0 accept
+		counter name "blue_input_tcp_final"
+		counter packets 0 bytes 0 log prefix "input_blue_tcp" drop comment "input_blue_tcp"
+	}
+
+	chain input_blue_udp {
+		counter packets 0 bytes 0
+		counter name "blue_input_udp"
+		udp sport 68 udp dport 67 counter packets 0 bytes 0 accept
+		udp dport 53 counter packets 0 bytes 0 accept
+		udp sport 123 udp dport 123 counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 jump input_all_udp
+		counter name "unexpected_blue_input_udp"
+		counter packets 0 bytes 0 log prefix "input_blue_udp " drop comment "unexpected UDP drop at filter input blue"
+	}
+
+	chain input_blue {
+		counter packets 0 bytes 0
+		counter name "blue_input"
+		iif "virbr0" ip daddr != 192.168.122.0/24 ip daddr != 255.255.255.255 counter packets 0 bytes 0 log prefix "input_blue_wrong_subnet " drop
+		iif "virbr0" ip daddr 192.168.1.1 ip daddr != 255.255.255.255 counter packets 0 bytes 0 log prefix "input_blue_wrong_subnet " drop
+		ip daddr 127.0.0.0/8 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip6 daddr ::1 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip protocol tcp ct state new counter packets 0 bytes 0 jump input_blue_tcp
+		ip protocol udp ct state new counter packets 0 bytes 0 jump input_blue_udp
+		counter name "blue_input_final"
+		counter packets 0 bytes 0 log prefix "input_blue" drop
+	}
+
+	chain input {
+		type filter hook input priority filter + 1; policy accept;
+		counter packets 212 bytes 37989
+		counter name "filter_input"
+		iif "lo" counter packets 4 bytes 244 jump input_lo
+		ct state invalid counter packets 0 bytes 0 drop
+		iif "wlo1" counter packets 196 bytes 35765 jump input_red
+		iif "br0" counter packets 0 bytes 0 jump input_green
+		iif "virbr0" counter packets 0 bytes 0 jump input_blue
+		counter name "filter_input_dropped"
+		counter packets 12 bytes 1980 log prefix "input " drop comment "input"
+		counter packets 0 bytes 0 jump filter_bad_packets
+	}
+
+	chain forward_red_tcp {
+		counter name "red_forward_tcp"
+		udp sport 443 counter packets 0 bytes 0 accept
+		tcp sport 80 counter packets 0 bytes 0 accept
+		tcp sport 53 counter packets 0 bytes 0 accept
+		tcp dport 53 counter packets 0 bytes 0 accept
+		tcp dport 22 counter packets 0 bytes 0 accept
+		tcp dport 922 counter packets 0 bytes 0 accept
+		tcp dport { 139, 445 } counter packets 0 bytes 0 drop comment "silently drop NetBios"
+		counter name "unexpected_red_forward_tcp"
+		log prefix "forward_red_tcp" counter packets 0 bytes 0 drop comment "forward_red_tcp"
+	}
+
+	chain forward_red_udp {
+		counter packets 0 bytes 0
+		counter name "red_forward_udp"
+		udp sport 67 udp dport 68 counter packets 0 bytes 0 accept
+		udp dport 53 counter packets 0 bytes 0 accept
+		udp sport 53 counter packets 0 bytes 0 accept
+		udp sport 123 udp dport 123 counter packets 0 bytes 0 accept
+		ip daddr 224.0.0.251 udp dport 1900 counter packets 0 bytes 0 drop
+		ip daddr 224.0.0.251 udp dport 5353 counter packets 0 bytes 0 drop
+		udp dport { 137, 138 } counter packets 0 bytes 0 drop comment "silently drop NetBios"
+		counter name "red_forward_udp_final"
+		log prefix "forward_red_udp" counter packets 0 bytes 0 drop comment "forward_red_udp"
+	}
+
+	chain forward_red_icmp {
+		counter packets 0 bytes 0
+		counter name "red_forward_icmp"
+		icmpv6 type mld2-listener-report icmpv6 code 0 counter packets 0 bytes 0 drop
+		icmpv6 type nd-neighbor-advert icmpv6 code 0 counter packets 0 bytes 0 drop
+		log prefix "forward_red_icmp" counter packets 0 bytes 0 drop
+		ip protocol icmp limit rate 4/second burst 5 packets accept
+		ip6 nexthdr ipv6-icmp limit rate 4/second burst 5 packets accept
+		counter name "unexpected_red_forward_icmp"
+		log prefix "forward_red_icmp" counter packets 0 bytes 0 drop
+	}
+
+	chain forward_red_igmp {
+		counter packets 0 bytes 0
+		counter name "red_forward_igmp"
+		ip protocol igmp counter packets 0 bytes 0 accept comment "Accept IGMP"
+		counter name "unexpected_red_forward_igmp"
+		counter packets 0 bytes 0 log prefix "forward_red_igmp " drop
+	}
+
+	chain forward_red {
+		counter packets 0 bytes 0
+		counter name "red_forward"
+		ip saddr 121.12.242.43 counter packets 0 bytes 0 drop
+		ip daddr 127.0.0.0/8 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip6 daddr ::1 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/24, 192.168.2.0-192.168.255.255 } log prefix "stray_packet" counter packets 0 bytes 0 drop comment "stray packet"
+		ip protocol tcp ct state new counter packets 0 bytes 0 jump forward_red_tcp
+		ip protocol udp ct state new counter packets 0 bytes 0 jump forward_red_udp
+		ip protocol icmp counter packets 0 bytes 0 jump forward_red_icmp
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 accept comment "Accept ICMPv6"
+		ip protocol igmp counter packets 0 bytes 0 accept comment "Accept IGMP"
+		counter name "red_forward_final"
+		counter packets 0 bytes 0 log prefix "forward_red" drop comment "forward_red"
+	}
+
+	chain forward_green_tcp {
+		counter packets 0 bytes 0
+		counter name "green_forward_tcp"
+		tcp dport 22 counter packets 0 bytes 0 accept
+		tcp dport 53 counter packets 0 bytes 0 accept
+		tcp dport 80 counter packets 0 bytes 0 accept
+		tcp dport 443 counter packets 0 bytes 0 accept
+		tcp dport 922 counter packets 0 bytes 0 accept
+		counter name "unexpected_green_forward_tcp"
+		counter packets 0 bytes 0 log prefix "green_forward_tcp_dropped" drop
+	}
+
+	chain forward_green_udp {
+		counter packets 0 bytes 0
+		counter name "green_forward_udp"
+		udp dport 53 counter packets 0 bytes 0 accept
+		udp sport 53 counter packets 0 bytes 0 accept
+		udp sport 123 udp dport 123 counter packets 0 bytes 0 accept
+		counter name "unexpected_green_forward_udp"
+		counter packets 0 bytes 0 log prefix "forward_green_udp " drop
+	}
+
+	chain forward_green_icmp {
+		counter packets 0 bytes 0
+		counter name "green_forward_icmp"
+		ip protocol icmp icmp type { destination-unreachable, router-advertisement, time-exceeded, parameter-problem } limit rate 100/second burst 5 packets accept
+		ip protocol icmp icmp type echo-request limit rate over 1/second burst 5 packets counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } limit rate 100/second burst 5 packets accept
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-request limit rate over 1/second burst 5 packets counter packets 0 bytes 0 drop
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-request counter packets 0 bytes 0 accept
+		meta l4proto icmp counter packets 0 bytes 0 accept comment "Accept ICMP"
+		ip6 nexthdr ipv6-icmp icmpv6 type destination-unreachable counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type packet-too-big counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type time-exceeded counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type parameter-problem counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-reply counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-router-advert counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-neighbor-solicit counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-neighbor-advert counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-reply counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type destination-unreachable counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type router-advertisement counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type time-exceeded counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type parameter-problem counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type source-quench counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type redirect counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type router-solicitation counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type timestamp-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type timestamp-reply counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type info-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type info-reply counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type address-mask-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type address-mask-reply counter packets 0 bytes 0 drop
+		counter name "unexpected_green_forward_icmp"
+		log prefix "forward_green_icmp" drop comment "forward_green_icmp"
+	}
+
+	chain forward_green {
+		counter packets 0 bytes 0
+		counter name "green_forward"
+		ip daddr 127.0.0.0/8 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip6 daddr ::1 counter packets 0 bytes 0 drop
+		ip protocol tcp ct state new counter packets 0 bytes 0 jump forward_green_tcp
+		ip protocol udp ct state new counter packets 0 bytes 0 jump forward_green_udp
+		ip protocol icmp counter packets 0 bytes 0 jump forward_green_icmp
+		counter name "unexpected_green_forward"
+		counter packets 0 bytes 0 log prefix "forward_green" drop
+	}
+
+	chain forward_blue_tcp {
+		counter packets 0 bytes 0
+		counter name "blue_forward_tcp"
+		tcp dport 22 counter packets 0 bytes 0 accept
+		tcp dport 53 counter packets 0 bytes 0 accept
+		tcp dport 80 counter packets 0 bytes 0 accept
+		tcp dport 443 counter packets 0 bytes 0 accept
+		counter name "blue_forward_tcp_final"
+		counter packets 0 bytes 0 log prefix "forward_blue_tcp" drop comment "input_blue_tcp"
+	}
+
+	chain forward_blue_udp {
+		counter packets 0 bytes 0
+		counter name "blue_forward_udp"
+		udp sport 67 udp dport 68 counter packets 0 bytes 0 accept
+		udp sport 68 udp dport 67 counter packets 0 bytes 0 accept
+		udp dport 53 counter packets 0 bytes 0 accept
+		udp sport 53 counter packets 0 bytes 0 accept
+		udp sport 123 udp dport 123 counter packets 0 bytes 0 accept
+		counter name "unexpected_blue_forward_udp"
+		counter packets 0 bytes 0 log prefix "forward_blue_udp " drop comment "unexpected UDP drop at filter forward blue"
+	}
+
+	chain forward_blue_icmp {
+		counter name "blue_forward_icmp"
+		ip protocol icmp icmp type { destination-unreachable, router-advertisement, time-exceeded, parameter-problem } limit rate 100/second burst 5 packets accept
+		ip protocol icmp icmp type echo-request limit rate over 1/second burst 5 packets counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } limit rate 100/second burst 5 packets accept
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-request limit rate over 1/second burst 5 packets counter packets 0 bytes 0 drop
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-request counter packets 0 bytes 0 accept
+		meta l4proto icmp counter packets 0 bytes 0 accept comment "Accept ICMP"
+		ip6 nexthdr ipv6-icmp icmpv6 type destination-unreachable counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type packet-too-big counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type time-exceeded counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type parameter-problem counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type echo-reply counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-router-advert counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-neighbor-solicit counter packets 0 bytes 0 accept
+		ip6 nexthdr ipv6-icmp icmpv6 type nd-neighbor-advert counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-reply counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type destination-unreachable counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type router-advertisement counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type time-exceeded counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type parameter-problem counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type source-quench counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type redirect counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type router-solicitation counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type timestamp-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type timestamp-reply counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type info-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type info-reply counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type address-mask-request counter packets 0 bytes 0 drop
+		ip protocol icmp icmp type address-mask-reply counter packets 0 bytes 0 drop
+		counter name "unexpected_blue_forward_icmp"
+		counter packets 0 bytes 0 log prefix "forward_blue_icmp_drop " drop comment "forward_blue_icmp_dropped"
+	}
+
+	chain forward_blue {
+		counter packets 0 bytes 0
+		counter name "blue_forward"
+		ip daddr 127.0.0.0/8 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip6 daddr ::1 counter packets 0 bytes 0 drop comment "drop invalid loopback traffic"
+		ip protocol tcp ct state new counter packets 0 bytes 0 jump forward_blue_tcp
+		ip protocol udp ct state new counter packets 0 bytes 0 jump forward_blue_udp
+		ip protocol icmp counter packets 0 bytes 0 jump forward_blue_icmp
+		counter name "blue_forward_final"
+		counter packets 0 bytes 0 log prefix "forward_blue" drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter + 1; policy accept;
+		counter packets 0 bytes 0
+		counter name "filter_forward"
+		ip daddr 255.255.255.255 counter packets 0 bytes 0 drop comment "really drop unsollicited IPv4 broadcast"
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		counter packets 0 bytes 0 jump filter_bad_packets
+		iif "wlo1" counter packets 0 bytes 0 jump forward_red
+		iif "br0" counter packets 0 bytes 0 jump forward_green
+		iif "virbr0" counter packets 0 bytes 0 jump forward_blue
+		iif "lo" ip daddr 127.0.0.0/8 counter packets 0 bytes 0 log prefix "illegal loopback in filter-forward" drop
+		counter name "unexpected_filter_forward"
+		counter packets 0 bytes 0 log prefix "forward " drop comment "forward"
+	}
+}
+table ip NAT {
+	counter ip_NAT {
+		packets 84 bytes 5532
+	}
+
+	counter ip_NAT_final {
+		packets 0 bytes 0
+	}
+
+	chain NAT_postrt {
+		type nat hook postrouting priority -100; policy accept;
+		counter packets 42 bytes 2766
+		counter name "ip_NAT"
+		oifname "wlo1" ip saddr 192.168.132.0/23 counter packets 0 bytes 0 masquerade
+		oifname "wlo1" ip saddr 192.168.122.0/24 counter packets 0 bytes 0 masquerade
+		counter name "ip_NAT"
+		counter packets 42 bytes 2766
+	}
+}
+table ip mangle {
+	counter libvirt_postrouting {
+		packets 0 bytes 0
+	}
+
+	counter postrouting_libvirt {
+		packets 0 bytes 0
+	}
+
+	chain LIBVIRT_PRT {
+		counter name "libvirt_postrouting"
+	}
+
+	chain POSTROUTING {
+		counter name "postrouting_libvirt"
+	}
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "limit_burst_pkts",
+  "source_line": 3740,
+  "nullable": true,
+  "first_tokens": [
+    "BURST"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 623,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 624,
+      "children": [
+        "BURST",
+        "NUM",
+        "PACKETS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "BURST"
+      ]
+    }
+  ],
+  "terminals": {
+    "BURST": {
+      "bison_symbol": "\"burst\"",
+      "label": "burst",
+      "token_number": 600,
+      "kind": "literal",
+      "spellings": [
+        "burst"
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "igmp_hdr_field",
+  "source_line": 6043,
+  "nullable": false,
+  "first_tokens": [
+    "CHECKSUM",
+    "GROUP",
+    "MRT",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1241,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 1242,
+      "children": [
+        "CHECKSUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECKSUM"
+      ]
+    },
+    {
+      "bison_rule": 1243,
+      "children": [
+        "MRT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MRT"
+      ]
+    },
+    {
+      "bison_rule": 1244,
+      "children": [
+        "GROUP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GROUP"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHECKSUM": {
+      "bison_symbol": "\"checksum\"",
+      "label": "checksum",
+      "token_number": 395,
+      "kind": "literal",
+      "spellings": [
+        "checksum"
+      ]
+    },
+    "GROUP": {
+      "bison_symbol": "\"group\"",
+      "label": "group",
+      "token_number": 585,
+      "kind": "literal",
+      "spellings": [
+        "group"
+      ]
+    },
+    "MRT": {
+      "bison_symbol": "\"mrt\"",
+      "label": "mrt",
+      "token_number": 408,
+      "kind": "literal",
+      "spellings": [
+        "mrt"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "queue_stmt",
+  "source_line": 4249,
+  "nullable": false,
+  "first_tokens": [
+    "QUEUE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 747,
+      "children": [
+        "queue_stmt_compat",
+        "close_scope_queue"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUE"
+      ]
+    },
+    {
+      "bison_rule": 748,
+      "children": [
+        "QUEUE",
+        "TO",
+        "queue_stmt_expr",
+        "close_scope_queue"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUE"
+      ]
+    },
+    {
+      "bison_rule": 749,
+      "children": [
+        "QUEUE",
+        "FLAGS",
+        "queue_stmt_flags",
+        "TO",
+        "queue_stmt_expr",
+        "close_scope_queue"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUE"
+      ]
+    },
+    {
+      "bison_rule": 750,
+      "children": [
+        "QUEUE",
+        "FLAGS",
+        "queue_stmt_flags",
+        "QUEUENUM",
+        "queue_stmt_expr_simple",
+        "close_scope_queue"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUE"
+      ]
+    }
+  ],
+  "terminals": {
+    "QUEUE": {
+      "bison_symbol": "\"queue\"",
+      "label": "queue",
+      "token_number": 622,
+      "kind": "literal",
+      "spellings": [
+        "queue"
+      ]
+    }
+  }
+}

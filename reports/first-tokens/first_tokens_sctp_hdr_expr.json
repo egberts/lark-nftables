@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "sctp_hdr_expr",
+  "source_line": 6469,
+  "nullable": false,
+  "first_tokens": [
+    "SCTP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1418,
+      "children": [
+        "SCTP",
+        "sctp_hdr_field",
+        "close_scope_sctp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SCTP"
+      ]
+    },
+    {
+      "bison_rule": 1419,
+      "children": [
+        "SCTP",
+        "CHUNK",
+        "sctp_chunk_alloc",
+        "close_scope_sctp_chunk",
+        "close_scope_sctp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SCTP"
+      ]
+    }
+  ],
+  "terminals": {
+    "SCTP": {
+      "bison_symbol": "\"sctp\"",
+      "label": "sctp",
+      "token_number": 463,
+      "kind": "literal",
+      "spellings": [
+        "sctp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "boolean_expr",
+  "source_line": 5360,
+  "nullable": false,
+  "first_tokens": [
+    "EXISTS",
+    "MISSING"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 988,
+      "children": [
+        "boolean_keys"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "EXISTS",
+        "MISSING"
+      ]
+    }
+  ],
+  "terminals": {
+    "EXISTS": {
+      "bison_symbol": "\"exists\"",
+      "label": "exists",
+      "token_number": 642,
+      "kind": "literal",
+      "spellings": [
+        "exists"
+      ]
+    },
+    "MISSING": {
+      "bison_symbol": "\"missing\"",
+      "label": "missing",
+      "token_number": 643,
+      "kind": "literal",
+      "spellings": [
+        "missing"
+      ]
+    }
+  }
+}

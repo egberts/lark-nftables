@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "vxlan_config",
+  "source_line": 5130,
+  "nullable": false,
+  "first_tokens": [
+    "GBP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 940,
+      "children": [
+        "GBP",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GBP"
+      ]
+    }
+  ],
+  "terminals": {
+    "GBP": {
+      "bison_symbol": "\"gbp\"",
+      "label": "gbp",
+      "token_number": 573,
+      "kind": "literal",
+      "spellings": [
+        "gbp"
+      ]
+    }
+  }
+}

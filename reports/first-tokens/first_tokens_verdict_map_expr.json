@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "verdict_map_expr",
+  "source_line": 3414,
+  "nullable": false,
+  "first_tokens": [
+    "'$'",
+    "'{'",
+    "AT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 551,
+      "children": [
+        "'{'",
+        "verdict_map_list_expr",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'{'"
+      ]
+    },
+    {
+      "bison_rule": 552,
+      "children": [
+        "set_ref_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'",
+        "AT"
+      ]
+    }
+  ],
+  "terminals": {
+    "'$'": {
+      "bison_symbol": "'$'",
+      "label": "$",
+      "token_number": 36,
+      "kind": "literal",
+      "spellings": [
+        "$"
+      ]
+    },
+    "'{'": {
+      "bison_symbol": "'{'",
+      "label": "{",
+      "token_number": 123,
+      "kind": "literal",
+      "spellings": [
+        "{"
+      ]
+    },
+    "AT": {
+      "bison_symbol": "\"@\"",
+      "label": "@",
+      "token_number": 279,
+      "kind": "literal",
+      "spellings": [
+        "@"
+      ]
+    }
+  }
+}

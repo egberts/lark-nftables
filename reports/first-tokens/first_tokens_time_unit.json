@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "time_unit",
+  "source_line": 3762,
+  "nullable": false,
+  "first_tokens": [
+    "DAY",
+    "HOUR",
+    "MINUTE",
+    "SECOND",
+    "WEEK"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 629,
+      "children": [
+        "SECOND"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SECOND"
+      ]
+    },
+    {
+      "bison_rule": 630,
+      "children": [
+        "MINUTE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MINUTE"
+      ]
+    },
+    {
+      "bison_rule": 631,
+      "children": [
+        "HOUR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HOUR"
+      ]
+    },
+    {
+      "bison_rule": 632,
+      "children": [
+        "DAY"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DAY"
+      ]
+    },
+    {
+      "bison_rule": 633,
+      "children": [
+        "WEEK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WEEK"
+      ]
+    }
+  ],
+  "terminals": {
+    "DAY": {
+      "bison_symbol": "\"day\"",
+      "label": "day",
+      "token_number": 610,
+      "kind": "literal",
+      "spellings": [
+        "day"
+      ]
+    },
+    "HOUR": {
+      "bison_symbol": "\"hour\"",
+      "label": "hour",
+      "token_number": 609,
+      "kind": "literal",
+      "spellings": [
+        "hour"
+      ]
+    },
+    "MINUTE": {
+      "bison_symbol": "\"minute\"",
+      "label": "minute",
+      "token_number": 608,
+      "kind": "literal",
+      "spellings": [
+        "minute"
+      ]
+    },
+    "SECOND": {
+      "bison_symbol": "\"second\"",
+      "label": "second",
+      "token_number": 607,
+      "kind": "literal",
+      "spellings": [
+        "second"
+      ]
+    },
+    "WEEK": {
+      "bison_symbol": "\"week\"",
+      "label": "week",
+      "token_number": 611,
+      "kind": "literal",
+      "spellings": [
+        "week"
+      ]
+    }
+  }
+}

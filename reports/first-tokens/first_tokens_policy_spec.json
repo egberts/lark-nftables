@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "policy_spec",
+  "source_line": 2958,
+  "nullable": false,
+  "first_tokens": [
+    "POLICY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 449,
+      "children": [
+        "POLICY",
+        "policy_expr",
+        "close_scope_policy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "POLICY"
+      ]
+    }
+  ],
+  "terminals": {
+    "POLICY": {
+      "bison_symbol": "\"policy\"",
+      "label": "policy",
+      "token_number": 353,
+      "kind": "literal",
+      "spellings": [
+        "policy"
+      ]
+    }
+  }
+}

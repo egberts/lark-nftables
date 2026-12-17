@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "masq_stmt",
+  "source_line": 4157,
+  "nullable": false,
+  "first_tokens": [
+    "MASQUERADE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 724,
+      "children": [
+        "masq_stmt_alloc",
+        "masq_stmt_args"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MASQUERADE"
+      ]
+    },
+    {
+      "bison_rule": 725,
+      "children": [
+        "masq_stmt_alloc"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MASQUERADE"
+      ]
+    }
+  ],
+  "terminals": {
+    "MASQUERADE": {
+      "bison_symbol": "\"masquerade\"",
+      "label": "masquerade",
+      "token_number": 617,
+      "kind": "literal",
+      "spellings": [
+        "masquerade"
+      ]
+    }
+  }
+}

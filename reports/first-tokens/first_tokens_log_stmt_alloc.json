@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "log_stmt_alloc",
+  "source_line": 3548,
+  "nullable": false,
+  "first_tokens": [
+    "LOG"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 578,
+      "children": [
+        "LOG"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LOG"
+      ]
+    }
+  ],
+  "terminals": {
+    "LOG": {
+      "bison_symbol": "\"log\"",
+      "label": "log",
+      "token_number": 583,
+      "kind": "literal",
+      "spellings": [
+        "log"
+      ]
+    }
+  }
+}

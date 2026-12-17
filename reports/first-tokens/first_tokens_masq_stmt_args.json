@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "masq_stmt_args",
+  "source_line": 4164,
+  "nullable": false,
+  "first_tokens": [
+    "FULLY_RANDOM",
+    "PERSISTENT",
+    "RANDOM",
+    "TO"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 727,
+      "children": [
+        "TO",
+        "COLON",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TO"
+      ]
+    },
+    {
+      "bison_rule": 728,
+      "children": [
+        "TO",
+        "COLON",
+        "stmt_expr",
+        "nf_nat_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TO"
+      ]
+    },
+    {
+      "bison_rule": 729,
+      "children": [
+        "nf_nat_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FULLY_RANDOM",
+        "PERSISTENT",
+        "RANDOM"
+      ]
+    }
+  ],
+  "terminals": {
+    "FULLY_RANDOM": {
+      "bison_symbol": "\"fully-random\"",
+      "label": "fully-random",
+      "token_number": 620,
+      "kind": "literal",
+      "spellings": [
+        "fully-random"
+      ]
+    },
+    "PERSISTENT": {
+      "bison_symbol": "\"persistent\"",
+      "label": "persistent",
+      "token_number": 621,
+      "kind": "literal",
+      "spellings": [
+        "persistent"
+      ]
+    },
+    "RANDOM": {
+      "bison_symbol": "\"random\"",
+      "label": "random",
+      "token_number": 619,
+      "kind": "literal",
+      "spellings": [
+        "random"
+      ]
+    },
+    "TO": {
+      "bison_symbol": "\"to\"",
+      "label": "to",
+      "token_number": 344,
+      "kind": "literal",
+      "spellings": [
+        "to"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "offset_opt",
+  "source_line": 5646,
+  "nullable": true,
+  "first_tokens": [
+    "OFFSET"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1090,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 1091,
+      "children": [
+        "OFFSET",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OFFSET"
+      ]
+    }
+  ],
+  "terminals": {
+    "OFFSET": {
+      "bison_symbol": "\"offset\"",
+      "label": "offset",
+      "token_number": 631,
+      "kind": "literal",
+      "spellings": [
+        "offset"
+      ]
+    }
+  }
+}

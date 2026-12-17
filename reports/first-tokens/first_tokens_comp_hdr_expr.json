@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "comp_hdr_expr",
+  "source_line": 6106,
+  "nullable": false,
+  "first_tokens": [
+    "COMP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1275,
+      "children": [
+        "COMP",
+        "comp_hdr_field",
+        "close_scope_comp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMP"
+      ]
+    }
+  ],
+  "terminals": {
+    "COMP": {
+      "bison_symbol": "\"comp\"",
+      "label": "comp",
+      "token_number": 423,
+      "kind": "literal",
+      "spellings": [
+        "comp"
+      ]
+    }
+  }
+}

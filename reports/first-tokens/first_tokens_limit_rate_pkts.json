@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "limit_rate_pkts",
+  "source_line": 3744,
+  "nullable": false,
+  "first_tokens": [
+    "NUM"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 625,
+      "children": [
+        "NUM",
+        "SLASH",
+        "time_unit"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM"
+      ]
+    }
+  ],
+  "terminals": {
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    }
+  }
+}

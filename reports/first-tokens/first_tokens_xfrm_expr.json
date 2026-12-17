@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "xfrm_expr",
+  "source_line": 5676,
+  "nullable": false,
+  "first_tokens": [
+    "IPSEC"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1103,
+      "children": [
+        "IPSEC",
+        "xfrm_dir",
+        "xfrm_spnum",
+        "xfrm_state_key",
+        "close_scope_ipsec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IPSEC"
+      ]
+    },
+    {
+      "bison_rule": 1104,
+      "children": [
+        "IPSEC",
+        "xfrm_dir",
+        "xfrm_spnum",
+        "nf_key_proto",
+        "xfrm_state_proto_key",
+        "close_scope_ipsec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IPSEC"
+      ]
+    }
+  ],
+  "terminals": {
+    "IPSEC": {
+      "bison_symbol": "\"ipsec\"",
+      "label": "ipsec",
+      "token_number": 645,
+      "kind": "literal",
+      "spellings": [
+        "secpath",
+        "ipsec"
+      ]
+    }
+  }
+}

@@ -1,0 +1,848 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "meter_key_expr",
+  "source_line": 4671,
+  "nullable": false,
+  "first_tokens": [
+    "'$'",
+    "'('",
+    "AH",
+    "ARP",
+    "ASTERISK_STRING",
+    "AT",
+    "CGROUP",
+    "COMP",
+    "CPU",
+    "CT",
+    "DAY",
+    "DCCP",
+    "DST",
+    "ESP",
+    "ETHER",
+    "EXTHDR",
+    "FIB",
+    "FRAG",
+    "GENEVE",
+    "GRE",
+    "GRETAP",
+    "HBH",
+    "HOUR",
+    "IBRIDGENAME",
+    "ICMP",
+    "ICMP6",
+    "IGMP",
+    "IIF",
+    "IIFGROUP",
+    "IIFNAME",
+    "IIFTYPE",
+    "IP",
+    "IP6",
+    "IPSEC",
+    "JHASH",
+    "MARK",
+    "META",
+    "MH",
+    "NFTRACE",
+    "NUM",
+    "NUMGEN",
+    "OBRIDGENAME",
+    "OIF",
+    "OIFGROUP",
+    "OIFNAME",
+    "OIFTYPE",
+    "OSF",
+    "PKTTYPE",
+    "QUOTED_STRING",
+    "RT",
+    "RT0",
+    "RT2",
+    "RT4",
+    "RTCLASSID",
+    "SCTP",
+    "SKGID",
+    "SKUID",
+    "SOCKET",
+    "STRING",
+    "SYMHASH",
+    "TCP",
+    "TIME",
+    "TRANSPORT_HDR",
+    "TUNNEL",
+    "UDP",
+    "UDPLITE",
+    "VLAN",
+    "VXLAN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 853,
+      "children": [
+        "meter_key_expr_alloc"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'",
+        "'('",
+        "AH",
+        "ARP",
+        "ASTERISK_STRING",
+        "AT",
+        "CGROUP",
+        "COMP",
+        "CPU",
+        "CT",
+        "DAY",
+        "DCCP",
+        "DST",
+        "ESP",
+        "ETHER",
+        "EXTHDR",
+        "FIB",
+        "FRAG",
+        "GENEVE",
+        "GRE",
+        "GRETAP",
+        "HBH",
+        "HOUR",
+        "IBRIDGENAME",
+        "ICMP",
+        "ICMP6",
+        "IGMP",
+        "IIF",
+        "IIFGROUP",
+        "IIFNAME",
+        "IIFTYPE",
+        "IP",
+        "IP6",
+        "IPSEC",
+        "JHASH",
+        "MARK",
+        "META",
+        "MH",
+        "NFTRACE",
+        "NUM",
+        "NUMGEN",
+        "OBRIDGENAME",
+        "OIF",
+        "OIFGROUP",
+        "OIFNAME",
+        "OIFTYPE",
+        "OSF",
+        "PKTTYPE",
+        "QUOTED_STRING",
+        "RT",
+        "RT0",
+        "RT2",
+        "RT4",
+        "RTCLASSID",
+        "SCTP",
+        "SKGID",
+        "SKUID",
+        "SOCKET",
+        "STRING",
+        "SYMHASH",
+        "TCP",
+        "TIME",
+        "TRANSPORT_HDR",
+        "TUNNEL",
+        "UDP",
+        "UDPLITE",
+        "VLAN",
+        "VXLAN"
+      ]
+    },
+    {
+      "bison_rule": 854,
+      "children": [
+        "meter_key_expr_alloc",
+        "set_elem_options"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'",
+        "'('",
+        "AH",
+        "ARP",
+        "ASTERISK_STRING",
+        "AT",
+        "CGROUP",
+        "COMP",
+        "CPU",
+        "CT",
+        "DAY",
+        "DCCP",
+        "DST",
+        "ESP",
+        "ETHER",
+        "EXTHDR",
+        "FIB",
+        "FRAG",
+        "GENEVE",
+        "GRE",
+        "GRETAP",
+        "HBH",
+        "HOUR",
+        "IBRIDGENAME",
+        "ICMP",
+        "ICMP6",
+        "IGMP",
+        "IIF",
+        "IIFGROUP",
+        "IIFNAME",
+        "IIFTYPE",
+        "IP",
+        "IP6",
+        "IPSEC",
+        "JHASH",
+        "MARK",
+        "META",
+        "MH",
+        "NFTRACE",
+        "NUM",
+        "NUMGEN",
+        "OBRIDGENAME",
+        "OIF",
+        "OIFGROUP",
+        "OIFNAME",
+        "OIFTYPE",
+        "OSF",
+        "PKTTYPE",
+        "QUOTED_STRING",
+        "RT",
+        "RT0",
+        "RT2",
+        "RT4",
+        "RTCLASSID",
+        "SCTP",
+        "SKGID",
+        "SKUID",
+        "SOCKET",
+        "STRING",
+        "SYMHASH",
+        "TCP",
+        "TIME",
+        "TRANSPORT_HDR",
+        "TUNNEL",
+        "UDP",
+        "UDPLITE",
+        "VLAN",
+        "VXLAN"
+      ]
+    }
+  ],
+  "terminals": {
+    "'$'": {
+      "bison_symbol": "'$'",
+      "label": "$",
+      "token_number": 36,
+      "kind": "literal",
+      "spellings": [
+        "$"
+      ]
+    },
+    "'('": {
+      "bison_symbol": "'('",
+      "label": "(",
+      "token_number": 40,
+      "kind": "literal",
+      "spellings": [
+        "("
+      ]
+    },
+    "AH": {
+      "bison_symbol": "\"ah\"",
+      "label": "ah",
+      "token_number": 419,
+      "kind": "literal",
+      "spellings": [
+        "ah"
+      ]
+    },
+    "ARP": {
+      "bison_symbol": "\"arp\"",
+      "label": "arp",
+      "token_number": 379,
+      "kind": "literal",
+      "spellings": [
+        "arp"
+      ]
+    },
+    "ASTERISK_STRING": {
+      "bison_symbol": "\"string with a trailing asterisk\"",
+      "label": "string with a trailing asterisk",
+      "token_number": 365,
+      "kind": "value",
+      "spellings": []
+    },
+    "AT": {
+      "bison_symbol": "\"@\"",
+      "label": "@",
+      "token_number": 279,
+      "kind": "literal",
+      "spellings": [
+        "@"
+      ]
+    },
+    "CGROUP": {
+      "bison_symbol": "\"cgroup\"",
+      "label": "cgroup",
+      "token_number": 531,
+      "kind": "literal",
+      "spellings": [
+        "cgroup"
+      ]
+    },
+    "COMP": {
+      "bison_symbol": "\"comp\"",
+      "label": "comp",
+      "token_number": 423,
+      "kind": "literal",
+      "spellings": [
+        "comp"
+      ]
+    },
+    "CPU": {
+      "bison_symbol": "\"cpu\"",
+      "label": "cpu",
+      "token_number": 528,
+      "kind": "literal",
+      "spellings": [
+        "cpu"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "DAY": {
+      "bison_symbol": "\"day\"",
+      "label": "day",
+      "token_number": 610,
+      "kind": "literal",
+      "spellings": [
+        "day"
+      ]
+    },
+    "DCCP": {
+      "bison_symbol": "\"dccp\"",
+      "label": "dccp",
+      "token_number": 457,
+      "kind": "literal",
+      "spellings": [
+        "dccp"
+      ]
+    },
+    "DST": {
+      "bison_symbol": "\"dst\"",
+      "label": "dst",
+      "token_number": 511,
+      "kind": "literal",
+      "spellings": [
+        "dst"
+      ]
+    },
+    "ESP": {
+      "bison_symbol": "\"esp\"",
+      "label": "esp",
+      "token_number": 422,
+      "kind": "literal",
+      "spellings": [
+        "esp"
+      ]
+    },
+    "ETHER": {
+      "bison_symbol": "\"ether\"",
+      "label": "ether",
+      "token_number": 370,
+      "kind": "literal",
+      "spellings": [
+        "ether"
+      ]
+    },
+    "EXTHDR": {
+      "bison_symbol": "\"exthdr\"",
+      "label": "exthdr",
+      "token_number": 644,
+      "kind": "literal",
+      "spellings": [
+        "exthdr"
+      ]
+    },
+    "FIB": {
+      "bison_symbol": "\"fib\"",
+      "label": "fib",
+      "token_number": 286,
+      "kind": "literal",
+      "spellings": [
+        "fib"
+      ]
+    },
+    "FRAG": {
+      "bison_symbol": "\"frag\"",
+      "label": "frag",
+      "token_number": 508,
+      "kind": "literal",
+      "spellings": [
+        "frag"
+      ]
+    },
+    "GENEVE": {
+      "bison_symbol": "\"geneve\"",
+      "label": "geneve",
+      "token_number": 462,
+      "kind": "literal",
+      "spellings": [
+        "geneve"
+      ]
+    },
+    "GRE": {
+      "bison_symbol": "\"gre\"",
+      "label": "gre",
+      "token_number": 460,
+      "kind": "literal",
+      "spellings": [
+        "gre"
+      ]
+    },
+    "GRETAP": {
+      "bison_symbol": "\"gretap\"",
+      "label": "gretap",
+      "token_number": 461,
+      "kind": "literal",
+      "spellings": [
+        "gretap"
+      ]
+    },
+    "HBH": {
+      "bison_symbol": "\"hbh\"",
+      "label": "hbh",
+      "token_number": 507,
+      "kind": "literal",
+      "spellings": [
+        "hbh"
+      ]
+    },
+    "HOUR": {
+      "bison_symbol": "\"hour\"",
+      "label": "hour",
+      "token_number": 609,
+      "kind": "literal",
+      "spellings": [
+        "hour"
+      ]
+    },
+    "IBRIDGENAME": {
+      "bison_symbol": "\"ibrname\"",
+      "label": "ibrname",
+      "token_number": 525,
+      "kind": "literal",
+      "spellings": [
+        "ibriport",
+        "ibrname"
+      ]
+    },
+    "ICMP": {
+      "bison_symbol": "\"icmp\"",
+      "label": "icmp",
+      "token_number": 402,
+      "kind": "literal",
+      "spellings": [
+        "icmp"
+      ]
+    },
+    "ICMP6": {
+      "bison_symbol": "\"icmpv6\"",
+      "label": "icmpv6",
+      "token_number": 415,
+      "kind": "literal",
+      "spellings": [
+        "icmpv6"
+      ]
+    },
+    "IGMP": {
+      "bison_symbol": "\"igmp\"",
+      "label": "igmp",
+      "token_number": 407,
+      "kind": "literal",
+      "spellings": [
+        "igmp"
+      ]
+    },
+    "IIF": {
+      "bison_symbol": "\"iif\"",
+      "label": "iif",
+      "token_number": 515,
+      "kind": "literal",
+      "spellings": [
+        "iif"
+      ]
+    },
+    "IIFGROUP": {
+      "bison_symbol": "\"iifgroup\"",
+      "label": "iifgroup",
+      "token_number": 529,
+      "kind": "literal",
+      "spellings": [
+        "iifgroup"
+      ]
+    },
+    "IIFNAME": {
+      "bison_symbol": "\"iifname\"",
+      "label": "iifname",
+      "token_number": 516,
+      "kind": "literal",
+      "spellings": [
+        "iifname"
+      ]
+    },
+    "IIFTYPE": {
+      "bison_symbol": "\"iiftype\"",
+      "label": "iiftype",
+      "token_number": 517,
+      "kind": "literal",
+      "spellings": [
+        "iiftype"
+      ]
+    },
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    },
+    "IPSEC": {
+      "bison_symbol": "\"ipsec\"",
+      "label": "ipsec",
+      "token_number": 645,
+      "kind": "literal",
+      "spellings": [
+        "secpath",
+        "ipsec"
+      ]
+    },
+    "JHASH": {
+      "bison_symbol": "\"jhash\"",
+      "label": "jhash",
+      "token_number": 632,
+      "kind": "literal",
+      "spellings": [
+        "jhash"
+      ]
+    },
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "META": {
+      "bison_symbol": "\"meta\"",
+      "label": "meta",
+      "token_number": 513,
+      "kind": "literal",
+      "spellings": [
+        "meta"
+      ]
+    },
+    "MH": {
+      "bison_symbol": "\"mh\"",
+      "label": "mh",
+      "token_number": 512,
+      "kind": "literal",
+      "spellings": [
+        "mh"
+      ]
+    },
+    "NFTRACE": {
+      "bison_symbol": "\"nftrace\"",
+      "label": "nftrace",
+      "token_number": 523,
+      "kind": "literal",
+      "spellings": [
+        "nftrace"
+      ]
+    },
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    },
+    "NUMGEN": {
+      "bison_symbol": "\"numgen\"",
+      "label": "numgen",
+      "token_number": 628,
+      "kind": "literal",
+      "spellings": [
+        "numgen"
+      ]
+    },
+    "OBRIDGENAME": {
+      "bison_symbol": "\"obrname\"",
+      "label": "obrname",
+      "token_number": 526,
+      "kind": "literal",
+      "spellings": [
+        "obriport",
+        "obrname"
+      ]
+    },
+    "OIF": {
+      "bison_symbol": "\"oif\"",
+      "label": "oif",
+      "token_number": 518,
+      "kind": "literal",
+      "spellings": [
+        "oif"
+      ]
+    },
+    "OIFGROUP": {
+      "bison_symbol": "\"oifgroup\"",
+      "label": "oifgroup",
+      "token_number": 530,
+      "kind": "literal",
+      "spellings": [
+        "oifgroup"
+      ]
+    },
+    "OIFNAME": {
+      "bison_symbol": "\"oifname\"",
+      "label": "oifname",
+      "token_number": 519,
+      "kind": "literal",
+      "spellings": [
+        "oifname"
+      ]
+    },
+    "OIFTYPE": {
+      "bison_symbol": "\"oiftype\"",
+      "label": "oiftype",
+      "token_number": 520,
+      "kind": "literal",
+      "spellings": [
+        "oiftype"
+      ]
+    },
+    "OSF": {
+      "bison_symbol": "\"osf\"",
+      "label": "osf",
+      "token_number": 293,
+      "kind": "literal",
+      "spellings": [
+        "osf"
+      ]
+    },
+    "PKTTYPE": {
+      "bison_symbol": "\"pkttype\"",
+      "label": "pkttype",
+      "token_number": 527,
+      "kind": "literal",
+      "spellings": [
+        "pkttype"
+      ]
+    },
+    "QUOTED_STRING": {
+      "bison_symbol": "\"quoted string\"",
+      "label": "quoted string",
+      "token_number": 364,
+      "kind": "value",
+      "spellings": []
+    },
+    "RT": {
+      "bison_symbol": "\"rt\"",
+      "label": "rt",
+      "token_number": 498,
+      "kind": "literal",
+      "spellings": [
+        "rt"
+      ]
+    },
+    "RT0": {
+      "bison_symbol": "\"rt0\"",
+      "label": "rt0",
+      "token_number": 499,
+      "kind": "literal",
+      "spellings": [
+        "rt0"
+      ]
+    },
+    "RT2": {
+      "bison_symbol": "\"rt2\"",
+      "label": "rt2",
+      "token_number": 500,
+      "kind": "literal",
+      "spellings": [
+        "rt2"
+      ]
+    },
+    "RT4": {
+      "bison_symbol": "\"srh\"",
+      "label": "srh",
+      "token_number": 501,
+      "kind": "literal",
+      "spellings": [
+        "srh"
+      ]
+    },
+    "RTCLASSID": {
+      "bison_symbol": "\"rtclassid\"",
+      "label": "rtclassid",
+      "token_number": 524,
+      "kind": "literal",
+      "spellings": [
+        "rtclassid"
+      ]
+    },
+    "SCTP": {
+      "bison_symbol": "\"sctp\"",
+      "label": "sctp",
+      "token_number": 463,
+      "kind": "literal",
+      "spellings": [
+        "sctp"
+      ]
+    },
+    "SKGID": {
+      "bison_symbol": "\"skgid\"",
+      "label": "skgid",
+      "token_number": 522,
+      "kind": "literal",
+      "spellings": [
+        "skgid"
+      ]
+    },
+    "SKUID": {
+      "bison_symbol": "\"skuid\"",
+      "label": "skuid",
+      "token_number": 521,
+      "kind": "literal",
+      "spellings": [
+        "skuid"
+      ]
+    },
+    "SOCKET": {
+      "bison_symbol": "\"socket\"",
+      "label": "socket",
+      "token_number": 288,
+      "kind": "literal",
+      "spellings": [
+        "socket"
+      ]
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    },
+    "SYMHASH": {
+      "bison_symbol": "\"symhash\"",
+      "label": "symhash",
+      "token_number": 633,
+      "kind": "literal",
+      "spellings": [
+        "symhash"
+      ]
+    },
+    "TCP": {
+      "bison_symbol": "\"tcp\"",
+      "label": "tcp",
+      "token_number": 432,
+      "kind": "literal",
+      "spellings": [
+        "tcp"
+      ]
+    },
+    "TIME": {
+      "bison_symbol": "\"time\"",
+      "label": "time",
+      "token_number": 532,
+      "kind": "literal",
+      "spellings": [
+        "time"
+      ]
+    },
+    "TRANSPORT_HDR": {
+      "bison_symbol": "\"th\"",
+      "label": "th",
+      "token_number": 368,
+      "kind": "literal",
+      "spellings": [
+        "th"
+      ]
+    },
+    "TUNNEL": {
+      "bison_symbol": "\"tunnel\"",
+      "label": "tunnel",
+      "token_number": 569,
+      "kind": "literal",
+      "spellings": [
+        "tunnel"
+      ]
+    },
+    "UDP": {
+      "bison_symbol": "\"udp\"",
+      "label": "udp",
+      "token_number": 427,
+      "kind": "literal",
+      "spellings": [
+        "udp"
+      ]
+    },
+    "UDPLITE": {
+      "bison_symbol": "\"udplite\"",
+      "label": "udplite",
+      "token_number": 430,
+      "kind": "literal",
+      "spellings": [
+        "udplite"
+      ]
+    },
+    "VLAN": {
+      "bison_symbol": "\"vlan\"",
+      "label": "vlan",
+      "token_number": 374,
+      "kind": "literal",
+      "spellings": [
+        "vlan"
+      ]
+    },
+    "VXLAN": {
+      "bison_symbol": "\"vxlan\"",
+      "label": "vxlan",
+      "token_number": 458,
+      "kind": "literal",
+      "spellings": [
+        "vxlan"
+      ]
+    }
+  }
+}

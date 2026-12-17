@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "gre_hdr_expr",
+  "source_line": 6230,
+  "nullable": false,
+  "first_tokens": [
+    "GRE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1320,
+      "children": [
+        "GRE",
+        "gre_hdr_field",
+        "close_scope_gre"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GRE"
+      ]
+    },
+    {
+      "bison_rule": 1321,
+      "children": [
+        "GRE",
+        "close_scope_gre",
+        "inner_inet_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GRE"
+      ]
+    }
+  ],
+  "terminals": {
+    "GRE": {
+      "bison_symbol": "\"gre\"",
+      "label": "gre",
+      "token_number": 460,
+      "kind": "literal",
+      "spellings": [
+        "gre"
+      ]
+    }
+  }
+}

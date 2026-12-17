@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "redir_stmt_arg",
+  "source_line": 4186,
+  "nullable": false,
+  "first_tokens": [
+    "FULLY_RANDOM",
+    "PERSISTENT",
+    "RANDOM",
+    "TO"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 733,
+      "children": [
+        "TO",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TO"
+      ]
+    },
+    {
+      "bison_rule": 734,
+      "children": [
+        "TO",
+        "COLON",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TO"
+      ]
+    },
+    {
+      "bison_rule": 735,
+      "children": [
+        "nf_nat_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FULLY_RANDOM",
+        "PERSISTENT",
+        "RANDOM"
+      ]
+    },
+    {
+      "bison_rule": 736,
+      "children": [
+        "TO",
+        "stmt_expr",
+        "nf_nat_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TO"
+      ]
+    },
+    {
+      "bison_rule": 737,
+      "children": [
+        "TO",
+        "COLON",
+        "stmt_expr",
+        "nf_nat_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TO"
+      ]
+    }
+  ],
+  "terminals": {
+    "FULLY_RANDOM": {
+      "bison_symbol": "\"fully-random\"",
+      "label": "fully-random",
+      "token_number": 620,
+      "kind": "literal",
+      "spellings": [
+        "fully-random"
+      ]
+    },
+    "PERSISTENT": {
+      "bison_symbol": "\"persistent\"",
+      "label": "persistent",
+      "token_number": 621,
+      "kind": "literal",
+      "spellings": [
+        "persistent"
+      ]
+    },
+    "RANDOM": {
+      "bison_symbol": "\"random\"",
+      "label": "random",
+      "token_number": 619,
+      "kind": "literal",
+      "spellings": [
+        "random"
+      ]
+    },
+    "TO": {
+      "bison_symbol": "\"to\"",
+      "label": "to",
+      "token_number": 344,
+      "kind": "literal",
+      "spellings": [
+        "to"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "payload_raw_expr",
+  "source_line": 5907,
+  "nullable": false,
+  "first_tokens": [
+    "AT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1183,
+      "children": [
+        "AT",
+        "payload_base_spec",
+        "COMMA",
+        "NUM",
+        "COMMA",
+        "payload_raw_len",
+        "close_scope_at"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AT"
+      ]
+    }
+  ],
+  "terminals": {
+    "AT": {
+      "bison_symbol": "\"@\"",
+      "label": "@",
+      "token_number": 279,
+      "kind": "literal",
+      "spellings": [
+        "@"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1017 @@
+{
+  "grammar": "doc/parser_bison.y",
+  "source": "doc/nftables-tokens-first-level.dot",
+  "production": "rule",
+  "production_lines": {
+    "rule": 3225,
+    "rule_alloc": 3235,
+    "stmt_list": 3247,
+    "stmt": 3349
+  },
+  "reference_state": 54,
+  "terminals": [
+    {
+      "label": "\"@\"",
+      "target": 158,
+      "items": [
+        "1183 payload_raw_expr: \"@\" • payload_base_spec \"comma\" \"number\" \"comma\" payload_raw_len close_scope_at"
+      ],
+      "literal": "@"
+    },
+    {
+      "label": "\"fib\"",
+      "target": 159,
+      "items": [
+        "809 fib_expr: \"fib\" • fib_tuple fib_result close_scope_fib"
+      ],
+      "literal": "fib"
+    },
+    {
+      "label": "\"socket\"",
+      "target": 160,
+      "items": [
+        "1082 socket_expr: \"socket\" • socket_key close_scope_socket",
+        "1083            | \"socket\" • \"cgroupv2\" \"level\" \"number\" close_scope_socket"
+      ],
+      "literal": "socket"
+    },
+    {
+      "label": "\"tproxy\"",
+      "target": 327,
+      "items": [
+        "649 tproxy_stmt: \"tproxy\" • \"to\" stmt_expr",
+        "650            | \"tproxy\" • nf_key_proto \"to\" stmt_expr",
+        "651            | \"tproxy\" • \"to\" \"colon\" stmt_expr",
+        "652            | \"tproxy\" • \"to\" stmt_expr \"colon\" stmt_expr"
+      ],
+      "literal": "tproxy"
+    },
+    {
+      "label": "\"osf\"",
+      "target": 161,
+      "items": [
+        "821 osf_expr: \"osf\" • osf_ttl \"version\" close_scope_osf",
+        "822         | \"osf\" • osf_ttl \"name\" close_scope_osf"
+      ],
+      "literal": "osf"
+    },
+    {
+      "label": "\"synproxy\"",
+      "target": 328,
+      "items": [
+        "505 objref_stmt_synproxy: \"synproxy\" • \"name\" stmt_expr close_scope_synproxy",
+        "657 synproxy_stmt_alloc: \"synproxy\" •"
+      ],
+      "literal": "synproxy"
+    },
+    {
+      "label": "\"set\"",
+      "target": 329,
+      "items": [
+        "774 set_stmt: \"set\" • set_stmt_op set_elem_expr_stmt set_ref_expr"
+      ],
+      "literal": "set"
+    },
+    {
+      "label": "\"add\"",
+      "target": 330,
+      "items": [
+        "777 set_stmt_op: \"add\" •"
+      ],
+      "literal": "add"
+    },
+    {
+      "label": "\"update\"",
+      "target": 331,
+      "items": [
+        "778 set_stmt_op: \"update\" •"
+      ],
+      "literal": "update"
+    },
+    {
+      "label": "\"delete\"",
+      "target": 332,
+      "items": [
+        "779 set_stmt_op: \"delete\" •"
+      ],
+      "literal": "delete"
+    },
+    {
+      "label": "\"reset\"",
+      "target": 333,
+      "items": [
+        "1326 optstrip_stmt: \"reset\" • \"tcp\" \"option\" tcp_hdr_option_type close_scope_tcp"
+      ],
+      "literal": "reset"
+    },
+    {
+      "label": "\"accept\"",
+      "target": 334,
+      "items": [
+        "1028 verdict_expr: \"accept\" •"
+      ],
+      "literal": "accept"
+    },
+    {
+      "label": "\"drop\"",
+      "target": 335,
+      "items": [
+        "1029 verdict_expr: \"drop\" •"
+      ],
+      "literal": "drop"
+    },
+    {
+      "label": "\"continue\"",
+      "target": 336,
+      "items": [
+        "1030 verdict_expr: \"continue\" •"
+      ],
+      "literal": "continue"
+    },
+    {
+      "label": "\"jump\"",
+      "target": 337,
+      "items": [
+        "545 chain_stmt_type: \"jump\" •",
+        "1031 verdict_expr: \"jump\" • chain_expr"
+      ],
+      "literal": "jump"
+    },
+    {
+      "label": "\"goto\"",
+      "target": 338,
+      "items": [
+        "546 chain_stmt_type: \"goto\" •",
+        "1032 verdict_expr: \"goto\" • chain_expr"
+      ],
+      "literal": "goto"
+    },
+    {
+      "label": "\"return\"",
+      "target": 339,
+      "items": [
+        "1033 verdict_expr: \"return\" •"
+      ],
+      "literal": "return"
+    },
+    {
+      "label": "\"flow\"",
+      "target": 340,
+      "items": [
+        "1080 meta_stmt: \"flow\" • \"offload\" \"@\" string close_scope_at",
+        "1081          | \"flow\" • \"add\" \"@\" string close_scope_at"
+      ],
+      "literal": "flow"
+    },
+    {
+      "label": "\"meter\"",
+      "target": 341,
+      "items": [
+        "782 meter_stmt: \"meter\" • identifier '{' meter_key_expr stmt '}'",
+        "783           | \"meter\" • identifier \"size\" \"number\" '{' meter_key_expr stmt '}'"
+      ],
+      "literal": "meter"
+    },
+    {
+      "label": "\"number\"",
+      "target": 162,
+      "items": [
+        "791 integer_expr: \"number\" •"
+      ],
+      "literal": "number"
+    },
+    {
+      "label": "\"string\"",
+      "target": 163,
+      "items": [
+        "456 string: \"string\" •"
+      ],
+      "literal": "string"
+    },
+    {
+      "label": "\"quoted string\"",
+      "target": 164,
+      "items": [
+        "457 string: \"quoted string\" •"
+      ],
+      "literal": "quoted string"
+    },
+    {
+      "label": "\"string with a trailing asterisk\"",
+      "target": 165,
+      "items": [
+        "458 string: \"string with a trailing asterisk\" •"
+      ],
+      "literal": "string with a trailing asterisk"
+    },
+    {
+      "label": "\"th\"",
+      "target": 166,
+      "items": [
+        "1424 th_hdr_expr: \"th\" • th_hdr_field close_scope_th"
+      ],
+      "literal": "th"
+    },
+    {
+      "label": "\"ether\"",
+      "target": 167,
+      "items": [
+        "1188 eth_hdr_expr: \"ether\" • eth_hdr_field close_scope_eth"
+      ],
+      "literal": "ether"
+    },
+    {
+      "label": "\"vlan\"",
+      "target": 168,
+      "items": [
+        "1192 vlan_hdr_expr: \"vlan\" • vlan_hdr_field close_scope_vlan"
+      ],
+      "literal": "vlan"
+    },
+    {
+      "label": "\"arp\"",
+      "target": 169,
+      "items": [
+        "1198 arp_hdr_expr: \"arp\" • arp_hdr_field close_scope_arp"
+      ],
+      "literal": "arp"
+    },
+    {
+      "label": "\"ip\"",
+      "target": 170,
+      "items": [
+        "1208 ip_hdr_expr: \"ip\" • ip_hdr_field close_scope_ip",
+        "1209            | \"ip\" • \"option\" ip_option_type ip_option_field close_scope_ip",
+        "1210            | \"ip\" • \"option\" ip_option_type close_scope_ip"
+      ],
+      "literal": "ip"
+    },
+    {
+      "label": "\"icmp\"",
+      "target": 171,
+      "items": [
+        "1232 icmp_hdr_expr: \"icmp\" • icmp_hdr_field close_scope_icmp"
+      ],
+      "literal": "icmp"
+    },
+    {
+      "label": "\"igmp\"",
+      "target": 172,
+      "items": [
+        "1240 igmp_hdr_expr: \"igmp\" • igmp_hdr_field close_scope_igmp"
+      ],
+      "literal": "igmp"
+    },
+    {
+      "label": "\"ip6\"",
+      "target": 173,
+      "items": [
+        "1245 ip6_hdr_expr: \"ip6\" • ip6_hdr_field close_scope_ip6"
+      ],
+      "literal": "ip6"
+    },
+    {
+      "label": "\"icmpv6\"",
+      "target": 174,
+      "items": [
+        "1255 icmp6_hdr_expr: \"icmpv6\" • icmp6_hdr_field close_scope_icmp"
+      ],
+      "literal": "icmpv6"
+    },
+    {
+      "label": "\"ah\"",
+      "target": 175,
+      "items": [
+        "1266 auth_hdr_expr: \"ah\" • auth_hdr_field close_scope_ah"
+      ],
+      "literal": "ah"
+    },
+    {
+      "label": "\"esp\"",
+      "target": 176,
+      "items": [
+        "1272 esp_hdr_expr: \"esp\" • esp_hdr_field close_scope_esp"
+      ],
+      "literal": "esp"
+    },
+    {
+      "label": "\"comp\"",
+      "target": 177,
+      "items": [
+        "1275 comp_hdr_expr: \"comp\" • comp_hdr_field close_scope_comp"
+      ],
+      "literal": "comp"
+    },
+    {
+      "label": "\"udp\"",
+      "target": 178,
+      "items": [
+        "1279 udp_hdr_expr: \"udp\" • udp_hdr_field close_scope_udp"
+      ],
+      "literal": "udp"
+    },
+    {
+      "label": "\"udplite\"",
+      "target": 179,
+      "items": [
+        "1284 udplite_hdr_expr: \"udplite\" • udplite_hdr_field close_scope_udplite"
+      ],
+      "literal": "udplite"
+    },
+    {
+      "label": "\"tcp\"",
+      "target": 180,
+      "items": [
+        "1289 tcp_hdr_expr: \"tcp\" • tcp_hdr_field",
+        "1290             | \"tcp\" • \"option\" tcp_hdr_option_type",
+        "1291             | \"tcp\" • \"option\" tcp_hdr_option_kind_and_field",
+        "1292             | \"tcp\" • \"option\" \"@\" close_scope_at tcp_hdr_option_type \"comma\" \"number\" \"comma\" payload_raw_len"
+      ],
+      "literal": "tcp"
+    },
+    {
+      "label": "\"dccp\"",
+      "target": 181,
+      "items": [
+        "1367 dccp_hdr_expr: \"dccp\" • dccp_hdr_field close_scope_dccp",
+        "1368              | \"dccp\" • \"option\" \"number\" close_scope_dccp"
+      ],
+      "literal": "dccp"
+    },
+    {
+      "label": "\"vxlan\"",
+      "target": 182,
+      "items": [
+        "1312 vxlan_hdr_expr: \"vxlan\" • vxlan_hdr_field",
+        "1313               | \"vxlan\" • inner_expr"
+      ],
+      "literal": "vxlan"
+    },
+    {
+      "label": "\"gre\"",
+      "target": 183,
+      "items": [
+        "1320 gre_hdr_expr: \"gre\" • gre_hdr_field close_scope_gre",
+        "1321             | \"gre\" • close_scope_gre inner_inet_expr"
+      ],
+      "literal": "gre"
+    },
+    {
+      "label": "\"gretap\"",
+      "target": 184,
+      "items": [
+        "1325 gretap_hdr_expr: \"gretap\" • close_scope_gre inner_expr"
+      ],
+      "literal": "gretap"
+    },
+    {
+      "label": "\"geneve\"",
+      "target": 185,
+      "items": [
+        "1316 geneve_hdr_expr: \"geneve\" • geneve_hdr_field",
+        "1317                | \"geneve\" • inner_expr"
+      ],
+      "literal": "geneve"
+    },
+    {
+      "label": "\"sctp\"",
+      "target": 186,
+      "items": [
+        "1418 sctp_hdr_expr: \"sctp\" • sctp_hdr_field close_scope_sctp",
+        "1419              | \"sctp\" • \"chunk\" sctp_chunk_alloc close_scope_sctp_chunk close_scope_sctp"
+      ],
+      "literal": "sctp"
+    },
+    {
+      "label": "\"rt\"",
+      "target": 187,
+      "items": [
+        "1110 rt_expr: \"rt\" • rt_key close_scope_rt",
+        "1111        | \"rt\" • nf_key_proto rt_key close_scope_rt",
+        "1438 rt_hdr_expr: \"rt\" • rt_hdr_field close_scope_rt"
+      ],
+      "literal": "rt"
+    },
+    {
+      "label": "\"rt0\"",
+      "target": 188,
+      "items": [
+        "1443 rt0_hdr_expr: \"rt0\" • rt0_hdr_field close_scope_rt"
+      ],
+      "literal": "rt0"
+    },
+    {
+      "label": "\"rt2\"",
+      "target": 189,
+      "items": [
+        "1445 rt2_hdr_expr: \"rt2\" • rt2_hdr_field close_scope_rt"
+      ],
+      "literal": "rt2"
+    },
+    {
+      "label": "\"srh\"",
+      "target": 190,
+      "items": [
+        "1447 rt4_hdr_expr: \"srh\" • rt4_hdr_field close_scope_rt"
+      ],
+      "literal": "srh"
+    },
+    {
+      "label": "\"hbh\"",
+      "target": 191,
+      "items": [
+        "1435 hbh_hdr_expr: \"hbh\" • hbh_hdr_field close_scope_hbh"
+      ],
+      "literal": "hbh"
+    },
+    {
+      "label": "\"frag\"",
+      "target": 192,
+      "items": [
+        "1452 frag_hdr_expr: \"frag\" • frag_hdr_field close_scope_frag"
+      ],
+      "literal": "frag"
+    },
+    {
+      "label": "\"dst\"",
+      "target": 193,
+      "items": [
+        "1459 dst_hdr_expr: \"dst\" • dst_hdr_field close_scope_dst"
+      ],
+      "literal": "dst"
+    },
+    {
+      "label": "\"mh\"",
+      "target": 194,
+      "items": [
+        "1462 mh_hdr_expr: \"mh\" • mh_hdr_field close_scope_mh"
+      ],
+      "literal": "mh"
+    },
+    {
+      "label": "\"meta\"",
+      "target": 342,
+      "items": [
+        "1036 meta_expr: \"meta\" • meta_key close_scope_meta",
+        "1077 meta_stmt: \"meta\" • meta_key \"set\" stmt_expr close_scope_meta"
+      ],
+      "literal": "meta"
+    },
+    {
+      "label": "\"mark\"",
+      "target": 196,
+      "items": [
+        "1055 meta_key_unqualified: \"mark\" •"
+      ],
+      "literal": "mark"
+    },
+    {
+      "label": "\"iif\"",
+      "target": 197,
+      "items": [
+        "1056 meta_key_unqualified: \"iif\" •"
+      ],
+      "literal": "iif"
+    },
+    {
+      "label": "\"iifname\"",
+      "target": 198,
+      "items": [
+        "1057 meta_key_unqualified: \"iifname\" •"
+      ],
+      "literal": "iifname"
+    },
+    {
+      "label": "\"iiftype\"",
+      "target": 199,
+      "items": [
+        "1058 meta_key_unqualified: \"iiftype\" •"
+      ],
+      "literal": "iiftype"
+    },
+    {
+      "label": "\"oif\"",
+      "target": 200,
+      "items": [
+        "1059 meta_key_unqualified: \"oif\" •"
+      ],
+      "literal": "oif"
+    },
+    {
+      "label": "\"oifname\"",
+      "target": 201,
+      "items": [
+        "1060 meta_key_unqualified: \"oifname\" •"
+      ],
+      "literal": "oifname"
+    },
+    {
+      "label": "\"oiftype\"",
+      "target": 202,
+      "items": [
+        "1061 meta_key_unqualified: \"oiftype\" •"
+      ],
+      "literal": "oiftype"
+    },
+    {
+      "label": "\"skuid\"",
+      "target": 203,
+      "items": [
+        "1062 meta_key_unqualified: \"skuid\" •"
+      ],
+      "literal": "skuid"
+    },
+    {
+      "label": "\"skgid\"",
+      "target": 204,
+      "items": [
+        "1063 meta_key_unqualified: \"skgid\" •"
+      ],
+      "literal": "skgid"
+    },
+    {
+      "label": "\"nftrace\"",
+      "target": 205,
+      "items": [
+        "1064 meta_key_unqualified: \"nftrace\" •"
+      ],
+      "literal": "nftrace"
+    },
+    {
+      "label": "\"rtclassid\"",
+      "target": 206,
+      "items": [
+        "1065 meta_key_unqualified: \"rtclassid\" •"
+      ],
+      "literal": "rtclassid"
+    },
+    {
+      "label": "\"ibrname\"",
+      "target": 207,
+      "items": [
+        "1066 meta_key_unqualified: \"ibrname\" •"
+      ],
+      "literal": "ibrname"
+    },
+    {
+      "label": "\"obrname\"",
+      "target": 208,
+      "items": [
+        "1067 meta_key_unqualified: \"obrname\" •"
+      ],
+      "literal": "obrname"
+    },
+    {
+      "label": "\"pkttype\"",
+      "target": 209,
+      "items": [
+        "1068 meta_key_unqualified: \"pkttype\" •"
+      ],
+      "literal": "pkttype"
+    },
+    {
+      "label": "\"cpu\"",
+      "target": 210,
+      "items": [
+        "1069 meta_key_unqualified: \"cpu\" •"
+      ],
+      "literal": "cpu"
+    },
+    {
+      "label": "\"iifgroup\"",
+      "target": 211,
+      "items": [
+        "1070 meta_key_unqualified: \"iifgroup\" •"
+      ],
+      "literal": "iifgroup"
+    },
+    {
+      "label": "\"oifgroup\"",
+      "target": 212,
+      "items": [
+        "1071 meta_key_unqualified: \"oifgroup\" •"
+      ],
+      "literal": "oifgroup"
+    },
+    {
+      "label": "\"cgroup\"",
+      "target": 213,
+      "items": [
+        "1072 meta_key_unqualified: \"cgroup\" •"
+      ],
+      "literal": "cgroup"
+    },
+    {
+      "label": "\"time\"",
+      "target": 214,
+      "items": [
+        "1074 meta_key_unqualified: \"time\" •"
+      ],
+      "literal": "time"
+    },
+    {
+      "label": "\"ct\"",
+      "target": 343,
+      "items": [
+        "507 objref_stmt_ct: \"ct\" • \"timeout\" \"set\" stmt_expr close_scope_ct",
+        "508               | \"ct\" • \"expectation\" \"set\" stmt_expr close_scope_ct",
+        "509               | \"ct\" • \"count\" \"name\" stmt_expr close_scope_ct",
+        "557 ct_limit_stmt_alloc: \"ct\" • \"count\""
+      ],
+      "literal": "ct"
+    },
+    {
+      "label": "\"counter\"",
+      "target": 344,
+      "items": [
+        "502 objref_stmt_counter: \"counter\" • \"name\" stmt_expr close_scope_counter",
+        "566 counter_stmt_alloc: \"counter\" •"
+      ],
+      "literal": "counter"
+    },
+    {
+      "label": "\"last\"",
+      "target": 345,
+      "items": [
+        "571 last_stmt_alloc: \"last\" •"
+      ],
+      "literal": "last"
+    },
+    {
+      "label": "\"tunnel\"",
+      "target": 346,
+      "items": [
+        "506 objref_stmt_tunnel: \"tunnel\" • \"name\" stmt_expr close_scope_tunnel",
+        "1089 tunnel_expr: \"tunnel\" • tunnel_key"
+      ],
+      "literal": "tunnel"
+    },
+    {
+      "label": "\"log\"",
+      "target": 347,
+      "items": [
+        "578 log_stmt_alloc: \"log\" •"
+      ],
+      "literal": "log"
+    },
+    {
+      "label": "\"limit\"",
+      "target": 348,
+      "items": [
+        "503 objref_stmt_limit: \"limit\" • \"name\" stmt_expr close_scope_limit",
+        "605 limit_stmt_alloc: \"limit\" • \"rate\""
+      ],
+      "literal": "limit"
+    },
+    {
+      "label": "\"quota\"",
+      "target": 349,
+      "items": [
+        "504 objref_stmt_quota: \"quota\" • \"name\" stmt_expr close_scope_quota",
+        "617 quota_stmt_alloc: \"quota\" •"
+      ],
+      "literal": "quota"
+    },
+    {
+      "label": "\"hour\"",
+      "target": 217,
+      "items": [
+        "1076 meta_key_unqualified: \"hour\" •"
+      ],
+      "literal": "hour"
+    },
+    {
+      "label": "\"day\"",
+      "target": 218,
+      "items": [
+        "1075 meta_key_unqualified: \"day\" •"
+      ],
+      "literal": "day"
+    },
+    {
+      "label": "\"reject\"",
+      "target": 350,
+      "items": [
+        "635 reject_stmt_alloc: \"reject\" •"
+      ],
+      "literal": "reject"
+    },
+    {
+      "label": "\"snat\"",
+      "target": 351,
+      "items": [
+        "647 nat_stmt_alloc: \"snat\" •"
+      ],
+      "literal": "snat"
+    },
+    {
+      "label": "\"dnat\"",
+      "target": 352,
+      "items": [
+        "648 nat_stmt_alloc: \"dnat\" •"
+      ],
+      "literal": "dnat"
+    },
+    {
+      "label": "\"masquerade\"",
+      "target": 353,
+      "items": [
+        "726 masq_stmt_alloc: \"masquerade\" •"
+      ],
+      "literal": "masquerade"
+    },
+    {
+      "label": "\"redirect\"",
+      "target": 354,
+      "items": [
+        "732 redir_stmt_alloc: \"redirect\" •"
+      ],
+      "literal": "redirect"
+    },
+    {
+      "label": "\"queue\"",
+      "target": 355,
+      "items": [
+        "748 queue_stmt: \"queue\" • \"to\" queue_stmt_expr close_scope_queue",
+        "749           | \"queue\" • \"flags\" queue_stmt_flags \"to\" queue_stmt_expr close_scope_queue",
+        "750           | \"queue\" • \"flags\" queue_stmt_flags \"num\" queue_stmt_expr_simple close_scope_queue",
+        "753 queue_stmt_alloc: \"queue\" •"
+      ],
+      "literal": "queue"
+    },
+    {
+      "label": "\"dup\"",
+      "target": 356,
+      "items": [
+        "738 dup_stmt: \"dup\" • \"to\" stmt_expr",
+        "739         | \"dup\" • \"to\" stmt_expr \"device\" stmt_expr"
+      ],
+      "literal": "dup"
+    },
+    {
+      "label": "\"fwd\"",
+      "target": 357,
+      "items": [
+        "740 fwd_stmt: \"fwd\" • \"to\" stmt_expr",
+        "741         | \"fwd\" • nf_key_proto \"to\" stmt_expr \"device\" stmt_expr"
+      ],
+      "literal": "fwd"
+    },
+    {
+      "label": "\"numgen\"",
+      "target": 219,
+      "items": [
+        "1094 numgen_expr: \"numgen\" • numgen_type \"mod\" \"number\" offset_opt close_scope_numgen"
+      ],
+      "literal": "numgen"
+    },
+    {
+      "label": "\"jhash\"",
+      "target": 220,
+      "items": [
+        "1105 hash_expr: \"jhash\" • expr \"mod\" \"number\" \"seed\" \"number\" offset_opt close_scope_hash",
+        "1106          | \"jhash\" • expr \"mod\" \"number\" offset_opt close_scope_hash"
+      ],
+      "literal": "jhash"
+    },
+    {
+      "label": "\"symhash\"",
+      "target": 221,
+      "items": [
+        "1107 hash_expr: \"symhash\" • \"mod\" \"number\" offset_opt close_scope_hash"
+      ],
+      "literal": "symhash"
+    },
+    {
+      "label": "\"notrack\"",
+      "target": 358,
+      "items": [
+        "1079 meta_stmt: \"notrack\" •"
+      ],
+      "literal": "notrack"
+    },
+    {
+      "label": "\"exthdr\"",
+      "target": 222,
+      "items": [
+        "1468 exthdr_exists_expr: \"exthdr\" • exthdr_key"
+      ],
+      "literal": "exthdr"
+    },
+    {
+      "label": "\"ipsec\"",
+      "target": 223,
+      "items": [
+        "1073 meta_key_unqualified: \"ipsec\" • close_scope_ipsec",
+        "1103 xfrm_expr: \"ipsec\" • xfrm_dir xfrm_spnum xfrm_state_key close_scope_ipsec",
+        "1104          | \"ipsec\" • xfrm_dir xfrm_spnum nf_key_proto xfrm_state_proto_key close_scope_ipsec"
+      ],
+      "literal": "ipsec"
+    },
+    {
+      "label": "\"xt\"",
+      "target": 359,
+      "items": [
+        "544 xt_stmt: \"xt\" • \"string\" string"
+      ],
+      "literal": "xt"
+    },
+    {
+      "label": "'{'",
+      "target": 360,
+      "items": [
+        "846 set_expr: '{' • set_list_expr '}'"
+      ],
+      "literal": "'{'"
+    },
+    {
+      "label": "'('",
+      "target": 224,
+      "items": [
+        "808 primary_expr: '(' • basic_expr ')'"
+      ],
+      "literal": "'('"
+    },
+    {
+      "label": "'$'",
+      "target": 225,
+      "items": [
+        "785 variable_expr: '$' • identifier"
+      ],
+      "literal": "'$'"
+    }
+  ],
+  "contexts": [
+    {
+      "state": 54,
+      "rule_destination": 361,
+      "items": [
+        "93 add_cmd: rule_position • rule"
+      ],
+      "direct": true,
+      "context_only_tokens": []
+    },
+    {
+      "state": 66,
+      "rule_destination": 437,
+      "items": [
+        "92 add_cmd: \"rule\" rule_position • rule"
+      ],
+      "direct": true,
+      "context_only_tokens": []
+    },
+    {
+      "state": 447,
+      "rule_destination": 1114,
+      "items": [
+        "114 replace_cmd: \"rule\" ruleid_spec • rule"
+      ],
+      "direct": true,
+      "context_only_tokens": []
+    },
+    {
+      "state": 464,
+      "rule_destination": 1132,
+      "items": [
+        "134 insert_cmd: \"rule\" rule_position • rule"
+      ],
+      "direct": true,
+      "context_only_tokens": []
+    },
+    {
+      "state": 1519,
+      "rule_destination": 1823,
+      "items": [
+        "91 add_cmd: \"chain\" chain_spec chain_block_alloc '{' chain_block • '}'",
+        "286 chain_block: chain_block • common_block",
+        "287            | chain_block • stmt_separator",
+        "288            | chain_block • hook_spec stmt_separator",
+        "289            | chain_block • policy_spec stmt_separator",
+        "290            | chain_block • flags_spec stmt_separator",
+        "291            | chain_block • rule stmt_separator",
+        "292            | chain_block • \"devices\" '=' flowtable_expr stmt_separator",
+        "293            | chain_block • comment_spec stmt_separator"
+      ],
+      "direct": false,
+      "context_only_tokens": [
+        "'}'",
+        "comment",
+        "define",
+        "devices",
+        "flags",
+        "include",
+        "newline",
+        "policy",
+        "redefine",
+        "semicolon",
+        "type",
+        "undefine"
+      ]
+    },
+    {
+      "state": 1709,
+      "rule_destination": 1990,
+      "items": [
+        "295 subchain_block: subchain_block • stmt_separator",
+        "296               | subchain_block • rule stmt_separator",
+        "547 chain_stmt: chain_stmt_type chain_block_alloc '{' subchain_block • '}'"
+      ],
+      "direct": false,
+      "context_only_tokens": [
+        "'}'",
+        "newline",
+        "semicolon"
+      ]
+    },
+    {
+      "state": 1862,
+      "rule_destination": 1823,
+      "items": [
+        "118 create_cmd: \"chain\" chain_spec chain_block_alloc '{' chain_block • '}'",
+        "286 chain_block: chain_block • common_block",
+        "287            | chain_block • stmt_separator",
+        "288            | chain_block • hook_spec stmt_separator",
+        "289            | chain_block • policy_spec stmt_separator",
+        "290            | chain_block • flags_spec stmt_separator",
+        "291            | chain_block • rule stmt_separator",
+        "292            | chain_block • \"devices\" '=' flowtable_expr stmt_separator",
+        "293            | chain_block • comment_spec stmt_separator"
+      ],
+      "direct": false,
+      "context_only_tokens": [
+        "'}'",
+        "comment",
+        "define",
+        "devices",
+        "flags",
+        "include",
+        "newline",
+        "policy",
+        "redefine",
+        "semicolon",
+        "type",
+        "undefine"
+      ]
+    },
+    {
+      "state": 1875,
+      "rule_destination": 1823,
+      "items": [
+        "145 delete_cmd: \"chain\" chain_spec chain_block_alloc '{' chain_block • '}'",
+        "286 chain_block: chain_block • common_block",
+        "287            | chain_block • stmt_separator",
+        "288            | chain_block • hook_spec stmt_separator",
+        "289            | chain_block • policy_spec stmt_separator",
+        "290            | chain_block • flags_spec stmt_separator",
+        "291            | chain_block • rule stmt_separator",
+        "292            | chain_block • \"devices\" '=' flowtable_expr stmt_separator",
+        "293            | chain_block • comment_spec stmt_separator"
+      ],
+      "direct": false,
+      "context_only_tokens": [
+        "'}'",
+        "comment",
+        "define",
+        "devices",
+        "flags",
+        "include",
+        "newline",
+        "policy",
+        "redefine",
+        "semicolon",
+        "type",
+        "undefine"
+      ]
+    },
+    {
+      "state": 2377,
+      "rule_destination": 1823,
+      "items": [
+        "270 table_block: table_block \"chain\" chain_identifier chain_block_alloc '{' chain_block • '}' stmt_separator",
+        "286 chain_block: chain_block • common_block",
+        "287            | chain_block • stmt_separator",
+        "288            | chain_block • hook_spec stmt_separator",
+        "289            | chain_block • policy_spec stmt_separator",
+        "290            | chain_block • flags_spec stmt_separator",
+        "291            | chain_block • rule stmt_separator",
+        "292            | chain_block • \"devices\" '=' flowtable_expr stmt_separator",
+        "293            | chain_block • comment_spec stmt_separator"
+      ],
+      "direct": false,
+      "context_only_tokens": [
+        "'}'",
+        "comment",
+        "define",
+        "devices",
+        "flags",
+        "include",
+        "newline",
+        "policy",
+        "redefine",
+        "semicolon",
+        "type",
+        "undefine"
+      ]
+    }
+  ]
+}

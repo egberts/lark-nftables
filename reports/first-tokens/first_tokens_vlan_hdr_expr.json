@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "vlan_hdr_expr",
+  "source_line": 5943,
+  "nullable": false,
+  "first_tokens": [
+    "VLAN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1192,
+      "children": [
+        "VLAN",
+        "vlan_hdr_field",
+        "close_scope_vlan"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VLAN"
+      ]
+    }
+  ],
+  "terminals": {
+    "VLAN": {
+      "bison_symbol": "\"vlan\"",
+      "label": "vlan",
+      "token_number": 374,
+      "kind": "literal",
+      "spellings": [
+        "vlan"
+      ]
+    }
+  }
+}

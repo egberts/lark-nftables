@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "reset_cmd",
+  "source_line": 1826,
+  "nullable": false,
+  "first_tokens": [
+    "COUNTER",
+    "COUNTERS",
+    "ELEMENT",
+    "MAP",
+    "QUOTA",
+    "QUOTAS",
+    "RULE",
+    "RULES",
+    "SET"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 218,
+      "children": [
+        "COUNTERS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTERS"
+      ]
+    },
+    {
+      "bison_rule": 219,
+      "children": [
+        "COUNTER",
+        "obj_spec",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    },
+    {
+      "bison_rule": 220,
+      "children": [
+        "QUOTAS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTAS"
+      ]
+    },
+    {
+      "bison_rule": 221,
+      "children": [
+        "QUOTA",
+        "obj_spec",
+        "close_scope_quota"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTA"
+      ]
+    },
+    {
+      "bison_rule": 222,
+      "children": [
+        "RULES",
+        "ruleset_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULES"
+      ]
+    },
+    {
+      "bison_rule": 223,
+      "children": [
+        "RULES",
+        "list_cmd_spec_table"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULES"
+      ]
+    },
+    {
+      "bison_rule": 224,
+      "children": [
+        "RULES",
+        "chain_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULES"
+      ]
+    },
+    {
+      "bison_rule": 225,
+      "children": [
+        "RULES",
+        "CHAIN",
+        "chain_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULES"
+      ]
+    },
+    {
+      "bison_rule": 226,
+      "children": [
+        "RULE",
+        "ruleid_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULE"
+      ]
+    },
+    {
+      "bison_rule": 227,
+      "children": [
+        "ELEMENT",
+        "set_spec",
+        "set_block_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ELEMENT"
+      ]
+    },
+    {
+      "bison_rule": 228,
+      "children": [
+        "SET",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SET"
+      ]
+    },
+    {
+      "bison_rule": 229,
+      "children": [
+        "MAP",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MAP"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "COUNTERS": {
+      "bison_symbol": "\"counters\"",
+      "label": "counters",
+      "token_number": 576,
+      "kind": "literal",
+      "spellings": [
+        "counters"
+      ]
+    },
+    "ELEMENT": {
+      "bison_symbol": "\"element\"",
+      "label": "element",
+      "token_number": 310,
+      "kind": "literal",
+      "spellings": [
+        "element"
+      ]
+    },
+    "MAP": {
+      "bison_symbol": "\"map\"",
+      "label": "map",
+      "token_number": 311,
+      "kind": "literal",
+      "spellings": [
+        "map"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "QUOTAS": {
+      "bison_symbol": "\"quotas\"",
+      "label": "quotas",
+      "token_number": 577,
+      "kind": "literal",
+      "spellings": [
+        "quotas"
+      ]
+    },
+    "RULE": {
+      "bison_symbol": "\"rule\"",
+      "label": "rule",
+      "token_number": 306,
+      "kind": "literal",
+      "spellings": [
+        "rule"
+      ]
+    },
+    "RULES": {
+      "bison_symbol": "\"rules\"",
+      "label": "rules",
+      "token_number": 307,
+      "kind": "literal",
+      "spellings": [
+        "rules"
+      ]
+    },
+    "SET": {
+      "bison_symbol": "\"set\"",
+      "label": "set",
+      "token_number": 309,
+      "kind": "literal",
+      "spellings": [
+        "set"
+      ]
+    }
+  }
+}

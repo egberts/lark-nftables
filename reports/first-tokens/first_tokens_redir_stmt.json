@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "redir_stmt",
+  "source_line": 4179,
+  "nullable": false,
+  "first_tokens": [
+    "REDIRECT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 730,
+      "children": [
+        "redir_stmt_alloc",
+        "redir_stmt_arg"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "REDIRECT"
+      ]
+    },
+    {
+      "bison_rule": 731,
+      "children": [
+        "redir_stmt_alloc"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "REDIRECT"
+      ]
+    }
+  ],
+  "terminals": {
+    "REDIRECT": {
+      "bison_symbol": "\"redirect\"",
+      "label": "redirect",
+      "token_number": 618,
+      "kind": "literal",
+      "spellings": [
+        "redirect"
+      ]
+    }
+  }
+}

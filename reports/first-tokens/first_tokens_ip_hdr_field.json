@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ip_hdr_field",
+  "source_line": 5995,
+  "nullable": false,
+  "first_tokens": [
+    "CHECKSUM",
+    "DADDR",
+    "DSCP",
+    "ECN",
+    "FRAG_OFF",
+    "HDRLENGTH",
+    "HDRVERSION",
+    "ID",
+    "LENGTH",
+    "PROTOCOL",
+    "SADDR",
+    "TTL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1211,
+      "children": [
+        "HDRVERSION"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRVERSION"
+      ]
+    },
+    {
+      "bison_rule": 1212,
+      "children": [
+        "HDRLENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRLENGTH"
+      ]
+    },
+    {
+      "bison_rule": 1213,
+      "children": [
+        "DSCP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DSCP"
+      ]
+    },
+    {
+      "bison_rule": 1214,
+      "children": [
+        "ECN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ECN"
+      ]
+    },
+    {
+      "bison_rule": 1215,
+      "children": [
+        "LENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LENGTH"
+      ]
+    },
+    {
+      "bison_rule": 1216,
+      "children": [
+        "ID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    },
+    {
+      "bison_rule": 1217,
+      "children": [
+        "FRAG_OFF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FRAG_OFF"
+      ]
+    },
+    {
+      "bison_rule": 1218,
+      "children": [
+        "TTL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TTL"
+      ]
+    },
+    {
+      "bison_rule": 1219,
+      "children": [
+        "PROTOCOL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PROTOCOL"
+      ]
+    },
+    {
+      "bison_rule": 1220,
+      "children": [
+        "CHECKSUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECKSUM"
+      ]
+    },
+    {
+      "bison_rule": 1221,
+      "children": [
+        "SADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 1222,
+      "children": [
+        "DADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHECKSUM": {
+      "bison_symbol": "\"checksum\"",
+      "label": "checksum",
+      "token_number": 395,
+      "kind": "literal",
+      "spellings": [
+        "checksum"
+      ]
+    },
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "DSCP": {
+      "bison_symbol": "\"dscp\"",
+      "label": "dscp",
+      "token_number": 388,
+      "kind": "literal",
+      "spellings": [
+        "dscp"
+      ]
+    },
+    "ECN": {
+      "bison_symbol": "\"ecn\"",
+      "label": "ecn",
+      "token_number": 389,
+      "kind": "literal",
+      "spellings": [
+        "ecn"
+      ]
+    },
+    "FRAG_OFF": {
+      "bison_symbol": "\"frag-off\"",
+      "label": "frag-off",
+      "token_number": 391,
+      "kind": "literal",
+      "spellings": [
+        "frag-off"
+      ]
+    },
+    "HDRLENGTH": {
+      "bison_symbol": "\"hdrlength\"",
+      "label": "hdrlength",
+      "token_number": 387,
+      "kind": "literal",
+      "spellings": [
+        "hdrlength"
+      ]
+    },
+    "HDRVERSION": {
+      "bison_symbol": "\"version\"",
+      "label": "version",
+      "token_number": 386,
+      "kind": "literal",
+      "spellings": [
+        "version"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "LENGTH": {
+      "bison_symbol": "\"length\"",
+      "label": "length",
+      "token_number": 390,
+      "kind": "literal",
+      "spellings": [
+        "length"
+      ]
+    },
+    "PROTOCOL": {
+      "bison_symbol": "\"protocol\"",
+      "label": "protocol",
+      "token_number": 394,
+      "kind": "literal",
+      "spellings": [
+        "protocol"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    },
+    "TTL": {
+      "bison_symbol": "\"ttl\"",
+      "label": "ttl",
+      "token_number": 392,
+      "kind": "literal",
+      "spellings": [
+        "ttl"
+      ]
+    }
+  }
+}

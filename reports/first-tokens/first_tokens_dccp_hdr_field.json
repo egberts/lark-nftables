@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "dccp_hdr_field",
+  "source_line": 6363,
+  "nullable": false,
+  "first_tokens": [
+    "DPORT",
+    "SPORT",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1369,
+      "children": [
+        "SPORT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SPORT"
+      ]
+    },
+    {
+      "bison_rule": 1370,
+      "children": [
+        "DPORT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DPORT"
+      ]
+    },
+    {
+      "bison_rule": 1371,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    }
+  ],
+  "terminals": {
+    "DPORT": {
+      "bison_symbol": "\"dport\"",
+      "label": "dport",
+      "token_number": 429,
+      "kind": "literal",
+      "spellings": [
+        "dport"
+      ]
+    },
+    "SPORT": {
+      "bison_symbol": "\"sport\"",
+      "label": "sport",
+      "token_number": 428,
+      "kind": "literal",
+      "spellings": [
+        "sport"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "dst_hdr_expr",
+  "source_line": 6579,
+  "nullable": false,
+  "first_tokens": [
+    "DST"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1459,
+      "children": [
+        "DST",
+        "dst_hdr_field",
+        "close_scope_dst"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DST"
+      ]
+    }
+  ],
+  "terminals": {
+    "DST": {
+      "bison_symbol": "\"dst\"",
+      "label": "dst",
+      "token_number": 511,
+      "kind": "literal",
+      "spellings": [
+        "dst"
+      ]
+    }
+  }
+}

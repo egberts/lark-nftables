@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "table_options",
+  "source_line": 1994,
+  "nullable": false,
+  "first_tokens": [
+    "COMMENT",
+    "FLAGS"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 261,
+      "children": [
+        "FLAGS",
+        "table_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    },
+    {
+      "bison_rule": 262,
+      "children": [
+        "comment_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT"
+      ]
+    }
+  ],
+  "terminals": {
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "osf_ttl",
+  "source_line": 4548,
+  "nullable": true,
+  "first_tokens": [
+    "TTL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 823,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 824,
+      "children": [
+        "TTL",
+        "LOOSE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TTL"
+      ]
+    },
+    {
+      "bison_rule": 825,
+      "children": [
+        "TTL",
+        "SKIP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TTL"
+      ]
+    }
+  ],
+  "terminals": {
+    "TTL": {
+      "bison_symbol": "\"ttl\"",
+      "label": "ttl",
+      "token_number": 392,
+      "kind": "literal",
+      "spellings": [
+        "ttl"
+      ]
+    }
+  }
+}

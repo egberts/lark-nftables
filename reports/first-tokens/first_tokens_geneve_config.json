@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "geneve_config",
+  "source_line": 5091,
+  "nullable": false,
+  "first_tokens": [
+    "CLASS"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 934,
+      "children": [
+        "CLASS",
+        "NUM",
+        "OPTTYPE",
+        "NUM",
+        "DATA",
+        "string"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CLASS"
+      ]
+    }
+  ],
+  "terminals": {
+    "CLASS": {
+      "bison_symbol": "\"class\"",
+      "label": "class",
+      "token_number": 574,
+      "kind": "literal",
+      "spellings": [
+        "class"
+      ]
+    }
+  }
+}

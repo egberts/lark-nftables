@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "hbh_hdr_expr",
+  "source_line": 6507,
+  "nullable": false,
+  "first_tokens": [
+    "HBH"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1435,
+      "children": [
+        "HBH",
+        "hbh_hdr_field",
+        "close_scope_hbh"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HBH"
+      ]
+    }
+  ],
+  "terminals": {
+    "HBH": {
+      "bison_symbol": "\"hbh\"",
+      "label": "hbh",
+      "token_number": 507,
+      "kind": "literal",
+      "spellings": [
+        "hbh"
+      ]
+    }
+  }
+}

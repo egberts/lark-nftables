@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "flowtable_expr",
+  "source_line": 2581,
+  "nullable": false,
+  "first_tokens": [
+    "'$'",
+    "'{'"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 368,
+      "children": [
+        "'{'",
+        "flowtable_list_expr",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'{'"
+      ]
+    },
+    {
+      "bison_rule": 369,
+      "children": [
+        "variable_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'"
+      ]
+    }
+  ],
+  "terminals": {
+    "'$'": {
+      "bison_symbol": "'$'",
+      "label": "$",
+      "token_number": 36,
+      "kind": "literal",
+      "spellings": [
+        "$"
+      ]
+    },
+    "'{'": {
+      "bison_symbol": "'{'",
+      "label": "{",
+      "token_number": 123,
+      "kind": "literal",
+      "spellings": [
+        "{"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "synproxy_stmt",
+  "source_line": 3885,
+  "nullable": false,
+  "first_tokens": [
+    "SYNPROXY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 655,
+      "children": [
+        "synproxy_stmt_alloc"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXY"
+      ]
+    },
+    {
+      "bison_rule": 656,
+      "children": [
+        "synproxy_stmt_alloc",
+        "synproxy_args"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXY"
+      ]
+    }
+  ],
+  "terminals": {
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    }
+  }
+}

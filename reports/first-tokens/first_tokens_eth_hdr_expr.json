@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "eth_hdr_expr",
+  "source_line": 5932,
+  "nullable": false,
+  "first_tokens": [
+    "ETHER"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1188,
+      "children": [
+        "ETHER",
+        "eth_hdr_field",
+        "close_scope_eth"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ETHER"
+      ]
+    }
+  ],
+  "terminals": {
+    "ETHER": {
+      "bison_symbol": "\"ether\"",
+      "label": "ether",
+      "token_number": 370,
+      "kind": "literal",
+      "spellings": [
+        "ether"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "basehook_device_name",
+  "source_line": 1806,
+  "nullable": false,
+  "first_tokens": [
+    "DEVICE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 215,
+      "children": [
+        "DEVICE",
+        "STRING"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DEVICE"
+      ]
+    }
+  ],
+  "terminals": {
+    "DEVICE": {
+      "bison_symbol": "\"device\"",
+      "label": "device",
+      "token_number": 300,
+      "kind": "literal",
+      "spellings": [
+        "device"
+      ]
+    }
+  }
+}

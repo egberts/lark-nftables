@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "reject_with_expr",
+  "source_line": 3778,
+  "nullable": false,
+  "first_tokens": [
+    "NUM",
+    "STRING"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 636,
+      "children": [
+        "STRING"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STRING"
+      ]
+    },
+    {
+      "bison_rule": 637,
+      "children": [
+        "integer_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM"
+      ]
+    }
+  ],
+  "terminals": {
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    }
+  }
+}

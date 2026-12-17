@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "rename_cmd",
+  "source_line": 1907,
+  "nullable": false,
+  "first_tokens": [
+    "CHAIN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 237,
+      "children": [
+        "CHAIN",
+        "chain_spec",
+        "identifier"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHAIN": {
+      "bison_symbol": "\"chain\"",
+      "label": "chain",
+      "token_number": 304,
+      "kind": "literal",
+      "spellings": [
+        "chain"
+      ]
+    }
+  }
+}

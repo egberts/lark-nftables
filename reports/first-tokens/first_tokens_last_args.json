@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "last_args",
+  "source_line": 3532,
+  "nullable": false,
+  "first_tokens": [
+    "USED"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 574,
+      "children": [
+        "USED",
+        "NEVER"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "USED"
+      ]
+    },
+    {
+      "bison_rule": 575,
+      "children": [
+        "USED",
+        "time_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "USED"
+      ]
+    }
+  ],
+  "terminals": {
+    "USED": {
+      "bison_symbol": "\"used\"",
+      "label": "used",
+      "token_number": 604,
+      "kind": "literal",
+      "spellings": [
+        "used"
+      ]
+    }
+  }
+}

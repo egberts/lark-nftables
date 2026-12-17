@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "limit_block",
+  "source_line": 2767,
+  "nullable": true,
+  "first_tokens": [
+    "COMMENT",
+    "DEFINE",
+    "INCLUDE",
+    "NEWLINE",
+    "RATE",
+    "REDEFINE",
+    "SEMICOLON",
+    "UNDEFINE",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 410,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 411,
+      "children": [
+        "limit_block",
+        "common_block"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "RATE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 412,
+      "children": [
+        "limit_block",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "RATE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 413,
+      "children": [
+        "limit_block",
+        "limit_config"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "RATE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 414,
+      "children": [
+        "limit_block",
+        "comment_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "INCLUDE",
+        "NEWLINE",
+        "RATE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "RATE": {
+      "bison_symbol": "\"rate\"",
+      "label": "rate",
+      "token_number": 599,
+      "kind": "literal",
+      "spellings": [
+        "rate"
+      ]
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

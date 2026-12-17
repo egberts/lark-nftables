@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "socket_expr",
+  "source_line": 5621,
+  "nullable": false,
+  "first_tokens": [
+    "SOCKET"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1082,
+      "children": [
+        "SOCKET",
+        "socket_key",
+        "close_scope_socket"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SOCKET"
+      ]
+    },
+    {
+      "bison_rule": 1083,
+      "children": [
+        "SOCKET",
+        "CGROUPV2",
+        "LEVEL",
+        "NUM",
+        "close_scope_socket"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SOCKET"
+      ]
+    }
+  ],
+  "terminals": {
+    "SOCKET": {
+      "bison_symbol": "\"socket\"",
+      "label": "socket",
+      "token_number": 288,
+      "kind": "literal",
+      "spellings": [
+        "socket"
+      ]
+    }
+  }
+}

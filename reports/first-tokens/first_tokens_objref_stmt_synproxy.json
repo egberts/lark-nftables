@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "objref_stmt_synproxy",
+  "source_line": 3297,
+  "nullable": false,
+  "first_tokens": [
+    "SYNPROXY"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 505,
+      "children": [
+        "SYNPROXY",
+        "NAME",
+        "stmt_expr",
+        "close_scope_synproxy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXY"
+      ]
+    }
+  ],
+  "terminals": {
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    }
+  }
+}

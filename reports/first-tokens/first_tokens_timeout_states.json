@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "timeout_states",
+  "source_line": 4924,
+  "nullable": false,
+  "first_tokens": [
+    "STRING"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 904,
+      "children": [
+        "timeout_state"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STRING"
+      ]
+    },
+    {
+      "bison_rule": 905,
+      "children": [
+        "timeout_states",
+        "COMMA",
+        "timeout_state"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STRING"
+      ]
+    }
+  ],
+  "terminals": {
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    }
+  }
+}

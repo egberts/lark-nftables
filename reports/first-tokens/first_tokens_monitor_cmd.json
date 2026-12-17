@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "monitor_cmd",
+  "source_line": 1942,
+  "nullable": true,
+  "first_tokens": [
+    "CHAINS",
+    "DESTROY",
+    "ELEMENTS",
+    "JSON",
+    "NEW",
+    "RULES",
+    "RULESET",
+    "SETS",
+    "TABLES",
+    "TRACE",
+    "VM",
+    "XML"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 242,
+      "children": [
+        "monitor_event",
+        "monitor_object",
+        "monitor_format"
+      ],
+      "nullable": true,
+      "first_tokens": [
+        "CHAINS",
+        "DESTROY",
+        "ELEMENTS",
+        "JSON",
+        "NEW",
+        "RULES",
+        "RULESET",
+        "SETS",
+        "TABLES",
+        "TRACE",
+        "VM",
+        "XML"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHAINS": {
+      "bison_symbol": "\"chains\"",
+      "label": "chains",
+      "token_number": 305,
+      "kind": "literal",
+      "spellings": [
+        "chains"
+      ]
+    },
+    "DESTROY": {
+      "bison_symbol": "\"destroy\"",
+      "label": "destroy",
+      "token_number": 335,
+      "kind": "literal",
+      "spellings": [
+        "destroy"
+      ]
+    },
+    "ELEMENTS": {
+      "bison_symbol": "\"elements\"",
+      "label": "elements",
+      "token_number": 351,
+      "kind": "literal",
+      "spellings": [
+        "elements"
+      ]
+    },
+    "JSON": {
+      "bison_symbol": "\"json\"",
+      "label": "json",
+      "token_number": 639,
+      "kind": "literal",
+      "spellings": [
+        "json"
+      ]
+    },
+    "NEW": {
+      "bison_symbol": "\"new\"",
+      "label": "new",
+      "token_number": 334,
+      "kind": "literal",
+      "spellings": [
+        "new"
+      ]
+    },
+    "RULES": {
+      "bison_symbol": "\"rules\"",
+      "label": "rules",
+      "token_number": 307,
+      "kind": "literal",
+      "spellings": [
+        "rules"
+      ]
+    },
+    "RULESET": {
+      "bison_symbol": "\"ruleset\"",
+      "label": "ruleset",
+      "token_number": 315,
+      "kind": "literal",
+      "spellings": [
+        "ruleset"
+      ]
+    },
+    "SETS": {
+      "bison_symbol": "\"sets\"",
+      "label": "sets",
+      "token_number": 308,
+      "kind": "literal",
+      "spellings": [
+        "sets"
+      ]
+    },
+    "TABLES": {
+      "bison_symbol": "\"tables\"",
+      "label": "tables",
+      "token_number": 303,
+      "kind": "literal",
+      "spellings": [
+        "tables"
+      ]
+    },
+    "TRACE": {
+      "bison_symbol": "\"trace\"",
+      "label": "trace",
+      "token_number": 316,
+      "kind": "literal",
+      "spellings": [
+        "trace"
+      ]
+    },
+    "VM": {
+      "bison_symbol": "\"vm\"",
+      "label": "vm",
+      "token_number": 640,
+      "kind": "literal",
+      "spellings": [
+        "vm"
+      ]
+    },
+    "XML": {
+      "bison_symbol": "\"xml\"",
+      "label": "xml",
+      "token_number": 638,
+      "kind": "literal",
+      "spellings": [
+        "xml"
+      ]
+    }
+  }
+}

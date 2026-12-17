@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcpopt_field_maxseg",
+  "source_line": 6342,
+  "nullable": false,
+  "first_tokens": [
+    "SIZE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1365,
+      "children": [
+        "SIZE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SIZE"
+      ]
+    }
+  ],
+  "terminals": {
+    "SIZE": {
+      "bison_symbol": "\"size\"",
+      "label": "size",
+      "token_number": 356,
+      "kind": "literal",
+      "spellings": [
+        "size"
+      ]
+    }
+  }
+}

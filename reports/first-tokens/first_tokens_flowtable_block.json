@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "flowtable_block",
+  "source_line": 2549,
+  "nullable": true,
+  "first_tokens": [
+    "COUNTER",
+    "DEFINE",
+    "DEVICES",
+    "FLAGS",
+    "HOOK",
+    "INCLUDE",
+    "NEWLINE",
+    "REDEFINE",
+    "SEMICOLON",
+    "UNDEFINE",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 361,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 362,
+      "children": [
+        "flowtable_block",
+        "common_block"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "DEFINE",
+        "DEVICES",
+        "FLAGS",
+        "HOOK",
+        "INCLUDE",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 363,
+      "children": [
+        "flowtable_block",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "DEFINE",
+        "DEVICES",
+        "FLAGS",
+        "HOOK",
+        "INCLUDE",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 364,
+      "children": [
+        "flowtable_block",
+        "HOOK",
+        "STRING",
+        "prio_spec",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "DEFINE",
+        "DEVICES",
+        "FLAGS",
+        "HOOK",
+        "INCLUDE",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 365,
+      "children": [
+        "flowtable_block",
+        "DEVICES",
+        "'='",
+        "flowtable_expr",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "DEFINE",
+        "DEVICES",
+        "FLAGS",
+        "HOOK",
+        "INCLUDE",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 366,
+      "children": [
+        "flowtable_block",
+        "COUNTER",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "DEFINE",
+        "DEVICES",
+        "FLAGS",
+        "HOOK",
+        "INCLUDE",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 367,
+      "children": [
+        "flowtable_block",
+        "FLAGS",
+        "OFFLOAD",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER",
+        "DEFINE",
+        "DEVICES",
+        "FLAGS",
+        "HOOK",
+        "INCLUDE",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "DEVICES": {
+      "bison_symbol": "\"devices\"",
+      "label": "devices",
+      "token_number": 301,
+      "kind": "literal",
+      "spellings": [
+        "devices"
+      ]
+    },
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "HOOK": {
+      "bison_symbol": "\"hook\"",
+      "label": "hook",
+      "token_number": 298,
+      "kind": "literal",
+      "spellings": [
+        "hook"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "level_type",
+  "source_line": 3604,
+  "nullable": false,
+  "first_tokens": [
+    "ALERT",
+    "AUDIT",
+    "CRIT",
+    "DEBUG_TOKEN",
+    "EMERG",
+    "ERR",
+    "INFO",
+    "NOTICE",
+    "WARN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 587,
+      "children": [
+        "EMERG"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "EMERG"
+      ]
+    },
+    {
+      "bison_rule": 588,
+      "children": [
+        "ALERT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ALERT"
+      ]
+    },
+    {
+      "bison_rule": 589,
+      "children": [
+        "CRIT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CRIT"
+      ]
+    },
+    {
+      "bison_rule": 590,
+      "children": [
+        "ERR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ERR"
+      ]
+    },
+    {
+      "bison_rule": 591,
+      "children": [
+        "WARN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WARN"
+      ]
+    },
+    {
+      "bison_rule": 592,
+      "children": [
+        "NOTICE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NOTICE"
+      ]
+    },
+    {
+      "bison_rule": 593,
+      "children": [
+        "INFO"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INFO"
+      ]
+    },
+    {
+      "bison_rule": 594,
+      "children": [
+        "DEBUG_TOKEN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DEBUG_TOKEN"
+      ]
+    },
+    {
+      "bison_rule": 595,
+      "children": [
+        "AUDIT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUDIT"
+      ]
+    }
+  ],
+  "terminals": {
+    "ALERT": {
+      "bison_symbol": "\"alert\"",
+      "label": "alert",
+      "token_number": 590,
+      "kind": "literal",
+      "spellings": [
+        "alert"
+      ]
+    },
+    "AUDIT": {
+      "bison_symbol": "\"audit\"",
+      "label": "audit",
+      "token_number": 597,
+      "kind": "literal",
+      "spellings": [
+        "audit"
+      ]
+    },
+    "CRIT": {
+      "bison_symbol": "\"crit\"",
+      "label": "crit",
+      "token_number": 591,
+      "kind": "literal",
+      "spellings": [
+        "crit"
+      ]
+    },
+    "DEBUG_TOKEN": {
+      "bison_symbol": "\"debug\"",
+      "label": "debug",
+      "token_number": 596,
+      "kind": "literal",
+      "spellings": [
+        "debug"
+      ]
+    },
+    "EMERG": {
+      "bison_symbol": "\"emerg\"",
+      "label": "emerg",
+      "token_number": 589,
+      "kind": "literal",
+      "spellings": [
+        "emerg"
+      ]
+    },
+    "ERR": {
+      "bison_symbol": "\"err\"",
+      "label": "err",
+      "token_number": 592,
+      "kind": "literal",
+      "spellings": [
+        "err"
+      ]
+    },
+    "INFO": {
+      "bison_symbol": "\"info\"",
+      "label": "info",
+      "token_number": 595,
+      "kind": "literal",
+      "spellings": [
+        "info"
+      ]
+    },
+    "NOTICE": {
+      "bison_symbol": "\"notice\"",
+      "label": "notice",
+      "token_number": 594,
+      "kind": "literal",
+      "spellings": [
+        "notice"
+      ]
+    },
+    "WARN": {
+      "bison_symbol": "\"warn\"",
+      "label": "warn",
+      "token_number": 593,
+      "kind": "literal",
+      "spellings": [
+        "warn"
+      ]
+    }
+  }
+}

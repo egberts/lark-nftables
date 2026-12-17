@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "fwd_stmt",
+  "source_line": 4223,
+  "nullable": false,
+  "first_tokens": [
+    "FWD"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 740,
+      "children": [
+        "FWD",
+        "TO",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FWD"
+      ]
+    },
+    {
+      "bison_rule": 741,
+      "children": [
+        "FWD",
+        "nf_key_proto",
+        "TO",
+        "stmt_expr",
+        "DEVICE",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FWD"
+      ]
+    }
+  ],
+  "terminals": {
+    "FWD": {
+      "bison_symbol": "\"fwd\"",
+      "label": "fwd",
+      "token_number": 627,
+      "kind": "literal",
+      "spellings": [
+        "fwd"
+      ]
+    }
+  }
+}

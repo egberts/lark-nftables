@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "policy_expr",
+  "source_line": 2972,
+  "nullable": false,
+  "first_tokens": [
+    "'$'",
+    "ACCEPT",
+    "DROP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 450,
+      "children": [
+        "variable_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'"
+      ]
+    },
+    {
+      "bison_rule": 451,
+      "children": [
+        "chain_policy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ACCEPT",
+        "DROP"
+      ]
+    }
+  ],
+  "terminals": {
+    "'$'": {
+      "bison_symbol": "'$'",
+      "label": "$",
+      "token_number": 36,
+      "kind": "literal",
+      "spellings": [
+        "$"
+      ]
+    },
+    "ACCEPT": {
+      "bison_symbol": "\"accept\"",
+      "label": "accept",
+      "token_number": 338,
+      "kind": "literal",
+      "spellings": [
+        "accept"
+      ]
+    },
+    "DROP": {
+      "bison_symbol": "\"drop\"",
+      "label": "drop",
+      "token_number": 339,
+      "kind": "literal",
+      "spellings": [
+        "drop"
+      ]
+    }
+  }
+}

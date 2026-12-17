@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ip6_hdr_field",
+  "source_line": 6055,
+  "nullable": false,
+  "first_tokens": [
+    "DADDR",
+    "DSCP",
+    "ECN",
+    "FLOWLABEL",
+    "HDRVERSION",
+    "HOPLIMIT",
+    "LENGTH",
+    "NEXTHDR",
+    "SADDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1246,
+      "children": [
+        "HDRVERSION"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRVERSION"
+      ]
+    },
+    {
+      "bison_rule": 1247,
+      "children": [
+        "DSCP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DSCP"
+      ]
+    },
+    {
+      "bison_rule": 1248,
+      "children": [
+        "ECN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ECN"
+      ]
+    },
+    {
+      "bison_rule": 1249,
+      "children": [
+        "FLOWLABEL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLOWLABEL"
+      ]
+    },
+    {
+      "bison_rule": 1250,
+      "children": [
+        "LENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LENGTH"
+      ]
+    },
+    {
+      "bison_rule": 1251,
+      "children": [
+        "NEXTHDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHDR"
+      ]
+    },
+    {
+      "bison_rule": 1252,
+      "children": [
+        "HOPLIMIT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HOPLIMIT"
+      ]
+    },
+    {
+      "bison_rule": 1253,
+      "children": [
+        "SADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 1254,
+      "children": [
+        "DADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "DSCP": {
+      "bison_symbol": "\"dscp\"",
+      "label": "dscp",
+      "token_number": 388,
+      "kind": "literal",
+      "spellings": [
+        "dscp"
+      ]
+    },
+    "ECN": {
+      "bison_symbol": "\"ecn\"",
+      "label": "ecn",
+      "token_number": 389,
+      "kind": "literal",
+      "spellings": [
+        "ecn"
+      ]
+    },
+    "FLOWLABEL": {
+      "bison_symbol": "\"flowlabel\"",
+      "label": "flowlabel",
+      "token_number": 412,
+      "kind": "literal",
+      "spellings": [
+        "flowlabel"
+      ]
+    },
+    "HDRVERSION": {
+      "bison_symbol": "\"version\"",
+      "label": "version",
+      "token_number": 386,
+      "kind": "literal",
+      "spellings": [
+        "version"
+      ]
+    },
+    "HOPLIMIT": {
+      "bison_symbol": "\"hoplimit\"",
+      "label": "hoplimit",
+      "token_number": 414,
+      "kind": "literal",
+      "spellings": [
+        "hoplimit"
+      ]
+    },
+    "LENGTH": {
+      "bison_symbol": "\"length\"",
+      "label": "length",
+      "token_number": 390,
+      "kind": "literal",
+      "spellings": [
+        "length"
+      ]
+    },
+    "NEXTHDR": {
+      "bison_symbol": "\"nexthdr\"",
+      "label": "nexthdr",
+      "token_number": 413,
+      "kind": "literal",
+      "spellings": [
+        "nexthdr"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    }
+  }
+}

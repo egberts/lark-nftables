@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "esp_hdr_field",
+  "source_line": 6102,
+  "nullable": false,
+  "first_tokens": [
+    "SEQUENCE",
+    "SPI"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1273,
+      "children": [
+        "SPI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SPI"
+      ]
+    },
+    {
+      "bison_rule": 1274,
+      "children": [
+        "SEQUENCE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SEQUENCE"
+      ]
+    }
+  ],
+  "terminals": {
+    "SEQUENCE": {
+      "bison_symbol": "\"seq\"",
+      "label": "seq",
+      "token_number": 404,
+      "kind": "literal",
+      "spellings": [
+        "sequence"
+      ]
+    },
+    "SPI": {
+      "bison_symbol": "\"spi\"",
+      "label": "spi",
+      "token_number": 421,
+      "kind": "literal",
+      "spellings": [
+        "spi"
+      ]
+    }
+  }
+}

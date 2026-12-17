@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcpopt_field_mptcp",
+  "source_line": 6345,
+  "nullable": false,
+  "first_tokens": [
+    "SUBTYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1366,
+      "children": [
+        "SUBTYPE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SUBTYPE"
+      ]
+    }
+  ],
+  "terminals": {
+    "SUBTYPE": {
+      "bison_symbol": "\"subtype\"",
+      "label": "subtype",
+      "token_number": 456,
+      "kind": "literal",
+      "spellings": [
+        "subtype"
+      ]
+    }
+  }
+}

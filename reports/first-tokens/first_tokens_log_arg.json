@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "log_arg",
+  "source_line": 3561,
+  "nullable": false,
+  "first_tokens": [
+    "FLAGS",
+    "GROUP",
+    "LEVEL",
+    "PREFIX",
+    "QUEUE_THRESHOLD",
+    "SNAPLEN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 581,
+      "children": [
+        "PREFIX",
+        "string"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PREFIX"
+      ]
+    },
+    {
+      "bison_rule": 582,
+      "children": [
+        "GROUP",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GROUP"
+      ]
+    },
+    {
+      "bison_rule": 583,
+      "children": [
+        "SNAPLEN",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SNAPLEN"
+      ]
+    },
+    {
+      "bison_rule": 584,
+      "children": [
+        "QUEUE_THRESHOLD",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUE_THRESHOLD"
+      ]
+    },
+    {
+      "bison_rule": 585,
+      "children": [
+        "LEVEL",
+        "level_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LEVEL"
+      ]
+    },
+    {
+      "bison_rule": 586,
+      "children": [
+        "FLAGS",
+        "log_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    }
+  ],
+  "terminals": {
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "GROUP": {
+      "bison_symbol": "\"group\"",
+      "label": "group",
+      "token_number": 585,
+      "kind": "literal",
+      "spellings": [
+        "group"
+      ]
+    },
+    "LEVEL": {
+      "bison_symbol": "\"level\"",
+      "label": "level",
+      "token_number": 588,
+      "kind": "literal",
+      "spellings": [
+        "level"
+      ]
+    },
+    "PREFIX": {
+      "bison_symbol": "\"prefix\"",
+      "label": "prefix",
+      "token_number": 584,
+      "kind": "literal",
+      "spellings": [
+        "prefix"
+      ]
+    },
+    "QUEUE_THRESHOLD": {
+      "bison_symbol": "\"queue-threshold\"",
+      "label": "queue-threshold",
+      "token_number": 587,
+      "kind": "literal",
+      "spellings": [
+        "queue-threshold"
+      ]
+    },
+    "SNAPLEN": {
+      "bison_symbol": "\"snaplen\"",
+      "label": "snaplen",
+      "token_number": 586,
+      "kind": "literal",
+      "spellings": [
+        "snaplen"
+      ]
+    }
+  }
+}

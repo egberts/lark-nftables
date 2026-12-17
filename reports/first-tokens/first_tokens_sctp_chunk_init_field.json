@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "sctp_chunk_init_field",
+  "source_line": 6399,
+  "nullable": false,
+  "first_tokens": [
+    "A_RWND",
+    "INIT_TAG",
+    "INIT_TSN",
+    "NUM_ISTREAMS",
+    "NUM_OSTREAMS"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1397,
+      "children": [
+        "INIT_TAG"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INIT_TAG"
+      ]
+    },
+    {
+      "bison_rule": 1398,
+      "children": [
+        "A_RWND"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "A_RWND"
+      ]
+    },
+    {
+      "bison_rule": 1399,
+      "children": [
+        "NUM_OSTREAMS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM_OSTREAMS"
+      ]
+    },
+    {
+      "bison_rule": 1400,
+      "children": [
+        "NUM_ISTREAMS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM_ISTREAMS"
+      ]
+    },
+    {
+      "bison_rule": 1401,
+      "children": [
+        "INIT_TSN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INIT_TSN"
+      ]
+    }
+  ],
+  "terminals": {
+    "A_RWND": {
+      "bison_symbol": "\"a-rwnd\"",
+      "label": "a-rwnd",
+      "token_number": 487,
+      "kind": "literal",
+      "spellings": [
+        "a-rwnd"
+      ]
+    },
+    "INIT_TAG": {
+      "bison_symbol": "\"init-tag\"",
+      "label": "init-tag",
+      "token_number": 486,
+      "kind": "literal",
+      "spellings": [
+        "init-tag"
+      ]
+    },
+    "INIT_TSN": {
+      "bison_symbol": "\"initial-tsn\"",
+      "label": "initial-tsn",
+      "token_number": 490,
+      "kind": "literal",
+      "spellings": [
+        "initial-tsn"
+      ]
+    },
+    "NUM_ISTREAMS": {
+      "bison_symbol": "\"num-inbound-streams\"",
+      "label": "num-inbound-streams",
+      "token_number": 489,
+      "kind": "literal",
+      "spellings": [
+        "num-inbound-streams"
+      ]
+    },
+    "NUM_OSTREAMS": {
+      "bison_symbol": "\"num-outbound-streams\"",
+      "label": "num-outbound-streams",
+      "token_number": 488,
+      "kind": "literal",
+      "spellings": [
+        "num-outbound-streams"
+      ]
+    }
+  }
+}

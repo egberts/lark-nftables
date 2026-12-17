@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_expect_config",
+  "source_line": 4972,
+  "nullable": false,
+  "first_tokens": [
+    "DPORT",
+    "L3PROTOCOL",
+    "PROTOCOL",
+    "SIZE",
+    "TIMEOUT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 910,
+      "children": [
+        "PROTOCOL",
+        "ct_l4protoname",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PROTOCOL"
+      ]
+    },
+    {
+      "bison_rule": 911,
+      "children": [
+        "DPORT",
+        "NUM",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DPORT"
+      ]
+    },
+    {
+      "bison_rule": 912,
+      "children": [
+        "TIMEOUT",
+        "time_spec",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TIMEOUT"
+      ]
+    },
+    {
+      "bison_rule": 913,
+      "children": [
+        "SIZE",
+        "NUM",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SIZE"
+      ]
+    },
+    {
+      "bison_rule": 914,
+      "children": [
+        "L3PROTOCOL",
+        "family_spec_explicit",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "L3PROTOCOL"
+      ]
+    }
+  ],
+  "terminals": {
+    "DPORT": {
+      "bison_symbol": "\"dport\"",
+      "label": "dport",
+      "token_number": 429,
+      "kind": "literal",
+      "spellings": [
+        "dport"
+      ]
+    },
+    "L3PROTOCOL": {
+      "bison_symbol": "\"l3proto\"",
+      "label": "l3proto",
+      "token_number": 546,
+      "kind": "literal",
+      "spellings": [
+        "l3proto"
+      ]
+    },
+    "PROTOCOL": {
+      "bison_symbol": "\"protocol\"",
+      "label": "protocol",
+      "token_number": 394,
+      "kind": "literal",
+      "spellings": [
+        "protocol"
+      ]
+    },
+    "SIZE": {
+      "bison_symbol": "\"size\"",
+      "label": "size",
+      "token_number": 356,
+      "kind": "literal",
+      "spellings": [
+        "size"
+      ]
+    },
+    "TIMEOUT": {
+      "bison_symbol": "\"timeout\"",
+      "label": "timeout",
+      "token_number": 349,
+      "kind": "literal",
+      "spellings": [
+        "timeout"
+      ]
+    }
+  }
+}

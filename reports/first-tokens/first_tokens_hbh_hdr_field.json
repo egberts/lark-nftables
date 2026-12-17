@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "hbh_hdr_field",
+  "source_line": 6513,
+  "nullable": false,
+  "first_tokens": [
+    "HDRLENGTH",
+    "NEXTHDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1436,
+      "children": [
+        "NEXTHDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHDR"
+      ]
+    },
+    {
+      "bison_rule": 1437,
+      "children": [
+        "HDRLENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRLENGTH"
+      ]
+    }
+  ],
+  "terminals": {
+    "HDRLENGTH": {
+      "bison_symbol": "\"hdrlength\"",
+      "label": "hdrlength",
+      "token_number": 387,
+      "kind": "literal",
+      "spellings": [
+        "hdrlength"
+      ]
+    },
+    "NEXTHDR": {
+      "bison_symbol": "\"nexthdr\"",
+      "label": "nexthdr",
+      "token_number": 413,
+      "kind": "literal",
+      "spellings": [
+        "nexthdr"
+      ]
+    }
+  }
+}

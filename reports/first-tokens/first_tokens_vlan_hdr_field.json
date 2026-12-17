@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "vlan_hdr_field",
+  "source_line": 5949,
+  "nullable": false,
+  "first_tokens": [
+    "CFI",
+    "DEI",
+    "ID",
+    "PCP",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1193,
+      "children": [
+        "ID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    },
+    {
+      "bison_rule": 1194,
+      "children": [
+        "CFI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CFI"
+      ]
+    },
+    {
+      "bison_rule": 1195,
+      "children": [
+        "DEI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DEI"
+      ]
+    },
+    {
+      "bison_rule": 1196,
+      "children": [
+        "PCP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PCP"
+      ]
+    },
+    {
+      "bison_rule": 1197,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    }
+  ],
+  "terminals": {
+    "CFI": {
+      "bison_symbol": "\"cfi\"",
+      "label": "cfi",
+      "token_number": 376,
+      "kind": "literal",
+      "spellings": [
+        "cfi"
+      ]
+    },
+    "DEI": {
+      "bison_symbol": "\"dei\"",
+      "label": "dei",
+      "token_number": 377,
+      "kind": "literal",
+      "spellings": [
+        "dei"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "PCP": {
+      "bison_symbol": "\"pcp\"",
+      "label": "pcp",
+      "token_number": 378,
+      "kind": "literal",
+      "spellings": [
+        "pcp"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

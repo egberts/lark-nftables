@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_expect_block",
+  "source_line": 2733,
+  "nullable": true,
+  "first_tokens": [
+    "COMMENT",
+    "DEFINE",
+    "DPORT",
+    "INCLUDE",
+    "L3PROTOCOL",
+    "NEWLINE",
+    "PROTOCOL",
+    "REDEFINE",
+    "SEMICOLON",
+    "SIZE",
+    "TIMEOUT",
+    "UNDEFINE",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 400,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 401,
+      "children": [
+        "ct_expect_block",
+        "common_block"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "INCLUDE",
+        "L3PROTOCOL",
+        "NEWLINE",
+        "PROTOCOL",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 402,
+      "children": [
+        "ct_expect_block",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "INCLUDE",
+        "L3PROTOCOL",
+        "NEWLINE",
+        "PROTOCOL",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 403,
+      "children": [
+        "ct_expect_block",
+        "ct_expect_config"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "INCLUDE",
+        "L3PROTOCOL",
+        "NEWLINE",
+        "PROTOCOL",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 404,
+      "children": [
+        "ct_expect_block",
+        "comment_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "INCLUDE",
+        "L3PROTOCOL",
+        "NEWLINE",
+        "PROTOCOL",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "DPORT": {
+      "bison_symbol": "\"dport\"",
+      "label": "dport",
+      "token_number": 429,
+      "kind": "literal",
+      "spellings": [
+        "dport"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "L3PROTOCOL": {
+      "bison_symbol": "\"l3proto\"",
+      "label": "l3proto",
+      "token_number": 546,
+      "kind": "literal",
+      "spellings": [
+        "l3proto"
+      ]
+    },
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "PROTOCOL": {
+      "bison_symbol": "\"protocol\"",
+      "label": "protocol",
+      "token_number": 394,
+      "kind": "literal",
+      "spellings": [
+        "protocol"
+      ]
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    },
+    "SIZE": {
+      "bison_symbol": "\"size\"",
+      "label": "size",
+      "token_number": 356,
+      "kind": "literal",
+      "spellings": [
+        "size"
+      ]
+    },
+    "TIMEOUT": {
+      "bison_symbol": "\"timeout\"",
+      "label": "timeout",
+      "token_number": 349,
+      "kind": "literal",
+      "spellings": [
+        "timeout"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

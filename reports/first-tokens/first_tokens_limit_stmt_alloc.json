@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "limit_stmt_alloc",
+  "source_line": 3654,
+  "nullable": false,
+  "first_tokens": [
+    "LIMIT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 605,
+      "children": [
+        "LIMIT",
+        "RATE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LIMIT"
+      ]
+    }
+  ],
+  "terminals": {
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcpopt_field_sack",
+  "source_line": 6331,
+  "nullable": false,
+  "first_tokens": [
+    "LEFT",
+    "RIGHT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1360,
+      "children": [
+        "LEFT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LEFT"
+      ]
+    },
+    {
+      "bison_rule": 1361,
+      "children": [
+        "RIGHT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RIGHT"
+      ]
+    }
+  ],
+  "terminals": {
+    "LEFT": {
+      "bison_symbol": "\"left\"",
+      "label": "left",
+      "token_number": 452,
+      "kind": "literal",
+      "spellings": [
+        "left"
+      ]
+    },
+    "RIGHT": {
+      "bison_symbol": "\"right\"",
+      "label": "right",
+      "token_number": 453,
+      "kind": "literal",
+      "spellings": [
+        "right"
+      ]
+    }
+  }
+}

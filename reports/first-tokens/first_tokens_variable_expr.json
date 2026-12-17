@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "variable_expr",
+  "source_line": 4407,
+  "nullable": false,
+  "first_tokens": [
+    "'$'"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 785,
+      "children": [
+        "'$'",
+        "identifier"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "'$'"
+      ]
+    }
+  ],
+  "terminals": {
+    "'$'": {
+      "bison_symbol": "'$'",
+      "label": "$",
+      "token_number": 36,
+      "kind": "literal",
+      "spellings": [
+        "$"
+      ]
+    }
+  }
+}

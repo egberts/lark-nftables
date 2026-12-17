@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "osf_expr",
+  "source_line": 4538,
+  "nullable": false,
+  "first_tokens": [
+    "OSF"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 821,
+      "children": [
+        "OSF",
+        "osf_ttl",
+        "HDRVERSION",
+        "close_scope_osf"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OSF"
+      ]
+    },
+    {
+      "bison_rule": 822,
+      "children": [
+        "OSF",
+        "osf_ttl",
+        "NAME",
+        "close_scope_osf"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OSF"
+      ]
+    }
+  ],
+  "terminals": {
+    "OSF": {
+      "bison_symbol": "\"osf\"",
+      "label": "osf",
+      "token_number": 293,
+      "kind": "literal",
+      "spellings": [
+        "osf"
+      ]
+    }
+  }
+}

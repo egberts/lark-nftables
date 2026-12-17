@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcp_hdr_option_sack",
+  "source_line": 6304,
+  "nullable": false,
+  "first_tokens": [
+    "SACK",
+    "SACK0",
+    "SACK1",
+    "SACK2",
+    "SACK3"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1343,
+      "children": [
+        "SACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK"
+      ]
+    },
+    {
+      "bison_rule": 1344,
+      "children": [
+        "SACK0"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK0"
+      ]
+    },
+    {
+      "bison_rule": 1345,
+      "children": [
+        "SACK1"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK1"
+      ]
+    },
+    {
+      "bison_rule": 1346,
+      "children": [
+        "SACK2"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK2"
+      ]
+    },
+    {
+      "bison_rule": 1347,
+      "children": [
+        "SACK3"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SACK3"
+      ]
+    }
+  ],
+  "terminals": {
+    "SACK": {
+      "bison_symbol": "\"sack\"",
+      "label": "sack",
+      "token_number": 442,
+      "kind": "literal",
+      "spellings": [
+        "sack"
+      ]
+    },
+    "SACK0": {
+      "bison_symbol": "\"sack0\"",
+      "label": "sack0",
+      "token_number": 443,
+      "kind": "literal",
+      "spellings": [
+        "sack0"
+      ]
+    },
+    "SACK1": {
+      "bison_symbol": "\"sack1\"",
+      "label": "sack1",
+      "token_number": 444,
+      "kind": "literal",
+      "spellings": [
+        "sack1"
+      ]
+    },
+    "SACK2": {
+      "bison_symbol": "\"sack2\"",
+      "label": "sack2",
+      "token_number": 445,
+      "kind": "literal",
+      "spellings": [
+        "sack2"
+      ]
+    },
+    "SACK3": {
+      "bison_symbol": "\"sack3\"",
+      "label": "sack3",
+      "token_number": 446,
+      "kind": "literal",
+      "spellings": [
+        "sack3"
+      ]
+    }
+  }
+}

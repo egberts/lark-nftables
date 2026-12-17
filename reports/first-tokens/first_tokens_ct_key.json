@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_key",
+  "source_line": 5779,
+  "nullable": false,
+  "first_tokens": [
+    "AVGPKT",
+    "BYTES",
+    "DADDR",
+    "DIRECTION",
+    "EVENT",
+    "EXPIRATION",
+    "HELPER",
+    "ID",
+    "L3PROTOCOL",
+    "LABEL",
+    "MARK",
+    "PACKETS",
+    "PROTOCOL",
+    "PROTO_DST",
+    "PROTO_SRC",
+    "SADDR",
+    "SECMARK",
+    "STATE",
+    "STATUS",
+    "ZONE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1121,
+      "children": [
+        "L3PROTOCOL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "L3PROTOCOL"
+      ]
+    },
+    {
+      "bison_rule": 1122,
+      "children": [
+        "PROTOCOL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PROTOCOL"
+      ]
+    },
+    {
+      "bison_rule": 1123,
+      "children": [
+        "MARK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MARK"
+      ]
+    },
+    {
+      "bison_rule": 1124,
+      "children": [
+        "STATE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STATE"
+      ]
+    },
+    {
+      "bison_rule": 1125,
+      "children": [
+        "DIRECTION"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DIRECTION"
+      ]
+    },
+    {
+      "bison_rule": 1126,
+      "children": [
+        "STATUS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STATUS"
+      ]
+    },
+    {
+      "bison_rule": 1127,
+      "children": [
+        "EXPIRATION"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "EXPIRATION"
+      ]
+    },
+    {
+      "bison_rule": 1128,
+      "children": [
+        "HELPER"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HELPER"
+      ]
+    },
+    {
+      "bison_rule": 1129,
+      "children": [
+        "SADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 1130,
+      "children": [
+        "DADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    },
+    {
+      "bison_rule": 1131,
+      "children": [
+        "PROTO_SRC"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PROTO_SRC"
+      ]
+    },
+    {
+      "bison_rule": 1132,
+      "children": [
+        "PROTO_DST"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PROTO_DST"
+      ]
+    },
+    {
+      "bison_rule": 1133,
+      "children": [
+        "LABEL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LABEL"
+      ]
+    },
+    {
+      "bison_rule": 1134,
+      "children": [
+        "EVENT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "EVENT"
+      ]
+    },
+    {
+      "bison_rule": 1135,
+      "children": [
+        "SECMARK",
+        "close_scope_secmark"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SECMARK"
+      ]
+    },
+    {
+      "bison_rule": 1136,
+      "children": [
+        "ID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    },
+    {
+      "bison_rule": 1137,
+      "children": [
+        "ct_key_dir_optional"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AVGPKT",
+        "BYTES",
+        "PACKETS",
+        "ZONE"
+      ]
+    }
+  ],
+  "terminals": {
+    "AVGPKT": {
+      "bison_symbol": "\"avgpkt\"",
+      "label": "avgpkt",
+      "token_number": 566,
+      "kind": "literal",
+      "spellings": [
+        "avgpkt"
+      ]
+    },
+    "BYTES": {
+      "bison_symbol": "\"bytes\"",
+      "label": "bytes",
+      "token_number": 563,
+      "kind": "literal",
+      "spellings": [
+        "bytes"
+      ]
+    },
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "DIRECTION": {
+      "bison_symbol": "\"direction\"",
+      "label": "direction",
+      "token_number": 550,
+      "kind": "literal",
+      "spellings": [
+        "direction"
+      ]
+    },
+    "EVENT": {
+      "bison_symbol": "\"event\"",
+      "label": "event",
+      "token_number": 551,
+      "kind": "literal",
+      "spellings": [
+        "event"
+      ]
+    },
+    "EXPIRATION": {
+      "bison_symbol": "\"expiration\"",
+      "label": "expiration",
+      "token_number": 553,
+      "kind": "literal",
+      "spellings": [
+        "expiration"
+      ]
+    },
+    "HELPER": {
+      "bison_symbol": "\"helper\"",
+      "label": "helper",
+      "token_number": 554,
+      "kind": "literal",
+      "spellings": [
+        "helper"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "L3PROTOCOL": {
+      "bison_symbol": "\"l3proto\"",
+      "label": "l3proto",
+      "token_number": 546,
+      "kind": "literal",
+      "spellings": [
+        "l3proto"
+      ]
+    },
+    "LABEL": {
+      "bison_symbol": "\"label\"",
+      "label": "label",
+      "token_number": 555,
+      "kind": "literal",
+      "spellings": [
+        "label"
+      ]
+    },
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "PACKETS": {
+      "bison_symbol": "\"packets\"",
+      "label": "packets",
+      "token_number": 562,
+      "kind": "literal",
+      "spellings": [
+        "packets"
+      ]
+    },
+    "PROTOCOL": {
+      "bison_symbol": "\"protocol\"",
+      "label": "protocol",
+      "token_number": 394,
+      "kind": "literal",
+      "spellings": [
+        "protocol"
+      ]
+    },
+    "PROTO_DST": {
+      "bison_symbol": "\"proto-dst\"",
+      "label": "proto-dst",
+      "token_number": 548,
+      "kind": "literal",
+      "spellings": [
+        "proto-dst"
+      ]
+    },
+    "PROTO_SRC": {
+      "bison_symbol": "\"proto-src\"",
+      "label": "proto-src",
+      "token_number": 547,
+      "kind": "literal",
+      "spellings": [
+        "proto-src"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    },
+    "SECMARK": {
+      "bison_symbol": "\"secmark\"",
+      "label": "secmark",
+      "token_number": 605,
+      "kind": "literal",
+      "spellings": [
+        "secmark"
+      ]
+    },
+    "STATE": {
+      "bison_symbol": "\"state\"",
+      "label": "state",
+      "token_number": 556,
+      "kind": "literal",
+      "spellings": [
+        "state"
+      ]
+    },
+    "STATUS": {
+      "bison_symbol": "\"status\"",
+      "label": "status",
+      "token_number": 557,
+      "kind": "literal",
+      "spellings": [
+        "status"
+      ]
+    },
+    "ZONE": {
+      "bison_symbol": "\"zone\"",
+      "label": "zone",
+      "token_number": 549,
+      "kind": "literal",
+      "spellings": [
+        "zone"
+      ]
+    }
+  }
+}

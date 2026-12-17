@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "th_hdr_expr",
+  "source_line": 6485,
+  "nullable": false,
+  "first_tokens": [
+    "TRANSPORT_HDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1424,
+      "children": [
+        "TRANSPORT_HDR",
+        "th_hdr_field",
+        "close_scope_th"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TRANSPORT_HDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "TRANSPORT_HDR": {
+      "bison_symbol": "\"th\"",
+      "label": "th",
+      "token_number": 368,
+      "kind": "literal",
+      "spellings": [
+        "th"
+      ]
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "inner_expr",
+  "source_line": 6186,
+  "nullable": false,
+  "first_tokens": [
+    "AH",
+    "ARP",
+    "COMP",
+    "DCCP",
+    "ESP",
+    "ETHER",
+    "ICMP",
+    "ICMP6",
+    "IGMP",
+    "IP",
+    "IP6",
+    "SCTP",
+    "TCP",
+    "TRANSPORT_HDR",
+    "UDP",
+    "UDPLITE",
+    "VLAN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1310,
+      "children": [
+        "inner_eth_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ARP",
+        "ETHER",
+        "VLAN"
+      ]
+    },
+    {
+      "bison_rule": 1311,
+      "children": [
+        "inner_inet_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AH",
+        "COMP",
+        "DCCP",
+        "ESP",
+        "ICMP",
+        "ICMP6",
+        "IGMP",
+        "IP",
+        "IP6",
+        "SCTP",
+        "TCP",
+        "TRANSPORT_HDR",
+        "UDP",
+        "UDPLITE"
+      ]
+    }
+  ],
+  "terminals": {
+    "AH": {
+      "bison_symbol": "\"ah\"",
+      "label": "ah",
+      "token_number": 419,
+      "kind": "literal",
+      "spellings": [
+        "ah"
+      ]
+    },
+    "ARP": {
+      "bison_symbol": "\"arp\"",
+      "label": "arp",
+      "token_number": 379,
+      "kind": "literal",
+      "spellings": [
+        "arp"
+      ]
+    },
+    "COMP": {
+      "bison_symbol": "\"comp\"",
+      "label": "comp",
+      "token_number": 423,
+      "kind": "literal",
+      "spellings": [
+        "comp"
+      ]
+    },
+    "DCCP": {
+      "bison_symbol": "\"dccp\"",
+      "label": "dccp",
+      "token_number": 457,
+      "kind": "literal",
+      "spellings": [
+        "dccp"
+      ]
+    },
+    "ESP": {
+      "bison_symbol": "\"esp\"",
+      "label": "esp",
+      "token_number": 422,
+      "kind": "literal",
+      "spellings": [
+        "esp"
+      ]
+    },
+    "ETHER": {
+      "bison_symbol": "\"ether\"",
+      "label": "ether",
+      "token_number": 370,
+      "kind": "literal",
+      "spellings": [
+        "ether"
+      ]
+    },
+    "ICMP": {
+      "bison_symbol": "\"icmp\"",
+      "label": "icmp",
+      "token_number": 402,
+      "kind": "literal",
+      "spellings": [
+        "icmp"
+      ]
+    },
+    "ICMP6": {
+      "bison_symbol": "\"icmpv6\"",
+      "label": "icmpv6",
+      "token_number": 415,
+      "kind": "literal",
+      "spellings": [
+        "icmpv6"
+      ]
+    },
+    "IGMP": {
+      "bison_symbol": "\"igmp\"",
+      "label": "igmp",
+      "token_number": 407,
+      "kind": "literal",
+      "spellings": [
+        "igmp"
+      ]
+    },
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    },
+    "SCTP": {
+      "bison_symbol": "\"sctp\"",
+      "label": "sctp",
+      "token_number": 463,
+      "kind": "literal",
+      "spellings": [
+        "sctp"
+      ]
+    },
+    "TCP": {
+      "bison_symbol": "\"tcp\"",
+      "label": "tcp",
+      "token_number": 432,
+      "kind": "literal",
+      "spellings": [
+        "tcp"
+      ]
+    },
+    "TRANSPORT_HDR": {
+      "bison_symbol": "\"th\"",
+      "label": "th",
+      "token_number": 368,
+      "kind": "literal",
+      "spellings": [
+        "th"
+      ]
+    },
+    "UDP": {
+      "bison_symbol": "\"udp\"",
+      "label": "udp",
+      "token_number": 427,
+      "kind": "literal",
+      "spellings": [
+        "udp"
+      ]
+    },
+    "UDPLITE": {
+      "bison_symbol": "\"udplite\"",
+      "label": "udplite",
+      "token_number": 430,
+      "kind": "literal",
+      "spellings": [
+        "udplite"
+      ]
+    },
+    "VLAN": {
+      "bison_symbol": "\"vlan\"",
+      "label": "vlan",
+      "token_number": 374,
+      "kind": "literal",
+      "spellings": [
+        "vlan"
+      ]
+    }
+  }
+}

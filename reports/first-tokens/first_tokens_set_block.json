@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_block",
+  "source_line": 2322,
+  "nullable": true,
+  "first_tokens": [
+    "AUTOMERGE",
+    "COMMENT",
+    "COUNTER",
+    "CT",
+    "DEFINE",
+    "ELEMENTS",
+    "FLAGS",
+    "GC_INTERVAL",
+    "INCLUDE",
+    "LAST",
+    "LIMIT",
+    "NEWLINE",
+    "POLICY",
+    "QUOTA",
+    "REDEFINE",
+    "SEMICOLON",
+    "SIZE",
+    "TIMEOUT",
+    "TYPE",
+    "TYPEOF",
+    "UNDEFINE",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 309,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 310,
+      "children": [
+        "set_block",
+        "common_block"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 311,
+      "children": [
+        "set_block",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 312,
+      "children": [
+        "set_block",
+        "typeof_key_expr",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 313,
+      "children": [
+        "set_block",
+        "FLAGS",
+        "set_flag_list",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 314,
+      "children": [
+        "set_block",
+        "TIMEOUT",
+        "time_spec",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 315,
+      "children": [
+        "set_block",
+        "GC_INTERVAL",
+        "time_spec",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 316,
+      "children": [
+        "set_block",
+        "stateful_stmt_list",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 317,
+      "children": [
+        "set_block",
+        "ELEMENTS",
+        "'='",
+        "set_block_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 318,
+      "children": [
+        "set_block",
+        "AUTOMERGE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 319,
+      "children": [
+        "set_block",
+        "set_mechanism",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 320,
+      "children": [
+        "set_block",
+        "comment_spec",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AUTOMERGE",
+        "COMMENT",
+        "COUNTER",
+        "CT",
+        "DEFINE",
+        "ELEMENTS",
+        "FLAGS",
+        "GC_INTERVAL",
+        "INCLUDE",
+        "LAST",
+        "LIMIT",
+        "NEWLINE",
+        "POLICY",
+        "QUOTA",
+        "REDEFINE",
+        "SEMICOLON",
+        "SIZE",
+        "TIMEOUT",
+        "TYPE",
+        "TYPEOF",
+        "UNDEFINE",
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "AUTOMERGE": {
+      "bison_symbol": "\"auto-merge\"",
+      "label": "auto-merge",
+      "token_number": 348,
+      "kind": "literal",
+      "spellings": [
+        "auto-merge"
+      ]
+    },
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "ELEMENTS": {
+      "bison_symbol": "\"elements\"",
+      "label": "elements",
+      "token_number": 351,
+      "kind": "literal",
+      "spellings": [
+        "elements"
+      ]
+    },
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "GC_INTERVAL": {
+      "bison_symbol": "\"gc-interval\"",
+      "label": "gc-interval",
+      "token_number": 350,
+      "kind": "literal",
+      "spellings": [
+        "gc-interval"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "LAST": {
+      "bison_symbol": "\"last\"",
+      "label": "last",
+      "token_number": 567,
+      "kind": "literal",
+      "spellings": [
+        "last"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "POLICY": {
+      "bison_symbol": "\"policy\"",
+      "label": "policy",
+      "token_number": 353,
+      "kind": "literal",
+      "spellings": [
+        "policy"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    },
+    "SIZE": {
+      "bison_symbol": "\"size\"",
+      "label": "size",
+      "token_number": 356,
+      "kind": "literal",
+      "spellings": [
+        "size"
+      ]
+    },
+    "TIMEOUT": {
+      "bison_symbol": "\"timeout\"",
+      "label": "timeout",
+      "token_number": 349,
+      "kind": "literal",
+      "spellings": [
+        "timeout"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    },
+    "TYPEOF": {
+      "bison_symbol": "\"typeof\"",
+      "label": "typeof",
+      "token_number": 297,
+      "kind": "literal",
+      "spellings": [
+        "typeof"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

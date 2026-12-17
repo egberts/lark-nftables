@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "get_cmd",
+  "source_line": 1662,
+  "nullable": false,
+  "first_tokens": [
+    "ELEMENT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 178,
+      "children": [
+        "ELEMENT",
+        "set_spec",
+        "set_block_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ELEMENT"
+      ]
+    }
+  ],
+  "terminals": {
+    "ELEMENT": {
+      "bison_symbol": "\"element\"",
+      "label": "element",
+      "token_number": 310,
+      "kind": "literal",
+      "spellings": [
+        "element"
+      ]
+    }
+  }
+}

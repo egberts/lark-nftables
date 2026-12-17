@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "limit_config",
+  "source_line": 5000,
+  "nullable": false,
+  "first_tokens": [
+    "RATE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 916,
+      "children": [
+        "RATE",
+        "limit_mode",
+        "limit_rate_pkts",
+        "limit_burst_pkts",
+        "close_scope_rate"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RATE"
+      ]
+    },
+    {
+      "bison_rule": 917,
+      "children": [
+        "RATE",
+        "limit_mode",
+        "limit_rate_bytes",
+        "limit_burst_bytes",
+        "close_scope_rate"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RATE"
+      ]
+    }
+  ],
+  "terminals": {
+    "RATE": {
+      "bison_symbol": "\"rate\"",
+      "label": "rate",
+      "token_number": 599,
+      "kind": "literal",
+      "spellings": [
+        "rate"
+      ]
+    }
+  }
+}

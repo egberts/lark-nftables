@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tunnel_key",
+  "source_line": 5636,
+  "nullable": false,
+  "first_tokens": [
+    "ID",
+    "PATH"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1087,
+      "children": [
+        "PATH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PATH"
+      ]
+    },
+    {
+      "bison_rule": 1088,
+      "children": [
+        "ID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    }
+  ],
+  "terminals": {
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "PATH": {
+      "bison_symbol": "\"path\"",
+      "label": "path",
+      "token_number": 317,
+      "kind": "literal",
+      "spellings": [
+        "path"
+      ]
+    }
+  }
+}

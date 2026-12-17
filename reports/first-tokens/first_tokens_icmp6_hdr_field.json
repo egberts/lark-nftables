@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "icmp6_hdr_field",
+  "source_line": 6071,
+  "nullable": false,
+  "first_tokens": [
+    "CHECKSUM",
+    "CODE",
+    "DADDR",
+    "ID",
+    "MAXDELAY",
+    "MTU",
+    "PPTR",
+    "SEQUENCE",
+    "TADDR",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1256,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 1257,
+      "children": [
+        "CODE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CODE"
+      ]
+    },
+    {
+      "bison_rule": 1258,
+      "children": [
+        "CHECKSUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECKSUM"
+      ]
+    },
+    {
+      "bison_rule": 1259,
+      "children": [
+        "PPTR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PPTR"
+      ]
+    },
+    {
+      "bison_rule": 1260,
+      "children": [
+        "MTU"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MTU"
+      ]
+    },
+    {
+      "bison_rule": 1261,
+      "children": [
+        "ID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    },
+    {
+      "bison_rule": 1262,
+      "children": [
+        "SEQUENCE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SEQUENCE"
+      ]
+    },
+    {
+      "bison_rule": 1263,
+      "children": [
+        "MAXDELAY"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MAXDELAY"
+      ]
+    },
+    {
+      "bison_rule": 1264,
+      "children": [
+        "TADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TADDR"
+      ]
+    },
+    {
+      "bison_rule": 1265,
+      "children": [
+        "DADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHECKSUM": {
+      "bison_symbol": "\"checksum\"",
+      "label": "checksum",
+      "token_number": 395,
+      "kind": "literal",
+      "spellings": [
+        "checksum"
+      ]
+    },
+    "CODE": {
+      "bison_symbol": "\"code\"",
+      "label": "code",
+      "token_number": 403,
+      "kind": "literal",
+      "spellings": [
+        "code"
+      ]
+    },
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "MAXDELAY": {
+      "bison_symbol": "\"max-delay\"",
+      "label": "max-delay",
+      "token_number": 417,
+      "kind": "literal",
+      "spellings": [
+        "max-delay"
+      ]
+    },
+    "MTU": {
+      "bison_symbol": "\"mtu\"",
+      "label": "mtu",
+      "token_number": 406,
+      "kind": "literal",
+      "spellings": [
+        "mtu"
+      ]
+    },
+    "PPTR": {
+      "bison_symbol": "\"param-problem\"",
+      "label": "param-problem",
+      "token_number": 416,
+      "kind": "literal",
+      "spellings": [
+        "param-problem"
+      ]
+    },
+    "SEQUENCE": {
+      "bison_symbol": "\"seq\"",
+      "label": "seq",
+      "token_number": 404,
+      "kind": "literal",
+      "spellings": [
+        "sequence"
+      ]
+    },
+    "TADDR": {
+      "bison_symbol": "\"taddr\"",
+      "label": "taddr",
+      "token_number": 418,
+      "kind": "literal",
+      "spellings": [
+        "taddr"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

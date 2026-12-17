@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "meter_stmt",
+  "source_line": 4381,
+  "nullable": false,
+  "first_tokens": [
+    "METER"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 782,
+      "children": [
+        "METER",
+        "identifier",
+        "'{'",
+        "meter_key_expr",
+        "stmt",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "METER"
+      ]
+    },
+    {
+      "bison_rule": 783,
+      "children": [
+        "METER",
+        "identifier",
+        "SIZE",
+        "NUM",
+        "'{'",
+        "meter_key_expr",
+        "stmt",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "METER"
+      ]
+    }
+  ],
+  "terminals": {
+    "METER": {
+      "bison_symbol": "\"meter\"",
+      "label": "meter",
+      "token_number": 359,
+      "kind": "literal",
+      "spellings": [
+        "meter"
+      ]
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tcp_hdr_field",
+  "source_line": 6260,
+  "nullable": false,
+  "first_tokens": [
+    "ACKSEQ",
+    "CHECKSUM",
+    "DOFF",
+    "DPORT",
+    "FLAGS",
+    "RESERVED",
+    "SEQUENCE",
+    "SPORT",
+    "URGPTR",
+    "WINDOW"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1327,
+      "children": [
+        "SPORT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SPORT"
+      ]
+    },
+    {
+      "bison_rule": 1328,
+      "children": [
+        "DPORT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DPORT"
+      ]
+    },
+    {
+      "bison_rule": 1329,
+      "children": [
+        "SEQUENCE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SEQUENCE"
+      ]
+    },
+    {
+      "bison_rule": 1330,
+      "children": [
+        "ACKSEQ"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ACKSEQ"
+      ]
+    },
+    {
+      "bison_rule": 1331,
+      "children": [
+        "DOFF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DOFF"
+      ]
+    },
+    {
+      "bison_rule": 1332,
+      "children": [
+        "RESERVED"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RESERVED"
+      ]
+    },
+    {
+      "bison_rule": 1333,
+      "children": [
+        "FLAGS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    },
+    {
+      "bison_rule": 1334,
+      "children": [
+        "WINDOW"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WINDOW"
+      ]
+    },
+    {
+      "bison_rule": 1335,
+      "children": [
+        "CHECKSUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECKSUM"
+      ]
+    },
+    {
+      "bison_rule": 1336,
+      "children": [
+        "URGPTR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "URGPTR"
+      ]
+    }
+  ],
+  "terminals": {
+    "ACKSEQ": {
+      "bison_symbol": "\"ackseq\"",
+      "label": "ackseq",
+      "token_number": 433,
+      "kind": "literal",
+      "spellings": [
+        "ackseq"
+      ]
+    },
+    "CHECKSUM": {
+      "bison_symbol": "\"checksum\"",
+      "label": "checksum",
+      "token_number": 395,
+      "kind": "literal",
+      "spellings": [
+        "checksum"
+      ]
+    },
+    "DOFF": {
+      "bison_symbol": "\"doff\"",
+      "label": "doff",
+      "token_number": 434,
+      "kind": "literal",
+      "spellings": [
+        "doff"
+      ]
+    },
+    "DPORT": {
+      "bison_symbol": "\"dport\"",
+      "label": "dport",
+      "token_number": 429,
+      "kind": "literal",
+      "spellings": [
+        "dport"
+      ]
+    },
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "RESERVED": {
+      "bison_symbol": "\"reserved\"",
+      "label": "reserved",
+      "token_number": 420,
+      "kind": "literal",
+      "spellings": [
+        "reserved"
+      ]
+    },
+    "SEQUENCE": {
+      "bison_symbol": "\"seq\"",
+      "label": "seq",
+      "token_number": 404,
+      "kind": "literal",
+      "spellings": [
+        "sequence"
+      ]
+    },
+    "SPORT": {
+      "bison_symbol": "\"sport\"",
+      "label": "sport",
+      "token_number": 428,
+      "kind": "literal",
+      "spellings": [
+        "sport"
+      ]
+    },
+    "URGPTR": {
+      "bison_symbol": "\"urgptr\"",
+      "label": "urgptr",
+      "token_number": 436,
+      "kind": "literal",
+      "spellings": [
+        "urgptr"
+      ]
+    },
+    "WINDOW": {
+      "bison_symbol": "\"window\"",
+      "label": "window",
+      "token_number": 435,
+      "kind": "literal",
+      "spellings": [
+        "window"
+      ]
+    }
+  }
+}

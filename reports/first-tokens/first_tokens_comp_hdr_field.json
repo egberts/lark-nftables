@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "comp_hdr_field",
+  "source_line": 6112,
+  "nullable": false,
+  "first_tokens": [
+    "CPI",
+    "FLAGS",
+    "NEXTHDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1276,
+      "children": [
+        "NEXTHDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHDR"
+      ]
+    },
+    {
+      "bison_rule": 1277,
+      "children": [
+        "FLAGS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    },
+    {
+      "bison_rule": 1278,
+      "children": [
+        "CPI"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CPI"
+      ]
+    }
+  ],
+  "terminals": {
+    "CPI": {
+      "bison_symbol": "\"cpi\"",
+      "label": "cpi",
+      "token_number": 425,
+      "kind": "literal",
+      "spellings": [
+        "cpi"
+      ]
+    },
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "NEXTHDR": {
+      "bison_symbol": "\"nexthdr\"",
+      "label": "nexthdr",
+      "token_number": 413,
+      "kind": "literal",
+      "spellings": [
+        "nexthdr"
+      ]
+    }
+  }
+}

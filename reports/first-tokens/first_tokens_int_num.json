@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "int_num",
+  "source_line": 2924,
+  "nullable": false,
+  "first_tokens": [
+    "DASH",
+    "NUM"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 442,
+      "children": [
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM"
+      ]
+    },
+    {
+      "bison_rule": 443,
+      "children": [
+        "DASH",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DASH"
+      ]
+    }
+  ],
+  "terminals": {
+    "DASH": {
+      "bison_symbol": "\"-\"",
+      "label": "-",
+      "token_number": 278,
+      "kind": "literal",
+      "spellings": [
+        "-"
+      ]
+    },
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    }
+  }
+}

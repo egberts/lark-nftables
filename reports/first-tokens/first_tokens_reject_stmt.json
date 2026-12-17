@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "reject_stmt",
+  "source_line": 3769,
+  "nullable": false,
+  "first_tokens": [
+    "_REJECT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 634,
+      "children": [
+        "reject_stmt_alloc",
+        "reject_opts"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "_REJECT"
+      ]
+    }
+  ],
+  "terminals": {
+    "_REJECT": {
+      "bison_symbol": "\"reject\"",
+      "label": "reject",
+      "token_number": 612,
+      "kind": "literal",
+      "spellings": [
+        "reject"
+      ]
+    }
+  }
+}

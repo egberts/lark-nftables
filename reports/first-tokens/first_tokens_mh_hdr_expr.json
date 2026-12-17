@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "mh_hdr_expr",
+  "source_line": 6589,
+  "nullable": false,
+  "first_tokens": [
+    "MH"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1462,
+      "children": [
+        "MH",
+        "mh_hdr_field",
+        "close_scope_mh"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MH"
+      ]
+    }
+  ],
+  "terminals": {
+    "MH": {
+      "bison_symbol": "\"mh\"",
+      "label": "mh",
+      "token_number": 512,
+      "kind": "literal",
+      "spellings": [
+        "mh"
+      ]
+    }
+  }
+}

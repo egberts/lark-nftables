@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "frag_hdr_field",
+  "source_line": 6571,
+  "nullable": false,
+  "first_tokens": [
+    "FRAG_OFF",
+    "ID",
+    "MORE_FRAGMENTS",
+    "NEXTHDR",
+    "RESERVED",
+    "RESERVED2"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1453,
+      "children": [
+        "NEXTHDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHDR"
+      ]
+    },
+    {
+      "bison_rule": 1454,
+      "children": [
+        "RESERVED"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RESERVED"
+      ]
+    },
+    {
+      "bison_rule": 1455,
+      "children": [
+        "FRAG_OFF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FRAG_OFF"
+      ]
+    },
+    {
+      "bison_rule": 1456,
+      "children": [
+        "RESERVED2"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RESERVED2"
+      ]
+    },
+    {
+      "bison_rule": 1457,
+      "children": [
+        "MORE_FRAGMENTS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MORE_FRAGMENTS"
+      ]
+    },
+    {
+      "bison_rule": 1458,
+      "children": [
+        "ID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ID"
+      ]
+    }
+  ],
+  "terminals": {
+    "FRAG_OFF": {
+      "bison_symbol": "\"frag-off\"",
+      "label": "frag-off",
+      "token_number": 391,
+      "kind": "literal",
+      "spellings": [
+        "frag-off"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "MORE_FRAGMENTS": {
+      "bison_symbol": "\"more-fragments\"",
+      "label": "more-fragments",
+      "token_number": 510,
+      "kind": "literal",
+      "spellings": [
+        "more-fragments"
+      ]
+    },
+    "NEXTHDR": {
+      "bison_symbol": "\"nexthdr\"",
+      "label": "nexthdr",
+      "token_number": 413,
+      "kind": "literal",
+      "spellings": [
+        "nexthdr"
+      ]
+    },
+    "RESERVED": {
+      "bison_symbol": "\"reserved\"",
+      "label": "reserved",
+      "token_number": 420,
+      "kind": "literal",
+      "spellings": [
+        "reserved"
+      ]
+    },
+    "RESERVED2": {
+      "bison_symbol": "\"reserved2\"",
+      "label": "reserved2",
+      "token_number": 509,
+      "kind": "literal",
+      "spellings": [
+        "reserved2"
+      ]
+    }
+  }
+}

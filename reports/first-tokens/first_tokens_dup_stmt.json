@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "dup_stmt",
+  "source_line": 4210,
+  "nullable": false,
+  "first_tokens": [
+    "DUP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 738,
+      "children": [
+        "DUP",
+        "TO",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DUP"
+      ]
+    },
+    {
+      "bison_rule": 739,
+      "children": [
+        "DUP",
+        "TO",
+        "stmt_expr",
+        "DEVICE",
+        "stmt_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DUP"
+      ]
+    }
+  ],
+  "terminals": {
+    "DUP": {
+      "bison_symbol": "\"dup\"",
+      "label": "dup",
+      "token_number": 626,
+      "kind": "literal",
+      "spellings": [
+        "dup"
+      ]
+    }
+  }
+}

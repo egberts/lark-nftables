@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "udplite_hdr_field",
+  "source_line": 6135,
+  "nullable": false,
+  "first_tokens": [
+    "CHECKSUM",
+    "CSUMCOV",
+    "DPORT",
+    "SPORT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1285,
+      "children": [
+        "SPORT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SPORT"
+      ]
+    },
+    {
+      "bison_rule": 1286,
+      "children": [
+        "DPORT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DPORT"
+      ]
+    },
+    {
+      "bison_rule": 1287,
+      "children": [
+        "CSUMCOV"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CSUMCOV"
+      ]
+    },
+    {
+      "bison_rule": 1288,
+      "children": [
+        "CHECKSUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECKSUM"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHECKSUM": {
+      "bison_symbol": "\"checksum\"",
+      "label": "checksum",
+      "token_number": 395,
+      "kind": "literal",
+      "spellings": [
+        "checksum"
+      ]
+    },
+    "CSUMCOV": {
+      "bison_symbol": "\"csumcov\"",
+      "label": "csumcov",
+      "token_number": 431,
+      "kind": "literal",
+      "spellings": [
+        "csumcov"
+      ]
+    },
+    "DPORT": {
+      "bison_symbol": "\"dport\"",
+      "label": "dport",
+      "token_number": 429,
+      "kind": "literal",
+      "spellings": [
+        "dport"
+      ]
+    },
+    "SPORT": {
+      "bison_symbol": "\"sport\"",
+      "label": "sport",
+      "token_number": 428,
+      "kind": "literal",
+      "spellings": [
+        "sport"
+      ]
+    }
+  }
+}

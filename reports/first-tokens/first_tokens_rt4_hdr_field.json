@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "rt4_hdr_field",
+  "source_line": 6556,
+  "nullable": false,
+  "first_tokens": [
+    "FLAGS",
+    "LAST_ENT",
+    "SID",
+    "TAG"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1448,
+      "children": [
+        "LAST_ENT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LAST_ENT"
+      ]
+    },
+    {
+      "bison_rule": 1449,
+      "children": [
+        "FLAGS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    },
+    {
+      "bison_rule": 1450,
+      "children": [
+        "TAG"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TAG"
+      ]
+    },
+    {
+      "bison_rule": 1451,
+      "children": [
+        "SID",
+        "'['",
+        "NUM",
+        "']'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SID"
+      ]
+    }
+  ],
+  "terminals": {
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "LAST_ENT": {
+      "bison_symbol": "\"last-entry\"",
+      "label": "last-entry",
+      "token_number": 504,
+      "kind": "literal",
+      "spellings": [
+        "last-entry"
+      ]
+    },
+    "SID": {
+      "bison_symbol": "\"sid\"",
+      "label": "sid",
+      "token_number": 506,
+      "kind": "literal",
+      "spellings": [
+        "sid"
+      ]
+    },
+    "TAG": {
+      "bison_symbol": "\"tag\"",
+      "label": "tag",
+      "token_number": 505,
+      "kind": "literal",
+      "spellings": [
+        "tag"
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "log_flags",
+  "source_line": 3615,
+  "nullable": false,
+  "first_tokens": [
+    "ALL",
+    "ETHER",
+    "IP",
+    "SKUID",
+    "TCP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 596,
+      "children": [
+        "TCP",
+        "log_flags_tcp",
+        "close_scope_tcp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TCP"
+      ]
+    },
+    {
+      "bison_rule": 597,
+      "children": [
+        "IP",
+        "OPTIONS",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 598,
+      "children": [
+        "SKUID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SKUID"
+      ]
+    },
+    {
+      "bison_rule": 599,
+      "children": [
+        "ETHER",
+        "close_scope_eth"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ETHER"
+      ]
+    },
+    {
+      "bison_rule": 600,
+      "children": [
+        "ALL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ALL"
+      ]
+    }
+  ],
+  "terminals": {
+    "ALL": {
+      "bison_symbol": "\"all\"",
+      "label": "all",
+      "token_number": 337,
+      "kind": "literal",
+      "spellings": [
+        "all"
+      ]
+    },
+    "ETHER": {
+      "bison_symbol": "\"ether\"",
+      "label": "ether",
+      "token_number": 370,
+      "kind": "literal",
+      "spellings": [
+        "ether"
+      ]
+    },
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "SKUID": {
+      "bison_symbol": "\"skuid\"",
+      "label": "skuid",
+      "token_number": 521,
+      "kind": "literal",
+      "spellings": [
+        "skuid"
+      ]
+    },
+    "TCP": {
+      "bison_symbol": "\"tcp\"",
+      "label": "tcp",
+      "token_number": 432,
+      "kind": "literal",
+      "spellings": [
+        "tcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "handle_spec",
+  "source_line": 3145,
+  "nullable": false,
+  "first_tokens": [
+    "HANDLE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 484,
+      "children": [
+        "HANDLE",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HANDLE"
+      ]
+    }
+  ],
+  "terminals": {
+    "HANDLE": {
+      "bison_symbol": "\"handle\"",
+      "label": "handle",
+      "token_number": 314,
+      "kind": "literal",
+      "spellings": [
+        "handle"
+      ]
+    }
+  }
+}

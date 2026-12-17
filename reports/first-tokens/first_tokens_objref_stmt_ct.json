@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "objref_stmt_ct",
+  "source_line": 3313,
+  "nullable": false,
+  "first_tokens": [
+    "CT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 507,
+      "children": [
+        "CT",
+        "TIMEOUT",
+        "SET",
+        "stmt_expr",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 508,
+      "children": [
+        "CT",
+        "EXPECTATION",
+        "SET",
+        "stmt_expr",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 509,
+      "children": [
+        "CT",
+        "COUNT",
+        "NAME",
+        "stmt_expr",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    }
+  ],
+  "terminals": {
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    }
+  }
+}

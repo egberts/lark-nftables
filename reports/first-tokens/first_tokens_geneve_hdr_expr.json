@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "geneve_hdr_expr",
+  "source_line": 6210,
+  "nullable": false,
+  "first_tokens": [
+    "GENEVE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1316,
+      "children": [
+        "GENEVE",
+        "geneve_hdr_field"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GENEVE"
+      ]
+    },
+    {
+      "bison_rule": 1317,
+      "children": [
+        "GENEVE",
+        "inner_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GENEVE"
+      ]
+    }
+  ],
+  "terminals": {
+    "GENEVE": {
+      "bison_symbol": "\"geneve\"",
+      "label": "geneve",
+      "token_number": 462,
+      "kind": "literal",
+      "spellings": [
+        "geneve"
+      ]
+    }
+  }
+}

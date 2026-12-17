@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "opt_newline",
+  "source_line": 1084,
+  "nullable": true,
+  "first_tokens": [
+    "NEWLINE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 5,
+      "children": [
+        "NEWLINE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEWLINE"
+      ]
+    },
+    {
+      "bison_rule": 6,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    }
+  ],
+  "terminals": {
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    }
+  }
+}

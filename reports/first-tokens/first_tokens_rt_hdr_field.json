@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "rt_hdr_field",
+  "source_line": 6523,
+  "nullable": false,
+  "first_tokens": [
+    "HDRLENGTH",
+    "NEXTHDR",
+    "SEG_LEFT",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1439,
+      "children": [
+        "NEXTHDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHDR"
+      ]
+    },
+    {
+      "bison_rule": 1440,
+      "children": [
+        "HDRLENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRLENGTH"
+      ]
+    },
+    {
+      "bison_rule": 1441,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 1442,
+      "children": [
+        "SEG_LEFT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SEG_LEFT"
+      ]
+    }
+  ],
+  "terminals": {
+    "HDRLENGTH": {
+      "bison_symbol": "\"hdrlength\"",
+      "label": "hdrlength",
+      "token_number": 387,
+      "kind": "literal",
+      "spellings": [
+        "hdrlength"
+      ]
+    },
+    "NEXTHDR": {
+      "bison_symbol": "\"nexthdr\"",
+      "label": "nexthdr",
+      "token_number": 413,
+      "kind": "literal",
+      "spellings": [
+        "nexthdr"
+      ]
+    },
+    "SEG_LEFT": {
+      "bison_symbol": "\"seg-left\"",
+      "label": "seg-left",
+      "token_number": 502,
+      "kind": "literal",
+      "spellings": [
+        "seg-left"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

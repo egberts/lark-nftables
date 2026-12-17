@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "fib_tuple",
+  "source_line": 4531,
+  "nullable": false,
+  "first_tokens": [
+    "DADDR",
+    "IIF",
+    "MARK",
+    "OIF",
+    "SADDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 819,
+      "children": [
+        "fib_flag",
+        "DOT",
+        "fib_tuple"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR",
+        "IIF",
+        "MARK",
+        "OIF",
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 820,
+      "children": [
+        "fib_flag"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR",
+        "IIF",
+        "MARK",
+        "OIF",
+        "SADDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "IIF": {
+      "bison_symbol": "\"iif\"",
+      "label": "iif",
+      "token_number": 515,
+      "kind": "literal",
+      "spellings": [
+        "iif"
+      ]
+    },
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "OIF": {
+      "bison_symbol": "\"oif\"",
+      "label": "oif",
+      "token_number": 518,
+      "kind": "literal",
+      "spellings": [
+        "oif"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    }
+  }
+}

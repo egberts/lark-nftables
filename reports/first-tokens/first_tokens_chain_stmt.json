@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "chain_stmt",
+  "source_line": 3389,
+  "nullable": false,
+  "first_tokens": [
+    "GOTO",
+    "JUMP"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 547,
+      "children": [
+        "chain_stmt_type",
+        "chain_block_alloc",
+        "'{'",
+        "subchain_block",
+        "'}'"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GOTO",
+        "JUMP"
+      ]
+    }
+  ],
+  "terminals": {
+    "GOTO": {
+      "bison_symbol": "\"goto\"",
+      "label": "goto",
+      "token_number": 342,
+      "kind": "literal",
+      "spellings": [
+        "goto"
+      ]
+    },
+    "JUMP": {
+      "bison_symbol": "\"jump\"",
+      "label": "jump",
+      "token_number": 341,
+      "kind": "literal",
+      "spellings": [
+        "jump"
+      ]
+    }
+  }
+}

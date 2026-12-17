@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ip6_hdr_expr",
+  "source_line": 6049,
+  "nullable": false,
+  "first_tokens": [
+    "IP6"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1245,
+      "children": [
+        "IP6",
+        "ip6_hdr_field",
+        "close_scope_ip6"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP6"
+      ]
+    }
+  ],
+  "terminals": {
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    }
+  }
+}

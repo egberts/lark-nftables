@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "list_cmd",
+  "source_line": 1675,
+  "nullable": false,
+  "first_tokens": [
+    "CHAIN",
+    "CHAINS",
+    "COUNTER",
+    "COUNTERS",
+    "CT",
+    "FLOW",
+    "FLOWTABLE",
+    "FLOWTABLES",
+    "HOOKS",
+    "LIMIT",
+    "LIMITS",
+    "MAP",
+    "MAPS",
+    "METER",
+    "METERS",
+    "QUOTA",
+    "QUOTAS",
+    "RULESET",
+    "SECMARK",
+    "SECMARKS",
+    "SET",
+    "SETS",
+    "SYNPROXY",
+    "SYNPROXYS",
+    "TABLE",
+    "TABLES",
+    "TUNNEL",
+    "TUNNELS"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 183,
+      "children": [
+        "TABLE",
+        "table_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TABLE"
+      ]
+    },
+    {
+      "bison_rule": 184,
+      "children": [
+        "TABLES",
+        "ruleset_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TABLES"
+      ]
+    },
+    {
+      "bison_rule": 185,
+      "children": [
+        "CHAIN",
+        "chain_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAIN"
+      ]
+    },
+    {
+      "bison_rule": 186,
+      "children": [
+        "CHAINS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAINS"
+      ]
+    },
+    {
+      "bison_rule": 187,
+      "children": [
+        "SETS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SETS"
+      ]
+    },
+    {
+      "bison_rule": 188,
+      "children": [
+        "SET",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SET"
+      ]
+    },
+    {
+      "bison_rule": 189,
+      "children": [
+        "COUNTERS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTERS"
+      ]
+    },
+    {
+      "bison_rule": 190,
+      "children": [
+        "COUNTER",
+        "obj_spec",
+        "close_scope_counter"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COUNTER"
+      ]
+    },
+    {
+      "bison_rule": 191,
+      "children": [
+        "QUOTAS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTAS"
+      ]
+    },
+    {
+      "bison_rule": 192,
+      "children": [
+        "QUOTA",
+        "obj_spec",
+        "close_scope_quota"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUOTA"
+      ]
+    },
+    {
+      "bison_rule": 193,
+      "children": [
+        "LIMITS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LIMITS"
+      ]
+    },
+    {
+      "bison_rule": 194,
+      "children": [
+        "LIMIT",
+        "obj_spec",
+        "close_scope_limit"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LIMIT"
+      ]
+    },
+    {
+      "bison_rule": 195,
+      "children": [
+        "SECMARKS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SECMARKS"
+      ]
+    },
+    {
+      "bison_rule": 196,
+      "children": [
+        "SECMARK",
+        "obj_spec",
+        "close_scope_secmark"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SECMARK"
+      ]
+    },
+    {
+      "bison_rule": 197,
+      "children": [
+        "SYNPROXYS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXYS"
+      ]
+    },
+    {
+      "bison_rule": 198,
+      "children": [
+        "SYNPROXY",
+        "obj_spec",
+        "close_scope_synproxy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SYNPROXY"
+      ]
+    },
+    {
+      "bison_rule": 199,
+      "children": [
+        "RULESET",
+        "ruleset_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULESET"
+      ]
+    },
+    {
+      "bison_rule": 200,
+      "children": [
+        "FLOW",
+        "TABLES",
+        "ruleset_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLOW"
+      ]
+    },
+    {
+      "bison_rule": 201,
+      "children": [
+        "FLOW",
+        "TABLE",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLOW"
+      ]
+    },
+    {
+      "bison_rule": 202,
+      "children": [
+        "METERS",
+        "ruleset_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "METERS"
+      ]
+    },
+    {
+      "bison_rule": 203,
+      "children": [
+        "METER",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "METER"
+      ]
+    },
+    {
+      "bison_rule": 204,
+      "children": [
+        "FLOWTABLES",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLOWTABLES"
+      ]
+    },
+    {
+      "bison_rule": 205,
+      "children": [
+        "FLOWTABLE",
+        "flowtable_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLOWTABLE"
+      ]
+    },
+    {
+      "bison_rule": 206,
+      "children": [
+        "MAPS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MAPS"
+      ]
+    },
+    {
+      "bison_rule": 207,
+      "children": [
+        "MAP",
+        "set_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MAP"
+      ]
+    },
+    {
+      "bison_rule": 208,
+      "children": [
+        "CT",
+        "ct_obj_type",
+        "obj_spec",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 209,
+      "children": [
+        "CT",
+        "ct_cmd_type",
+        "TABLE",
+        "table_spec",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 210,
+      "children": [
+        "HOOKS",
+        "basehook_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HOOKS"
+      ]
+    },
+    {
+      "bison_rule": 211,
+      "children": [
+        "TUNNELS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TUNNELS"
+      ]
+    },
+    {
+      "bison_rule": 212,
+      "children": [
+        "TUNNEL",
+        "obj_spec",
+        "close_scope_tunnel"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TUNNEL"
+      ]
+    },
+    {
+      "bison_rule": 213,
+      "children": [
+        "CT",
+        "COUNT",
+        "obj_spec",
+        "close_scope_ct"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    },
+    {
+      "bison_rule": 214,
+      "children": [
+        "CT",
+        "COUNTS",
+        "list_cmd_spec_any"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CT"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHAIN": {
+      "bison_symbol": "\"chain\"",
+      "label": "chain",
+      "token_number": 304,
+      "kind": "literal",
+      "spellings": [
+        "chain"
+      ]
+    },
+    "CHAINS": {
+      "bison_symbol": "\"chains\"",
+      "label": "chains",
+      "token_number": 305,
+      "kind": "literal",
+      "spellings": [
+        "chains"
+      ]
+    },
+    "COUNTER": {
+      "bison_symbol": "\"counter\"",
+      "label": "counter",
+      "token_number": 560,
+      "kind": "literal",
+      "spellings": [
+        "counter"
+      ]
+    },
+    "COUNTERS": {
+      "bison_symbol": "\"counters\"",
+      "label": "counters",
+      "token_number": 576,
+      "kind": "literal",
+      "spellings": [
+        "counters"
+      ]
+    },
+    "CT": {
+      "bison_symbol": "\"ct\"",
+      "label": "ct",
+      "token_number": 545,
+      "kind": "literal",
+      "spellings": [
+        "ct"
+      ]
+    },
+    "FLOW": {
+      "bison_symbol": "\"flow\"",
+      "label": "flow",
+      "token_number": 357,
+      "kind": "literal",
+      "spellings": [
+        "flow"
+      ]
+    },
+    "FLOWTABLE": {
+      "bison_symbol": "\"flowtable\"",
+      "label": "flowtable",
+      "token_number": 313,
+      "kind": "literal",
+      "spellings": [
+        "flowtable"
+      ]
+    },
+    "FLOWTABLES": {
+      "bison_symbol": "\"flowtables\"",
+      "label": "flowtables",
+      "token_number": 361,
+      "kind": "literal",
+      "spellings": [
+        "flowtables"
+      ]
+    },
+    "HOOKS": {
+      "bison_symbol": "\"hooks\"",
+      "label": "hooks",
+      "token_number": 299,
+      "kind": "literal",
+      "spellings": [
+        "hooks"
+      ]
+    },
+    "LIMIT": {
+      "bison_symbol": "\"limit\"",
+      "label": "limit",
+      "token_number": 598,
+      "kind": "literal",
+      "spellings": [
+        "limit"
+      ]
+    },
+    "LIMITS": {
+      "bison_symbol": "\"limits\"",
+      "label": "limits",
+      "token_number": 578,
+      "kind": "literal",
+      "spellings": [
+        "limits"
+      ]
+    },
+    "MAP": {
+      "bison_symbol": "\"map\"",
+      "label": "map",
+      "token_number": 311,
+      "kind": "literal",
+      "spellings": [
+        "map"
+      ]
+    },
+    "MAPS": {
+      "bison_symbol": "\"maps\"",
+      "label": "maps",
+      "token_number": 312,
+      "kind": "literal",
+      "spellings": [
+        "maps"
+      ]
+    },
+    "METER": {
+      "bison_symbol": "\"meter\"",
+      "label": "meter",
+      "token_number": 359,
+      "kind": "literal",
+      "spellings": [
+        "meter"
+      ]
+    },
+    "METERS": {
+      "bison_symbol": "\"meters\"",
+      "label": "meters",
+      "token_number": 360,
+      "kind": "literal",
+      "spellings": [
+        "meters"
+      ]
+    },
+    "QUOTA": {
+      "bison_symbol": "\"quota\"",
+      "label": "quota",
+      "token_number": 603,
+      "kind": "literal",
+      "spellings": [
+        "quota"
+      ]
+    },
+    "QUOTAS": {
+      "bison_symbol": "\"quotas\"",
+      "label": "quotas",
+      "token_number": 577,
+      "kind": "literal",
+      "spellings": [
+        "quotas"
+      ]
+    },
+    "RULESET": {
+      "bison_symbol": "\"ruleset\"",
+      "label": "ruleset",
+      "token_number": 315,
+      "kind": "literal",
+      "spellings": [
+        "ruleset"
+      ]
+    },
+    "SECMARK": {
+      "bison_symbol": "\"secmark\"",
+      "label": "secmark",
+      "token_number": 605,
+      "kind": "literal",
+      "spellings": [
+        "secmark"
+      ]
+    },
+    "SECMARKS": {
+      "bison_symbol": "\"secmarks\"",
+      "label": "secmarks",
+      "token_number": 606,
+      "kind": "literal",
+      "spellings": [
+        "secmarks"
+      ]
+    },
+    "SET": {
+      "bison_symbol": "\"set\"",
+      "label": "set",
+      "token_number": 309,
+      "kind": "literal",
+      "spellings": [
+        "set"
+      ]
+    },
+    "SETS": {
+      "bison_symbol": "\"sets\"",
+      "label": "sets",
+      "token_number": 308,
+      "kind": "literal",
+      "spellings": [
+        "sets"
+      ]
+    },
+    "SYNPROXY": {
+      "bison_symbol": "\"synproxy\"",
+      "label": "synproxy",
+      "token_number": 294,
+      "kind": "literal",
+      "spellings": [
+        "synproxy"
+      ]
+    },
+    "SYNPROXYS": {
+      "bison_symbol": "\"synproxys\"",
+      "label": "synproxys",
+      "token_number": 580,
+      "kind": "literal",
+      "spellings": [
+        "synproxys"
+      ]
+    },
+    "TABLE": {
+      "bison_symbol": "\"table\"",
+      "label": "table",
+      "token_number": 302,
+      "kind": "literal",
+      "spellings": [
+        "table"
+      ]
+    },
+    "TABLES": {
+      "bison_symbol": "\"tables\"",
+      "label": "tables",
+      "token_number": 303,
+      "kind": "literal",
+      "spellings": [
+        "tables"
+      ]
+    },
+    "TUNNEL": {
+      "bison_symbol": "\"tunnel\"",
+      "label": "tunnel",
+      "token_number": 569,
+      "kind": "literal",
+      "spellings": [
+        "tunnel"
+      ]
+    },
+    "TUNNELS": {
+      "bison_symbol": "\"tunnels\"",
+      "label": "tunnels",
+      "token_number": 579,
+      "kind": "literal",
+      "spellings": [
+        "tunnels"
+      ]
+    }
+  }
+}

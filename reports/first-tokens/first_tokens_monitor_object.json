@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "monitor_object",
+  "source_line": 1956,
+  "nullable": true,
+  "first_tokens": [
+    "CHAINS",
+    "ELEMENTS",
+    "RULES",
+    "RULESET",
+    "SETS",
+    "TABLES",
+    "TRACE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 246,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 247,
+      "children": [
+        "TABLES"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TABLES"
+      ]
+    },
+    {
+      "bison_rule": 248,
+      "children": [
+        "CHAINS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHAINS"
+      ]
+    },
+    {
+      "bison_rule": 249,
+      "children": [
+        "SETS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SETS"
+      ]
+    },
+    {
+      "bison_rule": 250,
+      "children": [
+        "RULES"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULES"
+      ]
+    },
+    {
+      "bison_rule": 251,
+      "children": [
+        "ELEMENTS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ELEMENTS"
+      ]
+    },
+    {
+      "bison_rule": 252,
+      "children": [
+        "RULESET"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULESET"
+      ]
+    },
+    {
+      "bison_rule": 253,
+      "children": [
+        "TRACE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TRACE"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHAINS": {
+      "bison_symbol": "\"chains\"",
+      "label": "chains",
+      "token_number": 305,
+      "kind": "literal",
+      "spellings": [
+        "chains"
+      ]
+    },
+    "ELEMENTS": {
+      "bison_symbol": "\"elements\"",
+      "label": "elements",
+      "token_number": 351,
+      "kind": "literal",
+      "spellings": [
+        "elements"
+      ]
+    },
+    "RULES": {
+      "bison_symbol": "\"rules\"",
+      "label": "rules",
+      "token_number": 307,
+      "kind": "literal",
+      "spellings": [
+        "rules"
+      ]
+    },
+    "RULESET": {
+      "bison_symbol": "\"ruleset\"",
+      "label": "ruleset",
+      "token_number": 315,
+      "kind": "literal",
+      "spellings": [
+        "ruleset"
+      ]
+    },
+    "SETS": {
+      "bison_symbol": "\"sets\"",
+      "label": "sets",
+      "token_number": 308,
+      "kind": "literal",
+      "spellings": [
+        "sets"
+      ]
+    },
+    "TABLES": {
+      "bison_symbol": "\"tables\"",
+      "label": "tables",
+      "token_number": 303,
+      "kind": "literal",
+      "spellings": [
+        "tables"
+      ]
+    },
+    "TRACE": {
+      "bison_symbol": "\"trace\"",
+      "label": "trace",
+      "token_number": 316,
+      "kind": "literal",
+      "spellings": [
+        "trace"
+      ]
+    }
+  }
+}

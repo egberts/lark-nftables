@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "replace_cmd",
+  "source_line": 1370,
+  "nullable": false,
+  "first_tokens": [
+    "RULE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 114,
+      "children": [
+        "RULE",
+        "ruleid_spec",
+        "rule"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RULE"
+      ]
+    }
+  ],
+  "terminals": {
+    "RULE": {
+      "bison_symbol": "\"rule\"",
+      "label": "rule",
+      "token_number": 306,
+      "kind": "literal",
+      "spellings": [
+        "rule"
+      ]
+    }
+  }
+}

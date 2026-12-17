@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "auth_hdr_expr",
+  "source_line": 6083,
+  "nullable": false,
+  "first_tokens": [
+    "AH"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1266,
+      "children": [
+        "AH",
+        "auth_hdr_field",
+        "close_scope_ah"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AH"
+      ]
+    }
+  ],
+  "terminals": {
+    "AH": {
+      "bison_symbol": "\"ah\"",
+      "label": "ah",
+      "token_number": 419,
+      "kind": "literal",
+      "spellings": [
+        "ah"
+      ]
+    }
+  }
+}

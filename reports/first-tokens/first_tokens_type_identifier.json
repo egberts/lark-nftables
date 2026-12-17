@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "type_identifier",
+  "source_line": 2818,
+  "nullable": false,
+  "first_tokens": [
+    "CLASSID",
+    "DSCP",
+    "ECN",
+    "MARK",
+    "STRING"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 425,
+      "children": [
+        "STRING"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "STRING"
+      ]
+    },
+    {
+      "bison_rule": 426,
+      "children": [
+        "MARK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MARK"
+      ]
+    },
+    {
+      "bison_rule": 427,
+      "children": [
+        "DSCP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DSCP"
+      ]
+    },
+    {
+      "bison_rule": 428,
+      "children": [
+        "ECN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ECN"
+      ]
+    },
+    {
+      "bison_rule": 429,
+      "children": [
+        "CLASSID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CLASSID"
+      ]
+    }
+  ],
+  "terminals": {
+    "CLASSID": {
+      "bison_symbol": "\"classid\"",
+      "label": "classid",
+      "token_number": 543,
+      "kind": "literal",
+      "spellings": [
+        "classid"
+      ]
+    },
+    "DSCP": {
+      "bison_symbol": "\"dscp\"",
+      "label": "dscp",
+      "token_number": 388,
+      "kind": "literal",
+      "spellings": [
+        "dscp"
+      ]
+    },
+    "ECN": {
+      "bison_symbol": "\"ecn\"",
+      "label": "ecn",
+      "token_number": 389,
+      "kind": "literal",
+      "spellings": [
+        "ecn"
+      ]
+    },
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    }
+  }
+}

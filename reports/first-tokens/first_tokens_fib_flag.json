@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "fib_flag",
+  "source_line": 4524,
+  "nullable": false,
+  "first_tokens": [
+    "DADDR",
+    "IIF",
+    "MARK",
+    "OIF",
+    "SADDR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 814,
+      "children": [
+        "SADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SADDR"
+      ]
+    },
+    {
+      "bison_rule": 815,
+      "children": [
+        "DADDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DADDR"
+      ]
+    },
+    {
+      "bison_rule": 816,
+      "children": [
+        "MARK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MARK"
+      ]
+    },
+    {
+      "bison_rule": 817,
+      "children": [
+        "IIF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IIF"
+      ]
+    },
+    {
+      "bison_rule": 818,
+      "children": [
+        "OIF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OIF"
+      ]
+    }
+  ],
+  "terminals": {
+    "DADDR": {
+      "bison_symbol": "\"daddr\"",
+      "label": "daddr",
+      "token_number": 372,
+      "kind": "literal",
+      "spellings": [
+        "daddr"
+      ]
+    },
+    "IIF": {
+      "bison_symbol": "\"iif\"",
+      "label": "iif",
+      "token_number": 515,
+      "kind": "literal",
+      "spellings": [
+        "iif"
+      ]
+    },
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "OIF": {
+      "bison_symbol": "\"oif\"",
+      "label": "oif",
+      "token_number": 518,
+      "kind": "literal",
+      "spellings": [
+        "oif"
+      ]
+    },
+    "SADDR": {
+      "bison_symbol": "\"saddr\"",
+      "label": "saddr",
+      "token_number": 371,
+      "kind": "literal",
+      "spellings": [
+        "saddr"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "inner_eth_expr",
+  "source_line": 6181,
+  "nullable": false,
+  "first_tokens": [
+    "ARP",
+    "ETHER",
+    "VLAN"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1307,
+      "children": [
+        "eth_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ETHER"
+      ]
+    },
+    {
+      "bison_rule": 1308,
+      "children": [
+        "vlan_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "VLAN"
+      ]
+    },
+    {
+      "bison_rule": 1309,
+      "children": [
+        "arp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ARP"
+      ]
+    }
+  ],
+  "terminals": {
+    "ARP": {
+      "bison_symbol": "\"arp\"",
+      "label": "arp",
+      "token_number": 379,
+      "kind": "literal",
+      "spellings": [
+        "arp"
+      ]
+    },
+    "ETHER": {
+      "bison_symbol": "\"ether\"",
+      "label": "ether",
+      "token_number": 370,
+      "kind": "literal",
+      "spellings": [
+        "ether"
+      ]
+    },
+    "VLAN": {
+      "bison_symbol": "\"vlan\"",
+      "label": "vlan",
+      "token_number": 374,
+      "kind": "literal",
+      "spellings": [
+        "vlan"
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "queue_stmt_arg",
+  "source_line": 4281,
+  "nullable": false,
+  "first_tokens": [
+    "BYPASS",
+    "FANOUT",
+    "QUEUENUM"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 756,
+      "children": [
+        "QUEUENUM",
+        "queue_stmt_expr_simple"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "QUEUENUM"
+      ]
+    },
+    {
+      "bison_rule": 757,
+      "children": [
+        "queue_stmt_flags"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "BYPASS",
+        "FANOUT"
+      ]
+    }
+  ],
+  "terminals": {
+    "BYPASS": {
+      "bison_symbol": "\"bypass\"",
+      "label": "bypass",
+      "token_number": 624,
+      "kind": "literal",
+      "spellings": [
+        "bypass"
+      ]
+    },
+    "FANOUT": {
+      "bison_symbol": "\"fanout\"",
+      "label": "fanout",
+      "token_number": 625,
+      "kind": "literal",
+      "spellings": [
+        "fanout"
+      ]
+    },
+    "QUEUENUM": {
+      "bison_symbol": "\"num\"",
+      "label": "num",
+      "token_number": 623,
+      "kind": "literal",
+      "spellings": [
+        "num"
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "set_elem_options",
+  "source_line": 4711,
+  "nullable": false,
+  "first_tokens": [
+    "COMMENT",
+    "EXPIRES",
+    "TIMEOUT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 863,
+      "children": [
+        "set_elem_option"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "EXPIRES",
+        "TIMEOUT"
+      ]
+    },
+    {
+      "bison_rule": 864,
+      "children": [
+        "set_elem_options",
+        "set_elem_option"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "EXPIRES",
+        "TIMEOUT"
+      ]
+    }
+  ],
+  "terminals": {
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "EXPIRES": {
+      "bison_symbol": "\"expires\"",
+      "label": "expires",
+      "token_number": 352,
+      "kind": "literal",
+      "spellings": [
+        "expires"
+      ]
+    },
+    "TIMEOUT": {
+      "bison_symbol": "\"timeout\"",
+      "label": "timeout",
+      "token_number": 349,
+      "kind": "literal",
+      "spellings": [
+        "timeout"
+      ]
+    }
+  }
+}

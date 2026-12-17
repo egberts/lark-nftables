@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "mh_hdr_field",
+  "source_line": 6595,
+  "nullable": false,
+  "first_tokens": [
+    "CHECKSUM",
+    "HDRLENGTH",
+    "NEXTHDR",
+    "RESERVED",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1463,
+      "children": [
+        "NEXTHDR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEXTHDR"
+      ]
+    },
+    {
+      "bison_rule": 1464,
+      "children": [
+        "HDRLENGTH"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRLENGTH"
+      ]
+    },
+    {
+      "bison_rule": 1465,
+      "children": [
+        "TYPE",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 1466,
+      "children": [
+        "RESERVED"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RESERVED"
+      ]
+    },
+    {
+      "bison_rule": 1467,
+      "children": [
+        "CHECKSUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CHECKSUM"
+      ]
+    }
+  ],
+  "terminals": {
+    "CHECKSUM": {
+      "bison_symbol": "\"checksum\"",
+      "label": "checksum",
+      "token_number": 395,
+      "kind": "literal",
+      "spellings": [
+        "checksum"
+      ]
+    },
+    "HDRLENGTH": {
+      "bison_symbol": "\"hdrlength\"",
+      "label": "hdrlength",
+      "token_number": 387,
+      "kind": "literal",
+      "spellings": [
+        "hdrlength"
+      ]
+    },
+    "NEXTHDR": {
+      "bison_symbol": "\"nexthdr\"",
+      "label": "nexthdr",
+      "token_number": 413,
+      "kind": "literal",
+      "spellings": [
+        "nexthdr"
+      ]
+    },
+    "RESERVED": {
+      "bison_symbol": "\"reserved\"",
+      "label": "reserved",
+      "token_number": 420,
+      "kind": "literal",
+      "spellings": [
+        "reserved"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

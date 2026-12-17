@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "synproxy_config",
+  "source_line": 3933,
+  "nullable": false,
+  "first_tokens": [
+    "MSS"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 665,
+      "children": [
+        "MSS",
+        "NUM",
+        "synproxy_wscale",
+        "synproxy_ts",
+        "synproxy_sack"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MSS"
+      ]
+    },
+    {
+      "bison_rule": 666,
+      "children": [
+        "MSS",
+        "NUM",
+        "stmt_separator",
+        "synproxy_wscale",
+        "stmt_separator",
+        "synproxy_ts",
+        "synproxy_sack"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MSS"
+      ]
+    }
+  ],
+  "terminals": {
+    "MSS": {
+      "bison_symbol": "\"mss\"",
+      "label": "mss",
+      "token_number": 295,
+      "kind": "literal",
+      "spellings": [
+        "maxseg",
+        "mss"
+      ]
+    }
+  }
+}

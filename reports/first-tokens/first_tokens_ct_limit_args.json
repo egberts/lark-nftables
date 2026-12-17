@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_limit_args",
+  "source_line": 3479,
+  "nullable": false,
+  "first_tokens": [
+    "NUM",
+    "OVER"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 562,
+      "children": [
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM"
+      ]
+    },
+    {
+      "bison_rule": 563,
+      "children": [
+        "OVER",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OVER"
+      ]
+    }
+  ],
+  "terminals": {
+    "NUM": {
+      "bison_symbol": "\"number\"",
+      "label": "number",
+      "token_number": 362,
+      "kind": "value",
+      "spellings": []
+    },
+    "OVER": {
+      "bison_symbol": "\"over\"",
+      "label": "over",
+      "token_number": 601,
+      "kind": "literal",
+      "spellings": [
+        "over"
+      ]
+    }
+  }
+}

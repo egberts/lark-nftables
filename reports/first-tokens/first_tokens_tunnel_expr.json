@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tunnel_expr",
+  "source_line": 5640,
+  "nullable": false,
+  "first_tokens": [
+    "TUNNEL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1089,
+      "children": [
+        "TUNNEL",
+        "tunnel_key"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TUNNEL"
+      ]
+    }
+  ],
+  "terminals": {
+    "TUNNEL": {
+      "bison_symbol": "\"tunnel\"",
+      "label": "tunnel",
+      "token_number": 569,
+      "kind": "literal",
+      "spellings": [
+        "tunnel"
+      ]
+    }
+  }
+}

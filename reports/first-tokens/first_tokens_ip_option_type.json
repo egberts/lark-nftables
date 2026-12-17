@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ip_option_type",
+  "source_line": 6009,
+  "nullable": false,
+  "first_tokens": [
+    "LSRR",
+    "RA",
+    "RR",
+    "SSRR"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1223,
+      "children": [
+        "LSRR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LSRR"
+      ]
+    },
+    {
+      "bison_rule": 1224,
+      "children": [
+        "RR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RR"
+      ]
+    },
+    {
+      "bison_rule": 1225,
+      "children": [
+        "SSRR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SSRR"
+      ]
+    },
+    {
+      "bison_rule": 1226,
+      "children": [
+        "RA"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RA"
+      ]
+    }
+  ],
+  "terminals": {
+    "LSRR": {
+      "bison_symbol": "\"lsrr\"",
+      "label": "lsrr",
+      "token_number": 398,
+      "kind": "literal",
+      "spellings": [
+        "lsrr"
+      ]
+    },
+    "RA": {
+      "bison_symbol": "\"ra\"",
+      "label": "ra",
+      "token_number": 401,
+      "kind": "literal",
+      "spellings": [
+        "ra"
+      ]
+    },
+    "RR": {
+      "bison_symbol": "\"rr\"",
+      "label": "rr",
+      "token_number": 399,
+      "kind": "literal",
+      "spellings": [
+        "rr"
+      ]
+    },
+    "SSRR": {
+      "bison_symbol": "\"ssrr\"",
+      "label": "ssrr",
+      "token_number": 400,
+      "kind": "literal",
+      "spellings": [
+        "ssrr"
+      ]
+    }
+  }
+}

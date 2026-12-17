@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "tunnel_block",
+  "source_line": 5208,
+  "nullable": true,
+  "first_tokens": [
+    "COMMENT",
+    "DEFINE",
+    "DPORT",
+    "ERSPAN",
+    "GENEVE",
+    "ID",
+    "INCLUDE",
+    "IP",
+    "IP6",
+    "NEWLINE",
+    "REDEFINE",
+    "SEMICOLON",
+    "SPORT",
+    "TOS",
+    "TTL",
+    "UNDEFINE",
+    "VXLAN",
+    "YYerror"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 953,
+      "children": [],
+      "nullable": true,
+      "first_tokens": []
+    },
+    {
+      "bison_rule": 954,
+      "children": [
+        "tunnel_block",
+        "common_block"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "ERSPAN",
+        "GENEVE",
+        "ID",
+        "INCLUDE",
+        "IP",
+        "IP6",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "SPORT",
+        "TOS",
+        "TTL",
+        "UNDEFINE",
+        "VXLAN",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 955,
+      "children": [
+        "tunnel_block",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "ERSPAN",
+        "GENEVE",
+        "ID",
+        "INCLUDE",
+        "IP",
+        "IP6",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "SPORT",
+        "TOS",
+        "TTL",
+        "UNDEFINE",
+        "VXLAN",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 956,
+      "children": [
+        "tunnel_block",
+        "tunnel_config",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "ERSPAN",
+        "GENEVE",
+        "ID",
+        "INCLUDE",
+        "IP",
+        "IP6",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "SPORT",
+        "TOS",
+        "TTL",
+        "UNDEFINE",
+        "VXLAN",
+        "YYerror"
+      ]
+    },
+    {
+      "bison_rule": 957,
+      "children": [
+        "tunnel_block",
+        "comment_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMMENT",
+        "DEFINE",
+        "DPORT",
+        "ERSPAN",
+        "GENEVE",
+        "ID",
+        "INCLUDE",
+        "IP",
+        "IP6",
+        "NEWLINE",
+        "REDEFINE",
+        "SEMICOLON",
+        "SPORT",
+        "TOS",
+        "TTL",
+        "UNDEFINE",
+        "VXLAN",
+        "YYerror"
+      ]
+    }
+  ],
+  "terminals": {
+    "COMMENT": {
+      "bison_symbol": "\"comment\"",
+      "label": "comment",
+      "token_number": 637,
+      "kind": "literal",
+      "spellings": [
+        "comment"
+      ]
+    },
+    "DEFINE": {
+      "bison_symbol": "\"define\"",
+      "label": "define",
+      "token_number": 283,
+      "kind": "literal",
+      "spellings": [
+        "define"
+      ]
+    },
+    "DPORT": {
+      "bison_symbol": "\"dport\"",
+      "label": "dport",
+      "token_number": 429,
+      "kind": "literal",
+      "spellings": [
+        "dport"
+      ]
+    },
+    "ERSPAN": {
+      "bison_symbol": "\"erspan\"",
+      "label": "erspan",
+      "token_number": 570,
+      "kind": "literal",
+      "spellings": [
+        "erspan"
+      ]
+    },
+    "GENEVE": {
+      "bison_symbol": "\"geneve\"",
+      "label": "geneve",
+      "token_number": 462,
+      "kind": "literal",
+      "spellings": [
+        "geneve"
+      ]
+    },
+    "ID": {
+      "bison_symbol": "\"id\"",
+      "label": "id",
+      "token_number": 375,
+      "kind": "literal",
+      "spellings": [
+        "id"
+      ]
+    },
+    "INCLUDE": {
+      "bison_symbol": "\"include\"",
+      "label": "include",
+      "token_number": 282,
+      "kind": "literal",
+      "spellings": [
+        "include"
+      ]
+    },
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    },
+    "NEWLINE": {
+      "bison_symbol": "\"newline\"",
+      "label": "newline",
+      "token_number": 260,
+      "kind": "layout",
+      "spellings": []
+    },
+    "REDEFINE": {
+      "bison_symbol": "\"redefine\"",
+      "label": "redefine",
+      "token_number": 284,
+      "kind": "literal",
+      "spellings": [
+        "redefine"
+      ]
+    },
+    "SEMICOLON": {
+      "bison_symbol": "\"semicolon\"",
+      "label": "semicolon",
+      "token_number": 262,
+      "kind": "literal",
+      "spellings": [
+        ";"
+      ]
+    },
+    "SPORT": {
+      "bison_symbol": "\"sport\"",
+      "label": "sport",
+      "token_number": 428,
+      "kind": "literal",
+      "spellings": [
+        "sport"
+      ]
+    },
+    "TOS": {
+      "bison_symbol": "\"tos\"",
+      "label": "tos",
+      "token_number": 393,
+      "kind": "literal",
+      "spellings": [
+        "tos"
+      ]
+    },
+    "TTL": {
+      "bison_symbol": "\"ttl\"",
+      "label": "ttl",
+      "token_number": 392,
+      "kind": "literal",
+      "spellings": [
+        "ttl"
+      ]
+    },
+    "UNDEFINE": {
+      "bison_symbol": "\"undefine\"",
+      "label": "undefine",
+      "token_number": 285,
+      "kind": "literal",
+      "spellings": [
+        "undefine"
+      ]
+    },
+    "VXLAN": {
+      "bison_symbol": "\"vxlan\"",
+      "label": "vxlan",
+      "token_number": 458,
+      "kind": "literal",
+      "spellings": [
+        "vxlan"
+      ]
+    },
+    "YYerror": {
+      "bison_symbol": "error",
+      "label": "error",
+      "token_number": 256,
+      "kind": "recovery",
+      "spellings": []
+    }
+  }
+}

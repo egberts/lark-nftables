@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_helper_config",
+  "source_line": 4895,
+  "nullable": false,
+  "first_tokens": [
+    "L3PROTOCOL",
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 902,
+      "children": [
+        "TYPE",
+        "QUOTED_STRING",
+        "PROTOCOL",
+        "ct_l4protoname",
+        "stmt_separator",
+        "close_scope_type"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    },
+    {
+      "bison_rule": 903,
+      "children": [
+        "L3PROTOCOL",
+        "family_spec_explicit",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "L3PROTOCOL"
+      ]
+    }
+  ],
+  "terminals": {
+    "L3PROTOCOL": {
+      "bison_symbol": "\"l3proto\"",
+      "label": "l3proto",
+      "token_number": 546,
+      "kind": "literal",
+      "spellings": [
+        "l3proto"
+      ]
+    },
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "hook_spec",
+  "source_line": 2825,
+  "nullable": false,
+  "first_tokens": [
+    "TYPE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 430,
+      "children": [
+        "TYPE",
+        "chain_type",
+        "close_scope_type",
+        "HOOK",
+        "STRING",
+        "dev_spec",
+        "prio_spec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TYPE"
+      ]
+    }
+  ],
+  "terminals": {
+    "TYPE": {
+      "bison_symbol": "\"type\"",
+      "label": "type",
+      "token_number": 373,
+      "kind": "literal",
+      "spellings": [
+        "type"
+      ]
+    }
+  }
+}

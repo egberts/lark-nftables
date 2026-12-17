@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "data_type_atom_expr",
+  "source_line": 2622,
+  "nullable": false,
+  "first_tokens": [
+    "CLASSID",
+    "DSCP",
+    "ECN",
+    "MARK",
+    "STRING",
+    "TIME"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 375,
+      "children": [
+        "type_identifier"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CLASSID",
+        "DSCP",
+        "ECN",
+        "MARK",
+        "STRING"
+      ]
+    },
+    {
+      "bison_rule": 376,
+      "children": [
+        "TIME"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TIME"
+      ]
+    }
+  ],
+  "terminals": {
+    "CLASSID": {
+      "bison_symbol": "\"classid\"",
+      "label": "classid",
+      "token_number": 543,
+      "kind": "literal",
+      "spellings": [
+        "classid"
+      ]
+    },
+    "DSCP": {
+      "bison_symbol": "\"dscp\"",
+      "label": "dscp",
+      "token_number": 388,
+      "kind": "literal",
+      "spellings": [
+        "dscp"
+      ]
+    },
+    "ECN": {
+      "bison_symbol": "\"ecn\"",
+      "label": "ecn",
+      "token_number": 389,
+      "kind": "literal",
+      "spellings": [
+        "ecn"
+      ]
+    },
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "STRING": {
+      "bison_symbol": "\"string\"",
+      "label": "string",
+      "token_number": 363,
+      "kind": "value",
+      "spellings": [
+        "8021ad",
+        "8021q"
+      ]
+    },
+    "TIME": {
+      "bison_symbol": "\"time\"",
+      "label": "time",
+      "token_number": 532,
+      "kind": "literal",
+      "spellings": [
+        "time"
+      ]
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "relational_op",
+  "source_line": 5482,
+  "nullable": false,
+  "first_tokens": [
+    "EQ",
+    "GT",
+    "GTE",
+    "LT",
+    "LTE",
+    "NEQ",
+    "NOT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1021,
+      "children": [
+        "EQ"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "EQ"
+      ]
+    },
+    {
+      "bison_rule": 1022,
+      "children": [
+        "NEQ"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NEQ"
+      ]
+    },
+    {
+      "bison_rule": 1023,
+      "children": [
+        "LT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LT"
+      ]
+    },
+    {
+      "bison_rule": 1024,
+      "children": [
+        "GT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GT"
+      ]
+    },
+    {
+      "bison_rule": 1025,
+      "children": [
+        "GTE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "GTE"
+      ]
+    },
+    {
+      "bison_rule": 1026,
+      "children": [
+        "LTE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "LTE"
+      ]
+    },
+    {
+      "bison_rule": 1027,
+      "children": [
+        "NOT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NOT"
+      ]
+    }
+  ],
+  "terminals": {
+    "EQ": {
+      "bison_symbol": "\"==\"",
+      "label": "==",
+      "token_number": 265,
+      "kind": "literal",
+      "spellings": [
+        "==",
+        "eq"
+      ]
+    },
+    "GT": {
+      "bison_symbol": "\">\"",
+      "label": ">",
+      "token_number": 268,
+      "kind": "literal",
+      "spellings": [
+        ">",
+        "gt"
+      ]
+    },
+    "GTE": {
+      "bison_symbol": "\">=\"",
+      "label": ">=",
+      "token_number": 269,
+      "kind": "literal",
+      "spellings": [
+        ">=",
+        "ge"
+      ]
+    },
+    "LT": {
+      "bison_symbol": "\"<\"",
+      "label": "<",
+      "token_number": 267,
+      "kind": "literal",
+      "spellings": [
+        "<",
+        "lt"
+      ]
+    },
+    "LTE": {
+      "bison_symbol": "\"<=\"",
+      "label": "<=",
+      "token_number": 270,
+      "kind": "literal",
+      "spellings": [
+        "<=",
+        "le"
+      ]
+    },
+    "NEQ": {
+      "bison_symbol": "\"!=\"",
+      "label": "!=",
+      "token_number": 266,
+      "kind": "literal",
+      "spellings": [
+        "!=",
+        "ne"
+      ]
+    },
+    "NOT": {
+      "bison_symbol": "\"!\"",
+      "label": "!",
+      "token_number": 275,
+      "kind": "literal",
+      "spellings": [
+        "!",
+        "not"
+      ]
+    }
+  }
+}

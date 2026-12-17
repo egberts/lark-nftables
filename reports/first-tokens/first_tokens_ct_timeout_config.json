@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "ct_timeout_config",
+  "source_line": 4950,
+  "nullable": false,
+  "first_tokens": [
+    "L3PROTOCOL",
+    "POLICY",
+    "PROTOCOL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 907,
+      "children": [
+        "PROTOCOL",
+        "ct_l4protoname",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PROTOCOL"
+      ]
+    },
+    {
+      "bison_rule": 908,
+      "children": [
+        "POLICY",
+        "'='",
+        "'{'",
+        "timeout_states",
+        "'}'",
+        "stmt_separator",
+        "close_scope_policy"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "POLICY"
+      ]
+    },
+    {
+      "bison_rule": 909,
+      "children": [
+        "L3PROTOCOL",
+        "family_spec_explicit",
+        "stmt_separator"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "L3PROTOCOL"
+      ]
+    }
+  ],
+  "terminals": {
+    "L3PROTOCOL": {
+      "bison_symbol": "\"l3proto\"",
+      "label": "l3proto",
+      "token_number": 546,
+      "kind": "literal",
+      "spellings": [
+        "l3proto"
+      ]
+    },
+    "POLICY": {
+      "bison_symbol": "\"policy\"",
+      "label": "policy",
+      "token_number": 353,
+      "kind": "literal",
+      "spellings": [
+        "policy"
+      ]
+    },
+    "PROTOCOL": {
+      "bison_symbol": "\"protocol\"",
+      "label": "protocol",
+      "token_number": 394,
+      "kind": "literal",
+      "spellings": [
+        "protocol"
+      ]
+    }
+  }
+}

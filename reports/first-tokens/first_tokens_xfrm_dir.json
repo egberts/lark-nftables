@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "xfrm_dir",
+  "source_line": 5664,
+  "nullable": false,
+  "first_tokens": [
+    "IN",
+    "OUT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1097,
+      "children": [
+        "IN"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IN"
+      ]
+    },
+    {
+      "bison_rule": 1098,
+      "children": [
+        "OUT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OUT"
+      ]
+    }
+  ],
+  "terminals": {
+    "IN": {
+      "bison_symbol": "\"in\"",
+      "label": "in",
+      "token_number": 648,
+      "kind": "literal",
+      "spellings": [
+        "in"
+      ]
+    },
+    "OUT": {
+      "bison_symbol": "\"out\"",
+      "label": "out",
+      "token_number": 649,
+      "kind": "literal",
+      "spellings": [
+        "out"
+      ]
+    }
+  }
+}

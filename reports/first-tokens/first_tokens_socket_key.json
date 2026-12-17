@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "socket_key",
+  "source_line": 5631,
+  "nullable": false,
+  "first_tokens": [
+    "MARK",
+    "TRANSPARENT",
+    "WILDCARD"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1084,
+      "children": [
+        "TRANSPARENT"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TRANSPARENT"
+      ]
+    },
+    {
+      "bison_rule": 1085,
+      "children": [
+        "MARK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MARK"
+      ]
+    },
+    {
+      "bison_rule": 1086,
+      "children": [
+        "WILDCARD"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "WILDCARD"
+      ]
+    }
+  ],
+  "terminals": {
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "TRANSPARENT": {
+      "bison_symbol": "\"transparent\"",
+      "label": "transparent",
+      "token_number": 289,
+      "kind": "literal",
+      "spellings": [
+        "transparent"
+      ]
+    },
+    "WILDCARD": {
+      "bison_symbol": "\"wildcard\"",
+      "label": "wildcard",
+      "token_number": 290,
+      "kind": "literal",
+      "spellings": [
+        "wildcard"
+      ]
+    }
+  }
+}

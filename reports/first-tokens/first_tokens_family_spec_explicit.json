@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "family_spec_explicit",
+  "source_line": 3023,
+  "nullable": false,
+  "first_tokens": [
+    "ARP",
+    "BRIDGE",
+    "INET",
+    "IP",
+    "IP6",
+    "NETDEV"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 464,
+      "children": [
+        "IP",
+        "close_scope_ip"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 465,
+      "children": [
+        "IP6",
+        "close_scope_ip6"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP6"
+      ]
+    },
+    {
+      "bison_rule": 466,
+      "children": [
+        "INET"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "INET"
+      ]
+    },
+    {
+      "bison_rule": 467,
+      "children": [
+        "ARP",
+        "close_scope_arp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ARP"
+      ]
+    },
+    {
+      "bison_rule": 468,
+      "children": [
+        "BRIDGE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "BRIDGE"
+      ]
+    },
+    {
+      "bison_rule": 469,
+      "children": [
+        "NETDEV"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NETDEV"
+      ]
+    }
+  ],
+  "terminals": {
+    "ARP": {
+      "bison_symbol": "\"arp\"",
+      "label": "arp",
+      "token_number": 379,
+      "kind": "literal",
+      "spellings": [
+        "arp"
+      ]
+    },
+    "BRIDGE": {
+      "bison_symbol": "\"bridge\"",
+      "label": "bridge",
+      "token_number": 369,
+      "kind": "literal",
+      "spellings": [
+        "bridge"
+      ]
+    },
+    "INET": {
+      "bison_symbol": "\"inet\"",
+      "label": "inet",
+      "token_number": 318,
+      "kind": "literal",
+      "spellings": [
+        "inet"
+      ]
+    },
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    },
+    "NETDEV": {
+      "bison_symbol": "\"netdev\"",
+      "label": "netdev",
+      "token_number": 319,
+      "kind": "literal",
+      "spellings": [
+        "netdev"
+      ]
+    }
+  }
+}

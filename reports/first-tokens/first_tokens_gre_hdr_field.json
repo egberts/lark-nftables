@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "gre_hdr_field",
+  "source_line": 6241,
+  "nullable": false,
+  "first_tokens": [
+    "FLAGS",
+    "HDRVERSION",
+    "PROTOCOL"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1322,
+      "children": [
+        "HDRVERSION"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HDRVERSION"
+      ]
+    },
+    {
+      "bison_rule": 1323,
+      "children": [
+        "FLAGS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "FLAGS"
+      ]
+    },
+    {
+      "bison_rule": 1324,
+      "children": [
+        "PROTOCOL"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PROTOCOL"
+      ]
+    }
+  ],
+  "terminals": {
+    "FLAGS": {
+      "bison_symbol": "\"flags\"",
+      "label": "flags",
+      "token_number": 424,
+      "kind": "literal",
+      "spellings": [
+        "flags"
+      ]
+    },
+    "HDRVERSION": {
+      "bison_symbol": "\"version\"",
+      "label": "version",
+      "token_number": 386,
+      "kind": "literal",
+      "spellings": [
+        "version"
+      ]
+    },
+    "PROTOCOL": {
+      "bison_symbol": "\"protocol\"",
+      "label": "protocol",
+      "token_number": 394,
+      "kind": "literal",
+      "spellings": [
+        "protocol"
+      ]
+    }
+  }
+}

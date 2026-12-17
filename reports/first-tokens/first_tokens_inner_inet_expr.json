@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "inner_inet_expr",
+  "source_line": 6165,
+  "nullable": false,
+  "first_tokens": [
+    "AH",
+    "COMP",
+    "DCCP",
+    "ESP",
+    "ICMP",
+    "ICMP6",
+    "IGMP",
+    "IP",
+    "IP6",
+    "SCTP",
+    "TCP",
+    "TRANSPORT_HDR",
+    "UDP",
+    "UDPLITE"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1293,
+      "children": [
+        "ip_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP"
+      ]
+    },
+    {
+      "bison_rule": 1294,
+      "children": [
+        "icmp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ICMP"
+      ]
+    },
+    {
+      "bison_rule": 1295,
+      "children": [
+        "igmp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IGMP"
+      ]
+    },
+    {
+      "bison_rule": 1296,
+      "children": [
+        "ip6_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IP6"
+      ]
+    },
+    {
+      "bison_rule": 1297,
+      "children": [
+        "icmp6_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ICMP6"
+      ]
+    },
+    {
+      "bison_rule": 1298,
+      "children": [
+        "auth_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "AH"
+      ]
+    },
+    {
+      "bison_rule": 1299,
+      "children": [
+        "esp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "ESP"
+      ]
+    },
+    {
+      "bison_rule": 1300,
+      "children": [
+        "comp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "COMP"
+      ]
+    },
+    {
+      "bison_rule": 1301,
+      "children": [
+        "udp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "UDP"
+      ]
+    },
+    {
+      "bison_rule": 1302,
+      "children": [
+        "udplite_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "UDPLITE"
+      ]
+    },
+    {
+      "bison_rule": 1303,
+      "children": [
+        "tcp_hdr_expr",
+        "close_scope_tcp"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TCP"
+      ]
+    },
+    {
+      "bison_rule": 1304,
+      "children": [
+        "dccp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DCCP"
+      ]
+    },
+    {
+      "bison_rule": 1305,
+      "children": [
+        "sctp_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SCTP"
+      ]
+    },
+    {
+      "bison_rule": 1306,
+      "children": [
+        "th_hdr_expr"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TRANSPORT_HDR"
+      ]
+    }
+  ],
+  "terminals": {
+    "AH": {
+      "bison_symbol": "\"ah\"",
+      "label": "ah",
+      "token_number": 419,
+      "kind": "literal",
+      "spellings": [
+        "ah"
+      ]
+    },
+    "COMP": {
+      "bison_symbol": "\"comp\"",
+      "label": "comp",
+      "token_number": 423,
+      "kind": "literal",
+      "spellings": [
+        "comp"
+      ]
+    },
+    "DCCP": {
+      "bison_symbol": "\"dccp\"",
+      "label": "dccp",
+      "token_number": 457,
+      "kind": "literal",
+      "spellings": [
+        "dccp"
+      ]
+    },
+    "ESP": {
+      "bison_symbol": "\"esp\"",
+      "label": "esp",
+      "token_number": 422,
+      "kind": "literal",
+      "spellings": [
+        "esp"
+      ]
+    },
+    "ICMP": {
+      "bison_symbol": "\"icmp\"",
+      "label": "icmp",
+      "token_number": 402,
+      "kind": "literal",
+      "spellings": [
+        "icmp"
+      ]
+    },
+    "ICMP6": {
+      "bison_symbol": "\"icmpv6\"",
+      "label": "icmpv6",
+      "token_number": 415,
+      "kind": "literal",
+      "spellings": [
+        "icmpv6"
+      ]
+    },
+    "IGMP": {
+      "bison_symbol": "\"igmp\"",
+      "label": "igmp",
+      "token_number": 407,
+      "kind": "literal",
+      "spellings": [
+        "igmp"
+      ]
+    },
+    "IP": {
+      "bison_symbol": "\"ip\"",
+      "label": "ip",
+      "token_number": 385,
+      "kind": "literal",
+      "spellings": [
+        "ip"
+      ]
+    },
+    "IP6": {
+      "bison_symbol": "\"ip6\"",
+      "label": "ip6",
+      "token_number": 410,
+      "kind": "literal",
+      "spellings": [
+        "ip6"
+      ]
+    },
+    "SCTP": {
+      "bison_symbol": "\"sctp\"",
+      "label": "sctp",
+      "token_number": 463,
+      "kind": "literal",
+      "spellings": [
+        "sctp"
+      ]
+    },
+    "TCP": {
+      "bison_symbol": "\"tcp\"",
+      "label": "tcp",
+      "token_number": 432,
+      "kind": "literal",
+      "spellings": [
+        "tcp"
+      ]
+    },
+    "TRANSPORT_HDR": {
+      "bison_symbol": "\"th\"",
+      "label": "th",
+      "token_number": 368,
+      "kind": "literal",
+      "spellings": [
+        "th"
+      ]
+    },
+    "UDP": {
+      "bison_symbol": "\"udp\"",
+      "label": "udp",
+      "token_number": 427,
+      "kind": "literal",
+      "spellings": [
+        "udp"
+      ]
+    },
+    "UDPLITE": {
+      "bison_symbol": "\"udplite\"",
+      "label": "udplite",
+      "token_number": 430,
+      "kind": "literal",
+      "spellings": [
+        "udplite"
+      ]
+    }
+  }
+}

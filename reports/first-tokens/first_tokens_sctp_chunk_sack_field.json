@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "sctp_chunk_sack_field",
+  "source_line": 6406,
+  "nullable": false,
+  "first_tokens": [
+    "A_RWND",
+    "CUM_TSN_ACK",
+    "NUM_DUP_TSNS",
+    "NUM_GACK_BLOCKS"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1402,
+      "children": [
+        "CUM_TSN_ACK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CUM_TSN_ACK"
+      ]
+    },
+    {
+      "bison_rule": 1403,
+      "children": [
+        "A_RWND"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "A_RWND"
+      ]
+    },
+    {
+      "bison_rule": 1404,
+      "children": [
+        "NUM_GACK_BLOCKS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM_GACK_BLOCKS"
+      ]
+    },
+    {
+      "bison_rule": 1405,
+      "children": [
+        "NUM_DUP_TSNS"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NUM_DUP_TSNS"
+      ]
+    }
+  ],
+  "terminals": {
+    "A_RWND": {
+      "bison_symbol": "\"a-rwnd\"",
+      "label": "a-rwnd",
+      "token_number": 487,
+      "kind": "literal",
+      "spellings": [
+        "a-rwnd"
+      ]
+    },
+    "CUM_TSN_ACK": {
+      "bison_symbol": "\"cum-tsn-ack\"",
+      "label": "cum-tsn-ack",
+      "token_number": 491,
+      "kind": "literal",
+      "spellings": [
+        "cum-tsn-ack"
+      ]
+    },
+    "NUM_DUP_TSNS": {
+      "bison_symbol": "\"num-dup-tsns\"",
+      "label": "num-dup-tsns",
+      "token_number": 493,
+      "kind": "literal",
+      "spellings": [
+        "num-dup-tsns"
+      ]
+    },
+    "NUM_GACK_BLOCKS": {
+      "bison_symbol": "\"num-gap-ack-blocks\"",
+      "label": "num-gap-ack-blocks",
+      "token_number": 492,
+      "kind": "literal",
+      "spellings": [
+        "num-gap-ack-blocks"
+      ]
+    }
+  }
+}

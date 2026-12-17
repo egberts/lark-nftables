@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "meta_key_unqualified",
+  "source_line": 5559,
+  "nullable": false,
+  "first_tokens": [
+    "CGROUP",
+    "CPU",
+    "DAY",
+    "HOUR",
+    "IBRIDGENAME",
+    "IIF",
+    "IIFGROUP",
+    "IIFNAME",
+    "IIFTYPE",
+    "IPSEC",
+    "MARK",
+    "NFTRACE",
+    "OBRIDGENAME",
+    "OIF",
+    "OIFGROUP",
+    "OIFNAME",
+    "OIFTYPE",
+    "PKTTYPE",
+    "RTCLASSID",
+    "SKGID",
+    "SKUID",
+    "TIME"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1055,
+      "children": [
+        "MARK"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "MARK"
+      ]
+    },
+    {
+      "bison_rule": 1056,
+      "children": [
+        "IIF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IIF"
+      ]
+    },
+    {
+      "bison_rule": 1057,
+      "children": [
+        "IIFNAME"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IIFNAME"
+      ]
+    },
+    {
+      "bison_rule": 1058,
+      "children": [
+        "IIFTYPE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IIFTYPE"
+      ]
+    },
+    {
+      "bison_rule": 1059,
+      "children": [
+        "OIF"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OIF"
+      ]
+    },
+    {
+      "bison_rule": 1060,
+      "children": [
+        "OIFNAME"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OIFNAME"
+      ]
+    },
+    {
+      "bison_rule": 1061,
+      "children": [
+        "OIFTYPE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OIFTYPE"
+      ]
+    },
+    {
+      "bison_rule": 1062,
+      "children": [
+        "SKUID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SKUID"
+      ]
+    },
+    {
+      "bison_rule": 1063,
+      "children": [
+        "SKGID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "SKGID"
+      ]
+    },
+    {
+      "bison_rule": 1064,
+      "children": [
+        "NFTRACE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "NFTRACE"
+      ]
+    },
+    {
+      "bison_rule": 1065,
+      "children": [
+        "RTCLASSID"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RTCLASSID"
+      ]
+    },
+    {
+      "bison_rule": 1066,
+      "children": [
+        "IBRIDGENAME"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IBRIDGENAME"
+      ]
+    },
+    {
+      "bison_rule": 1067,
+      "children": [
+        "OBRIDGENAME"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OBRIDGENAME"
+      ]
+    },
+    {
+      "bison_rule": 1068,
+      "children": [
+        "PKTTYPE"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "PKTTYPE"
+      ]
+    },
+    {
+      "bison_rule": 1069,
+      "children": [
+        "CPU"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CPU"
+      ]
+    },
+    {
+      "bison_rule": 1070,
+      "children": [
+        "IIFGROUP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IIFGROUP"
+      ]
+    },
+    {
+      "bison_rule": 1071,
+      "children": [
+        "OIFGROUP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "OIFGROUP"
+      ]
+    },
+    {
+      "bison_rule": 1072,
+      "children": [
+        "CGROUP"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "CGROUP"
+      ]
+    },
+    {
+      "bison_rule": 1073,
+      "children": [
+        "IPSEC",
+        "close_scope_ipsec"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "IPSEC"
+      ]
+    },
+    {
+      "bison_rule": 1074,
+      "children": [
+        "TIME"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "TIME"
+      ]
+    },
+    {
+      "bison_rule": 1075,
+      "children": [
+        "DAY"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "DAY"
+      ]
+    },
+    {
+      "bison_rule": 1076,
+      "children": [
+        "HOUR"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "HOUR"
+      ]
+    }
+  ],
+  "terminals": {
+    "CGROUP": {
+      "bison_symbol": "\"cgroup\"",
+      "label": "cgroup",
+      "token_number": 531,
+      "kind": "literal",
+      "spellings": [
+        "cgroup"
+      ]
+    },
+    "CPU": {
+      "bison_symbol": "\"cpu\"",
+      "label": "cpu",
+      "token_number": 528,
+      "kind": "literal",
+      "spellings": [
+        "cpu"
+      ]
+    },
+    "DAY": {
+      "bison_symbol": "\"day\"",
+      "label": "day",
+      "token_number": 610,
+      "kind": "literal",
+      "spellings": [
+        "day"
+      ]
+    },
+    "HOUR": {
+      "bison_symbol": "\"hour\"",
+      "label": "hour",
+      "token_number": 609,
+      "kind": "literal",
+      "spellings": [
+        "hour"
+      ]
+    },
+    "IBRIDGENAME": {
+      "bison_symbol": "\"ibrname\"",
+      "label": "ibrname",
+      "token_number": 525,
+      "kind": "literal",
+      "spellings": [
+        "ibriport",
+        "ibrname"
+      ]
+    },
+    "IIF": {
+      "bison_symbol": "\"iif\"",
+      "label": "iif",
+      "token_number": 515,
+      "kind": "literal",
+      "spellings": [
+        "iif"
+      ]
+    },
+    "IIFGROUP": {
+      "bison_symbol": "\"iifgroup\"",
+      "label": "iifgroup",
+      "token_number": 529,
+      "kind": "literal",
+      "spellings": [
+        "iifgroup"
+      ]
+    },
+    "IIFNAME": {
+      "bison_symbol": "\"iifname\"",
+      "label": "iifname",
+      "token_number": 516,
+      "kind": "literal",
+      "spellings": [
+        "iifname"
+      ]
+    },
+    "IIFTYPE": {
+      "bison_symbol": "\"iiftype\"",
+      "label": "iiftype",
+      "token_number": 517,
+      "kind": "literal",
+      "spellings": [
+        "iiftype"
+      ]
+    },
+    "IPSEC": {
+      "bison_symbol": "\"ipsec\"",
+      "label": "ipsec",
+      "token_number": 645,
+      "kind": "literal",
+      "spellings": [
+        "secpath",
+        "ipsec"
+      ]
+    },
+    "MARK": {
+      "bison_symbol": "\"mark\"",
+      "label": "mark",
+      "token_number": 514,
+      "kind": "literal",
+      "spellings": [
+        "mark"
+      ]
+    },
+    "NFTRACE": {
+      "bison_symbol": "\"nftrace\"",
+      "label": "nftrace",
+      "token_number": 523,
+      "kind": "literal",
+      "spellings": [
+        "nftrace"
+      ]
+    },
+    "OBRIDGENAME": {
+      "bison_symbol": "\"obrname\"",
+      "label": "obrname",
+      "token_number": 526,
+      "kind": "literal",
+      "spellings": [
+        "obriport",
+        "obrname"
+      ]
+    },
+    "OIF": {
+      "bison_symbol": "\"oif\"",
+      "label": "oif",
+      "token_number": 518,
+      "kind": "literal",
+      "spellings": [
+        "oif"
+      ]
+    },
+    "OIFGROUP": {
+      "bison_symbol": "\"oifgroup\"",
+      "label": "oifgroup",
+      "token_number": 530,
+      "kind": "literal",
+      "spellings": [
+        "oifgroup"
+      ]
+    },
+    "OIFNAME": {
+      "bison_symbol": "\"oifname\"",
+      "label": "oifname",
+      "token_number": 519,
+      "kind": "literal",
+      "spellings": [
+        "oifname"
+      ]
+    },
+    "OIFTYPE": {
+      "bison_symbol": "\"oiftype\"",
+      "label": "oiftype",
+      "token_number": 520,
+      "kind": "literal",
+      "spellings": [
+        "oiftype"
+      ]
+    },
+    "PKTTYPE": {
+      "bison_symbol": "\"pkttype\"",
+      "label": "pkttype",
+      "token_number": 527,
+      "kind": "literal",
+      "spellings": [
+        "pkttype"
+      ]
+    },
+    "RTCLASSID": {
+      "bison_symbol": "\"rtclassid\"",
+      "label": "rtclassid",
+      "token_number": 524,
+      "kind": "literal",
+      "spellings": [
+        "rtclassid"
+      ]
+    },
+    "SKGID": {
+      "bison_symbol": "\"skgid\"",
+      "label": "skgid",
+      "token_number": 522,
+      "kind": "literal",
+      "spellings": [
+        "skgid"
+      ]
+    },
+    "SKUID": {
+      "bison_symbol": "\"skuid\"",
+      "label": "skuid",
+      "token_number": 521,
+      "kind": "literal",
+      "spellings": [
+        "skuid"
+      ]
+    },
+    "TIME": {
+      "bison_symbol": "\"time\"",
+      "label": "time",
+      "token_number": 532,
+      "kind": "literal",
+      "spellings": [
+        "time"
+      ]
+    }
+  }
+}

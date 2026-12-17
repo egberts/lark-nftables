@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "rt_expr",
+  "source_line": 5731,
+  "nullable": false,
+  "first_tokens": [
+    "RT"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 1110,
+      "children": [
+        "RT",
+        "rt_key",
+        "close_scope_rt"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT"
+      ]
+    },
+    {
+      "bison_rule": 1111,
+      "children": [
+        "RT",
+        "nf_key_proto",
+        "rt_key",
+        "close_scope_rt"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "RT"
+      ]
+    }
+  ],
+  "terminals": {
+    "RT": {
+      "bison_symbol": "\"rt\"",
+      "label": "rt",
+      "token_number": 498,
+      "kind": "literal",
+      "spellings": [
+        "rt"
+      ]
+    }
+  }
+}

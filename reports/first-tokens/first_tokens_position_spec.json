@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "grammar": "doc/parser_bison.y",
+  "scanner": "doc/scanner.l",
+  "bison_version": "3.8.2",
+  "nonterminal": "position_spec",
+  "source_line": 3153,
+  "nullable": false,
+  "first_tokens": [
+    "POSITION"
+  ],
+  "alternatives": [
+    {
+      "bison_rule": 485,
+      "children": [
+        "POSITION",
+        "NUM"
+      ],
+      "nullable": false,
+      "first_tokens": [
+        "POSITION"
+      ]
+    }
+  ],
+  "terminals": {
+    "POSITION": {
+      "bison_symbol": "\"position\"",
+      "label": "position",
+      "token_number": 635,
+      "kind": "literal",
+      "spellings": [
+        "position"
+      ]
+    }
+  }
+}
