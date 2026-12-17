@@ -181,6 +181,40 @@ def _pass1_list_views(declarations):
     return views
 
 
+def _source_inventory(program, *, tables, chains):
+    listing = {}
+    if tables:
+        listing["tables"] = []
+    if chains:
+        listing["chains"] = []
+    for symbol in program.symbols:
+        section = f"{symbol.kind}s"
+        if section not in listing or symbol.table is None:
+            continue
+        family, table = symbol.table
+        declaration = next(iter(symbol.declarations), None)
+        span = (declaration.name_span or declaration.span) if declaration else symbol.anonymous_span
+        entry = {"family": family, "table": table, "symbol_id": symbol.id, "span": _jsonable(span)}
+        if symbol.kind == "chain":
+            hooks = list(dict.fromkeys(hook.name for site in symbol.declarations for hook in site.hooks))
+            entry.update(name=symbol.name, kind="base" if hooks else "regular", hooks=hooks)
+        listing[section].append(entry)
+    return listing
+
+
+def _print_source_inventory(listing):
+    for section, entries in listing.items():
+        lines = []
+        for entry in entries:
+            label = f"{entry['family']} {entry['table']}"
+            if section == "chains":
+                label += f" {entry['name'] or '<anonymous>'} [{entry['kind']}]"
+                if entry["hooks"]:
+                    label += f" hook {', '.join(entry['hooks'])}"
+            lines.append(label)
+        _print_section(section.capitalize(), lines)
+
+
 def _precompile_json(source_name, declarations, identifiers, diagnostics, bindings, list_views):
     payload = {
         "source_name": source_name,
@@ -527,8 +561,18 @@ def _print_execution_states(graph, *, dag=False, order=None):
         verdict = f" [{state.verdict}]" if state.verdict else ""
         boundary = f" [{state.boundary}]" if state.boundary else ""
         location = f" at {_source_location(state.span)}" if state.span else ""
+        provenance = ""
+        if state.statement is not None:
+            provenance = " | " + " ".join(state.statement.tokens)
+        if state.lookup_node is not None:
+            provenance = f" | lookup {state.lookup_node}"
+            if state.verdict_map_arm is not None:
+                arm = state.verdict_map_arm
+                provenance += f" key {(arm.key.folded or arm.key).text}"
+                if arm.value is not None:
+                    provenance += f" verdict {arm.value.text}"
         state_lines.append(f"{state.id} {state.cfg_node} {state.kind} base {state.base_entry} "
-                           f"stack [{stack}]{verdict}{boundary}{location}")
+                           f"stack [{stack}]{verdict}{boundary}{location}{provenance}")
     _print_section("States in topological order" if dag and order is not None else "States", state_lines)
 
     locations = {state.id: _source_location(state.span) for state in graph.states}
@@ -542,6 +586,101 @@ def _print_execution_states(graph, *, dag=False, order=None):
         transition_lines.append(f"{transition.source} --{label}--> {transition.target}{location}{target_location}")
     _print_section("Transitions", transition_lines)
     _print_graph_diagnostics(graph.diagnostics)
+
+
+def _print_data_accesses(report):
+    print(f"Data accesses for table {' '.join(report.table)} at hook {report.hook}")
+    if report.order is None:
+        print("Data access analysis requires a complete topological order.")
+    else:
+        print(f"{len(report.order)} states, {report.transition_count} transitions")
+
+    def storage(location):
+        symbol = f" [{location.symbol_id}]" if location.symbol_id else ""
+        return f"{location.kind} {location.name}{symbol}"
+
+    lines = []
+    for state in report.accesses:
+        for mode, accesses in (("read", state.reads), ("write", state.writes)):
+            for access in accesses:
+                condition = f" on {access.condition}" if access.condition else ""
+                lines.append(f"{state.state_id} {mode} {storage(access.location)}{condition} "
+                             f"at {_source_location(access.span)}")
+        effect = state.unmodeled_effect
+        if effect is not None:
+            targets = ", ".join(map(storage, effect.possible_writes))
+            suffix = f" (may write {targets})" if targets else ""
+            lines.append(f"{state.state_id} unmodeled effect {effect.opcode}{suffix} "
+                         f"at {_source_location(effect.span)}")
+    _print_section("Accesses", lines)
+    _print_section("Entry definitions", [
+        f"{definition.id} {storage(definition.location)} at {_source_location(definition.span)}"
+        for entry in report.entry_definitions for definition in entry.definitions
+    ])
+    transfers = []
+    for edge in report.transitions:
+        location = f" at {_source_location(edge.span)}" if edge.span else ""
+        key = edge.key
+        label = edge.kind + (f" [key {(key.folded or key).text}]" if key else "")
+        transfers.append(f"{edge.source} --{label}--> {edge.target}{location}")
+        for definition in edge.generated:
+            transfers.append(f"  generate {definition.id} for {storage(definition.location)} "
+                             f"at {_source_location(definition.span)}")
+        if edge.preserved:
+            transfers.append(f"  preserve prior definitions for {', '.join(map(storage, edge.preserved))}")
+        if edge.unmodeled_effect:
+            effect = edge.unmodeled_effect
+            targets = ", ".join(map(storage, effect.possible_writes))
+            suffix = f" (may write {targets})" if targets else ""
+            transfers.append(f"  carry unmodeled effect {effect.opcode}{suffix} at {_source_location(effect.span)}")
+        if not edge.generated and not edge.preserved and not edge.unmodeled_effect:
+            transfers.append("  carry incoming definitions")
+    _print_section("Transition transfers", transfers)
+    definitions = {definition.id: definition for definition in report.definitions}
+
+    def origin(definition):
+        location = f" at {_source_location(definition.span)}" if definition.span else ""
+        return f"{definition.id} ({definition.kind}{location})"
+
+    reaching = []
+    for state in report.reaching_definitions:
+        for incoming in state.incoming:
+            if len(incoming.definition_ids) > 1:
+                sources = ", ".join(origin(definitions[definition_id]) for definition_id in incoming.definition_ids)
+                reaching.append(f"{state.state_id} incoming {storage(incoming.location)} <- {sources}")
+    _print_section("Reaching definitions at joins", reaching)
+    _print_section("Definition-to-use links", [
+        f"{origin(link.definition)} -> {link.use_state_id} read {storage(link.use.location)} "
+        f"at {_source_location(link.use.span)} [{'definite' if link.definite else 'possible'}]"
+        for link in report.definition_use_links
+    ])
+    _print_section("Writes overwritten before any read", [
+        f"{origin(finding.definition)} for {storage(finding.definition.location)}"
+        f" -> overwritten by {', '.join(map(origin, finding.overwrites))}"
+        for finding in report.overwritten_writes
+    ])
+    _print_graph_diagnostics(report.diagnostics)
+
+
+def _print_packet_spaces(report):
+    def describe(facts):
+        if facts.space.is_empty():
+            return "empty"
+        mode = "upper bound" if facts.uncertainty else "exact"
+        return f"{len(facts.space.regions)} regions ({mode})"
+
+    print(f"IPv4 packet spaces for table {' '.join(report.table)} at hook {report.hook}")
+    _print_section("States", [
+        f"{state.state_id} {state.cfg_node} at {_source_location(state.span) or '<synthetic>'}: "
+        f"{describe(state.incoming)}" + (f" [boundary: {state.boundary}]" if state.boundary else "")
+        for state in report.states
+    ])
+    _print_section("Transitions", [
+        f"{item.transition.source} --{item.transition.kind}--> {item.transition.target}: {describe(item.outgoing)}"
+        for item in report.transitions
+    ])
+    reasons = dict.fromkeys(reason for item in report.transitions for reason in item.outgoing.uncertainty)
+    _print_graph_diagnostics((*report.diagnostics, *reasons))
 
 
 def _print_graph_diagnostics(diagnostics):
@@ -720,8 +859,22 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--dump-dag", action="store_true",
         help="print the execution-state graph in topological order when it is acyclic",
     )
-    parser.add_argument("--cfg-table", nargs=2, metavar=("FAMILY", "TABLE"), help="table scope for --dump-cfg, --dump-states, or --dump-dag")
-    parser.add_argument("--cfg-hook", metavar="HOOK", help="hook scope for --dump-cfg, --dump-states, or --dump-dag")
+    pass_dumps.add_argument(
+        "--dump-dda", action="store_true",
+        help="print source-located data accesses, transfers, and definition-to-use links",
+    )
+    pass_dumps.add_argument(
+        "--dump-predicates", action="store_true",
+        help="print IPv4 predicate lowering results and unsupported operands (with interval bounds in JSON)",
+    )
+    pass_dumps.add_argument(
+        "--dump-packet-spaces", action="store_true",
+        help="print IPv4 packet spaces propagated through a scoped execution DAG",
+    )
+    parser.add_argument("--list-tables", action="store_true", help="list declared table families and names")
+    parser.add_argument("--list-chains", action="store_true", help="list regular and base chains with their hooks")
+    parser.add_argument("--cfg-table", nargs=2, metavar=("FAMILY", "TABLE"), help="table scope for graph and DDA dumps")
+    parser.add_argument("--cfg-hook", metavar="HOOK", help="hook scope for graph and DDA dumps")
     parser.add_argument(
         "--emit",
         nargs="?",
@@ -751,17 +904,27 @@ def main(argv: list[str] | None = None) -> int:
         (args.dump_cfg, "--dump-cfg"),
         (args.dump_states, "--dump-states"),
         (args.dump_dag, "--dump-dag"),
+        (args.dump_dda, "--dump-dda"),
+        (args.dump_predicates, "--dump-predicates"),
+        (args.dump_packet_spaces, "--dump-packet-spaces"),
         (args.precompile, "--precompile"),
     ) if selected), None)
+    inventory_mode = args.list_tables or args.list_chains
+    if inventory_mode:
+        listing_option = "--list-tables" if args.list_tables else "--list-chains"
+        if compiler_mode:
+            parser.error(f"{listing_option} cannot be combined with {compiler_mode}")
+        compiler_mode = listing_option
     if compiler_mode and any(
         (args.tree, args.tokens, args.first_tokens, args.check, args.emit is not None)
     ):
         parser.error(f"{compiler_mode} cannot be combined with --tree, --tokens, --first-tokens, --check, or --emit")
-    graph_mode = args.dump_cfg or args.dump_states or args.dump_dag
+    graph_mode = args.dump_cfg or args.dump_states or args.dump_dag or args.dump_dda or args.dump_packet_spaces
     if graph_mode and (args.cfg_table is None or args.cfg_hook is None):
         parser.error(f"{compiler_mode} requires --cfg-table FAMILY TABLE and --cfg-hook HOOK")
     if not graph_mode and (args.cfg_table is not None or args.cfg_hook is not None):
-        parser.error("--cfg-table and --cfg-hook require --dump-cfg, --dump-states, or --dump-dag")
+        parser.error("--cfg-table and --cfg-hook require --dump-cfg, --dump-states, --dump-dag, --dump-dda, "
+                     "or --dump-packet-spaces")
     if graph_mode and args.precompile:
         parser.error(f"{compiler_mode} cannot be combined with --precompile")
 
@@ -778,7 +941,10 @@ def main(argv: list[str] | None = None) -> int:
         build_control_flow_graph, evaluate_rule_constants, lower_to_ir, optimize_ir, parse, parse_tree, precompile,
     )
     from nftables_lark.first_tokens import KIND_SEPARATOR, iter_first_tokens
+    from nftables_lark.data_dependencies import identify_data_accesses
     from nftables_lark.execution_states import expand_execution_states, topological_order
+    from nftables_lark.packet_predicates import lower_packet_predicates
+    from nftables_lark.packet_propagation import propagate_packet_spaces
     from nftables_lark.parser import build_parser
 
     if args.verbose:
@@ -872,10 +1038,22 @@ def main(argv: list[str] | None = None) -> int:
                 include_paths=args.include_paths,
             )
 
-            if graph_mode:
+            if inventory_mode:
+                listing = _source_inventory(lower_to_ir(ast), tables=args.list_tables, chains=args.list_chains)
+                if args.json:
+                    json_results.append({"source_name": source_name, **listing})
+                else:
+                    if len(inputs) > 1:
+                        print(f"# file: {source_name}")
+                    _print_source_inventory(listing)
+            elif graph_mode:
                 program = optimize_ir(lower_to_ir(ast)).program
                 graph = build_control_flow_graph(program, tuple(args.cfg_table), args.cfg_hook)
                 dump = graph if args.dump_cfg else expand_execution_states(graph)
+                if args.dump_dda:
+                    dump = identify_data_accesses(dump)
+                elif args.dump_packet_spaces:
+                    dump = propagate_packet_spaces(program, dump)
                 order = topological_order(dump) if args.dump_dag else None
                 if order is not None:
                     states = {state.id: state for state in dump.states}
@@ -890,8 +1068,25 @@ def main(argv: list[str] | None = None) -> int:
                         print(f"# file: {source_name}")
                     if args.dump_cfg:
                         _print_cfg(dump)
+                    elif args.dump_dda:
+                        _print_data_accesses(dump)
+                    elif args.dump_packet_spaces:
+                        _print_packet_spaces(dump)
                     else:
                         _print_execution_states(dump, dag=args.dump_dag, order=order)
+            elif args.dump_predicates:
+                predicates = lower_packet_predicates(optimize_ir(lower_to_ir(ast)).program)
+                if args.json:
+                    json_results.append({"source_name": source_name, "predicates": _jsonable(predicates)})
+                else:
+                    if len(inputs) > 1:
+                        print(f"# file: {source_name}")
+                    _print_section("IPv4 predicates", [
+                        f"{item.rule_id} at {_source_location(item.span)}: "
+                        + (f"{len(item.space.regions)} matching regions" if item.space is not None else "unsupported")
+                        for item in predicates
+                    ])
+                    _print_graph_diagnostics([item.diagnostic for item in predicates if item.diagnostic])
             elif args.dump_pass9:
                 result = optimize_ir(lower_to_ir(ast))
                 if args.json:

@@ -4,6 +4,7 @@
 # Description:
 #   The main forks in the road for IP routing
 
+add table netdev filter
 add table inet filter
 
 include "./filter-bad-packets.nft"

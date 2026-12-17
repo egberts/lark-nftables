@@ -6,7 +6,7 @@ from ._graph import find_cycles
 from .ast import SourceSpan, TableKey
 from .cfg import ControlFlowGraph
 from .cfg_validation import validate_control_flow_graph
-from .ir import IRDiagnostic, IRExpression
+from .ir import IRDiagnostic, IRElement, IRExpression, IRStatement
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,6 +19,9 @@ class ExecutionState:
     span: SourceSpan | None
     verdict: str | None
     boundary: str | None
+    statement: IRStatement | None = None
+    verdict_map_arm: IRElement | None = None
+    lookup_node: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -130,6 +133,8 @@ def expand_execution_states(graph: ControlFlowGraph) -> ExecutionGraph:
             states[identity] = ExecutionState(
                 f"state-{len(states) + 1}", base_entry, node_id, stack,
                 node.kind, node.span, node.verdict, node.boundary,
+                statement=node.statement, verdict_map_arm=node.verdict_map_arm,
+                lookup_node=node.lookup_node,
             )
             pending.append(states[identity])
         return states[identity]

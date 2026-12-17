@@ -40,6 +40,23 @@ flush chain inet t c
     assert emit(doc) == before
 
 
+def test_pass8_preserves_mnemonic_priority_offsets():
+    document = parse("""table inet t {
+    chain first { type filter hook input priority filter + 1; policy accept; }
+    chain earlier { type filter hook input priority filter - 5; policy drop; }
+    flowtable routes { hook ingress priority filter + 2; devices = { lan0 }; }
+}
+""", source_name="priority.nft")
+    program = lower_to_ir(document)
+    hooks = {symbol.name: declaration.hooks[0] for symbol in program.symbols
+             for declaration in symbol.declarations if declaration.hooks}
+    assert {name: hook.priority for name, hook in hooks.items()} == {
+        "first": "filter + 1", "earlier": "filter - 5", "routes": "filter + 2",
+    }
+    assert [hooks[name].span.line for name in ("first", "earlier", "routes")] == [2, 3, 4]
+    assert emit(parse(emit(document))) == emit(document)
+
+
 def test_pass8_lowers_verdict_maps_inline_chains_and_element_commands():
     program = lower_to_ir(parse("""table inet t {
     map actions { type inet_service : verdict; elements = { 443 : jump { return; } }; }

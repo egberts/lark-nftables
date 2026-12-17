@@ -37,6 +37,28 @@ def test_tree_mode_retains_production_names():
     assert "chain_decl" in completed.stdout
 
 
+def test_list_tables_and_chains_include_chain_kinds_and_hooks():
+    source = """table inet t {
+    chain inbound {
+        type filter hook input priority filter + 1;
+        jump { return; };
+    }
+    chain helper { return; }
+}
+table ip t {}
+add chain inet t helper
+"""
+    result = run_cli("-", "--list-tables", "--list-chains", "--json", stdin=source)
+    assert result.returncode == 0, result.stderr
+    listing = json.loads(result.stdout)
+    assert [(table["family"], table["table"]) for table in listing["tables"]] == [("inet", "t"), ("ip", "t")]
+    chains = {chain["name"]: chain for chain in listing["chains"]}
+    assert len(listing["chains"]) == 3 and set(chains) == {"inbound", "helper", None}
+    assert chains["inbound"]["kind"] == "base" and chains["inbound"]["hooks"] == ["input"]
+    assert chains["helper"]["kind"] == "regular" and chains["helper"]["hooks"] == []
+    assert chains[None]["kind"] == "regular" and chains[None]["span"]["source_name"] == "<stdin>"
+
+
 def test_emit_mode_produces_reparseable_syntax():
     completed = run_cli(str(SAMPLE), "--emit", "-")
     assert completed.returncode == 0, completed.stderr
@@ -577,6 +599,7 @@ def test_dump_dag_orders_shared_continuation_after_its_predecessors():
     assert text.returncode == 0, text.stderr
     assert "States in topological order" in text.stdout
     assert "state-" in text.stdout and "--return-->" in text.stdout
+    assert "| tcp dport 22" in text.stdout
 
 
 def test_egbert_forward_dag_resolves_fixture_includes_from_working_directory():
@@ -595,10 +618,84 @@ def test_egbert_forward_dag_resolves_fixture_includes_from_working_directory():
     assert len(dag["transitions"]) == 745
     ranks = {state_id: index for index, state_id in enumerate(order)}
     assert all(ranks[edge["source"]] < ranks[edge["target"]] for edge in dag["transitions"])
+    statements = [state for state in dag["states"] if state["statement"] is not None]
+    assert all(state["span"] == state["statement"]["span"] for state in statements)
+    assert any(state["stack"] and Path(state["span"]["source_name"]).name == "filter-bad-packets.nft"
+               for state in statements)
     assert {state["id"]: state for state in dag.pop("states")} == {
         state["id"]: state for state in original.pop("states")
     }
     assert dag == original
+
+
+def test_dump_dda_reports_lookup_reads_and_mark_writes():
+    source = """table inet t {
+    set ports { type inet_service; }
+    map marks { type ipv4_addr : mark; }
+    chain input {
+        type filter hook input priority filter + 1; policy drop;
+        meta mark set 9 tcp dport @ports meta mark set ip saddr map @marks;
+        ct mark set (mark | 2);
+        mark 3 accept;
+    }
+}
+"""
+    result = run_cli("-", "--dump-dda", "--cfg-table", "inet", "t", "--cfg-hook", "input", "--json",
+                     stdin=source)
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert not report["diagnostics"]
+    assert [state["state_id"] for state in report["accesses"]] == report["order"]
+    predicate, lookup, assignment, match = [state for state in report["accesses"] if state["reads"]]
+    assert [read["location"]["name"] for read in predicate["reads"]] == ["tcp dport", "ports"]
+    assert predicate["reads"][1]["location"]["symbol_id"]
+    assert [read["location"]["name"] for read in lookup["reads"]] == ["ip saddr", "marks"]
+    assert lookup["reads"][1]["location"]["symbol_id"] != predicate["reads"][1]["location"]["symbol_id"]
+    write, = lookup["writes"]
+    assert write["location"] == {"kind": "packet-metadata", "name": "meta mark", "symbol_id": None}
+    assert write["condition"] == "lookup-hit" and write["span"]["line"] == 6
+    assert [read["location"] for read in assignment["reads"]] == [write["location"]]
+    assert [read["location"] for read in match["reads"]] == [write["location"]]
+    ct_write, = assignment["writes"]
+    assert ct_write["location"]["kind"] == "connection-metadata"
+    assert ct_write["location"]["name"] == "ct mark" and ct_write["condition"] is None
+    assert ct_write["span"]["source_name"] == "<stdin>" and ct_write["span"]["line"] == 7
+    entry, = report["entry_definitions"]
+    assert entry["state_id"] == report["order"][0]
+    assert sum(definition["location"] == write["location"] for definition in entry["definitions"]) == 1
+    edges = report["transitions"]
+    lookup_edges = {edge["kind"]: edge for edge in edges if edge["source"] == lookup["state_id"]}
+    hit = lookup_edges["fallthrough"]
+    miss = lookup_edges["lookup-miss"]
+    assert hit["target"] == miss["target"] == assignment["state_id"]
+    generated, = hit["generated"]
+    assert generated["location"] == write["location"]
+    assert generated["state_id"] == lookup["state_id"] and generated["span"] == write["span"]
+    assert not hit["preserved"]
+    assert not miss["generated"] and miss["preserved"] == [write["location"]]
+
+    prior, = [state for state in report["accesses"] if state["writes"] and state["state_id"] not in {
+        lookup["state_id"], assignment["state_id"],
+    }]
+    prior_edge, = (edge for edge in edges if edge["source"] == prior["state_id"])
+    assert prior_edge["target"] == predicate["state_id"]
+    assert prior_edge["generated"][0]["location"] == write["location"]
+    failed_match, = (edge for edge in edges
+                     if edge["source"] == predicate["state_id"] and edge["kind"] == "no-match")
+    assert failed_match["target"] == assignment["state_id"] and not failed_match["generated"]
+    definitions = {item["id"]: item for item in report["definitions"]}
+    reaching = {state["state_id"]: state for state in report["reaching_definitions"]}
+    joined, = reaching[assignment["state_id"]]["reads"]
+    assert not joined["definite"]
+    assert set(joined["definition_ids"]) == {generated["id"], prior_edge["generated"][0]["id"]}
+    assert [definitions[definition_id]["kind"] for definition_id in joined["definition_ids"]] == ["write", "write"]
+    links = [link for link in report["definition_use_links"] if link["use_state_id"] == assignment["state_id"]]
+    assert [link["definition"]["id"] for link in links] == list(joined["definition_ids"])
+    assert all(link["use"] == joined["access"] and not link["definite"] for link in links)
+    assert all(link["definition"]["span"]["line"] == 6 for link in links)
+    predicate_links = [link for link in report["definition_use_links"] if link["use_state_id"] == predicate["state_id"]]
+    assert len(predicate_links) == 2 and all(link["definition"]["kind"] == "incoming" for link in predicate_links)
+    assert not report["overwritten_writes"]
 
 
 def test_dump_pass2_json_reports_folded_constants_and_elements():

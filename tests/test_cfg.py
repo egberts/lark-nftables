@@ -83,6 +83,25 @@ add element inet t ports { 443 : drop }
     assert outgoing[miss.target][0].target == "outcome:queue"
     assert all(edge.source in nodes and edge.target in nodes for edge in graph.edges)
 
+    expanded = expand_execution_states(graph)
+    states = {state.id: state for state in expanded.states}
+    arm_lines = {}
+    for transition in expanded.transitions:
+        if transition.kind != "lookup-hit":
+            continue
+        lookup, arm = states[transition.source], states[transition.target]
+        member = arm.verdict_map_arm
+        assert lookup.statement is nodes[lookup.cfg_node].statement
+        assert arm.lookup_node == lookup.cfg_node
+        assert arm.stack == lookup.stack
+        assert member is nodes[arm.cfg_node].verdict_map_arm
+        assert member.key == transition.key
+        assert member.value.span == arm.span
+        arm_lines[member.key.value] = arm.span.line
+    assert arm_lines == {22: 2, 443: 10, 53: 5, 123: 5}
+    callee, = (state for state in expanded.states if state.cfg_node == jump.target)
+    assert callee.stack == (jump.continuation,)
+
 
 def test_cfg_validator_rejects_a_return_that_skips_the_inner_caller():
     graph, _ = _cfg("""table inet t {

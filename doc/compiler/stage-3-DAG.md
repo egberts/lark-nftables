@@ -61,3 +61,8 @@ Verification on `large-file-typed.nft` compares the state records and full
 transition list with `--dump-states` and checks that every transition points
 forward in the order. It also checks the jump continuation, the return to
 that continuation, the base-chain policy, and the verdict-map branches.
+
+The Egbert `inet filter` forward graph was verified with Lark 1.2.2 at
+541 states and 745 transitions. [Stage 4 data dependency analysis](stage-4-DDA.md)
+uses the verified execution graph to trace reads back to the writes that can
+reach them.

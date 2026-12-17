@@ -86,7 +86,7 @@ hook_spec: TYPE chain_type HOOK hook_name hook_device? PRIORITY priority_spec
 hook_device: DEVICE (identifier | STRING | variable_expr) | devices_spec
 chain_type: identifier
 hook_name: identifier
-priority_spec: DASH? (NUMBER | identifier)
+priority_spec: DASH? NUMBER | identifier ((PLUS | DASH) NUMBER)?
 
 policy_spec: POLICY chain_policy
 chain_policy: ACCEPT | DROP

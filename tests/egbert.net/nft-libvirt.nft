@@ -10,6 +10,11 @@
 #   There can be no substitution (unless you patched/modified libvirt) code.
 #
 #
+# create chains for libvirt
+add table ip filter
+add table ip nat
+add table ip mangle
+
 add counter ip filter libvirt_input
 add counter ip filter input_libvirt
 add counter ip filter output_libvirt
@@ -24,8 +29,6 @@ add counter ip nat postrouting_libvirt
 add counter ip mangle libvirt_postrouting
 add counter ip mangle postrouting_libvirt
 
-# create chains for libvirt
-add table ip filter
 
 add chain ip filter LIBVIRT_INP
 add rule ip filter LIBVIRT_INP counter name libvirt_input

@@ -37,5 +37,5 @@ add rule inet filter input meta iif $VMNET_IN counter jump input_blue;
 
 add rule inet filter input counter name filter_input_dropped ;
 add rule inet filter input counter log prefix "input " drop comment input;
-add rule inet filter input counter jump bad_packets;
+add rule inet filter input counter jump filter_bad_packets;
 

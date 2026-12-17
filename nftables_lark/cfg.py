@@ -28,6 +28,8 @@ class CFGNode:
     statement: IRStatement | None = None
     boundary: str | None = None
     verdict: str | None = None
+    verdict_map_arm: IRElement | None = None
+    lookup_node: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -318,12 +320,13 @@ def build_control_flow_graph(program: IRProgram, table: TableKey, hook: str) -> 
                         pending_verdict = _emit_verdict(case_id, verdict, next_rule, next_statement,
                                                         regular_entries, edges, diagnostics)
                         case_nodes.append(CFGNode(case_id, "verdict-map-arm", chain_id, verdict.span, rule.id,
-                                                  boundary=pending_verdict, verdict=verdict.kind))
+                                                  boundary=pending_verdict, verdict=verdict.kind,
+                                                  verdict_map_arm=arm, lookup_node=node_id))
                     if unknown:
                         unknown_id = f"{node_id}:hit-unknown"
                         edge("lookup-hit", unknown_id)
                         case_nodes.append(CFGNode(unknown_id, "verdict-map-arm", chain_id, span, rule.id,
-                                                  boundary="verdict-map-hit-unknown"))
+                                                  boundary="verdict-map-hit-unknown", lookup_node=node_id))
                         diagnostics.append(IRDiagnostic("cfg-verdict-map-pending",
                                                         "Some verdict-map hits depend on unresolved entries or ruleset state",
                                                         span))

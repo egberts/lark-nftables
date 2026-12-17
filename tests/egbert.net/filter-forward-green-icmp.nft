@@ -48,7 +48,7 @@ add rule inet filter forward_green_icmp ip protocol icmp icmp type time-exceeded
 add rule inet filter forward_green_icmp ip protocol icmp icmp type parameter-problem counter accept;
 
 # deny certain ICMP
-add rule ip filter forward_green_icmp ip protocol icmp icmp type source-quench counter drop;
+#add rule ip filter forward_green_icmp ip protocol icmp icmp type source-quench counter drop;
 add rule inet filter forward_green_icmp ip protocol icmp icmp type source-quench counter drop;
 add rule inet filter forward_green_icmp ip protocol icmp icmp type redirect counter drop;
 add rule inet filter forward_green_icmp ip protocol icmp icmp type router-solicitation counter drop;
