@@ -98,6 +98,7 @@ class HookClause:
     type_span: SourceSpan | None
     has_device: bool
     priority: tuple[str, ...] = field(default=(), metadata={"ast_json": False})
+    priority_expression: ElementValue | None = field(default=None, metadata={"ast_json": False})
 
 
 @dataclass(frozen=True, slots=True)
@@ -169,6 +170,7 @@ class Identifier:
     target_expression: ElementValue | None = field(default=None, metadata={"ast_json": False})
     declaration_span: SourceSpan | None = field(default=None, metadata={"ast_json": False})
     options: tuple[SourceSyntax, ...] = field(default=(), metadata={"ast_json": False})
+    policy_expression: ElementValue | None = field(default=None, metadata={"ast_json": False})
 
 
 @dataclass(frozen=True, slots=True)

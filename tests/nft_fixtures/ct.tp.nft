@@ -1,0 +1,65 @@
+# Connection tracking. Each object is complete and has a distinct name.
+
+add table ip ct_tp_commands
+add table ip6 ct_tp_commands
+add table inet ct_tp_commands
+
+# Standalone add forms. An omitted family defaults to ip.
+add ct helper ct_tp_commands helper_add {
+    type "ftp" protocol tcp;
+    l3proto ip;
+}
+
+add ct timeout ip ct_tp_commands timeout_add {
+    protocol tcp;
+    l3proto ip;
+    policy = { established: 60 };
+}
+
+add ct expectation inet ct_tp_commands expectation_add {
+    protocol udp;
+    l3proto ip;
+    dport 69;
+    timeout 64s;
+    size 1;
+}
+
+# Standalone create forms.
+create ct helper ip6 ct_tp_commands helper_create {
+    type "ftp" protocol tcp;
+    l3proto ip6;
+}
+
+create ct timeout inet ct_tp_commands timeout_create {
+    protocol tcp;
+    l3proto ip6;
+    policy = { established: 60 };
+}
+
+create ct expectation ct_tp_commands expectation_create {
+    protocol tcp;
+    l3proto ip;
+    dport 21;
+    timeout 64s;
+    size 1;
+}
+
+# The enclosing table supplies the family and table name in a declaration.
+table ip ct_tp_block {
+    ct helper helper_nested {
+        type "ftp" protocol tcp;
+        l3proto ip;
+    }
+    ct timeout timeout_nested {
+        protocol tcp;
+        l3proto ip;
+        policy = { established: 60 };
+    }
+    ct expectation expectation_nested {
+        protocol tcp;
+        l3proto ip;
+        dport 21;
+        timeout 64s;
+        size 1;
+    }
+}

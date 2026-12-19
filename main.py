@@ -676,11 +676,21 @@ def _print_packet_spaces(report):
         for state in report.states
     ])
     _print_section("Transitions", [
-        f"{item.transition.source} --{item.transition.kind}--> {item.transition.target}: {describe(item.outgoing)}"
+        f"{item.transition.source} --{item.transition.kind}"
+        + (f" [key {(item.transition.key.folded or item.transition.key).text}]" if item.transition.key else "")
+        + f"--> {item.transition.target}: {describe(item.outgoing)}"
         for item in report.transitions
     ])
-    reasons = dict.fromkeys(reason for item in report.transitions for reason in item.outgoing.uncertainty)
-    _print_graph_diagnostics((*report.diagnostics, *reasons))
+    _print_section("Findings", [
+        f"{item.code} {item.rule_id} ({item.state_id}) at {_source_location(item.span)} — {item.message}"
+        + (" [incoming space is an upper bound]" if item.uncertainty else "")
+        for item in report.findings
+    ])
+    reasons = {
+        (reason.code, reason.message, _source_location(reason.span), _source_location(reason.previous_span)): reason
+        for item in report.transitions for reason in item.outgoing.uncertainty
+    }
+    _print_graph_diagnostics((*report.diagnostics, *reasons.values()))
 
 
 def _print_graph_diagnostics(diagnostics):

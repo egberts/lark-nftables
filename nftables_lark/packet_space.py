@@ -27,7 +27,9 @@ UDP = 17
 _ADDRESSES = Interval(0, 2**32 - 1)
 _PROTOCOLS = Interval(0, 255)
 _PORTS = Interval(0, 65535)
-_FIELD_LIMITS = (_ADDRESSES.high, _ADDRESSES.high, _PROTOCOLS.high, _PORTS.high, _PORTS.high)
+MARK_RANGE = Interval(0, 2**32 - 1)
+_FIELD_LIMITS = (_ADDRESSES.high, _ADDRESSES.high, _PROTOCOLS.high, MARK_RANGE.high, MARK_RANGE.high,
+                 _PORTS.high, _PORTS.high)
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +41,8 @@ class IPv4Packet:
     protocol: int
     source_port: int | None = None
     destination_port: int | None = None
+    meta_mark: int = 0
+    ct_mark: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +54,8 @@ class IPv4Region:
     protocol: Interval = _PROTOCOLS
     source_port: Interval | None = None
     destination_port: Interval | None = None
+    meta_mark: Interval = MARK_RANGE
+    ct_mark: Interval = MARK_RANGE
 
     def __post_init__(self):
         if (self.source_port is None) != (self.destination_port is None):
@@ -63,11 +69,16 @@ class IPv4Region:
                 raise ValueError(f"packet field interval must be within 0..{maximum}")
 
     def _intervals(self) -> tuple[Interval, ...]:
-        header = (self.source, self.destination, self.protocol)
+        header = (self.source, self.destination, self.protocol, self.meta_mark, self.ct_mark)
         if self.source_port is None:
             return header
         assert self.destination_port is not None
         return (*header, self.source_port, self.destination_port)
+
+    @staticmethod
+    def _from_intervals(intervals: list[Interval]) -> "IPv4Region":
+        source, destination, protocol, meta_mark, ct_mark, *ports = intervals
+        return IPv4Region(source, destination, protocol, *ports, meta_mark=meta_mark, ct_mark=ct_mark)
 
     def intersection(self, other: "IPv4Region") -> "IPv4Region | None":
         if (self.source_port is None) != (other.source_port is None):
@@ -78,7 +89,7 @@ class IPv4Region:
             if overlap is None:
                 return None
             shared.append(overlap)
-        return IPv4Region(*shared)
+        return self._from_intervals(shared)
 
     def difference(self, other: "IPv4Region") -> tuple["IPv4Region", ...]:
         shared = self.intersection(other)
@@ -92,15 +103,18 @@ class IPv4Region:
             original = remaining[index]
             if original.low < overlap.low:
                 remaining[index] = Interval(original.low, overlap.low - 1)
-                pieces.append(IPv4Region(*remaining))
+                pieces.append(self._from_intervals(remaining))
             if overlap.high < original.high:
                 remaining[index] = Interval(overlap.high + 1, original.high)
-                pieces.append(IPv4Region(*remaining))
+                pieces.append(self._from_intervals(remaining))
             remaining[index] = overlap
         return tuple(pieces)
 
     def representative(self) -> IPv4Packet:
-        return IPv4Packet(*(field.low for field in self._intervals()))
+        return IPv4Packet(self.source.low, self.destination.low, self.protocol.low,
+                          None if self.source_port is None else self.source_port.low,
+                          None if self.destination_port is None else self.destination_port.low,
+                          self.meta_mark.low, self.ct_mark.low)
 
 
 def _subtract(regions: Iterable[IPv4Region], excluded: Iterable[IPv4Region]) -> tuple[IPv4Region, ...]:

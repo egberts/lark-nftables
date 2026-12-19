@@ -151,6 +151,10 @@ def format_constant(value: ElementValue) -> str:
         return "{ " + ", ".join(members) + " }" if members else "{ }"
     if value.syntax == "concatenation":
         return " . ".join(map(format_constant, value.parts))
+    if value.syntax == "initializer_list":
+        return ", ".join(map(format_constant, value.parts))
+    if value.syntax == "object_map_expr":
+        return " map ".join(map(format_constant, value.parts))
     if value.syntax == "verdict_expr" and value.parts:
         return " ".join((value.tokens[0], *map(format_constant, value.parts)))
     if value.syntax in {"range", "prefix"}:

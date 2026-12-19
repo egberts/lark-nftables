@@ -28,9 +28,10 @@ _EXPRESSION_KINDS = {
     "symbol_expr": "name", "protocol_value": "name", "set_literal": "collection",
     "verdict_expr": "verdict", "wildcard_expr": "wildcard", "unresolved_constant": "unresolved",
     "concatenation": "concatenation", "operation": "operation", "range": "range", "prefix": "prefix",
+    "initializer_list": "list", "object_map_expr": "map-lookup",
 }
 _EFFECTS = {
-    "counter", "limit", "quota", "log", "reject", "nat", "masq", "redir",
+    "counter", "limit", "quota", "last", "connlimit", "log", "reject", "nat", "masq", "redir",
     "queue", "dup", "fwd", "tproxy", "synproxy", "tunnel", "notrack", "flow",
     "set", "map", "meter", "optstrip",
 }
@@ -218,7 +219,7 @@ class _Lowering:
         arguments = tuple(self.expression(value, table, fold=True) for _, value in rule.statement_operands
                           if _inside(value.span, syntax.span) and syntax.kind != "meter_stmt")
         references = tuple(reference for reference in self.by_owner[id(rule)] if _inside(reference.span, syntax.span))
-        opcode = syntax.tokens[0]
+        opcode = "ct count" if syntax.kind == "connlimit_stmt" else syntax.tokens[0]
         if syntax.kind == "match_stmt":
             kind = "match" if operations else "opaque"
             if any(verdict.kind == "vmap" for verdict in verdicts):
@@ -241,13 +242,24 @@ class _Lowering:
         return IRRule(f"rule-{number}", rule.command, rule.table, rule.chain, chain_id, rule.span,
                       tuple(self.statement(syntax, rule) for syntax in rule.source_statements))
 
+    def hooks(self, site):
+        for hook in site.hooks:
+            priority = _priority(hook.priority)
+            if hook.priority_expression is not None:
+                folded = self.evaluate(hook.priority_expression)
+                priority = _name(folded) or _priority(folded.tokens)
+            yield IRHook(hook.name, hook.chain_type, priority, hook.has_device, hook.span)
+
     def declaration(self, occurrence):
         site = occurrence.site
         policy = site.policy or ("accept" if site.kinds == ("chain",) and site.hooks else None)
+        if site.policy_expression is not None:
+            policy = _name(self.evaluate(site.policy_expression))
+            if policy not in {"accept", "drop"}:
+                policy = "".join(site.policy_expression.tokens)
         return IRDeclaration(
             occurrence.entry_index, site.command or site.role, site.declaration_span or site.span,
-            site.span, tuple(IRHook(hook.name, hook.chain_type, _priority(hook.priority), hook.has_device, hook.span)
-                             for hook in site.hooks),
+            site.span, tuple(self.hooks(site)),
             policy, tuple(map(_option, site.options)), tuple(self.datatypes[id(site)]),
             self.expression(site.initializer, site.table, fold=True) if site.initializer is not None else None,
             tuple(self.elements_expression(value, site.table, self.sites[id(site)])

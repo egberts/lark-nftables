@@ -111,6 +111,18 @@ def _infer(term: DatatypeTerm, family: str | None) -> str | None:
         return _FIB_RESULTS.get(tokens[-1])
     if syntax == "socket_expr":
         return _SOCKET_FIELDS.get(tokens[1])
+    if syntax == "rt_typeof_expr":
+        if tokens[-1] == "nexthop":
+            return _ADDRESS_TYPES.get(tokens[1])
+        return {"classid": "realm", "mtu": "integer", "ipsec": "boolean", "secpath": "boolean"}.get(tokens[-1])
+    if syntax == "socket_level_expr":
+        return _SOCKET_FIELDS["cgroupv2"]
+    if syntax == "frag_id_expr":
+        return "integer"
+    if syntax == "tunnel_typeof_expr":
+        return "boolean" if tokens[-1] == "path" else "integer"
+    if syntax == "tcp_option_expr":
+        return "boolean" if len(tokens) == 3 else "integer"
     if syntax == "osf_expr":
         key = tokens[3] if tokens[1] == "ttl" else tokens[1]
         return "string" if key in {"name", "version"} else None

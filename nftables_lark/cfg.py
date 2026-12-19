@@ -272,6 +272,11 @@ def build_control_flow_graph(program: IRProgram, table: TableKey, hook: str) -> 
         policy = (declaration.policy or "accept") if declaration is not None else None
         chain_reports.append(CFGChain(chain_id, chain.name, entry_id, attachment, policy))
         if attachment is not None:
+            if policy not in {"accept", "drop"}:
+                span = next((option.span for option in declaration.options if option.name == "policy"), attachment.span)
+                pending[chain_id].append(IRDiagnostic(
+                    "cfg-pending-policy", f"base-chain policy {policy!r} does not resolve to accept or drop", span,
+                ))
             signature = (attachment.name, attachment.chain_type, attachment.priority, attachment.has_device, policy)
             for other, site in attachments[chain_id]:
                 other_policy = site.policy or "accept"

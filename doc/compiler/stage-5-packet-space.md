@@ -77,45 +77,91 @@ diagnostics with small source fixtures.
 
 ## Step 3. Propagate packet spaces through the DAG
 
-Process states in topological order. Seed the selected entry with its
-packet domain, then union incoming spaces at joins. For an exact predicate
-space `P` and incoming space `S`, send `S ∩ P` to the match edge and
-`S \ P` to the miss edge. These two spaces should be disjoint and their
-union should equal `S`. For non-exact predicates, carry a conservative
-superset on each edge and record the reason.
+`--dump-packet-spaces` walks the execution DAG in topological order for
+an `ip` or `inet` table and a selected hook. Each base-chain entry gets
+an independent full IPv4 domain. At joins, the analyzer unions the
+incoming spaces. For a supported predicate space `P` and incoming
+space `S`, the match edge receives `S ∩ P` and the miss edge receives
+`S \ P`. These spaces are disjoint and their union equals `S`.
 
-Use the existing jump, goto, return, and verdict edges. Retain state IDs,
-saved continuations, and source spans for explanations. Record the
-remaining packet spaces at runtime boundaries. If a modeled transition
-continues after an unknown effect, discard any affected field constraints
-before propagation.
+Both edges of an unsupported predicate carry the incoming upper bound
+and the source-located reason. The report preserves uncertainty through
+joins and later matches. A split can still prove its edge empty by
+excluding every packet in the upper bound.
+
+Existing jump, goto, return, and verdict edges preserve state IDs and
+saved continuations. Runtime boundaries retain the space reaching them.
+Unmodeled map conditions and conditional effects mark the affected edges
+as approximate. A continuing write widens the fields that the analyzer
+cannot resolve. A lookup miss skips the write and keeps the arriving
+field constraints. Step 5 adds transfers for static lookups and marks.
 
 ## Step 4. Report and verify the first reachability findings
 
-Add a dump for entry assumptions, spaces at states and edges, and
-source-located findings. An empty conservative upper bound proves
-unreachability within the stated domain. A nonempty approximation only
-indicates possible reachability. Show a concrete witness only when its
-path can be validated. Distinguish an unreachable rule entry from an
-entered rule whose match branch is empty. Claim shadowing only when
-earlier rules account for that empty match space.
+```sh
+./lark_nft tests/egbert.net/nftables-live.nft \
+  --dump-packet-spaces --cfg-table inet filter --cfg-hook forward
+```
 
-Verify exact splits, joins, chain returns, and empty-match findings on
-hand-checked fixtures. Compare results to exhaustive evaluation over
-small finite domains. Run both Egbert fixtures and the typed maintainer
-fixture to check that DAG topology and provenance are preserved and that
-unsupported operations appear with their source locations.
+The text dump labels spaces as exact, upper bounds, or empty. Add
+`--json` for interval bounds, base-chain entry IDs, saved continuations,
+and source-located uncertainty on each state or edge.
 
-## Step 5. Extend coverage with explicit transfer semantics
+- `unreachable-rule` identifies an existing DAG rule-entry state with an
+  empty incoming upper bound. Rules that have no state in this DAG are
+  outside the report.
+- `empty-match` identifies a predicate with a nonempty incoming space
+  and an empty match edge. If the incoming space is approximate, the
+  finding retains its uncertainty. Emptiness is still conclusive within
+  the selected domain, while actual entry to the predicate may be unknown.
 
-After the first milestone, add IPv6, static map and verdict-map arms,
-and scoped transformations such as constant mark assignments. Split a
-map lookup into key hits and a miss, applying a map-backed write on the
-hit edge only. Use DDA to identify reaching mark definitions, and keep
-the relationship between a packet and its mark through joins. Preserve
-the packet space on a miss unless another modeled effect changes it.
+A nonempty upper bound only indicates possible reachability. Findings
+are scoped to their execution state, including its base entry and caller
+continuation. They do not assign a cause such as shadowing or identify a
+concrete witness.
 
-Add dynamic collections, connection state, NAT, and cross-hook
-propagation as their runtime semantics and validation fixtures become
-available. Keep unresolved verdicts and effects visible as analysis
-boundaries or approximations.
+Small fixtures verify exact splits, a saved return joining the caller's
+miss path, empty matches, unreachable rule entries, and uncertainty at
+joins and runtime boundaries. Both Egbert fixtures retain all 541 states
+and 745 transitions at `inet filter` / `forward`. Each reports 52
+unreachable rule-entry states and one empty match, at
+`filter-forward-red-tcp.nft:14` in the split fixture and
+`nftables-live.nft:663` in the export. The typed maintainer fixture
+retains 32 states and 43 transitions at `inet datatype_verification` /
+`forward` and reports no empty matches or unreachable rule entries.
+
+## Step 5. Transfer static maps and verdict maps
+
+The IPv4 domains in `--dump-packet-spaces --json` now include unsigned
+32-bit `meta_mark` and `ct_mark` intervals. Both start unconstrained. A
+constant mark assignment changes its destination and preserves the
+other fields. A computed mark value outside the current model widens
+its destination and reports uncertainty. Packet regions keep the
+relationship between the lookup key and the resulting mark through joins.
+
+Static inline and named maps support keys made from the IPv4 address,
+protocol, and visible TCP/UDP port selectors, including concatenated
+keys. Each verdict-map edge takes its own key space. A value map feeding
+a mark assignment applies that arm's mark on the hit edge. A miss takes
+the incoming space minus all keys and preserves both incoming marks.
+Existing DAG edges still determine the verdict and saved continuation.
+
+Named maps use one source declaration as the snapshot. Dynamic sets or
+maps, expirations, edits that require command replay, overlapping keys,
+and unsupported operands retain the conservative lookup behavior. The
+diagnostic points to the lookup or the source of uncertainty.
+
+Verified on `large-file-typed.nft` at `inet datatype_verification` /
+`forward`. The report retains 32 states and 43 transitions.
+
+- Line 51 sends `192.0.2.1 . 443` to the named verdict-map arm.
+- Line 54 sets `meta mark` to 32 for the map hit on `192.0.2.1`.
+  The miss preserves the arriving mark, and line 55 sets the joined
+  packet space's `meta mark` to 278.
+- Line 58 partitions visible UDP port 53 and 123 into separate verdict
+  arms. Other modeled packets take the miss.
+
+Further Stage 5 coverage includes IPv6, computed mark expressions,
+dynamic collections, connection state, NAT, and cross-hook propagation.
+The current compiler plan defines five numbered stages. These coverage
+extensions have no assigned later stage.

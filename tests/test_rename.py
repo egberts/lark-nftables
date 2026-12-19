@@ -4,6 +4,7 @@ from lark.exceptions import UnexpectedInput
 
 from helpers import assert_round_trip
 from nftables_lark import parse, parse_tree
+from nftables_lark.ast import RuleContext
 
 
 @pytest.mark.parametrize("reference", [
@@ -15,6 +16,7 @@ from nftables_lark import parse, parse_tree
     "netdev t old new",
     "inet t.v2 old.name new.name",
     "inet t last renamed",
+    "inet t old last",
 ])
 def test_rename_chain_round_trips(reference):
     source = f"rename chain {reference}"
@@ -24,6 +26,36 @@ def test_rename_chain_round_trips(reference):
     assert statement.kind == "command"
     assert statement.tokens == source.split()
     assert generated == source + "\n"
+
+
+def test_last_chain_name_and_last_statement_round_trip_together():
+    source = (
+        "table inet t { chain last { last used never accept; } }\n"
+        "add rule inet t last last accept\n"
+        "rename chain inet t last renamed\n"
+    )
+    ast, generated = assert_round_trip(source)
+    chain, = ast.tables[0].chains
+    rule, = chain.rules
+    assert chain.name == "last"
+    assert rule.tokens == ["last", "used", "never", "accept"]
+
+    add, rename = ast.statements
+    context, = (item for item in add.identifiers if isinstance(item, RuleContext))
+    assert context.chain == "last"
+    assert [(item.kind, item.tokens) for item in context.source_statements] == [
+        ("last_stmt", ("last",)),
+        ("verdict_stmt", ("accept",)),
+    ]
+    assert [(site.role, site.name) for site in rename.identifiers] == [
+        ("command-target", "t"),
+        ("command-target", "last"),
+        ("rename-to", "renamed"),
+    ]
+    assert "chain last {\n        last used never accept\n" in generated
+    assert generated.splitlines()[-3:] == [
+        "add rule inet t last last accept", "", "rename chain inet t last renamed",
+    ]
 
 
 @pytest.mark.parametrize("source", [

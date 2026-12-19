@@ -64,19 +64,21 @@ def _name(node):
 
 def _site(node, source, role, kinds, table=None, command=None, *, declaration_form=None,
           datatype_clauses=(), collection_initializers=(), initializer=None, variable_use=None,
-          collection_use=None, hooks=(), policies=(), policy=None, declaration_span=None, options=()):
+          collection_use=None, hooks=(), policies=(), policy=None, policy_expression=None,
+          declaration_span=None, options=()):
     return Identifier(
         role, kinds, _name(node), _span(node, source), table, command,
         declaration_form=declaration_form, datatype_clauses=datatype_clauses,
         collection_initializers=collection_initializers, initializer=initializer,
         variable_use=variable_use, collection_use=collection_use,
-        hooks=hooks, policies=policies, policy=policy, declaration_span=declaration_span, options=options,
+        hooks=hooks, policies=policies, policy=policy, policy_expression=policy_expression,
+        declaration_span=declaration_span, options=options,
     )
 
 
 def _datatype_terms(node):
     children = tuple(_trees(node))
-    if node.data in {"datatype_names", "concat_expr"}:
+    if node.data in {"datatype_names", "concat_expr", "typeof_concat"}:
         return tuple(term for child in children for term in _datatype_terms(child))
     if node.data != "symbol_expr" and len(children) == 1 and (
         len(node.children) == 1 or node.data == "primary_expr"
@@ -146,7 +148,12 @@ def _element_value(node, source, *, operand=False):
     variable_use = None
     collection_use = None
     chain_use = None
-    if node.data in {"value_concat", "concat_expr"}:
+    if node.data == "initializer_list":
+        parts = tuple(_element_value(child, source, operand=operand) for child in children)
+    elif node.data == "object_map_expr":
+        parts = (_element_value(children[0], source, operand=True),
+                 _element_value(children[1].children[1], source, operand=True))
+    elif node.data in {"value_concat", "concat_expr"}:
         syntax = "concatenation"
         parts = tuple(_element_value(child, source, operand=operand) for child in children)
         parts = tuple(component for part in parts
@@ -248,24 +255,32 @@ def _attachment(node, source):
     hooks = []
     policies = []
     policy = None
+    policy_expression = None
     for option in _trees(block):
         origin = getattr(option.meta, "source_name", source)
         if option.data == "policy_spec":
             policies.append(_span(option, origin))
-            policy = _name(_child(option, "chain_policy"))
+            literal = _child(option, "chain_policy")
+            variable = _child(option, "variable_expr")
+            policy = _name(literal) if literal is not None else None
+            policy_expression = _element_value(variable, origin) if variable is not None else None
         elif option.data in {"hook_spec", "flowtable_option"}:
             hook = _child(option, "hook_name")
             if hook is not None:
                 chain_type = _child(option, "chain_type")
                 priority = _child(option, "priority_spec")
+                variable = _child(priority, "variable_expr") if priority is not None else None
                 hooks.append(HookClause(
                     _name(chain_type) if chain_type is not None else None,
                     _name(hook), _span(hook, origin),
                     _span(chain_type, origin) if chain_type is not None else None,
                     _child(option, "hook_device") is not None or _child(block, "devices_spec") is not None,
                     _tokens(priority) if priority is not None else (),
+                    _element_value(variable, origin) if variable is not None else None,
                 ))
-    return {"hooks": tuple(hooks), "policies": tuple(policies), "policy": policy}
+    return {
+        "hooks": tuple(hooks), "policies": tuple(policies), "policy": policy, "policy_expression": policy_expression,
+    }
 
 
 def _declaration_syntax(node, source):
@@ -381,9 +396,12 @@ def _references(node, source, table):
             role, kind = "object", f"ct {_name(node.children[1])}"
         return (_target(node.children[-1], source, role, kind, table),)
     if label in {"counter_stmt", "limit_stmt", "quota_stmt", "synproxy_stmt", "tunnel_stmt"}:
-        named = _child(node, "named_object_ref")
+        named = _child(node, "named_object_ref", "named_stateful_object_ref")
         if named is not None:
-            return (_target(named.children[-1], source, "object", str(_values(node)[0]), table),)
+            expression = named.children[-1]
+            if isinstance(expression, Tree) and expression.data == "object_map_expr":
+                return ()
+            return (_target(expression, source, "object", str(_values(node)[0]), table),)
         if identifier is not None and len(node.children) == 2:
             return (_site(identifier, source, "object", (str(_values(node)[0]),), table),)
     if label == "set_stmt" and identifier is not None:
@@ -491,7 +509,7 @@ def _rule_operations(statements, source):
 
 def _outer_expressions(node, source):
     for child in _trees(node):
-        if child.data in {"concat_expr", "value_expr", "set_literal", "variable_expr"}:
+        if child.data in {"concat_expr", "value_expr", "set_literal", "variable_expr", "object_map_expr"}:
             yield _element_value(child, source, operand=True)
         elif child.data not in {"chain_stmt", "rule"}:
             yield from _outer_expressions(child, source)
@@ -595,7 +613,7 @@ def _lower(node, source, table=None, verb=None, chain=None, owner=None):
                     declaration_span=_span(node, source))
     if label in _DIRECTIVES:
         role = _DIRECTIVES[label]
-        initializer = _child(node, "value_expr")
+        initializer = _child(node, "value_expr", "initializer_list")
         directive = _site(
             _child(node, "identifier"), source, role, ("define",),
             initializer=_element_value(initializer, source) if initializer is not None else None,
