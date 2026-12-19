@@ -4,3 +4,6 @@ Primary_expr
 primary_stmt_expr
 - In socket_expr, 'level' is missing after 'cgroupv2'/'cgroup'
 
+# ruleid_spec payload_stmt ip_hdr_expr
+replace rule ip table_id chain_id handle 123 ip option ra;
+replace rule ip table_id chain_id handle 123 ip option ra type;
