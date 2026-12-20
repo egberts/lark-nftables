@@ -126,3 +126,9 @@ AST for `meta`, payload, conntrack, relational, set, and verdict expressions.
 See `doc/EXTENSIBILITY.md` for a layer-by-layer assessment of what it would take
 to reach a full nftables syntax tree and `doc/BASELINE.md` for the frozen
 construct matrix.
+
+## Open task — Bison semantic actions
+
+The next compiler task is to integrate the twelve numbered Lark modules and reproduce the semantic behavior of doc/parser_bison.y. The parser still loads nftables_lark/grammar/nftables.lark. See the plan for the migration and test criteria.
+
+See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

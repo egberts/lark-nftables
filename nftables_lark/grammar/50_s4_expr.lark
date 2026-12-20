@@ -1,0 +1,316 @@
+// Stage 4: expressions and the statements that consume them:
+// match_stmt (relational_expr), meta_stmt, ct_stmt and payload_stmt.
+// (parser_bison.y expr/rhs_expr/stmt_expr towers, selector expressions,
+//  meta/ct/payload keys and payload headers.)
+// Expression rules (reach 0-14) live in 15_expr.lark.
+
+// ---------------------------------------------------------------------------
+// match_stmt: relational_expr
+// ---------------------------------------------------------------------------
+
+match_stmt: relational_expr
+
+relational_expr: expr relational_part
+relational_part: relational_op? relational_rhs
+// NEQ also carries the word spelling `ne`; NOT's regex has a wider max
+// width, so without this higher-priority terminal Lark's lexer prefers NOT
+// for the literal `!=`.
+NEQ_SYMBOL.5: "!="
+relational_op: EQ | NEQ | NEQ_SYMBOL | LT | GT | GTE | LTE | NOT
+
+// relational_rhs mirrors parser_bison.y relational_expr:
+//   rhs_expr | list_rhs_expr
+//   | basic_rhs_expr SLASH list_rhs_expr
+//   | list_rhs_expr SLASH list_rhs_expr
+relational_rhs: rhs_expr
+              | list_rhs_expr
+              | basic_rhs_expr SLASH list_rhs_expr
+              | list_rhs_expr SLASH list_rhs_expr
+
+list_rhs_expr: basic_rhs_expr COMMA basic_rhs_expr
+             | list_rhs_expr COMMA basic_rhs_expr
+
+// ---------------------------------------------------------------------------
+// expression towers (parser_bison.y expr / rhs_expr / stmt_expr)
+// ---------------------------------------------------------------------------
+
+// Left-hand expression tower.
+expr: concat_expr | set_expr | map_expr
+
+concat_expr: basic_expr
+           | concat_expr DOT basic_expr
+
+basic_expr: inclusive_or_expr
+
+inclusive_or_expr: exclusive_or_expr
+                 | inclusive_or_expr PIPE exclusive_or_rhs_expr
+
+exclusive_or_expr: and_expr
+                  | exclusive_or_expr CARET and_rhs_expr
+
+and_expr: shift_expr
+        | and_expr AMPERSAND shift_rhs_expr
+
+shift_expr: primary_expr
+          | shift_expr LSHIFT primary_rhs_expr
+          | shift_expr RSHIFT primary_rhs_expr
+
+primary_expr: symbol_expr
+            | integer_expr
+            | selector_expr
+            | LPAREN basic_expr RPAREN
+
+selector_expr: payload_expr
+             | exthdr_expr
+             | exthdr_exists_expr
+             | meta_expr
+             | tunnel_expr
+             | socket_expr
+             | rt_expr
+             | ct_expr
+             | numgen_expr
+             | hash_expr
+             | fib_expr
+             | osf_expr
+             | xfrm_expr
+
+map_expr: concat_expr MAP rhs_expr
+
+// Right-hand match value tower.
+rhs_expr: concat_rhs_expr
+        | set_expr
+        | set_ref_symbol_expr
+
+concat_rhs_expr: basic_rhs_expr
+               | multiton_rhs_expr
+               | concat_rhs_expr DOT multiton_rhs_expr
+               | concat_rhs_expr DOT basic_rhs_expr
+
+prefix_rhs_expr: basic_rhs_expr SLASH NUM
+range_rhs_expr: basic_rhs_expr DASH basic_rhs_expr
+multiton_rhs_expr: prefix_rhs_expr | range_rhs_expr
+
+basic_rhs_expr: inclusive_or_rhs_expr
+
+inclusive_or_rhs_expr: exclusive_or_rhs_expr
+                     | inclusive_or_rhs_expr PIPE exclusive_or_rhs_expr
+
+exclusive_or_rhs_expr: and_rhs_expr
+                     | exclusive_or_rhs_expr CARET and_rhs_expr
+
+and_rhs_expr: shift_rhs_expr
+            | and_rhs_expr AMPERSAND shift_rhs_expr
+
+shift_rhs_expr: primary_rhs_expr
+              | shift_rhs_expr LSHIFT primary_rhs_expr
+              | shift_rhs_expr RSHIFT primary_rhs_expr
+
+primary_rhs_expr: symbol_expr
+                | integer_expr
+                | boolean_expr
+                | keyword_expr
+                | protocol_value
+                | LPAREN basic_rhs_expr RPAREN
+
+// protocol values accepted in the RHS tower.
+protocol_value: TCP | UDP | UDPLITE | ESP | AH | ICMP | ICMP6 | IGMP
+              | GRE | COMP | DCCP | SCTP | REDIRECT
+
+// ---------------------------------------------------------------------------
+// set expressions (parser_bison.y set_expr, set_list_expr, ...).
+// Element options/stateful-set element statements arrive with the set stage.
+// ---------------------------------------------------------------------------
+
+set_expr: LBRACE set_list_expr RBRACE
+
+set_list_expr: set_list_member_expr
+             | set_list_expr COMMA set_list_member_expr
+             | set_list_expr COMMA opt_newline
+
+set_list_member_expr: opt_newline set_expr opt_newline
+                    | opt_newline set_elem_expr opt_newline
+                    | opt_newline set_elem_expr COLON set_rhs_expr opt_newline
+
+set_elem_expr: set_elem_expr_alloc
+             | set_elem_expr_alloc set_elem_expr_options
+             | set_elem_expr_alloc set_elem_expr_options set_elem_stmt_list
+set_elem_expr_alloc: set_elem_key_expr set_elem_stmt_list
+                   | set_elem_key_expr
+set_elem_key_expr: set_lhs_expr | ASTERISK
+set_lhs_expr: concat_rhs_expr
+set_rhs_expr: concat_rhs_expr | verdict_expr
+
+// Set element options/statements (parser_bison.y set_elem_expr_options,
+// set_elem_stmt_list).  The stateful statements come from stages 2/3.
+set_elem_expr_options: set_elem_expr_option
+                     | set_elem_expr_options set_elem_expr_option
+set_elem_expr_option: TIMEOUT time_spec
+                    | EXPIRES time_spec
+                    | COMMENT string4
+set_elem_stmt_list: set_elem_stmt
+                  | set_elem_stmt_list set_elem_stmt
+set_elem_stmt: counter_stmt
+             | limit_stmt
+             | connlimit_stmt
+             | quota_stmt
+             | last_stmt
+
+// verdict_map_stmt: concat_expr VMAP verdict_map_expr (stage 1 defers this
+// form of verdict_stmt to the expression stage).
+verdict_map_stmt: concat_expr VMAP verdict_map_expr
+verdict_map_expr: LBRACE verdict_map_list_expr RBRACE
+                | set_ref_expr
+verdict_map_list_expr: verdict_map_list_member_expr
+                     | verdict_map_list_expr COMMA verdict_map_list_member_expr
+                     | verdict_map_list_expr COMMA opt_newline
+verdict_map_list_member_expr: opt_newline set_elem_expr COLON verdict_expr opt_newline
+
+// ---------------------------------------------------------------------------
+// stmt_expr: expression tower allowed after SET.
+// ---------------------------------------------------------------------------
+
+stmt_expr: map_stmt_expr | multiton_stmt_expr | list_stmt_expr
+
+map_stmt_expr_set: set_expr | set_ref_expr
+
+map_stmt_expr: concat_stmt_expr MAP map_stmt_expr_set
+             | concat_stmt_expr
+
+prefix_stmt_expr: basic_stmt_expr SLASH NUM
+range_stmt_expr: basic_stmt_expr DASH basic_stmt_expr
+multiton_stmt_expr: prefix_stmt_expr | range_stmt_expr
+
+list_stmt_expr: symbol_stmt_expr COMMA symbol_stmt_expr
+              | list_stmt_expr COMMA symbol_stmt_expr
+
+concat_stmt_expr: basic_stmt_expr
+                | concat_stmt_expr DOT primary_stmt_expr
+
+basic_stmt_expr: inclusive_or_stmt_expr
+
+inclusive_or_stmt_expr: exclusive_or_stmt_expr
+                      | inclusive_or_stmt_expr PIPE exclusive_or_stmt_expr
+
+exclusive_or_stmt_expr: and_stmt_expr
+                      | exclusive_or_stmt_expr CARET and_stmt_expr
+
+and_stmt_expr: shift_stmt_expr
+             | and_stmt_expr AMPERSAND shift_stmt_expr
+
+shift_stmt_expr: primary_stmt_expr
+               | shift_stmt_expr LSHIFT primary_stmt_expr
+               | shift_stmt_expr RSHIFT primary_stmt_expr
+
+primary_stmt_expr: symbol_expr
+                  | integer_expr
+                  | boolean_expr
+                  | meta_expr
+                  | rt_expr
+                  | tunnel_expr
+                  | ct_expr
+                  | numgen_expr
+                  | hash_expr
+                  | payload_expr
+                  | keyword_expr
+                  | socket_expr
+                  | fib_expr
+                  | osf_expr
+                  | LPAREN basic_stmt_expr RPAREN
+
+// ---------------------------------------------------------------------------
+// meta expressions and statements
+// (meta_expr and meta_key* are in 15_expr.lark)
+// ---------------------------------------------------------------------------
+
+meta_stmt: META meta_key SET stmt_expr
+         | meta_key_unqualified SET stmt_expr
+         | NOTRACK
+         | FLOW (OFFLOAD | ADD) AT string4
+
+// ---------------------------------------------------------------------------
+// ct expressions and statements
+// (ct_expr and helpers are in 15_expr.lark)
+// ---------------------------------------------------------------------------
+
+ct_stmt: CT ct_key SET stmt_expr
+       | CT ct_dir ct_key_dir_optional SET stmt_expr
+
+// ---------------------------------------------------------------------------
+// Other selector expressions
+// (numgen/fib/rt/xfrm selectors are in 15_expr.lark)
+// ---------------------------------------------------------------------------
+
+hash_expr: JHASH expr MOD NUM (SEED NUM)? offset_opt
+         | SYMHASH MOD NUM offset_opt
+
+// ---------------------------------------------------------------------------
+// payload expressions
+// ---------------------------------------------------------------------------
+
+payload_expr: payload_raw_expr
+            | eth_hdr_expr
+            | vlan_hdr_expr
+            | arp_hdr_expr
+            | ip_hdr_expr
+            | icmp_hdr_expr
+            | igmp_hdr_expr
+            | ip6_hdr_expr
+            | icmp6_hdr_expr
+            | auth_hdr_expr
+            | esp_hdr_expr
+            | comp_hdr_expr
+            | udp_hdr_expr
+            | udplite_hdr_expr
+            | tcp_hdr_expr
+            | dccp_hdr_expr
+            | sctp_hdr_expr
+            | th_hdr_expr
+            | vxlan_hdr_expr
+            | geneve_hdr_expr
+            | gre_hdr_expr
+            | gretap_hdr_expr
+
+inner_inet_expr: ip_hdr_expr
+               | icmp_hdr_expr
+               | igmp_hdr_expr
+               | ip6_hdr_expr
+               | icmp6_hdr_expr
+               | auth_hdr_expr
+               | esp_hdr_expr
+               | comp_hdr_expr
+               | udp_hdr_expr
+               | udplite_hdr_expr
+               | tcp_hdr_expr
+               | dccp_hdr_expr
+               | sctp_hdr_expr
+               | th_hdr_expr
+inner_expr: inner_eth_expr | inner_inet_expr
+
+vxlan_hdr_expr: VXLAN vxlan_hdr_field
+              | VXLAN inner_expr
+vxlan_hdr_field: VNI | FLAGS
+
+geneve_hdr_expr: GENEVE geneve_hdr_field
+               | GENEVE inner_expr
+geneve_hdr_field: VNI | TYPE
+
+gre_hdr_expr: GRE gre_hdr_field
+            | GRE inner_inet_expr
+gre_hdr_field: HDRVERSION | FLAGS | PROTOCOL
+
+gretap_hdr_expr: GRETAP inner_expr
+
+exthdr_expr: hbh_hdr_expr
+           | rt_hdr_expr
+           | rt0_hdr_expr
+           | rt2_hdr_expr
+           | rt4_hdr_expr
+           | frag_hdr_expr
+           | dst_hdr_expr
+           | mh_hdr_expr
+
+// ---------------------------------------------------------------------------
+// payload_stmt
+// ---------------------------------------------------------------------------
+
+payload_stmt: payload_expr SET stmt_expr

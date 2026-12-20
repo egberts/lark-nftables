@@ -1,0 +1,70 @@
+// Stage 6: remaining simple statements -- queue, dup, fwd, synproxy,
+// TCP option stripping and the xtables compatibility placeholder.
+// (parser_bison.y queue_stmt, dup_stmt, fwd_stmt, synproxy_stmt,
+//  optstrip_stmt and xt_stmt)
+
+// queue [num <expr>] [bypass|fanout ...]
+//     | queue to <queue_stmt_expr>
+//     | queue flags <flags> to <queue_stmt_expr>
+//     | queue flags <flags> num <queue_stmt_expr_simple>
+queue_stmt: queue_stmt_compat
+          | QUEUE TO queue_stmt_expr
+          | QUEUE FLAGS queue_stmt_flags TO queue_stmt_expr
+          | QUEUE FLAGS queue_stmt_flags QUEUENUM queue_stmt_expr_simple
+
+queue_stmt_compat: queue_stmt_alloc
+                 | queue_stmt_alloc queue_stmt_args
+queue_stmt_alloc: QUEUE
+queue_stmt_args: queue_stmt_arg
+               | queue_stmt_args queue_stmt_arg
+queue_stmt_arg: QUEUENUM queue_stmt_expr_simple
+              | queue_stmt_flags
+
+queue_stmt_expr_simple: integer_expr
+                      | variable_expr
+                      | queue_expr DASH queue_expr
+queue_stmt_expr: numgen_expr
+               | hash_expr
+               | map_expr
+               | queue_stmt_expr_simple
+
+queue_stmt_flags: queue_stmt_flag
+                | queue_stmt_flags COMMA queue_stmt_flag
+queue_stmt_flag: BYPASS | FANOUT
+
+// dup to <stmt_expr> [device <stmt_expr>]
+dup_stmt: DUP TO stmt_expr
+        | DUP TO stmt_expr DEVICE stmt_expr
+
+// fwd to <stmt_expr>
+//   | fwd <nf_key_proto> to <stmt_expr> device <stmt_expr>
+fwd_stmt: FWD TO stmt_expr
+        | FWD nf_key_proto TO stmt_expr DEVICE stmt_expr
+
+// synproxy [mss <num>] [wscale <num>] [timestamp] [sack-perm] ...
+synproxy_stmt: synproxy_stmt_alloc
+             | synproxy_stmt_alloc synproxy_args
+synproxy_stmt_alloc: SYNPROXY
+synproxy_args: synproxy_arg
+             | synproxy_args synproxy_arg
+synproxy_arg: MSS NUM
+            | synproxy_wscale
+            | TIMESTAMP
+            | SACK_PERM
+synproxy_wscale: WSCALE NUM
+
+// reset tcp option <tcp option kind>
+optstrip_stmt: RESET TCP OPTION optstrip_option_type
+
+// parser_bison.y uses tcp_hdr_option_type here.  Duplicate the alternatives
+// so the LALR state after a numeric option kind is independent of the
+// `tcp option <kind> length ...` state (bison's default reduction pops the
+// TCP scope before looking ahead at the next statement).
+optstrip_option_type: ECHO | EOL | FASTOPEN | MD5SIG | MPTCP | MSS | NOP
+                    | SACK_PERM | TIMESTAMP | WINDOW
+                    | tcp_hdr_option_sack | NUM
+
+// xt <unquoted string> <string>
+// The first token is scanner.l STRING, which also covers numeric-leading
+// address/timestamp/classid forms (plain_string4); the second is `string`.
+xt_stmt: XT plain_string4 string4

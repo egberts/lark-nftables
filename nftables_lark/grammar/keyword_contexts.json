@@ -1,0 +1,2486 @@
+{
+ "a-rwnd": {
+  "token": "A_RWND",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "abort": {
+  "token": "ABORT",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "accept": {
+  "token": "ACCEPT",
+  "conds": [
+   "*"
+  ]
+ },
+ "ackseq": {
+  "token": "ACKSEQ",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "add": {
+  "token": "ADD",
+  "conds": [
+   "*"
+  ]
+ },
+ "addr": {
+  "token": "ADDR",
+  "conds": [
+   "SCANSTATE_EXPR_RT",
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6",
+   "SCANSTATE_STMT_NAT"
+  ]
+ },
+ "ah": {
+  "token": "AH",
+  "conds": [
+   "*"
+  ]
+ },
+ "alert": {
+  "token": "ALERT",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "all": {
+  "token": "ALL",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "and": {
+  "token": "AMPERSAND",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "arp": {
+  "token": "ARP",
+  "conds": [
+   "*"
+  ]
+ },
+ "asconf": {
+  "token": "ASCONF",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "asconf-ack": {
+  "token": "ASCONF_ACK",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "audit": {
+  "token": "AUDIT",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "auto-merge": {
+  "token": "AUTOMERGE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "avgpkt": {
+  "token": "AVGPKT",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "bridge": {
+  "token": "BRIDGE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "broute": {
+  "token": "BROUTE",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "burst": {
+  "token": "BURST",
+  "conds": [
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "bypass": {
+  "token": "BYPASS",
+  "conds": [
+   "SCANSTATE_EXPR_QUEUE"
+  ]
+ },
+ "bytes": {
+  "token": "BYTES",
+  "conds": [
+   "SCANSTATE_COUNTER",
+   "SCANSTATE_CT",
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_QUOTA",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "cfi": {
+  "token": "CFI",
+  "conds": [
+   "SCANSTATE_VLAN"
+  ]
+ },
+ "cgroup": {
+  "token": "CGROUP",
+  "conds": [
+   "*"
+  ]
+ },
+ "cgroupv2": {
+  "token": "CGROUPV2",
+  "conds": [
+   "SCANSTATE_EXPR_SOCKET"
+  ]
+ },
+ "chain": {
+  "token": "CHAIN",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "chains": {
+  "token": "CHAINS",
+  "conds": [
+   "SCANSTATE_CMD_LIST",
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "check": {
+  "token": "CHECK",
+  "conds": [
+   "SCANSTATE_EXPR_FIB"
+  ]
+ },
+ "checksum": {
+  "token": "CHECKSUM",
+  "conds": [
+   "SCANSTATE_EXPR_MH",
+   "SCANSTATE_EXPR_UDP",
+   "SCANSTATE_EXPR_UDPLITE",
+   "SCANSTATE_ICMP",
+   "SCANSTATE_IGMP",
+   "SCANSTATE_IP",
+   "SCANSTATE_SCTP",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "chunk": {
+  "token": "CHUNK",
+  "conds": [
+   "SCANSTATE_SCTP"
+  ]
+ },
+ "class": {
+  "token": "CLASS",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "classid": {
+  "token": "CLASSID",
+  "conds": [
+   "SCANSTATE_EXPR_RT",
+   "SCANSTATE_TYPE"
+  ]
+ },
+ "code": {
+  "token": "CODE",
+  "conds": [
+   "SCANSTATE_ICMP"
+  ]
+ },
+ "comment": {
+  "token": "COMMENT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "comp": {
+  "token": "COMP",
+  "conds": [
+   "*"
+  ]
+ },
+ "constant": {
+  "token": "CONSTANT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "continue": {
+  "token": "CONTINUE",
+  "conds": [
+   "*"
+  ]
+ },
+ "cookie-ack": {
+  "token": "COOKIE_ACK",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "cookie-echo": {
+  "token": "COOKIE_ECHO",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "count": {
+  "token": "COUNT",
+  "conds": [
+   "SCANSTATE_CMD_LIST",
+   "SCANSTATE_CT",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "counter": {
+  "token": "COUNTER",
+  "conds": [
+   "*"
+  ]
+ },
+ "counters": {
+  "token": "COUNTERS",
+  "conds": [
+   "SCANSTATE_CMD_LIST",
+   "SCANSTATE_CMD_RESET"
+  ]
+ },
+ "counts": {
+  "token": "COUNTS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "cpi": {
+  "token": "CPI",
+  "conds": [
+   "SCANSTATE_EXPR_COMP"
+  ]
+ },
+ "cpu": {
+  "token": "CPU",
+  "conds": [
+   "*"
+  ]
+ },
+ "create": {
+  "token": "CREATE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "crit": {
+  "token": "CRIT",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "csumcov": {
+  "token": "CSUMCOV",
+  "conds": [
+   "SCANSTATE_EXPR_UDPLITE"
+  ]
+ },
+ "ct": {
+  "token": "CT",
+  "conds": [
+   "*"
+  ]
+ },
+ "cum-tsn-ack": {
+  "token": "CUM_TSN_ACK",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "cwr": {
+  "token": "CWR",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "daddr": {
+  "token": "DADDR",
+  "conds": [
+   "SCANSTATE_ARP",
+   "SCANSTATE_CT",
+   "SCANSTATE_ETH",
+   "SCANSTATE_EXPR_FIB",
+   "SCANSTATE_EXPR_IPSEC",
+   "SCANSTATE_ICMP",
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6"
+  ]
+ },
+ "data": {
+  "token": "DATA",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK",
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "day": {
+  "token": "DAY",
+  "conds": [
+   "*"
+  ]
+ },
+ "dccp": {
+  "token": "DCCP",
+  "conds": [
+   "*"
+  ]
+ },
+ "debug": {
+  "token": "DEBUG_TOKEN",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "define": {
+  "token": "DEFINE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "dei": {
+  "token": "DEI",
+  "conds": [
+   "SCANSTATE_VLAN"
+  ]
+ },
+ "delete": {
+  "token": "DELETE",
+  "conds": [
+   "*"
+  ]
+ },
+ "describe": {
+  "token": "DESCRIBE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "destroy": {
+  "token": "DESTROY",
+  "conds": [
+   "INITIAL",
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "device": {
+  "token": "DEVICE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "devices": {
+  "token": "DEVICES",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "direction": {
+  "token": "DIRECTION",
+  "conds": [
+   "SCANSTATE_CT",
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "dnat": {
+  "token": "DNAT",
+  "conds": [
+   "*"
+  ]
+ },
+ "doff": {
+  "token": "DOFF",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "dport": {
+  "token": "DPORT",
+  "conds": [
+   "SCANSTATE_CT",
+   "SCANSTATE_EXPR_DCCP",
+   "SCANSTATE_EXPR_TH",
+   "SCANSTATE_EXPR_UDP",
+   "SCANSTATE_EXPR_UDPLITE",
+   "SCANSTATE_SCTP",
+   "SCANSTATE_TCP",
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "drop": {
+  "token": "DROP",
+  "conds": [
+   "*"
+  ]
+ },
+ "dscp": {
+  "token": "DSCP",
+  "conds": [
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6",
+   "SCANSTATE_TYPE"
+  ]
+ },
+ "dst": {
+  "token": "DST",
+  "conds": [
+   "*"
+  ]
+ },
+ "dup": {
+  "token": "DUP",
+  "conds": [
+   "*"
+  ]
+ },
+ "dynamic": {
+  "token": "DYNAMIC",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "echo": {
+  "token": "ECHO",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "ecn": {
+  "token": "ECN",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "ecne": {
+  "token": "ECNE",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "egress": {
+  "token": "EGRESS",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "element": {
+  "token": "ELEMENT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "elements": {
+  "token": "ELEMENTS",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "emerg": {
+  "token": "EMERG",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "eol": {
+  "token": "EOL",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "eq": {
+  "token": "EQ",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "err": {
+  "token": "ERR",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "error": {
+  "token": "ERROR",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "erspan": {
+  "token": "ERSPAN",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "esp": {
+  "token": "ESP",
+  "conds": [
+   "*"
+  ]
+ },
+ "ether": {
+  "token": "ETHER",
+  "conds": [
+   "*"
+  ]
+ },
+ "event": {
+  "token": "EVENT",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "exists": {
+  "token": "EXISTS",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "expectation": {
+  "token": "EXPECTATION",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "expiration": {
+  "token": "EXPIRATION",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "expires": {
+  "token": "EXPIRES",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "export": {
+  "token": "EXPORT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "exthdr": {
+  "token": "EXTHDR",
+  "conds": [
+   "*"
+  ]
+ },
+ "fanout": {
+  "token": "FANOUT",
+  "conds": [
+   "SCANSTATE_EXPR_QUEUE"
+  ]
+ },
+ "fastopen": {
+  "token": "FASTOPEN",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "fib": {
+  "token": "FIB",
+  "conds": [
+   "*"
+  ]
+ },
+ "filter": {
+  "token": "FILTER",
+  "conds": [
+   "SCANSTATE_TYPE"
+  ]
+ },
+ "flags": {
+  "token": "FLAGS",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "flow": {
+  "token": "FLOW",
+  "conds": [
+   "*"
+  ]
+ },
+ "flowlabel": {
+  "token": "FLOWLABEL",
+  "conds": [
+   "SCANSTATE_IP6"
+  ]
+ },
+ "flowtable": {
+  "token": "FLOWTABLE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "flowtables": {
+  "token": "FLOWTABLES",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "flush": {
+  "token": "FLUSH",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "forward-tsn": {
+  "token": "FORWARD_TSN",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "frag": {
+  "token": "FRAG",
+  "conds": [
+   "*"
+  ]
+ },
+ "frag-off": {
+  "token": "FRAG_OFF",
+  "conds": [
+   "SCANSTATE_EXPR_FRAG",
+   "SCANSTATE_IP"
+  ]
+ },
+ "fully-random": {
+  "token": "FULLY_RANDOM",
+  "conds": [
+   "SCANSTATE_STMT_NAT"
+  ]
+ },
+ "fwd": {
+  "token": "FWD",
+  "conds": [
+   "*"
+  ]
+ },
+ "gateway": {
+  "token": "GATEWAY",
+  "conds": [
+   "SCANSTATE_ICMP"
+  ]
+ },
+ "gbp": {
+  "token": "GBP",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "gc-interval": {
+  "token": "GC_INTERVAL",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "ge": {
+  "token": "GTE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "geneve": {
+  "token": "GENEVE",
+  "conds": [
+   "*"
+  ]
+ },
+ "get": {
+  "token": "GET",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "goto": {
+  "token": "GOTO",
+  "conds": [
+   "*"
+  ]
+ },
+ "gre": {
+  "token": "GRE",
+  "conds": [
+   "*"
+  ]
+ },
+ "gretap": {
+  "token": "GRETAP",
+  "conds": [
+   "*"
+  ]
+ },
+ "group": {
+  "token": "GROUP",
+  "conds": [
+   "SCANSTATE_IGMP",
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "gt": {
+  "token": "GT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "handle": {
+  "token": "HANDLE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "hbh": {
+  "token": "HBH",
+  "conds": [
+   "*"
+  ]
+ },
+ "hdrlength": {
+  "token": "HDRLENGTH",
+  "conds": [
+   "SCANSTATE_EXPR_AH",
+   "SCANSTATE_EXPR_DST",
+   "SCANSTATE_EXPR_HBH",
+   "SCANSTATE_EXPR_MH",
+   "SCANSTATE_EXPR_RT",
+   "SCANSTATE_IP"
+  ]
+ },
+ "heartbeat": {
+  "token": "HEARTBEAT",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "heartbeat-ack": {
+  "token": "HEARTBEAT_ACK",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "helper": {
+  "token": "HELPER",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "helpers": {
+  "token": "HELPERS",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "hlen": {
+  "token": "HLEN",
+  "conds": [
+   "SCANSTATE_ARP"
+  ]
+ },
+ "hook": {
+  "token": "HOOK",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "hooks": {
+  "token": "HOOKS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "hoplimit": {
+  "token": "HOPLIMIT",
+  "conds": [
+   "SCANSTATE_IP6"
+  ]
+ },
+ "hour": {
+  "token": "HOUR",
+  "conds": [
+   "*"
+  ]
+ },
+ "htype": {
+  "token": "HTYPE",
+  "conds": [
+   "SCANSTATE_ARP"
+  ]
+ },
+ "ibrhwaddr": {
+  "token": "BRIFHWADDR",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "ibriport": {
+  "token": "IBRIDGENAME",
+  "conds": [
+   "*"
+  ]
+ },
+ "ibrname": {
+  "token": "IBRIDGENAME",
+  "conds": [
+   "*"
+  ]
+ },
+ "ibrpvid": {
+  "token": "IBRPVID",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "ibrvproto": {
+  "token": "IBRVPROTO",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "icmp": {
+  "token": "ICMP",
+  "conds": [
+   "*"
+  ]
+ },
+ "icmpv6": {
+  "token": "ICMP6",
+  "conds": [
+   "*"
+  ]
+ },
+ "icmpx": {
+  "token": "ICMPX",
+  "conds": [
+   "SCANSTATE_STMT_REJECT"
+  ]
+ },
+ "id": {
+  "token": "ID",
+  "conds": [
+   "SCANSTATE_CT",
+   "SCANSTATE_EXPR_FRAG",
+   "SCANSTATE_ICMP",
+   "SCANSTATE_IP",
+   "SCANSTATE_TUNNEL",
+   "SCANSTATE_VLAN"
+  ]
+ },
+ "igmp": {
+  "token": "IGMP",
+  "conds": [
+   "*"
+  ]
+ },
+ "iif": {
+  "token": "IIF",
+  "conds": [
+   "*"
+  ]
+ },
+ "iifgroup": {
+  "token": "IIFGROUP",
+  "conds": [
+   "*"
+  ]
+ },
+ "iifkind": {
+  "token": "IIFKIND",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "iifname": {
+  "token": "IIFNAME",
+  "conds": [
+   "*"
+  ]
+ },
+ "iiftype": {
+  "token": "IIFTYPE",
+  "conds": [
+   "*"
+  ]
+ },
+ "import": {
+  "token": "IMPORT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "in": {
+  "token": "IN",
+  "conds": [
+   "SCANSTATE_EXPR_IPSEC"
+  ]
+ },
+ "inc": {
+  "token": "INC",
+  "conds": [
+   "SCANSTATE_EXPR_NUMGEN"
+  ]
+ },
+ "include": {
+  "token": "INCLUDE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "index": {
+  "token": "INDEX",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "inet": {
+  "token": "INET",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "info": {
+  "token": "INFO",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "ingress": {
+  "token": "INGRESS",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "init": {
+  "token": "INIT",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "init-ack": {
+  "token": "INIT_ACK",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "init-tag": {
+  "token": "INIT_TAG",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "initial-tsn": {
+  "token": "INIT_TSN",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "insert": {
+  "token": "INSERT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "interval": {
+  "token": "INTERVAL",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "ip": {
+  "token": "IP",
+  "conds": [
+   "*"
+  ]
+ },
+ "ip6": {
+  "token": "IP6",
+  "conds": [
+   "*"
+  ]
+ },
+ "ipsec": {
+  "token": "IPSEC",
+  "conds": [
+   "*"
+  ]
+ },
+ "jhash": {
+  "token": "JHASH",
+  "conds": [
+   "*"
+  ]
+ },
+ "json": {
+  "token": "JSON",
+  "conds": [
+   "SCANSTATE_CMD_EXPORT",
+   "SCANSTATE_CMD_IMPORT",
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "jump": {
+  "token": "JUMP",
+  "conds": [
+   "*"
+  ]
+ },
+ "kbytes": {
+  "token": "KBYTES",
+  "conds": [
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_QUOTA",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "l3proto": {
+  "token": "L3PROTOCOL",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "l4proto": {
+  "token": "L4PROTO",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "label": {
+  "token": "LABEL",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "last": {
+  "token": "LAST",
+  "conds": [
+   "*"
+  ]
+ },
+ "last-entry": {
+  "token": "LAST_ENT",
+  "conds": [
+   "SCANSTATE_EXPR_RT"
+  ]
+ },
+ "le": {
+  "token": "LTE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "left": {
+  "token": "LEFT",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "length": {
+  "token": "LENGTH",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK",
+   "SCANSTATE_EXPR_UDP",
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6",
+   "SCANSTATE_META",
+   "SCANSTATE_SCTP",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "level": {
+  "token": "LEVEL",
+  "conds": [
+   "SCANSTATE_EXPR_SOCKET",
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "limit": {
+  "token": "LIMIT",
+  "conds": [
+   "*"
+  ]
+ },
+ "limits": {
+  "token": "LIMITS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "list": {
+  "token": "LIST",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "ll": {
+  "token": "LL_HDR",
+  "conds": [
+   "SCANSTATE_AT"
+  ]
+ },
+ "log": {
+  "token": "LOG",
+  "conds": [
+   "*"
+  ]
+ },
+ "loose": {
+  "token": "LOOSE",
+  "conds": [
+   "SCANSTATE_EXPR_OSF"
+  ]
+ },
+ "lowest-tsn": {
+  "token": "LOWEST_TSN",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "lshift": {
+  "token": "LSHIFT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "lsrr": {
+  "token": "LSRR",
+  "conds": [
+   "SCANSTATE_IP"
+  ]
+ },
+ "lt": {
+  "token": "LT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "map": {
+  "token": "MAP",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "maps": {
+  "token": "MAPS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "mark": {
+  "token": "MARK",
+  "conds": [
+   "*"
+  ]
+ },
+ "masquerade": {
+  "token": "MASQUERADE",
+  "conds": [
+   "*"
+  ]
+ },
+ "max-delay": {
+  "token": "MAXDELAY",
+  "conds": [
+   "SCANSTATE_ICMP"
+  ]
+ },
+ "maxseg": {
+  "token": "MSS",
+  "conds": [
+   "SCANSTATE_STMT_SYNPROXY",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "mbytes": {
+  "token": "MBYTES",
+  "conds": [
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_QUOTA",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "md5sig": {
+  "token": "MD5SIG",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "memory": {
+  "token": "MEMORY",
+  "conds": [
+   "SCANSTATE_POLICY"
+  ]
+ },
+ "meta": {
+  "token": "META",
+  "conds": [
+   "*"
+  ]
+ },
+ "meter": {
+  "token": "METER",
+  "conds": [
+   "*"
+  ]
+ },
+ "meters": {
+  "token": "METERS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "mh": {
+  "token": "MH",
+  "conds": [
+   "*"
+  ]
+ },
+ "minute": {
+  "token": "MINUTE",
+  "conds": [
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "missing": {
+  "token": "MISSING",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "mod": {
+  "token": "MOD",
+  "conds": [
+   "SCANSTATE_EXPR_HASH",
+   "SCANSTATE_EXPR_NUMGEN"
+  ]
+ },
+ "monitor": {
+  "token": "MONITOR",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "more-fragments": {
+  "token": "MORE_FRAGMENTS",
+  "conds": [
+   "SCANSTATE_EXPR_FRAG"
+  ]
+ },
+ "mptcp": {
+  "token": "MPTCP",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "mrt": {
+  "token": "MRT",
+  "conds": [
+   "SCANSTATE_IGMP"
+  ]
+ },
+ "mss": {
+  "token": "MSS",
+  "conds": [
+   "SCANSTATE_STMT_SYNPROXY",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "mtu": {
+  "token": "MTU",
+  "conds": [
+   "SCANSTATE_EXPR_RT",
+   "SCANSTATE_ICMP"
+  ]
+ },
+ "name": {
+  "token": "NAME",
+  "conds": [
+   "SCANSTATE_COUNTER",
+   "SCANSTATE_CT",
+   "SCANSTATE_EXPR_OSF",
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_QUOTA",
+   "SCANSTATE_STMT_SYNPROXY",
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "nat": {
+  "token": "NAT",
+  "conds": [
+   "SCANSTATE_TYPE"
+  ]
+ },
+ "ne": {
+  "token": "NEQ",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "netdev": {
+  "token": "NETDEV",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "never": {
+  "token": "NEVER",
+  "conds": [
+   "SCANSTATE_LAST"
+  ]
+ },
+ "new": {
+  "token": "NEW",
+  "conds": [
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "new-cum-tsn": {
+  "token": "NEW_CUM_TSN",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "nexthdr": {
+  "token": "NEXTHDR",
+  "conds": [
+   "SCANSTATE_EXPR_AH",
+   "SCANSTATE_EXPR_COMP",
+   "SCANSTATE_EXPR_DST",
+   "SCANSTATE_EXPR_FRAG",
+   "SCANSTATE_EXPR_HBH",
+   "SCANSTATE_EXPR_MH",
+   "SCANSTATE_EXPR_RT",
+   "SCANSTATE_IP6"
+  ]
+ },
+ "nexthop": {
+  "token": "NEXTHOP",
+  "conds": [
+   "SCANSTATE_EXPR_RT"
+  ]
+ },
+ "nfproto": {
+  "token": "NFPROTO",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "nftrace": {
+  "token": "NFTRACE",
+  "conds": [
+   "*"
+  ]
+ },
+ "nh": {
+  "token": "NETWORK_HDR",
+  "conds": [
+   "SCANSTATE_AT"
+  ]
+ },
+ "noop": {
+  "token": "NOP",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "nop": {
+  "token": "NOP",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "not": {
+  "token": "NOT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "notice": {
+  "token": "NOTICE",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "notrack": {
+  "token": "NOTRACK",
+  "conds": [
+   "*"
+  ]
+ },
+ "num": {
+  "token": "QUEUENUM",
+  "conds": [
+   "SCANSTATE_EXPR_QUEUE"
+  ]
+ },
+ "num-dup-tsns": {
+  "token": "NUM_DUP_TSNS",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "num-gap-ack-blocks": {
+  "token": "NUM_GACK_BLOCKS",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "num-inbound-streams": {
+  "token": "NUM_ISTREAMS",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "num-outbound-streams": {
+  "token": "NUM_OSTREAMS",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "numgen": {
+  "token": "NUMGEN",
+  "conds": [
+   "*"
+  ]
+ },
+ "obriport": {
+  "token": "OBRIDGENAME",
+  "conds": [
+   "*"
+  ]
+ },
+ "obrname": {
+  "token": "OBRIDGENAME",
+  "conds": [
+   "*"
+  ]
+ },
+ "offload": {
+  "token": "OFFLOAD",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "offset": {
+  "token": "OFFSET",
+  "conds": [
+   "SCANSTATE_EXPR_HASH",
+   "SCANSTATE_EXPR_NUMGEN"
+  ]
+ },
+ "oif": {
+  "token": "OIF",
+  "conds": [
+   "*"
+  ]
+ },
+ "oifgroup": {
+  "token": "OIFGROUP",
+  "conds": [
+   "*"
+  ]
+ },
+ "oifkind": {
+  "token": "OIFKIND",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "oifname": {
+  "token": "OIFNAME",
+  "conds": [
+   "*"
+  ]
+ },
+ "oiftype": {
+  "token": "OIFTYPE",
+  "conds": [
+   "*"
+  ]
+ },
+ "operation": {
+  "token": "OPERATION",
+  "conds": [
+   "SCANSTATE_ARP"
+  ]
+ },
+ "opt-type": {
+  "token": "OPTTYPE",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "option": {
+  "token": "OPTION",
+  "conds": [
+   "SCANSTATE_EXPR_DCCP",
+   "SCANSTATE_IP",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "options": {
+  "token": "OPTIONS",
+  "conds": [
+   "SCANSTATE_IP",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "or": {
+  "token": "PIPE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "original": {
+  "token": "ORIGINAL",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "osf": {
+  "token": "OSF",
+  "conds": [
+   "*"
+  ]
+ },
+ "out": {
+  "token": "OUT",
+  "conds": [
+   "SCANSTATE_EXPR_IPSEC"
+  ]
+ },
+ "over": {
+  "token": "OVER",
+  "conds": [
+   "SCANSTATE_CT",
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_QUOTA",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "packets": {
+  "token": "PACKETS",
+  "conds": [
+   "SCANSTATE_COUNTER",
+   "SCANSTATE_CT",
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "param-problem": {
+  "token": "PPTR",
+  "conds": [
+   "SCANSTATE_ICMP"
+  ]
+ },
+ "path": {
+  "token": "PATH",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "pcp": {
+  "token": "PCP",
+  "conds": [
+   "SCANSTATE_VLAN"
+  ]
+ },
+ "performance": {
+  "token": "PERFORMANCE",
+  "conds": [
+   "SCANSTATE_POLICY"
+  ]
+ },
+ "persistent": {
+  "token": "PERSISTENT",
+  "conds": [
+   "SCANSTATE_STMT_NAT"
+  ]
+ },
+ "pkttype": {
+  "token": "PKTTYPE",
+  "conds": [
+   "*"
+  ]
+ },
+ "plen": {
+  "token": "PLEN",
+  "conds": [
+   "SCANSTATE_ARP"
+  ]
+ },
+ "policy": {
+  "token": "POLICY",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "port": {
+  "token": "PORT",
+  "conds": [
+   "SCANSTATE_STMT_NAT"
+  ]
+ },
+ "position": {
+  "token": "POSITION",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "ppid": {
+  "token": "PPID",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "prefix": {
+  "token": "PREFIX",
+  "conds": [
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6",
+   "SCANSTATE_STMT_LOG",
+   "SCANSTATE_STMT_NAT"
+  ]
+ },
+ "priority": {
+  "token": "PRIORITY",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "proto-dst": {
+  "token": "PROTO_DST",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "proto-src": {
+  "token": "PROTO_SRC",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "protocol": {
+  "token": "PROTOCOL",
+  "conds": [
+   "SCANSTATE_CT",
+   "SCANSTATE_GRE",
+   "SCANSTATE_IP",
+   "SCANSTATE_META",
+   "SCANSTATE_TYPE"
+  ]
+ },
+ "ptr": {
+  "token": "PTR",
+  "conds": [
+   "SCANSTATE_IP"
+  ]
+ },
+ "ptype": {
+  "token": "PTYPE",
+  "conds": [
+   "SCANSTATE_ARP"
+  ]
+ },
+ "queue": {
+  "token": "QUEUE",
+  "conds": [
+   "*"
+  ]
+ },
+ "queue-threshold": {
+  "token": "QUEUE_THRESHOLD",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "quota": {
+  "token": "QUOTA",
+  "conds": [
+   "*"
+  ]
+ },
+ "quotas": {
+  "token": "QUOTAS",
+  "conds": [
+   "SCANSTATE_CMD_LIST",
+   "SCANSTATE_CMD_RESET"
+  ]
+ },
+ "ra": {
+  "token": "RA",
+  "conds": [
+   "SCANSTATE_IP"
+  ]
+ },
+ "random": {
+  "token": "RANDOM",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "rate": {
+  "token": "RATE",
+  "conds": [
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "redefine": {
+  "token": "REDEFINE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "redirect": {
+  "token": "REDIRECT",
+  "conds": [
+   "*"
+  ]
+ },
+ "reject": {
+  "token": "REJECT",
+  "conds": [
+   "*"
+  ]
+ },
+ "rename": {
+  "token": "RENAME",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "replace": {
+  "token": "REPLACE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "reply": {
+  "token": "REPLY",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "reqid": {
+  "token": "REQID",
+  "conds": [
+   "SCANSTATE_EXPR_IPSEC"
+  ]
+ },
+ "reserved": {
+  "token": "RESERVED",
+  "conds": [
+   "SCANSTATE_EXPR_AH",
+   "SCANSTATE_EXPR_FRAG",
+   "SCANSTATE_EXPR_MH",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "reserved2": {
+  "token": "RESERVED2",
+  "conds": [
+   "SCANSTATE_EXPR_FRAG"
+  ]
+ },
+ "reset": {
+  "token": "RESET",
+  "conds": [
+   "*"
+  ]
+ },
+ "return": {
+  "token": "RETURN",
+  "conds": [
+   "*"
+  ]
+ },
+ "right": {
+  "token": "RIGHT",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "route": {
+  "token": "ROUTE",
+  "conds": [
+   "SCANSTATE_TYPE"
+  ]
+ },
+ "rr": {
+  "token": "RR",
+  "conds": [
+   "SCANSTATE_IP"
+  ]
+ },
+ "rshift": {
+  "token": "RSHIFT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "rt": {
+  "token": "RT",
+  "conds": [
+   "*"
+  ]
+ },
+ "rt0": {
+  "token": "RT0",
+  "conds": [
+   "*"
+  ]
+ },
+ "rt2": {
+  "token": "RT2",
+  "conds": [
+   "*"
+  ]
+ },
+ "rtclassid": {
+  "token": "RTCLASSID",
+  "conds": [
+   "*"
+  ]
+ },
+ "rule": {
+  "token": "RULE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "rules": {
+  "token": "RULES",
+  "conds": [
+   "SCANSTATE_CMD_LIST",
+   "SCANSTATE_CMD_MONITOR",
+   "SCANSTATE_CMD_RESET"
+  ]
+ },
+ "ruleset": {
+  "token": "RULESET",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "sack": {
+  "token": "SACK",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "sack-perm": {
+  "token": "SACK_PERM",
+  "conds": [
+   "SCANSTATE_STMT_SYNPROXY",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "sack-permitted": {
+  "token": "SACK_PERM",
+  "conds": [
+   "SCANSTATE_STMT_SYNPROXY",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "sack0": {
+  "token": "SACK0",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "sack1": {
+  "token": "SACK1",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "sack2": {
+  "token": "SACK2",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "sack3": {
+  "token": "SACK3",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "saddr": {
+  "token": "SADDR",
+  "conds": [
+   "SCANSTATE_ARP",
+   "SCANSTATE_CT",
+   "SCANSTATE_ETH",
+   "SCANSTATE_EXPR_FIB",
+   "SCANSTATE_EXPR_IPSEC",
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6"
+  ]
+ },
+ "sctp": {
+  "token": "SCTP",
+  "conds": [
+   "*"
+  ]
+ },
+ "sdif": {
+  "token": "SDIF",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "sdifname": {
+  "token": "SDIFNAME",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "secmark": {
+  "token": "SECMARK",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "secmarks": {
+  "token": "SECMARKS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "second": {
+  "token": "SECOND",
+  "conds": [
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "secpath": {
+  "token": "IPSEC",
+  "conds": [
+   "SCANSTATE_META"
+  ]
+ },
+ "seed": {
+  "token": "SEED",
+  "conds": [
+   "SCANSTATE_EXPR_HASH"
+  ]
+ },
+ "seg-left": {
+  "token": "SEG_LEFT",
+  "conds": [
+   "SCANSTATE_EXPR_RT"
+  ]
+ },
+ "seqno": {
+  "token": "SEQNO",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "sequence": {
+  "token": "SEQUENCE",
+  "conds": [
+   "SCANSTATE_EXPR_AH",
+   "SCANSTATE_EXPR_ESP",
+   "SCANSTATE_ICMP",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "set": {
+  "token": "SET",
+  "conds": [
+   "*"
+  ]
+ },
+ "sets": {
+  "token": "SETS",
+  "conds": [
+   "SCANSTATE_CMD_LIST",
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "shutdown": {
+  "token": "SHUTDOWN",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "shutdown-ack": {
+  "token": "SHUTDOWN_ACK",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "shutdown-complete": {
+  "token": "SHUTDOWN_COMPLETE",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "sid": {
+  "token": "SID",
+  "conds": [
+   "SCANSTATE_EXPR_RT"
+  ]
+ },
+ "size": {
+  "token": "SIZE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "skgid": {
+  "token": "SKGID",
+  "conds": [
+   "*"
+  ]
+ },
+ "skip": {
+  "token": "SKIP",
+  "conds": [
+   "SCANSTATE_EXPR_OSF"
+  ]
+ },
+ "skuid": {
+  "token": "SKUID",
+  "conds": [
+   "*"
+  ]
+ },
+ "snaplen": {
+  "token": "SNAPLEN",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "snat": {
+  "token": "SNAT",
+  "conds": [
+   "*"
+  ]
+ },
+ "socket": {
+  "token": "SOCKET",
+  "conds": [
+   "*"
+  ]
+ },
+ "spi": {
+  "token": "SPI",
+  "conds": [
+   "SCANSTATE_EXPR_AH",
+   "SCANSTATE_EXPR_ESP",
+   "SCANSTATE_EXPR_IPSEC"
+  ]
+ },
+ "spnum": {
+  "token": "SPNUM",
+  "conds": [
+   "SCANSTATE_EXPR_IPSEC"
+  ]
+ },
+ "sport": {
+  "token": "SPORT",
+  "conds": [
+   "SCANSTATE_EXPR_DCCP",
+   "SCANSTATE_EXPR_TH",
+   "SCANSTATE_EXPR_UDP",
+   "SCANSTATE_EXPR_UDPLITE",
+   "SCANSTATE_SCTP",
+   "SCANSTATE_TCP",
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "srh": {
+  "token": "RT4",
+  "conds": [
+   "*"
+  ]
+ },
+ "ssn": {
+  "token": "SSN",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "ssrr": {
+  "token": "SSRR",
+  "conds": [
+   "SCANSTATE_IP"
+  ]
+ },
+ "state": {
+  "token": "STATE",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "status": {
+  "token": "STATUS",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ },
+ "stream": {
+  "token": "STREAM",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "subtype": {
+  "token": "SUBTYPE",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "symhash": {
+  "token": "SYMHASH",
+  "conds": [
+   "*"
+  ]
+ },
+ "synproxy": {
+  "token": "SYNPROXY",
+  "conds": [
+   "*"
+  ]
+ },
+ "synproxys": {
+  "token": "SYNPROXYS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "table": {
+  "token": "TABLE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "tables": {
+  "token": "TABLES",
+  "conds": [
+   "SCANSTATE_CMD_LIST",
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "taddr": {
+  "token": "TADDR",
+  "conds": [
+   "SCANSTATE_ICMP"
+  ]
+ },
+ "tag": {
+  "token": "TAG",
+  "conds": [
+   "SCANSTATE_EXPR_RT"
+  ]
+ },
+ "tcp": {
+  "token": "TCP",
+  "conds": [
+   "*"
+  ]
+ },
+ "th": {
+  "token": "TRANSPORT_HDR",
+  "conds": [
+   "*"
+  ]
+ },
+ "time": {
+  "token": "TIME",
+  "conds": [
+   "*"
+  ]
+ },
+ "timeout": {
+  "token": "TIMEOUT",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "timestamp": {
+  "token": "TIMESTAMP",
+  "conds": [
+   "SCANSTATE_STMT_SYNPROXY",
+   "SCANSTATE_TCP"
+  ]
+ },
+ "to": {
+  "token": "TO",
+  "conds": [
+   "SCANSTATE_EXPR_QUEUE",
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6",
+   "SCANSTATE_STMT_DUP",
+   "SCANSTATE_STMT_FWD",
+   "SCANSTATE_STMT_NAT",
+   "SCANSTATE_STMT_TPROXY"
+  ]
+ },
+ "tos": {
+  "token": "TOS",
+  "conds": [
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "tproxy": {
+  "token": "TPROXY",
+  "conds": [
+   "*"
+  ]
+ },
+ "trace": {
+  "token": "TRACE",
+  "conds": [
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "transparent": {
+  "token": "TRANSPARENT",
+  "conds": [
+   "SCANSTATE_EXPR_SOCKET"
+  ]
+ },
+ "tsecr": {
+  "token": "TSECR",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "tsn": {
+  "token": "TSN",
+  "conds": [
+   "SCANSTATE_EXPR_SCTP_CHUNK"
+  ]
+ },
+ "tsval": {
+  "token": "TSVAL",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "ttl": {
+  "token": "TTL",
+  "conds": [
+   "SCANSTATE_EXPR_OSF",
+   "SCANSTATE_IP",
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "tunnel": {
+  "token": "TUNNEL",
+  "conds": [
+   "*"
+  ]
+ },
+ "tunnels": {
+  "token": "TUNNELS",
+  "conds": [
+   "SCANSTATE_CMD_LIST"
+  ]
+ },
+ "type": {
+  "token": "TYPE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "typeof": {
+  "token": "TYPEOF",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "udp": {
+  "token": "UDP",
+  "conds": [
+   "*"
+  ]
+ },
+ "udplite": {
+  "token": "UDPLITE",
+  "conds": [
+   "*"
+  ]
+ },
+ "undefine": {
+  "token": "UNDEFINE",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "until": {
+  "token": "UNTIL",
+  "conds": [
+   "SCANSTATE_CT",
+   "SCANSTATE_QUOTA",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "update": {
+  "token": "UPDATE",
+  "conds": [
+   "*"
+  ]
+ },
+ "urgptr": {
+  "token": "URGPTR",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "used": {
+  "token": "USED",
+  "conds": [
+   "SCANSTATE_LAST",
+   "SCANSTATE_QUOTA"
+  ]
+ },
+ "value": {
+  "token": "VALUE",
+  "conds": [
+   "SCANSTATE_IP"
+  ]
+ },
+ "version": {
+  "token": "HDRVERSION",
+  "conds": [
+   "SCANSTATE_EXPR_OSF",
+   "SCANSTATE_GRE",
+   "SCANSTATE_IP",
+   "SCANSTATE_IP6",
+   "SCANSTATE_TUNNEL"
+  ]
+ },
+ "vlan": {
+  "token": "VLAN",
+  "conds": [
+   "*"
+  ]
+ },
+ "vm": {
+  "token": "VM",
+  "conds": [
+   "SCANSTATE_CMD_EXPORT",
+   "SCANSTATE_CMD_IMPORT",
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "vmap": {
+  "token": "VMAP",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "vni": {
+  "token": "VNI",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "vtag": {
+  "token": "VTAG",
+  "conds": [
+   "SCANSTATE_SCTP"
+  ]
+ },
+ "vxlan": {
+  "token": "VXLAN",
+  "conds": [
+   "*"
+  ]
+ },
+ "warn": {
+  "token": "WARN",
+  "conds": [
+   "SCANSTATE_STMT_LOG"
+  ]
+ },
+ "week": {
+  "token": "WEEK",
+  "conds": [
+   "SCANSTATE_LIMIT",
+   "SCANSTATE_RATE"
+  ]
+ },
+ "wildcard": {
+  "token": "WILDCARD",
+  "conds": [
+   "SCANSTATE_EXPR_SOCKET"
+  ]
+ },
+ "window": {
+  "token": "WINDOW",
+  "conds": [
+   "SCANSTATE_TCP"
+  ]
+ },
+ "with": {
+  "token": "WITH",
+  "conds": [
+   "SCANSTATE_STMT_REJECT"
+  ]
+ },
+ "wscale": {
+  "token": "WSCALE",
+  "conds": [
+   "SCANSTATE_STMT_SYNPROXY"
+  ]
+ },
+ "xml": {
+  "token": "XML",
+  "conds": [
+   "SCANSTATE_CMD_EXPORT",
+   "SCANSTATE_CMD_IMPORT",
+   "SCANSTATE_CMD_MONITOR"
+  ]
+ },
+ "xor": {
+  "token": "CARET",
+  "conds": [
+   "INITIAL"
+  ]
+ },
+ "xt": {
+  "token": "XT",
+  "conds": [
+   "*"
+  ]
+ },
+ "zone": {
+  "token": "ZONE",
+  "conds": [
+   "SCANSTATE_CT"
+  ]
+ }
+}

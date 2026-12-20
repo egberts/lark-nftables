@@ -1,0 +1,68 @@
+// Stage 7: dynamic set/map statements, meters, anonymous chains and object
+// references.  (parser_bison.y set_stmt, map_stmt, meter_stmt, chain_stmt,
+// objref_stmt; verdict_map_stmt is defined with the expression stage because
+// it builds on concat_expr/verdict_expr and is also listed at this stage.)
+
+// set add <elem> @set
+// set update @set { <elem> }
+// set delete @set { <elem> [stateful_stmt_list] }
+set_elem_expr_stmt: set_elem_expr_stmt_alloc
+                  | set_elem_expr_stmt_alloc set_elem_options
+set_elem_expr_stmt_alloc: concat_expr
+
+set_elem_options: set_elem_option
+                | set_elem_options set_elem_option
+set_elem_option: TIMEOUT time_spec
+               | EXPIRES time_spec
+               | COMMENT string4
+
+set_stmt_op: ADD | UPDATE | DELETE
+
+set_stmt: SET set_stmt_op set_elem_expr_stmt set_ref_expr
+        | set_stmt_op set_ref_expr LBRACE set_elem_expr_stmt RBRACE
+        | set_stmt_op set_ref_expr LBRACE set_elem_expr_stmt stateful_stmt_list RBRACE
+
+// add @map { key : value }
+// add @map { key stateful_stmt_list : value }
+// Note: nft's exclusive SCANSTATE_RATE makes a key stateful list ending in
+// `limit rate ...` fail before COLON; the grammar follows parser_bison.y and
+// accepts it, so that scanner artifact is not exercised as a test case.
+map_stmt: set_stmt_op set_ref_expr LBRACE set_elem_expr_stmt COLON set_elem_expr_stmt RBRACE
+        | set_stmt_op set_ref_expr LBRACE set_elem_expr_stmt stateful_stmt_list COLON set_elem_expr_stmt RBRACE
+
+stateful_stmt_list: stateful_stmt
+                  | stateful_stmt_list stateful_stmt
+stateful_stmt: counter_stmt
+             | limit_stmt
+             | quota_stmt
+             | connlimit_stmt
+             | last_stmt
+
+// meter <id> [size <num>] { <key> <stmt> }
+meter_stmt: METER identifier LBRACE meter_key_expr stmt RBRACE
+          | METER identifier SIZE NUM LBRACE meter_key_expr stmt RBRACE
+meter_key_expr: meter_key_expr_alloc
+              | meter_key_expr_alloc set_elem_options
+meter_key_expr_alloc: concat_expr
+
+// jump { <rules> } / goto { <rules> }
+chain_stmt_type: JUMP | GOTO
+chain_stmt: chain_stmt_type LBRACE subchain_block RBRACE
+subchain_block: (stmt_separator | rule stmt_separator)*
+
+// counter name <stmt_expr>, limit name ..., quota name ...,
+// synproxy name ..., tunnel name ..., ct timeout/expectation/ count ...
+objref_stmt: objref_stmt_counter
+           | objref_stmt_limit
+           | objref_stmt_quota
+           | objref_stmt_synproxy
+           | objref_stmt_ct
+           | objref_stmt_tunnel
+objref_stmt_counter: COUNTER NAME stmt_expr
+objref_stmt_limit: LIMIT NAME stmt_expr
+objref_stmt_quota: QUOTA NAME stmt_expr
+objref_stmt_synproxy: SYNPROXY NAME stmt_expr
+objref_stmt_tunnel: TUNNEL NAME stmt_expr
+objref_stmt_ct: CT TIMEOUT SET stmt_expr
+              | CT EXPECTATION SET stmt_expr
+              | CT COUNT NAME stmt_expr

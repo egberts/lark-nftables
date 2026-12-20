@@ -505,3 +505,9 @@ Symbol	Evaluated value
 It should also detect circular variable dependencies, division by zero, invalid shifts, overflow and expressions that cannot be evaluated at compile time.
 
 Constant evaluation and type resolution will likely need to cooperate rather than operate in a strictly linear order.
+
+## Open task — Bison semantic actions
+
+Map declaration, scope and variable actions to identifier sites. Test shadowing, forward references and diagnostic spans after modular parsing.
+
+See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

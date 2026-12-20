@@ -32,3 +32,9 @@ be exact one-for-one translations. Bison helper productions that exist only to
 run C semantic actions or change scanner start conditions are not represented
 as syntax rules; their eventual Python equivalents belong in lexer, AST, or
 semantic-analysis code.
+
+## Open task — Bison semantic actions
+
+Extend production mapping to individual alternatives and action positions. Keep separate rows when multiple Bison alternatives collapse into one Lark rule. Track scanner transitions even when the corresponding rule is omitted.
+
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

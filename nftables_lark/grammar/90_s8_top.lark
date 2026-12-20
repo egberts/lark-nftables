@@ -1,0 +1,500 @@
+// Stage 8: full top-level input grammar from parser_bison.y.
+// Commands, declarations, blocks, object configs and the input/line plumbing.
+// Bison semantic actions and close_scope_* lexer-state markers are omitted;
+// error-recovery and TOKEN_EOF alternatives are represented by normal parsing.
+
+input: 
+    | line input
+    | base_cmd
+common_block: INCLUDE QUOTED_STRING stmt_separator
+    | DEFINE identifier ASSIGN initializer_expr stmt_separator
+    | REDEFINE identifier ASSIGN initializer_expr stmt_separator
+    | UNDEFINE identifier stmt_separator
+line: common_block
+    | stmt_separator
+    | base_cmd stmt_separator
+base_cmd: add_cmd
+    | ADD add_cmd
+    | REPLACE replace_cmd
+    | CREATE create_cmd
+    | INSERT insert_cmd
+    | DELETE delete_cmd
+    | GET get_cmd
+    | LIST list_cmd
+    | RESET reset_cmd
+    | FLUSH flush_cmd
+    | RENAME rename_cmd
+    | IMPORT import_cmd
+    | EXPORT export_cmd
+    | MONITOR monitor_cmd
+    | DESCRIBE describe_cmd
+    | DESTROY destroy_cmd
+add_cmd: TABLE table_spec
+    | TABLE table_spec table_block_alloc LBRACE table_block RBRACE
+    | CHAIN chain_spec
+    | CHAIN chain_spec chain_block_alloc LBRACE chain_block RBRACE
+    | RULE rule_position rule
+    | rule_position rule
+    | SET set_spec set_block_alloc LBRACE set_block RBRACE
+    | MAP set_spec map_block_alloc LBRACE map_block RBRACE
+    | ELEMENT set_spec set_block_expr
+    | FLOWTABLE flowtable_spec flowtable_block_alloc LBRACE flowtable_block RBRACE
+    | COUNTER obj_spec
+    | COUNTER obj_spec counter_obj counter_config
+    | COUNTER obj_spec counter_obj LBRACE counter_block RBRACE
+    | QUOTA obj_spec quota_obj quota_config
+    | QUOTA obj_spec quota_obj LBRACE quota_block RBRACE
+    | CT HELPER obj_spec ct_obj_alloc LBRACE ct_helper_block RBRACE
+    | CT TIMEOUT obj_spec ct_obj_alloc LBRACE ct_timeout_block RBRACE
+    | CT EXPECTATION obj_spec ct_obj_alloc LBRACE ct_expect_block RBRACE
+    | LIMIT obj_spec limit_obj limit_config
+    | LIMIT obj_spec limit_obj LBRACE limit_block RBRACE
+    | SECMARK obj_spec secmark_obj secmark_config
+    | SECMARK obj_spec secmark_obj LBRACE secmark_block RBRACE
+    | SYNPROXY obj_spec synproxy_obj synproxy_config
+    | SYNPROXY obj_spec synproxy_obj LBRACE synproxy_block RBRACE
+    | TUNNEL obj_spec tunnel_obj LBRACE tunnel_block RBRACE
+    | CT COUNT obj_spec connlimit_obj LBRACE connlimit_block RBRACE
+replace_cmd: RULE ruleid_spec rule
+create_cmd: TABLE table_spec
+    | TABLE table_spec table_block_alloc LBRACE table_block RBRACE
+    | CHAIN chain_spec
+    | CHAIN chain_spec chain_block_alloc LBRACE chain_block RBRACE
+    | SET set_spec set_block_alloc LBRACE set_block RBRACE
+    | MAP set_spec map_block_alloc LBRACE map_block RBRACE
+    | ELEMENT set_spec set_block_expr
+    | FLOWTABLE flowtable_spec flowtable_block_alloc LBRACE flowtable_block RBRACE
+    | COUNTER obj_spec
+    | COUNTER obj_spec counter_obj counter_config
+    | QUOTA obj_spec quota_obj quota_config
+    | CT HELPER obj_spec ct_obj_alloc LBRACE ct_helper_block RBRACE
+    | CT TIMEOUT obj_spec ct_obj_alloc LBRACE ct_timeout_block RBRACE
+    | CT EXPECTATION obj_spec ct_obj_alloc LBRACE ct_expect_block RBRACE
+    | LIMIT obj_spec limit_obj limit_config
+    | SECMARK obj_spec secmark_obj secmark_config
+    | SYNPROXY obj_spec synproxy_obj synproxy_config
+    | TUNNEL obj_spec tunnel_obj LBRACE tunnel_block RBRACE
+    | CT COUNT obj_spec connlimit_obj LBRACE connlimit_block RBRACE
+insert_cmd: RULE rule_position rule
+table_or_id_spec: table_spec
+    | tableid_spec
+chain_or_id_spec: chain_spec
+    | chainid_spec
+set_or_id_spec: set_spec
+    | setid_spec
+obj_or_id_spec: obj_spec
+    | objid_spec
+delete_cmd: TABLE table_or_id_spec
+    | CHAIN chain_or_id_spec
+    | CHAIN chain_spec chain_block_alloc LBRACE chain_block RBRACE
+    | RULE ruleid_spec
+    | SET set_or_id_spec
+    | MAP set_or_id_spec
+    | ELEMENT set_spec set_block_expr
+    | FLOWTABLE flowtable_spec
+    | FLOWTABLE flowtableid_spec
+    | FLOWTABLE flowtable_spec flowtable_block_alloc LBRACE flowtable_block RBRACE
+    | COUNTER obj_or_id_spec
+    | QUOTA obj_or_id_spec
+    | CT ct_obj_type obj_spec ct_obj_alloc
+    | LIMIT obj_or_id_spec
+    | SECMARK obj_or_id_spec
+    | SYNPROXY obj_or_id_spec
+    | TUNNEL obj_or_id_spec
+    | CT COUNT obj_or_id_spec
+destroy_cmd: TABLE table_or_id_spec
+    | CHAIN chain_or_id_spec
+    | RULE ruleid_spec
+    | SET set_or_id_spec
+    | MAP set_spec
+    | ELEMENT set_spec set_block_expr
+    | FLOWTABLE flowtable_spec
+    | FLOWTABLE flowtableid_spec
+    | FLOWTABLE flowtable_spec flowtable_block_alloc LBRACE flowtable_block RBRACE
+    | COUNTER obj_or_id_spec
+    | QUOTA obj_or_id_spec
+    | CT ct_obj_type obj_spec ct_obj_alloc
+    | LIMIT obj_or_id_spec
+    | SECMARK obj_or_id_spec
+    | SYNPROXY obj_or_id_spec
+    | TUNNEL obj_or_id_spec
+    | CT COUNT obj_or_id_spec
+get_cmd: ELEMENT set_spec set_block_expr
+list_cmd_spec_table: TABLE table_spec
+    | table_spec
+list_cmd_spec_any: list_cmd_spec_table
+    | ruleset_spec
+list_cmd: TABLE table_spec
+    | TABLES ruleset_spec
+    | CHAIN chain_spec
+    | CHAINS list_cmd_spec_any
+    | SETS list_cmd_spec_any
+    | SET set_spec
+    | COUNTERS list_cmd_spec_any
+    | COUNTER obj_spec
+    | QUOTAS list_cmd_spec_any
+    | QUOTA obj_spec
+    | LIMITS list_cmd_spec_any
+    | LIMIT obj_spec
+    | SECMARKS list_cmd_spec_any
+    | SECMARK obj_spec
+    | SYNPROXYS list_cmd_spec_any
+    | SYNPROXY obj_spec
+    | RULESET ruleset_spec
+    | FLOW TABLES ruleset_spec
+    | FLOW TABLE set_spec
+    | METERS ruleset_spec
+    | METER set_spec
+    | FLOWTABLES list_cmd_spec_any
+    | FLOWTABLE flowtable_spec
+    | MAPS list_cmd_spec_any
+    | MAP set_spec
+    | CT ct_obj_type obj_spec
+    | CT ct_cmd_type TABLE table_spec
+    | HOOKS basehook_spec
+    | TUNNELS list_cmd_spec_any
+    | TUNNEL obj_spec
+    | CT COUNT obj_spec
+    | CT COUNTS list_cmd_spec_any
+basehook_device_name: DEVICE STRING
+basehook_spec: ruleset_spec
+    | ruleset_spec basehook_device_name
+reset_cmd: COUNTERS list_cmd_spec_any
+    | COUNTER obj_spec
+    | QUOTAS list_cmd_spec_any
+    | QUOTA obj_spec
+    | RULES ruleset_spec
+    | RULES list_cmd_spec_table
+    | RULES chain_spec
+    | RULES CHAIN chain_spec
+    | RULE ruleid_spec
+    | ELEMENT set_spec set_block_expr
+    | SET set_spec
+    | MAP set_spec
+flush_cmd: TABLE table_spec
+    | CHAIN chain_spec
+    | SET set_spec
+    | MAP set_spec
+    | FLOW TABLE set_spec
+    | METER set_spec
+    | RULESET ruleset_spec
+rename_cmd: CHAIN chain_spec identifier
+import_cmd: RULESET markup_format
+    | markup_format
+export_cmd: RULESET markup_format
+    | markup_format
+monitor_cmd: monitor_event monitor_object monitor_format
+monitor_event: 
+    | NEW
+    | DESTROY
+monitor_object: 
+    | TABLES
+    | CHAINS
+    | SETS
+    | RULES
+    | ELEMENTS
+    | RULESET
+    | TRACE
+monitor_format: 
+    | markup_format
+markup_format: XML
+    | JSON
+    | VM JSON
+describe_cmd: primary_expr
+table_block_alloc: 
+table_options: FLAGS table_flags
+    | comment_spec
+table_flags: table_flag
+    | table_flags COMMA table_flag
+table_flag: STRING
+table_block: 
+    | table_block common_block
+    | table_block stmt_separator
+    | table_block table_options stmt_separator
+    | table_block CHAIN chain_identifier chain_block_alloc LBRACE chain_block RBRACE stmt_separator
+    | table_block SET set_identifier set_block_alloc LBRACE set_block RBRACE stmt_separator
+    | table_block MAP set_identifier map_block_alloc LBRACE map_block RBRACE stmt_separator
+    | table_block FLOWTABLE flowtable_identifier flowtable_block_alloc LBRACE flowtable_block RBRACE stmt_separator
+    | table_block COUNTER obj_identifier obj_block_alloc LBRACE counter_block RBRACE stmt_separator
+    | table_block QUOTA obj_identifier obj_block_alloc LBRACE quota_block RBRACE stmt_separator
+    | table_block CT HELPER obj_identifier obj_block_alloc LBRACE ct_helper_block RBRACE stmt_separator
+    | table_block CT TIMEOUT obj_identifier obj_block_alloc LBRACE ct_timeout_block RBRACE stmt_separator
+    | table_block CT EXPECTATION obj_identifier obj_block_alloc LBRACE ct_expect_block RBRACE stmt_separator
+    | table_block LIMIT obj_identifier obj_block_alloc LBRACE limit_block RBRACE stmt_separator
+    | table_block SECMARK obj_identifier obj_block_alloc LBRACE secmark_block RBRACE stmt_separator
+    | table_block SYNPROXY obj_identifier obj_block_alloc LBRACE synproxy_block RBRACE stmt_separator
+    | table_block TUNNEL obj_identifier obj_block_alloc LBRACE tunnel_block RBRACE stmt_separator
+    | table_block CT COUNT obj_identifier obj_block_alloc LBRACE connlimit_block RBRACE stmt_separator
+chain_block_alloc: 
+chain_block: 
+    | chain_block common_block
+    | chain_block stmt_separator
+    | chain_block hook_spec stmt_separator
+    | chain_block policy_spec stmt_separator
+    | chain_block flags_spec stmt_separator
+    | chain_block rule stmt_separator
+    | chain_block DEVICES ASSIGN flowtable_expr stmt_separator
+    | chain_block comment_spec stmt_separator
+set_block_alloc: 
+set_block: 
+    | set_block common_block
+    | set_block stmt_separator
+    | set_block typeof_key_expr stmt_separator
+    | set_block FLAGS set_flag_list stmt_separator
+    | set_block TIMEOUT time_spec stmt_separator
+    | set_block GC_INTERVAL time_spec stmt_separator
+    | set_block stateful_stmt_list stmt_separator
+    | set_block ELEMENTS ASSIGN set_block_expr
+    | set_block AUTOMERGE
+    | set_block set_mechanism stmt_separator
+    | set_block comment_spec stmt_separator
+set_flag_list: set_flag_list COMMA set_flag
+    | set_flag
+set_flag: CONSTANT
+    | INTERVAL
+    | TIMEOUT
+    | DYNAMIC
+map_block_alloc: 
+ct_obj_type_map: TIMEOUT
+    | EXPECTATION
+    | COUNT
+map_block_obj_type: COUNTER
+    | QUOTA
+    | LIMIT
+    | SECMARK
+    | SYNPROXY
+map_block_obj_typeof: map_block_obj_type
+    | CT ct_obj_type_map
+map_block_data_interval: INTERVAL
+    | 
+map_block: 
+    | map_block common_block
+    | map_block stmt_separator
+    | map_block TIMEOUT time_spec stmt_separator
+    | map_block GC_INTERVAL time_spec stmt_separator
+    | map_block TYPE data_type_expr COLON map_block_data_interval data_type_expr stmt_separator
+    | map_block TYPEOF typeof_expr COLON typeof_data_expr stmt_separator
+    | map_block TYPE data_type_expr COLON map_block_obj_type stmt_separator
+    | map_block TYPEOF typeof_expr COLON map_block_obj_typeof stmt_separator
+    | map_block FLAGS set_flag_list stmt_separator
+    | map_block stateful_stmt_list stmt_separator
+    | map_block ELEMENTS ASSIGN set_block_expr
+    | map_block comment_spec stmt_separator
+    | map_block set_mechanism stmt_separator
+set_mechanism: POLICY set_policy_spec
+    | SIZE NUM
+set_policy_spec: PERFORMANCE
+    | MEMORY
+flowtable_block_alloc: 
+flowtable_block: 
+    | flowtable_block common_block
+    | flowtable_block stmt_separator
+    | flowtable_block HOOK STRING prio_spec stmt_separator
+    | flowtable_block DEVICES ASSIGN flowtable_expr stmt_separator
+    | flowtable_block COUNTER
+    | flowtable_block FLAGS OFFLOAD stmt_separator
+obj_block_alloc: 
+counter_block: 
+    | counter_block common_block
+    | counter_block stmt_separator
+    | counter_block counter_config
+    | counter_block comment_spec
+quota_block: 
+    | quota_block common_block
+    | quota_block stmt_separator
+    | quota_block quota_config
+    | quota_block comment_spec
+ct_helper_block: 
+    | ct_helper_block common_block
+    | ct_helper_block stmt_separator
+    | ct_helper_block ct_helper_config
+    | ct_helper_block comment_spec
+ct_timeout_block: 
+    | ct_timeout_block common_block
+    | ct_timeout_block stmt_separator
+    | ct_timeout_block ct_timeout_config
+    | ct_timeout_block comment_spec
+ct_expect_block: 
+    | ct_expect_block common_block
+    | ct_expect_block stmt_separator
+    | ct_expect_block ct_expect_config
+    | ct_expect_block comment_spec
+connlimit_block: 
+    | connlimit_block common_block
+    | connlimit_block stmt_separator
+    | connlimit_block connlimit_config
+    | connlimit_block comment_spec
+limit_block: 
+    | limit_block common_block
+    | limit_block stmt_separator
+    | limit_block limit_config
+    | limit_block comment_spec
+secmark_block: 
+    | secmark_block common_block
+    | secmark_block stmt_separator
+    | secmark_block secmark_config
+    | secmark_block comment_spec
+synproxy_block: 
+    | synproxy_block common_block
+    | synproxy_block stmt_separator
+    | synproxy_block synproxy_config
+    | synproxy_block comment_spec
+hook_spec: TYPE chain_type HOOK STRING dev_spec prio_spec
+chain_type: FILTER
+    | NAT
+    | ROUTE
+prio_spec: PRIORITY extended_prio_spec
+extended_prio_name: OUT
+    | STRING
+extended_prio_spec: int_num
+    | variable_expr
+    | extended_prio_name
+    | extended_prio_name PLUS NUM
+    | extended_prio_name DASH NUM
+int_num: NUM
+    | DASH NUM
+dev_spec: DEVICE string
+    | DEVICE variable_expr
+    | DEVICES ASSIGN flowtable_expr
+    | 
+flags_spec: FLAGS OFFLOAD
+policy_spec: POLICY policy_expr
+time_spec_or_num_s: NUM
+    | time_spec
+family_spec: 
+    | family_spec_explicit
+family_spec_explicit: IP
+    | IP6
+    | INET
+    | ARP
+    | BRIDGE
+    | NETDEV
+table_spec: family_spec identifier
+tableid_spec: family_spec HANDLE NUM
+chain_spec: table_spec identifier
+chainid_spec: table_spec HANDLE NUM
+chain_identifier: identifier
+set_spec: table_spec identifier
+setid_spec: table_spec HANDLE NUM
+set_identifier: identifier
+flowtable_spec: table_spec identifier
+flowtableid_spec: table_spec HANDLE NUM
+flowtable_identifier: identifier
+obj_spec: table_spec identifier
+objid_spec: table_spec HANDLE NUM
+obj_identifier: identifier
+handle_spec: HANDLE NUM
+position_spec: POSITION NUM
+index_spec: INDEX NUM
+rule_position: chain_spec
+    | chain_spec position_spec
+    | chain_spec handle_spec
+    | chain_spec index_spec
+ruleid_spec: chain_spec handle_spec
+ruleset_spec: 
+    | family_spec_explicit
+rule_alloc: stmt_list
+ct_limit_stmt_alloc: CT COUNT
+connlimit_obj: 
+connlimit_config: UNTIL NUM
+    | OVER NUM
+ct_limit_args: NUM
+    | OVER NUM
+counter_stmt_alloc: COUNTER
+counter_args: counter_arg
+    | counter_args counter_arg
+last_stmt_alloc: LAST
+log_stmt_alloc: LOG
+log_args: log_arg
+    | log_args log_arg
+limit_stmt_alloc: LIMIT RATE
+limit_args: limit_mode? limit_rate_pkts limit_burst_pkts?
+    | limit_mode? limit_rate_bytes limit_burst_bytes?
+quota_stmt_alloc: QUOTA
+quota_args: quota_mode? NUM bytes_unit quota_used?
+reject_stmt_alloc: REJECT
+synproxy_config: MSS NUM synproxy_wscale synproxy_ts synproxy_sack
+    | MSS NUM stmt_separator synproxy_wscale stmt_separator synproxy_ts synproxy_sack
+synproxy_obj: 
+synproxy_ts: 
+    | TIMESTAMP
+synproxy_sack: 
+    | SACK_PERM
+masq_stmt_alloc: MASQUERADE
+redir_stmt_alloc: REDIRECT
+set_elem_time_spec: STRING
+counter_config: PACKETS NUM BYTES NUM
+counter_obj: 
+quota_config: quota_mode? NUM bytes_unit quota_used?
+quota_obj: 
+secmark_config: string
+secmark_obj: 
+ct_obj_type: HELPER
+    | TIMEOUT
+    | EXPECTATION
+ct_cmd_type: HELPERS
+    | TIMEOUT
+    | EXPECTATION
+ct_l4protoname: TCP
+    | UDP
+ct_helper_config: TYPE QUOTED_STRING PROTOCOL ct_l4protoname stmt_separator
+    | L3PROTOCOL family_spec_explicit stmt_separator
+timeout_states: timeout_state
+    | timeout_states COMMA timeout_state
+timeout_state: STRING COLON time_spec_or_num_s
+ct_timeout_config: PROTOCOL ct_l4protoname stmt_separator
+    | POLICY ASSIGN LBRACE timeout_states RBRACE stmt_separator
+    | L3PROTOCOL family_spec_explicit stmt_separator
+ct_expect_config: PROTOCOL ct_l4protoname stmt_separator
+    | DPORT NUM stmt_separator
+    | TIMEOUT time_spec stmt_separator
+    | SIZE NUM stmt_separator
+    | L3PROTOCOL family_spec_explicit stmt_separator
+ct_obj_alloc: 
+limit_config: RATE limit_mode? limit_rate_pkts limit_burst_pkts?
+    | RATE limit_mode? limit_rate_bytes limit_burst_bytes?
+limit_obj: 
+erspan_block: 
+    | erspan_block common_block
+    | erspan_block stmt_separator
+    | erspan_block erspan_config stmt_separator
+erspan_block_alloc: 
+erspan_config: HDRVERSION NUM
+    | INDEX NUM
+    | DIRECTION INGRESS
+    | DIRECTION EGRESS
+    | ID NUM
+geneve_block: 
+    | geneve_block common_block
+    | geneve_block stmt_separator
+    | geneve_block geneve_config stmt_separator
+geneve_block_alloc: 
+geneve_config: CLASS NUM OPTTYPE NUM DATA string
+vxlan_block: 
+    | vxlan_block common_block
+    | vxlan_block stmt_separator
+    | vxlan_block vxlan_config stmt_separator
+vxlan_block_alloc: 
+vxlan_config: GBP NUM
+tunnel_config: ID NUM
+    | IP SADDR symbol_expr
+    | IP DADDR symbol_expr
+    | IP6 SADDR symbol_expr
+    | IP6 DADDR symbol_expr
+    | SPORT NUM
+    | DPORT NUM
+    | TTL NUM
+    | TOS NUM
+    | ERSPAN erspan_block_alloc LBRACE erspan_block RBRACE
+    | VXLAN vxlan_block_alloc LBRACE vxlan_block RBRACE
+    | GENEVE geneve_block_alloc LBRACE geneve_block RBRACE
+tunnel_block: 
+    | tunnel_block common_block
+    | tunnel_block stmt_separator
+    | tunnel_block tunnel_config stmt_separator
+    | tunnel_block comment_spec
+tunnel_obj: 
+
+// Full nft input entry point (kept separate from the raw-rule `start` used
+// by the staged rule harness so existing rule cases remain unambiguous).
+full_start: input

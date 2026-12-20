@@ -459,3 +459,9 @@ cat tests/sample.nft | python3 main.py - --tree
 ```
 
 Use `--` before a filename that looks like an option.
+
+## Open task — Bison semantic actions
+
+Use the numbered grammar modules for the planned family-by-family port. Start with the existing block audit and record which actions already have tested Python equivalents.
+
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

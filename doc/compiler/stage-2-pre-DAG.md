@@ -45,3 +45,9 @@ Packet matches and map arms are treated as possible branches during path
 validation. Runtime-dependent boundaries terminate the modeled path.
 
 [Stage 3 DAG construction](stage-3-DAG.md) follows CFG validation.
+
+## Open task — Bison semantic actions
+
+Trace expression and statement actions into typed IR. Compare operator precedence, literal widths and statement order before optimization.
+
+See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

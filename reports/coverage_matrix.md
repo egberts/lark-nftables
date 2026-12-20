@@ -71,3 +71,9 @@ Name-based comparison between the implemented Lark grammar and the reference gra
 - Group names without a direct name match: 2798
 
 The Vim syntax file is a hand-written LL(1)-style state machine with distinct groups for the same production in different contexts.  Name matches are therefore a lower bound and are reported as a supplementary reference, not a target metric.
+
+## Open task — Bison semantic actions
+
+Track semantic coverage separately by Bison alternative and action position. A matching production name alone cannot close an action.
+
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

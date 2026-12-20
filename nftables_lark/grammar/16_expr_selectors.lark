@@ -1,0 +1,255 @@
+// Selector, conntrack/meta, numgen/fib/routing and payload-header expressions.
+// First needed by stage s4_expr; included from that stage onward so earlier
+// stage parsers do not rebuild when selector syntax changes.
+// Bison close_scope_* markers are lexer-state actions with no grammar effect
+// and are omitted here as in the other fragments.
+
+// ---------------------------------------------------------------------------
+// Socket, tunnel and OSF selectors
+// ---------------------------------------------------------------------------
+
+socket_expr: SOCKET socket_key
+           | SOCKET CGROUPV2 LEVEL NUM
+socket_key: TRANSPARENT | MARK | WILDCARD
+
+tunnel_expr: TUNNEL tunnel_key
+tunnel_key: PATH | ID
+
+osf_expr: OSF osf_ttl HDRVERSION
+        | OSF osf_ttl NAME
+osf_ttl: TTL LOOSE
+       | TTL SKIP
+       |
+
+// ---------------------------------------------------------------------------
+// Meta and conntrack expressions
+// ---------------------------------------------------------------------------
+
+meta_expr: META meta_key | meta_key_unqualified
+meta_key: meta_key_qualified | meta_key_unqualified
+meta_key_qualified: LENGTH | PROTOCOL | PRIORITY | RANDOM | SECMARK | NFPROTO
+                  | L4PROTO | IIFKIND | OIFKIND | IBRPVID | IBRVPROTO
+                  | SDIF | SDIFNAME | BROUTE | BRIFHWADDR
+meta_key_unqualified: MARK | IIF | IIFNAME | IIFTYPE | OIF | OIFNAME | OIFTYPE
+                    | SKUID | SKGID | NFTRACE | RTCLASSID | IBRIDGENAME
+                    | OBRIDGENAME | PKTTYPE | CPU | IIFGROUP | OIFGROUP
+                    | CGROUP | IPSEC | TIME | DAY | HOUR
+
+ct_expr: CT ct_key
+       | CT ct_dir ct_key_dir
+       | CT ct_dir ct_key_proto_field
+ct_dir: ORIGINAL | REPLY
+ct_key: L3PROTOCOL | PROTOCOL | MARK | STATE | DIRECTION | STATUS
+      | EXPIRATION | HELPER | SADDR | DADDR | PROTO_SRC | PROTO_DST
+      | LABEL | EVENT | SECMARK | ID | ct_key_dir_optional
+ct_key_dir: SADDR | DADDR | L3PROTOCOL | PROTOCOL | PROTO_SRC | PROTO_DST
+          | ct_key_dir_optional
+ct_key_dir_optional: BYTES | PACKETS | AVGPKT | ZONE
+ct_key_proto_field: IP (SADDR | DADDR)
+                  | IP6 (SADDR | DADDR)
+
+// ---------------------------------------------------------------------------
+// Numgen, fib, rt and xfrm selector expressions
+// ---------------------------------------------------------------------------
+
+offset_opt: OFFSET NUM |
+numgen_type: INC | RANDOM
+numgen_expr: NUMGEN numgen_type MOD NUM offset_opt
+
+fib_expr: FIB fib_tuple fib_result
+fib_tuple: fib_flag DOT fib_tuple
+         | fib_flag
+fib_flag: SADDR | DADDR | MARK | IIF | OIF
+fib_result: OIF | OIFNAME | TYPE | CHECK
+
+nf_key_proto: IP | IP6
+
+rt_expr: RT rt_key
+       | RT nf_key_proto rt_key
+rt_key: CLASSID | NEXTHOP | MTU | IPSEC
+
+xfrm_expr: IPSEC xfrm_dir xfrm_spnum xfrm_state_key
+         | IPSEC xfrm_dir xfrm_spnum nf_key_proto xfrm_state_proto_key
+xfrm_spnum: SPNUM NUM |
+xfrm_dir: IN | OUT
+xfrm_state_key: SPI | REQID
+xfrm_state_proto_key: DADDR | SADDR
+
+// ---------------------------------------------------------------------------
+// IPv6 and other fixed-header payload expressions
+// ---------------------------------------------------------------------------
+
+ip6_hdr_expr: IP6 ip6_hdr_field
+ip6_hdr_field: HDRVERSION | DSCP | ECN | FLOWLABEL | LENGTH | NEXTHDR
+             | HOPLIMIT | SADDR | DADDR
+
+auth_hdr_expr: AH auth_hdr_field
+auth_hdr_field: NEXTHDR | HDRLENGTH | RESERVED | SPI | SEQUENCE
+
+esp_hdr_expr: ESP esp_hdr_field
+esp_hdr_field: SPI | SEQUENCE
+
+comp_hdr_expr: COMP comp_hdr_field
+comp_hdr_field: NEXTHDR | FLAGS | CPI
+
+udp_hdr_expr: UDP udp_hdr_field
+udp_hdr_field: SPORT | DPORT | LENGTH | CHECKSUM
+
+udplite_hdr_expr: UDPLITE udplite_hdr_field
+udplite_hdr_field: SPORT | DPORT | CSUMCOV | CHECKSUM
+
+th_hdr_expr: TRANSPORT_HDR th_hdr_field
+th_hdr_field: SPORT | DPORT
+
+// ---------------------------------------------------------------------------
+// Extension-header expressions
+// ---------------------------------------------------------------------------
+
+hbh_hdr_expr: HBH hbh_hdr_field
+hbh_hdr_field: NEXTHDR | HDRLENGTH
+
+rt0_hdr_expr: RT0 rt0_hdr_field
+rt0_hdr_field: ADDR LBRACKET NUM RBRACKET
+
+rt2_hdr_expr: RT2 rt2_hdr_field
+rt2_hdr_field: ADDR
+
+rt4_hdr_expr: RT4 rt4_hdr_field
+rt4_hdr_field: LAST_ENT | FLAGS | TAG | SID LBRACKET NUM RBRACKET
+
+frag_hdr_expr: FRAG frag_hdr_field
+frag_hdr_field: NEXTHDR | RESERVED | FRAG_OFF | RESERVED2
+              | MORE_FRAGMENTS | ID
+
+dst_hdr_expr: DST dst_hdr_field
+dst_hdr_field: NEXTHDR | HDRLENGTH
+
+// ---------------------------------------------------------------------------
+// Raw payload and link/IP/transport header payload expressions
+// ---------------------------------------------------------------------------
+
+payload_raw_expr: AT payload_base_spec COMMA NUM COMMA payload_raw_len
+payload_base_spec: LL_HDR | NETWORK_HDR | TRANSPORT_HDR | plain_string4
+payload_raw_len: NUM
+
+eth_hdr_expr: ETHER eth_hdr_field
+eth_hdr_field: SADDR | DADDR | TYPE
+
+vlan_hdr_expr: VLAN vlan_hdr_field
+vlan_hdr_field: ID | CFI | DEI | PCP | TYPE
+
+arp_hdr_expr: ARP arp_hdr_field
+arp_hdr_field: HTYPE | PTYPE | HLEN | PLEN | OPERATION
+             | SADDR ETHER | DADDR ETHER
+             | SADDR IP | DADDR IP
+
+ip_hdr_expr: IP ip_hdr_field
+           | IP OPTION ip_option_type ip_option_field
+           | IP OPTION ip_option_type
+ip_hdr_field: HDRVERSION | HDRLENGTH | DSCP | ECN | LENGTH | ID | FRAG_OFF
+            | TTL | PROTOCOL | CHECKSUM | SADDR | DADDR
+ip_option_type: LSRR | RR | SSRR | RA
+ip_option_field: TYPE | LENGTH | VALUE | PTR | ADDR
+
+icmp_hdr_expr: ICMP icmp_hdr_field
+icmp_hdr_field: TYPE | CODE | CHECKSUM | ID | SEQUENCE | GATEWAY | MTU
+
+igmp_hdr_expr: IGMP igmp_hdr_field
+igmp_hdr_field: TYPE | CHECKSUM | MRT | GROUP
+
+icmp6_hdr_expr: ICMP6 icmp6_hdr_field
+icmp6_hdr_field: TYPE | CODE | CHECKSUM | PPTR | MTU | ID | SEQUENCE
+               | MAXDELAY | TADDR | DADDR
+
+tcp_hdr_expr: TCP tcp_hdr_field
+            | TCP OPTION tcp_hdr_option_type
+            | TCP OPTION tcp_hdr_option_kind_and_field
+            | TCP OPTION AT tcp_hdr_option_type COMMA NUM COMMA payload_raw_len
+tcp_hdr_field: SPORT | DPORT | SEQUENCE | ACKSEQ | DOFF | RESERVED
+             | FLAGS | WINDOW | CHECKSUM | URGPTR
+tcp_hdr_option_kind_and_field: MSS tcpopt_field_maxseg
+                             | tcp_hdr_option_sack tcpopt_field_sack
+                             | WINDOW tcpopt_field_window
+                             | TIMESTAMP tcpopt_field_tsopt
+                             | tcp_hdr_option_type LENGTH
+                             | MPTCP tcpopt_field_mptcp
+tcp_hdr_option_sack: SACK | SACK0 | SACK1 | SACK2 | SACK3
+tcp_hdr_option_type: ECHO | EOL | FASTOPEN | MD5SIG | MPTCP | MSS | NOP
+                   | SACK_PERM | TIMESTAMP | WINDOW | tcp_hdr_option_sack | NUM
+tcpopt_field_sack: LEFT | RIGHT
+tcpopt_field_window: COUNT
+tcpopt_field_tsopt: TSVAL | TSECR
+tcpopt_field_maxseg: SIZE
+tcpopt_field_mptcp: SUBTYPE
+
+dccp_hdr_expr: DCCP dccp_hdr_field
+             | DCCP OPTION NUM
+dccp_hdr_field: SPORT | DPORT | TYPE
+
+sctp_hdr_expr: SCTP sctp_hdr_field
+             | SCTP CHUNK sctp_chunk_alloc
+sctp_hdr_field: SPORT | DPORT | VTAG | CHECKSUM
+sctp_chunk_type: DATA | INIT | INIT_ACK | SACK | HEARTBEAT | HEARTBEAT_ACK
+               | ABORT | SHUTDOWN | SHUTDOWN_ACK | ERROR | COOKIE_ECHO
+               | COOKIE_ACK | ECNE | CWR | SHUTDOWN_COMPLETE | ASCONF_ACK
+               | FORWARD_TSN | ASCONF
+sctp_chunk_common_field: TYPE | FLAGS | LENGTH
+sctp_chunk_data_field: TSN | STREAM | SSN | PPID
+sctp_chunk_init_field: INIT_TAG | A_RWND | NUM_OSTREAMS | NUM_ISTREAMS | INIT_TSN
+sctp_chunk_sack_field: CUM_TSN_ACK | A_RWND | NUM_GACK_BLOCKS | NUM_DUP_TSNS
+sctp_chunk_alloc: sctp_chunk_type
+                | sctp_chunk_type sctp_chunk_common_field
+                | DATA sctp_chunk_data_field
+                | INIT sctp_chunk_init_field
+                | INIT_ACK sctp_chunk_init_field
+                | SACK sctp_chunk_sack_field
+                | SHUTDOWN CUM_TSN_ACK
+                | ECNE LOWEST_TSN
+                | CWR LOWEST_TSN
+                | ASCONF_ACK SEQNO
+                | FORWARD_TSN NEW_CUM_TSN
+                | ASCONF SEQNO
+
+inner_eth_expr: eth_hdr_expr | vlan_hdr_expr | arp_hdr_expr
+
+// ---------------------------------------------------------------------------
+// Routing, mobility and other extension-header payload expressions
+// ---------------------------------------------------------------------------
+
+rt_hdr_expr: RT rt_hdr_field
+rt_hdr_field: NEXTHDR | HDRLENGTH | TYPE | SEG_LEFT
+
+mh_hdr_expr: MH mh_hdr_field
+mh_hdr_field: NEXTHDR | HDRLENGTH | TYPE | RESERVED | CHECKSUM
+
+exthdr_exists_expr: EXTHDR exthdr_key
+exthdr_key: HBH | RT | FRAG | DST | MH
+
+// ---------------------------------------------------------------------------
+// typeof and map data-type expressions (parser_bison.y typeof_* rules)
+// ---------------------------------------------------------------------------
+
+primary_typeof_expr: selector_expr
+
+typeof_expr: primary_typeof_expr
+           | typeof_expr DOT primary_typeof_expr
+
+typeof_verdict_expr: selector_expr
+                   | typeof_expr DOT selector_expr
+
+typeof_data_expr: INTERVAL typeof_expr
+                | typeof_verdict_expr
+                | QUEUE
+                | STRING
+
+typeof_key_expr: TYPEOF typeof_expr
+               | TYPE data_type_expr
+
+// Set block initializer (`elements = ...`) and variable initializers.
+set_block_expr: set_expr
+              | variable_expr
+
+initializer_expr: rhs_expr
+                | list_rhs_expr
+                | LBRACE RBRACE
+                | DASH NUM

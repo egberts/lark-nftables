@@ -66,3 +66,9 @@ The Egbert `inet filter` forward graph was verified with Lark 1.2.2 at
 541 states and 745 transitions. [Stage 4 data dependency analysis](stage-4-DDA.md)
 uses the verified execution graph to trace reads back to the writes that can
 reach them.
+
+## Open task — Bison semantic actions
+
+Trace verdict actions through jump, goto and return lowering. Verify that a shared target reached by two callers preserves both continuations.
+
+See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

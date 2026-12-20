@@ -126,3 +126,9 @@ Shift destinations in direct entry state 54.
 | `'{'` | 360 | `846 set_expr: '{' • set_list_expr '}'` |
 | `'('` | 224 | `808 primary_expr: '(' • basic_expr ')'` |
 | `'$'` | 225 | `785 variable_expr: '$' • identifier` |
+
+## Open task — Bison semantic actions
+
+For each affected rule starter, compare statement kinds, operand values and action order in ordinary and anonymous chains.
+
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

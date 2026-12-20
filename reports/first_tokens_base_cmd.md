@@ -78,3 +78,9 @@ The empty `family_spec` production is reduced on these lookaheads, which is what
 ## Runtime check
 
 `nftables_lark/first_tokens.py` matches this state.
+
+## Open task — Bison semantic actions
+
+For each affected command starter, compare constructed command kinds, object targets and source spans after the action port.
+
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

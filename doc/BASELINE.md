@@ -291,3 +291,9 @@ concentrated in the stateful scanner and the semantic-action layer identified in
 `tests/nft_fixtures/` contains self-contained rulesets that are expected to pass
 `nft --check` in an environment where nft is installed and the process has
 `CAP_NET_ADMIN`.
+
+## Open task — Bison semantic actions
+
+Retain this historical syntax baseline. Run the same corpus through the numbered modules and record differences in acceptance, AST values, locations and diagnostics before switching parsers.
+
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

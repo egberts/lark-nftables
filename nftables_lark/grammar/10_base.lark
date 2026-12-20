@@ -1,0 +1,43 @@
+// Standalone grammar for the nftables `rule` semantic (parser_bison.y: rule, rule_alloc,
+// stmt_list, comment_spec).  Statements arrive in stages: see stages.py.
+// `stmt` itself is composed by the harness from the active stages.
+
+start: rule stmt_separator*
+rule: stmt_list comment_spec?
+stmt_list: stmt+
+
+comment_spec: COMMENT string
+stmt_separator: NEWLINE | SEMICOLON
+
+// scanner.l's STRING token also covers the numeric-leading forms modelled
+// below as ADDR_STRING, so identifiers and strings include it here too.
+// EXPR_STRING is STRING without a bare "." (scanner.l lexes that as DOT).
+identifier: EXPR_STRING | LAST | ADDR_STRING
+string: EXPR_STRING | QUOTED_STRING | ASTERISK_STRING | ADDR_STRING
+
+// ---- punctuation and literals (scanner.l) ----
+DOLLAR.2: "$"
+COLON.2: ":"
+COMMA.2: ","
+DOT.2: "."
+SEMICOLON.2: ";"
+SLASH.2: "/"
+DASH.2: "-"
+PLUS.2: "+"
+ASTERISK.2: "*"
+AT.2: "@"
+ASSIGN.2: "="
+LBRACE.2: "{"
+RBRACE.2: "}"
+LBRACKET.2: "["
+RBRACKET.2: "]"
+LPAREN.2: "("
+RPAREN.2: ")"
+NEWLINE.2: /\r?\n/
+NUM.2: /0[xX][0-9a-fA-F]+|[0-9]+/
+QUOTED_STRING.2: /"[^"]*"/
+ASTERISK_STRING.3: /(?:[A-Za-z_.][A-Za-z0-9_\/.\-]*(?:\\\*[A-Za-z0-9_\/.\-]*|\*)|\\\*)/
+
+%ignore /\\\r?\n/
+%ignore /[ \t]+/
+%ignore /#[^\n]*/

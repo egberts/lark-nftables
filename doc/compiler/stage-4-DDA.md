@@ -235,3 +235,9 @@ according to what it consumes.
 Keep findings advisory until any stage that rewrites rules can verify
 preservation of the statement's other effects, lookup-miss control flow,
 and values observable outside the analyzed scope.
+
+## Open task — Bison semantic actions
+
+Map stateful reads and writes from Bison actions to dependency facts. Test a mark assignment followed by a read across a branch merge.
+
+See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

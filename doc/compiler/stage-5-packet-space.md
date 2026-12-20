@@ -165,3 +165,9 @@ Further Stage 5 coverage includes IPv6, computed mark expressions,
 dynamic collections, connection state, NAT, and cross-hook propagation.
 The current compiler plan defines five numbered stages. These coverage
 extensions have no assigned later stage.
+
+## Open task — Bison semantic actions
+
+Check that translated predicates and effects preserve packet partitions. Require an uncertainty diagnostic when an action has no precise packet model.
+
+See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

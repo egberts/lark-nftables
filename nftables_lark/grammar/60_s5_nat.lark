@@ -1,0 +1,51 @@
+// Stage 5: NAT statements -- nat_stmt (snat/dnat), masq_stmt, redir_stmt
+// and tproxy_stmt.  (parser_bison.y nat_stmt, nat_stmt_args, masq_stmt,
+// redir_stmt, nf_nat_flags, nf_nat_flag, tproxy_stmt)
+//
+// Like log/reject in earlier stages, these statements reuse the stage-4
+// stmt_expr and nf_key_proto rules.  The scanner starts the STMT_NAT state on
+// snat/dnat/masquerade/redirect, and STMT_TPROXY on tproxy; the keyword
+// terminals it returns there are already generated in 00_lexical.lark.
+
+nat_stmt: nat_stmt_alloc nat_stmt_args
+nat_stmt_alloc: SNAT | DNAT
+
+nat_stmt_args: stmt_expr
+             | TO stmt_expr
+             | nf_key_proto TO stmt_expr
+             | stmt_expr COLON stmt_expr
+             | TO stmt_expr COLON stmt_expr
+             | nf_key_proto TO stmt_expr COLON stmt_expr
+             | COLON stmt_expr
+             | TO COLON stmt_expr
+             | nat_stmt_args nf_nat_flags
+             | nf_key_proto ADDR DOT PORT TO stmt_expr
+             | nf_key_proto INTERVAL TO stmt_expr
+             | INTERVAL TO stmt_expr
+             | nf_key_proto PREFIX TO stmt_expr
+             | PREFIX TO stmt_expr
+
+masq_stmt: MASQUERADE masq_stmt_args
+         | MASQUERADE
+masq_stmt_args: TO COLON stmt_expr
+              | TO COLON stmt_expr nf_nat_flags
+              | nf_nat_flags
+
+redir_stmt: REDIRECT redir_stmt_arg
+          | REDIRECT
+redir_stmt_arg: TO stmt_expr
+              | TO COLON stmt_expr
+              | nf_nat_flags
+              | TO stmt_expr nf_nat_flags
+              | TO COLON stmt_expr nf_nat_flags
+
+tproxy_stmt: TPROXY TO stmt_expr
+           | TPROXY nf_key_proto TO stmt_expr
+           | TPROXY TO COLON stmt_expr
+           | TPROXY TO stmt_expr COLON stmt_expr
+           | TPROXY nf_key_proto TO stmt_expr COLON stmt_expr
+           | TPROXY nf_key_proto TO COLON stmt_expr
+
+nf_nat_flags: nf_nat_flag
+            | nf_nat_flags COMMA nf_nat_flag
+nf_nat_flag: RANDOM | FULLY_RANDOM | PERSISTENT

@@ -1,0 +1,93 @@
+// Shared expression core: basic values, symbols/verdicts and flowtables.
+// Included in every stage.  Selector and payload-header expressions live in
+// grammar/16_expr_selectors.lark and are included from s4_expr onward.
+// Bison close_scope_* markers are lexer-state actions with no grammar effect
+// and are omitted here as in the other fragments.
+
+// ---------------------------------------------------------------------------
+// Scanner string variants used by expression identifiers
+// ---------------------------------------------------------------------------
+
+// scanner.l returns STRING for numeric-leading string forms too:
+// {addrstring} (MAC/IPv4/IPv6), {ip6addr_rfc2732}, {timestring}, {classid}
+// (with its trailing-context lookahead), plus the literal "8021q"/"8021ad".
+// The base STRING terminal requires a leading letter, so provide these here.
+ADDR_STRING.3: /(?:(?:\d{1,3}\.){3}\d{1,3}|(?:[0-9A-Fa-f]{1,2}:){5}[0-9A-Fa-f]{1,2}|(?:(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,7}:|(?:[0-9A-Fa-f]{1,4}:){1,6}:[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,5}(?::[0-9A-Fa-f]{1,4}){1,2}|(?:[0-9A-Fa-f]{1,4}:){1,4}(?::[0-9A-Fa-f]{1,4}){1,3}|(?:[0-9A-Fa-f]{1,4}:){1,3}(?::[0-9A-Fa-f]{1,4}){1,4}|(?:[0-9A-Fa-f]{1,4}:){1,2}(?::[0-9A-Fa-f]{1,4}){1,5}|[0-9A-Fa-f]{1,4}:(?::[0-9A-Fa-f]{1,4}){1,6}|:(?:(?::[0-9A-Fa-f]{1,4}){1,7}|:)|(?:[0-9A-Fa-f]{1,4}:){6}(?:\d{1,3}\.){3}\d{1,3}|(?:(?:[0-9A-Fa-f]{1,4}:){1,6}:|::)(?:[0-9A-Fa-f]{1,4}:)?(?:\d{1,3}\.){3}\d{1,3})(?![0-9A-Fa-f:.])|\[(?:(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,7}:|(?:[0-9A-Fa-f]{1,4}:){1,6}:[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,5}(?::[0-9A-Fa-f]{1,4}){1,2}|(?:[0-9A-Fa-f]{1,4}:){1,4}(?::[0-9A-Fa-f]{1,4}){1,3}|(?:[0-9A-Fa-f]{1,4}:){1,3}(?::[0-9A-Fa-f]{1,4}){1,4}|(?:[0-9A-Fa-f]{1,4}:){1,2}(?::[0-9A-Fa-f]{1,4}){1,5}|[0-9A-Fa-f]{1,4}:(?::[0-9A-Fa-f]{1,4}){1,6}|:(?:(?::[0-9A-Fa-f]{1,4}){1,7}|:)|(?:[0-9A-Fa-f]{1,4}:){6}(?:\d{1,3}\.){3}\d{1,3}|(?:(?:[0-9A-Fa-f]{1,4}:){1,6}:|::)(?:[0-9A-Fa-f]{1,4}:)?(?:\d{1,3}\.){3}\d{1,3})\]|(?:[0-9]+d(?:[0-9]+h)?(?:[0-9]+m)?(?:[0-9]+s)?(?:[0-9]+ms)?|[0-9]+ms|[0-9]+h(?:[0-9]+m)?(?:[0-9]+s)?(?:[0-9]+ms)?|[0-9]+m(?:[0-9]+s)?(?:[0-9]+ms)?|[0-9]+s(?:[0-9]+ms)?)(?![dhms]|[0-9]+[dhms])|[0-9A-Fa-f]{1,4}:[0-9A-Fa-f]{1,4}(?=[ \t\n:\-},])|8021q|8021ad)/
+
+// scanner.l lexes a bare "." as DOT, not STRING, even though {string}
+// allows the dot character.  Expressions use this STRING variant so a lone
+// DOT cannot start another statement.
+EXPR_STRING.2: /(?!\.(?![A-Za-z0-9_\/.\-*]|\\\*))/ STRING
+
+// Contextual lexer variants corresponding to scanner.l STRING uses.
+string4: EXPR_STRING | QUOTED_STRING | ASTERISK_STRING | ADDR_STRING
+plain_string4: EXPR_STRING | ADDR_STRING
+
+// ---------------------------------------------------------------------------
+// Basic expression values
+// ---------------------------------------------------------------------------
+
+integer_expr: NUM
+
+variable_expr: DOLLAR identifier
+
+boolean_expr: boolean_keys
+boolean_keys: EXISTS | MISSING
+
+chain_expr: variable_expr | identifier
+
+reject_with_expr: STRING
+                | integer_expr
+
+set_ref_symbol_expr: AT identifier
+
+// data_type_expr is used by typeof/map data-type rules in parser_bison.y.
+data_type_atom_expr: type_identifier
+                   | TIME
+type_identifier: STRING | MARK | DSCP | ECN | CLASSID
+data_type_expr: data_type_atom_expr
+              | data_type_expr DOT data_type_atom_expr
+
+// ---------------------------------------------------------------------------
+// Symbol, keyword, queue and policy expressions
+// ---------------------------------------------------------------------------
+
+symbol_expr: variable_expr
+           | string
+
+keyword_expr: ETHER | IP | IP6 | VLAN | ARP | DNAT | SNAT | ECN
+            | RESET | DESTROY | ORIGINAL | REPLY | LABEL | LAST
+
+symbol_stmt_expr: symbol_expr | keyword_expr
+
+set_ref_expr: set_ref_symbol_expr
+            | variable_expr
+
+queue_expr: variable_expr
+          | integer_expr
+
+policy_expr: variable_expr
+           | chain_policy
+chain_policy: ACCEPT | DROP
+
+// ---------------------------------------------------------------------------
+// Verdict expressions
+// ---------------------------------------------------------------------------
+
+verdict_expr: ACCEPT | DROP | CONTINUE | RETURN
+            | JUMP chain_expr
+            | GOTO chain_expr
+
+// ---------------------------------------------------------------------------
+// Flowtable expressions (parser_bison.y flowtable_expr/list/member)
+// ---------------------------------------------------------------------------
+
+flowtable_expr: LBRACE flowtable_list_expr RBRACE
+              | variable_expr
+flowtable_list_expr: flowtable_expr_member
+                   | flowtable_list_expr COMMA flowtable_expr_member
+                   | flowtable_list_expr COMMA opt_newline
+flowtable_expr_member: string | variable_expr
+
+opt_newline: NEWLINE |
+

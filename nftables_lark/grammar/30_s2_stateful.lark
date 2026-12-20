@@ -1,0 +1,43 @@
+// Stage 2: stateful statements -- counters, limits, quotas, connection limits
+// and "last".  (parser_bison.y stateful_stmt, counter_stmt, limit_stmt,
+// quota_stmt, connlimit_stmt, last_stmt)
+
+// counter [packets <num>] [bytes <num>] ...  (counter_args allows repetition)
+counter_stmt: COUNTER counter_arg*
+counter_arg: PACKETS NUM
+           | BYTES NUM
+
+// limit rate [over|until] <num>[/<time_unit>] [burst <num> packets]
+//            or          <num> <bytes_unit>/<time_unit> [burst <num> <bytes_unit>]
+limit_stmt: LIMIT RATE limit_mode? (limit_rate_pkts limit_burst_pkts?
+                                  | limit_rate_bytes limit_burst_bytes?)
+limit_mode: OVER | UNTIL
+limit_rate_pkts: NUM SLASH time_unit
+limit_rate_bytes: NUM bytes_unit SLASH time_unit
+limit_burst_pkts: BURST NUM PACKETS
+limit_burst_bytes: BURST NUM bytes_unit
+time_unit: SECOND | MINUTE | HOUR | DAY | WEEK
+bytes_unit: BYTES | KBYTES | MBYTES | BYTES_BEFORE_SLASH
+// In scanner.l the RATE start condition is exclusive, so "mbytes/second" lexes
+// as MBYTES SLASH SECOND rather than STRING.  The generated keyword patterns
+// reject a keyword directly before '/', so provide the slash-adjacent form.
+BYTES_BEFORE_SLASH.6: /(?:bytes|kbytes|mbytes)(?=\/)/
+
+// quota [over|until] <num> <bytes_unit> [used <num> <bytes_unit>]
+quota_stmt: QUOTA quota_mode? NUM bytes_unit quota_used?
+quota_mode: OVER | UNTIL
+quota_used: USED NUM bytes_unit
+
+// ct count [over] <num>
+connlimit_stmt: CT COUNT OVER? NUM
+
+// last [used (never|<time>)]
+last_stmt: LAST last_args?
+last_args: USED NEVER
+         | USED time_spec
+time_spec: STRING | TIMESTRING
+
+// scanner.l {timestring}: optional d, h, m, s, ms groups in that order, with
+// at least one unit (bare NUM is not a time_spec).  The trailing lookahead
+// keeps the optional groups from stopping early (e.g. at "1h30m" in 1h30ms).
+TIMESTRING.3: /[0-9]+(?:d(?:[0-9]+h)?(?:[0-9]+m)?(?:[0-9]+s)?(?:[0-9]+ms)?|h(?:[0-9]+m)?(?:[0-9]+s)?(?:[0-9]+ms)?|m(?:[0-9]+s)?(?:[0-9]+ms)?|s(?:[0-9]+ms)?|ms)(?![0-9]|[dhms])/

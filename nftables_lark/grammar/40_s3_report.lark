@@ -1,0 +1,25 @@
+// Stage 3: reporting statements -- log and reject.
+// (parser_bison.y log_stmt, level_type, log_flags, reject_stmt, reject_opts)
+
+// log [prefix <string>] [group <num>] [snaplen <num>] [queue-threshold <num>]
+//     [level <level_type>] [flags <log_flags>] ...
+log_stmt: LOG log_arg*
+log_arg: PREFIX string
+       | GROUP NUM
+       | SNAPLEN NUM
+       | QUEUE_THRESHOLD NUM
+       | LEVEL level_type
+       | FLAGS log_flags
+level_type: EMERG | ALERT | CRIT | ERR | WARN | NOTICE | INFO | DEBUG_TOKEN | AUDIT
+log_flags: TCP log_flags_tcp
+         | IP OPTIONS
+         | SKUID
+         | ETHER
+         | ALL
+log_flags_tcp: log_flag_tcp (COMMA log_flag_tcp)*
+log_flag_tcp: SEQUENCE | OPTIONS
+
+// reject [with (icmp|icmpv6|icmpx) [type] <string|num> | tcp reset]
+reject_stmt: REJECT reject_opts?
+reject_opts: WITH (ICMP | ICMP6 | ICMPX) TYPE? reject_with_expr
+           | WITH TCP RESET
