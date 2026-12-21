@@ -1,4 +1,7 @@
-"""Batches 00-01 through 00-04. Exercise the real numbered grammar and LALR lookahead."""
+"""Batches 00-01 through 00-05. Exercise the real numbered grammar and LALR lookahead."""
+from pathlib import Path
+import re
+
 import pytest
 from lark import Token, UnexpectedInput, UnexpectedToken
 
@@ -75,6 +78,16 @@ def tokens(source):
     ("tcp option @mss,0,8 1", "mss", "MSS"),
     ("tproxy ip to 192.0.2.1:80", "to", "TO"),
     ("tproxy to :80", "to", "TO"),
+    ("th dport 80", "dport", "DPORT"),
+    ("udp length 8", "length", "LENGTH"),
+    ("udplite csumcov 1", "csumcov", "CSUMCOV"),
+    ('log prefix "ok" level debug', "debug", "DEBUG_TOKEN"),
+    ("log flags tcp sequence,options level info", "info", "INFO"),
+    ("log flags ip options group 4", "group", "GROUP"),
+    ("synproxy mss 1460 wscale 7 timestamp sack-perm", "mss", "MSS"),
+    ("synproxy maxseg 1200 sack-permitted", "sack-permitted", "SACK_PERM"),
+    ("tunnel path 1", "path", "PATH"),
+    ("tunnel id 2", "id", "ID"),
 ])
 def test_scoped_keyword_then_jump_target(clause, word, keyword):
     stream = tokens(f"add rule ip t c {clause} jump {word}")
@@ -98,6 +111,7 @@ def test_lookahead_closes_ct_before_rhs(key, word):
     "meta mark", "snat", "dnat", "ipsec", "numgen inc mod 4",
     "socket mark", "sctp chunk data tsn", "tcp dport", "meta secmark", "ct secmark",
     "rt mtu", "reset",
+    "udp sport", "udplite dport", "th sport", "tunnel id", "ether type",
 ])
 def test_keyword_or_nested_selector_restores_enclosing_ct(inner):
     stream = tokens(f"add rule ip t c ct mark set {inner} | label counter packets 2 jump label")
@@ -118,6 +132,8 @@ def test_destroy_command_and_inner_counter_end_before_next_command():
     ("snat to persistent", "PERSISTENT"), ("dnat to persistent", "PERSISTENT"),
     ("limit name burst", "BURST"), ("meta mark set nfproto", "NFPROTO"),
     ("quota name used", "USED"), ("tproxy to to", "TO"),
+    ("log prefix level", "LEVEL"), ("synproxy name mss", "MSS"),
+    ("tunnel name path", "PATH"),
 ])
 def test_scoped_word_cannot_be_silently_lexed_as_an_identifier(clause, expected):
     with pytest.raises(UnexpectedToken) as error:
@@ -285,6 +301,18 @@ def test_nested_ipsec_selector_returns_to_hash_before_modulus():
     ]),
     ("tcp option @mss,0,8 1", [("option", "TCP"), ("mss", "TCP")]),
     ("tproxy ip to 192.0.2.1:80", [("ip", "STMT_TPROXY"), ("to", "STMT_TPROXY")]),
+    ("@th,0,8 1", [("th", "AT"), ("0", "AT"), ("8", "AT")]),
+    ("log flags tcp sequence,options level info", [
+        ("sequence", "TCP"), ("options", "TCP"), ("level", "STMT_LOG"), ("info", "STMT_LOG"),
+    ]),
+    ("log flags ip options group 4", [("options", "IP"), ("group", "STMT_LOG")]),
+    ("synproxy mss 1460 wscale 7 timestamp", [
+        ("mss", "STMT_SYNPROXY"), ("wscale", "STMT_SYNPROXY"), ("timestamp", "STMT_SYNPROXY"),
+    ]),
+    ('xt match "a"', [("match", "XT"), ('"a"', "XT")]),
+    ("th dport 80", [("dport", "EXPR_TH")]),
+    ("udp sport 80", [("sport", "EXPR_UDP")]),
+    ("udplite csumcov 8", [("csumcov", "EXPR_UDPLITE")]),
 ])
 def test_nested_statement_scope_transitions(clause, expected):
     from nftables_lark.scanner import _scope_after_reductions
@@ -316,3 +344,63 @@ def test_missing_socket_level_does_not_leak_scope_to_next_parse():
         parse_modular('add rule ip t c socket cgroupv2 1 "x"')
     assert "LEVEL" in error.value.expected
     assert tokens("add table ip level")[-1].type == "EXPR_STRING"
+
+
+def test_scanner_conditions_cover_bison_close_actions():
+    from nftables_lark.scanner import _OPENERS
+
+    bison = Path(__file__).resolve().parents[1] / "doc" / "parser_bison.y"
+    conditions = re.findall(
+        r"^close_scope_\w+\s*:\s*\{\s*scanner_pop_start_cond\([^,]+,\s*PARSER_SC_(\w+)",
+        bison.read_text(encoding="utf-8"), re.MULTILINE,
+    )
+    assert set(conditions) == set(_OPENERS.values())
+
+
+@pytest.mark.parametrize("kind", ["filter", "nat", "route"])
+def test_chain_type_closes_before_hook_and_priority(kind):
+    from nftables_lark.scanner import _scope_after_reductions
+
+    parser = build_parser().parse_interactive(
+        f"chain ip t c {{ type {kind} hook output priority {kind}; }}"
+    )
+    trace = [
+        (t.type, _scope_after_reductions(parser.parser_state, t))
+        for t in parser.iter_parse() if t.value in {kind, "hook"}
+    ]
+    parser.feed_eof()
+    assert trace == [(kind.upper(), "TYPE"), ("HOOK", None), ("STRING", None)]
+
+
+def test_helper_type_survives_until_protocol_then_restores_ct():
+    from nftables_lark.scanner import _scope_after_reductions
+
+    parser = build_parser().parse_interactive('add ct helper inet t h { type "ftp" protocol udp; }')
+    trace = [
+        (t.type, _scope_after_reductions(parser.parser_state, t))
+        for t in parser.iter_parse() if t.value in {"protocol", "udp", "}"}
+    ]
+    parser.feed_eof()
+    assert trace == [("PROTOCOL", "TYPE"), ("UDP", "TYPE"), ("RBRACE", "CT")]
+
+
+def test_tunnel_recovers_after_inner_address_and_closes_at_command_end():
+    from nftables_lark.scanner import _scope_after_reductions
+
+    parser = build_parser().parse_interactive(
+        "add tunnel inet t tun { id 1; ip daddr 192.0.2.1; ttl 5; }\nadd table ip ttl"
+    )
+    trace = [
+        (t.type, _scope_after_reductions(parser.parser_state, t))
+        for t in parser.iter_parse() if t.value in {"id", "daddr", "ttl"}
+    ]
+    parser.feed_eof()
+    assert trace == [("ID", "TUNNEL"), ("DADDR", "IP"), ("TTL", "TUNNEL"), ("EXPR_STRING", None)]
+
+
+@pytest.mark.parametrize("word", ["level", "info", "prefix"])
+def test_quoted_log_keyword_and_next_parse_after_error(word):
+    with pytest.raises(UnexpectedToken):
+        parse_modular(f"add rule ip t c log prefix {word}")
+    stream = tokens(f'add rule ip t c log prefix "{word}" jump {word}')
+    assert [t.type for t in stream[-3:]] == ["QUOTED_STRING", "JUMP", "EXPR_STRING"]

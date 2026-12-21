@@ -1,9 +1,43 @@
 # Project handoff · 2026-12-20
 
-**Batch 00-04 implemented on the opt-in modular path.** Resume with
-[batch 00-05](doc/compiler/semantic-batches.md#00-05--00_scanner--8-actions)
+**Batch 00-05 implemented on the opt-in modular path.** Resume with
+[batch 10-01](doc/compiler/semantic-batches.md#10-01--10_base--6-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 00-05 · 2026-12-20
+
+[scanner.py](nftables_lark/scanner.py) now covers the final eight close
+actions at [parser_bison.y lines 1136–1144](doc/parser_bison.y#L1136).
+The [scanner tests](tests/test_modular_scanner.py) compare the mapped
+conditions with all 56 Bison close actions. This verifies the inventory.
+Behavioral tests cover the transitions below. Full syntax and semantic
+parity remain open.
+
+| Scope suffixes | Behavior verified |
+| --- | --- |
+| type | Chain type ends before hook, so filter can be reused as a priority. A CT helper keeps the type scope through its protocol clause. |
+| th, udp, udplite | Transport selectors release their field names. Raw @th offsets restore the enclosing @ scope. Nested expressions return to CT. |
+| log | TCP and IP flag lists restore the surrounding log options. Quoted keywords remain valid prefixes after a failed parse. |
+| synproxy | The synproxy_stmt_alloc reduction retains option keywords until the statement ends. Named references and MSS aliases are tested. |
+| tunnel | Inner IP fields return to tunnel configuration. A later command can reuse ttl as a table name. |
+| xt | Both compatibility arguments stay in scope until the next statement. The separate Bison diagnostic for unsupported xtables syntax belongs to the xt_stmt action. |
+
+The scanner now handles all conditions in the keyword metadata. Global
+and INITIAL spellings still use Lark's contextual lexer. No grammar files
+or keyword metadata changed. Next, 10-01 covers separators, identifiers,
+strings, comments, rules and statement lists.
+
+### Verification for 00-05
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular_scanner.py tests/test_modular_semantics.py`
+  passed 212 tests, including 35 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --ignore=tests/test_cli.py --tb=short`
+  passed 1,476 tests with zero failures. Five native fidelity checks skipped
+  because nft was unavailable. The default CLI suite was excluded.
+- `.venv/bin/python tools/batch_grammar.py` exited 1 with the same 27
+  accepted and 60 rejected samples. The output matched the [prior syntax
+  report](reports/modular-batches.txt) byte for byte.
 
 ## Batch 00-04 · 2026-12-20
 

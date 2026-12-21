@@ -1,4 +1,4 @@
-"""Parser-local scanner conditions for the modular grammar (batches 00-01 through 00-04)."""
+"""Parser-local scanner conditions for the modular grammar (batches 00-01 through 00-05)."""
 from copy import copy
 import json
 from pathlib import Path
@@ -32,8 +32,16 @@ _OPENERS = {
     "RT": "EXPR_RT", "RT0": "EXPR_RT", "RT2": "EXPR_RT", "RT4": "EXPR_RT",
     "SCTP": "SCTP", "CHUNK": "EXPR_SCTP_CHUNK", "SECMARK": "SECMARK",
     "SOCKET": "EXPR_SOCKET", "TCP": "TCP", "TPROXY": "STMT_TPROXY",
+    # 00-05. The scanner spells the raw transport header token TRANSPORT_HDR.
+    "TYPE": "TYPE", "TRANSPORT_HDR": "EXPR_TH", "UDP": "EXPR_UDP",
+    "UDPLITE": "EXPR_UDPLITE", "LOG": "STMT_LOG", "SYNPROXY": "STMT_SYNPROXY",
+    "TUNNEL": "TUNNEL", "XT": "XT",
 }
-_ALLOCATORS = {"nat_stmt_alloc": "STMT_NAT", "queue_stmt_alloc": "EXPR_QUEUE"}
+_ALLOCATORS = {
+    "nat_stmt_alloc": "STMT_NAT",
+    "queue_stmt_alloc": "EXPR_QUEUE",
+    "synproxy_stmt_alloc": "STMT_SYNPROXY",
+}
 _WORDS = ("EXPR_STRING", "STRING")
 _GRE_FIELDS = {"HDRVERSION", "FLAGS", "PROTOCOL"}
 
@@ -43,7 +51,9 @@ def _keywords():
     conditions = set(_OPENERS.values())
     for word, entry in json.loads(path.read_text(encoding="utf-8")).items():
         scopes = {name.removeprefix("SCANSTATE_") for name in entry["conds"]}
-        if scopes & conditions and "*" not in scopes:
+        # INITIAL spellings (including destroy) remain available outside
+        # their additional conditions. Leave those to the contextual lexer.
+        if scopes & conditions and scopes.isdisjoint({"*", "INITIAL"}):
             yield word, (entry["token"], scopes)
 
 
@@ -59,7 +69,7 @@ def _scope_after_reductions(state, token):
     for i in range(len(stack) - 2, -1, -1):
         value = stack[i]
         if not isinstance(value, Token):
-            # NAT and legacy queue forms reduce the opener before their
+            # NAT, legacy queue and synproxy reduce the opener before their
             # arguments. The goto edge identifies the allocator both for
             # real Trees and for callback-free list values in the probe.
             transitions = probe.parse_conf.states[probe.state_stack[i]]
@@ -70,6 +80,12 @@ def _scope_after_reductions(state, token):
             continue
         if value.type not in _OPENERS:
             continue
+        # hook_spec closes TYPE after chain_type, before HOOK (Bison
+        # 2825). Other TYPE forms keep it until their production reduces.
+        if value.type == "TYPE" and i + 1 < len(stack) - 1:
+            goto = probe.parse_conf.states[probe.state_stack[i + 1]].get("chain_type")
+            if goto and goto[1] == probe.state_stack[i + 2]:
+                continue
         # WITH TCP closes TCP before RESET in reject_opts (Bison 3832).
         if value.type == "TCP" and token.type == "RESET" and i and stack[i-1] == "with":
             continue
@@ -110,7 +126,7 @@ class ScopedLexer(ContextualLexer):
             # A keyword can be offered by the current state but fail after
             # reductions (e.g. the RHS of "meta mark secpath"). Retry only
             # a valid identifier outside the word's reserved contexts.
-            if token.type == keyword and not scopes.difference(_OPENERS.values()):
+            if token.type == keyword:
                 for name in _WORDS:
                     candidate = Token.new_borrow_pos(name, token.value, token)
                     try:
@@ -121,10 +137,6 @@ class ScopedLexer(ContextualLexer):
             return token
         if active in scopes:
             return Token.new_borrow_pos(keyword, token.value, token)
-        if scopes.difference(_OPENERS.values()):
-            # Shared spellings (e.g. tcp dport) still use Lark's contextual
-            # choice for conditions that have not been migrated yet.
-            return token
         if token.type == keyword:
             choices = state.parse_conf.states[state.position]
             fallback = next((name for name in _WORDS if name in choices), "EXPR_STRING")
