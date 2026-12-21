@@ -217,6 +217,17 @@ class CtExpression:
     span: SourceSpan
 
 
+@dataclass(frozen=True)
+class RawPayloadExpression:
+    base: str
+    offset: int
+    bits: int
+    span: SourceSpan
+    datatype: str = "integer"
+    byteorder: str = "big"
+    is_raw: bool = True
+
+
 # Linux nf_tables.h and nfnetlink_osf.h enum values.
 _FIB_FLAGS = {"saddr": 1, "daddr": 2, "mark": 4, "iif": 8, "oif": 16}
 _FIB_PRESENT = 32
@@ -224,7 +235,13 @@ _FIB_RESULTS = {"oif": 1, "oifname": 2, "type": 3, "check": 1}
 _OSF_TTL = {"loose": 1, "skip": 2}
 _Expression = (CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
                | SocketExpression | TunnelExpression | NumgenExpression
-               | XfrmExpression | RouteExpression | CtExpression)
+               | XfrmExpression | RouteExpression | CtExpression | RawPayloadExpression)
+
+_MAX_EXPR_LEN_BITS = 512
+_PAYLOAD_BASES = {
+    "ll": "PROTO_BASE_LL_HDR", "nh": "PROTO_BASE_NETWORK_HDR",
+    "th": "PROTO_BASE_TRANSPORT_HDR", "ih": "PROTO_BASE_INNER_HDR",
+}
 
 _NF_PROTOCOLS = {"IP": "NFPROTO_IPV4", "IP6": "NFPROTO_IPV6"}
 _ROUTE_KEYS = {
@@ -303,6 +320,8 @@ class RuleStatement:
     operands: tuple[Operand, ...] = ()
     expressions: tuple[_Expression, ...] = ()
     meta_key: str | None = None
+    ct_key: str | None = None
+    ct_direction: int | None = None
 
 
 @dataclass(slots=True)
@@ -624,20 +643,50 @@ class _Actions:
         datatype = resolve_datatype(term, "typeof", None, map_value=False)
         return RouteExpression(key, protocol, proto is None, datatype, self.span(node))
 
-    def ct(self, node):
+    @staticmethod
+    def ct_key(node):
+        # Both reads and assignments begin with CT, an optional direction
+        # and a key. A statement's right-hand side is a separate expression.
+        field = node.children[1]
         direction = -1
-        if len(node.children) == 3:
-            direction = {"ORIGINAL": 0, "REPLY": 1}[node.children[1].children[0].type]
-        field = node.children[-1]
+        if field.data == "ct_dir":
+            direction = {"ORIGINAL": 0, "REPLY": 1}[field.children[0].type]
+            field = node.children[2]
         token = field.children[-1]
         if isinstance(token, Tree):  # ct_key_dir_optional
             token, = token.children
         suffix = _CT_SUFFIX.get(token.type, token.type)
         if field.data == "ct_key_proto_field":
             suffix += "_" + field.children[0].type
+        return "NFT_CT_" + suffix, direction
+
+    def ct(self, node):
+        key, direction = self.ct_key(node)
         term = DatatypeTerm("ct_expr", tuple(_tokens(node)))
         datatype = resolve_datatype(term, "typeof", None, map_value=False)
-        return CtExpression("NFT_CT_" + suffix, direction, datatype, self.span(node))
+        return CtExpression(key, direction, datatype, self.span(node))
+
+    def raw_length(self, node):
+        token, = node.children
+        bits = self.number(token)
+        if bits > _MAX_EXPR_LEN_BITS:
+            raise SemanticError(
+                f"raw payload length {bits} exceeds upper limit of {_MAX_EXPR_LEN_BITS}",
+                self.span(token),
+            )
+        if bits == 0:
+            raise SemanticError("raw payload length cannot be 0", self.span(token))
+        return bits
+
+    def raw_payload(self, node):
+        _, base, _, offset, _, length = node.children
+        spelling, = _tokens(base)
+        if spelling not in _PAYLOAD_BASES:
+            raise SemanticError("unknown raw payload base", self.span(base))
+        # payload_init_raw stores the offset as an unsigned int.
+        start = self.number(offset) & 0xffffffff
+        return RawPayloadExpression(_PAYLOAD_BASES[spelling], start, self.raw_length(length),
+                                    self.span(node))
 
     def core_value(self, node):
         span = self.span(node)
@@ -652,6 +701,8 @@ class _Actions:
             return self.route(node)
         if node.data == "ct_expr":
             return self.ct(node)
+        if node.data == "payload_raw_expr":
+            return self.raw_payload(node)
         if node.data == "socket_expr":
             return self.socket(node)
         if node.data == "tunnel_expr":
@@ -700,6 +751,10 @@ class _Actions:
             node, owner = stack.pop()
             if node.data == "stmt":
                 owner = self.by_statement[id(node)] = []
+            if node.data == "payload_raw_len":
+                # TCP option slices share this production. Raw payload
+                # selectors consume their length directly and skip children.
+                self.raw_length(node)
             if node.data == "offset_opt":
                 # Hash expressions also use offset_opt. Validate their NUM
                 # before the hash projection is added in batch 50-06.
@@ -709,7 +764,7 @@ class _Actions:
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
             if node.data in {"initializer_expr", "meta_expr", "fib_expr", "osf_expr",
                              "socket_expr", "tunnel_expr", "numgen_expr",
-                             "xfrm_expr", "rt_expr", "ct_expr",
+                             "xfrm_expr", "rt_expr", "ct_expr", "payload_raw_expr",
                              "symbol_expr", "set_ref_symbol_expr", "integer_expr",
                              "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr"}:
                 value = self.core_value(node)
@@ -756,8 +811,10 @@ class _Actions:
             key = _child(body.children, "meta_key", "meta_key_unqualified")
             if key is not None:  # NOTRACK and FLOW have no assignment target.
                 target = _meta_key(_meta_token(key))
+        ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
-                             tuple(self.operands(body)), tuple(self.by_statement[id(node)]), target)
+                             tuple(self.operands(body)), tuple(self.by_statement[id(node)]),
+                             meta_key=target, ct_key=ct_key, ct_direction=direction)
 
     def rule(self, node, family, table, chain, command):
         # 10_base inlines rule_alloc. Only direct stmt children contribute
@@ -875,7 +932,9 @@ class _Actions:
         elif syntax == "payload_expr" and len(tokens) != 2:
             syntax = str(expr.children[0].data)
             if syntax == "payload_raw_expr":
-                syntax = "at_expr"
+                raw = self.raw_payload(expr.children[0])
+                return DatatypeAtom(" ".join(tokens), raw.datatype, raw.bits, raw.byteorder,
+                                    raw.span, term)
             elif tokens[:2] == ("tcp", "option"):
                 syntax = "tcp_option_expr"
             lookup = DatatypeTerm(syntax, tokens)

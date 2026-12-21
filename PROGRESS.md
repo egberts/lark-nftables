@@ -1,9 +1,66 @@
 # Project handoff · 2026-12-21
 
-**Batch 16-04 implemented on the opt-in modular path.** Resume with
-[batch 16-05](doc/compiler/semantic-batches.md#16-05--16_expr_selectors--36-actions)
+**Batch 16-05 implemented on the opt-in modular path.** Resume with
+[batch 16-06](doc/compiler/semantic-batches.md#16-06--16_expr_selectors--35-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 16-05 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now projects raw payload
+reads and writes as `RawPayloadExpression` in the result and the owning
+statement. Offsets and widths count bits. A CT assignment exposes
+`RuleStatement.ct_key` and `ct_direction` separately from its right-hand
+expressions. Direction is −1 when omitted, 0 for original and 1 for reply.
+Statements without a CT target leave both fields at `None`.
+
+```python
+from nftables_lark import parse_modular
+
+rule, = parse_modular("rule inet t c ct original zone set @th,0,16").rules
+stmt, = rule.statements
+raw, = stmt.expressions
+assert (stmt.ct_key, stmt.ct_direction) == ("NFT_CT_ZONE", 0)
+assert (raw.base, raw.offset, raw.bits) == ("PROTO_BASE_TRANSPORT_HDR", 0, 16)
+```
+
+### Action inventory
+
+The [seven productions and 36 explicit actions](doc/compiler/semantic-batches.md#16-05--16_expr_selectors--36-actions)
+are covered by the [CT and raw payload regressions](tests/test_modular_payload.py).
+
+| Bison alternatives | Python owner and behavior | Regression coverage |
+| --- | --- | --- |
+| `ct_key` 1–17 and `ct_key_dir` 1–7 | `_Actions.ct_key` shares the 16-04 read mapping with assignments. The final alternative of each rule forwards an optional-direction key. | All 16 ordinary keys and six directed keys |
+| `ct_key_proto_field` 1–4 and `ct_key_dir_optional` 1–4 | `ct_key` preserves the IP or IP6 suffix and handles bytes, packets, average packet size and zone. | Four address keys and all direction combinations for reads and assignment targets |
+| `payload_raw_len` 1 | `raw_length` accepts 1–512 bits after unsigned token validation. It also checks TCP option slices. | Both bounds, non-byte widths, zero, 513, overflow and included-file diagnostics |
+| `payload_base_spec` 1–4 and `payload_raw_expr` 1 | `raw_payload` maps ll, nh, th and ih to their protocol bases. It stores the [unsigned offset](https://sources.debian.org/src/nftables/0.9.8-3.1%2Bdeb11u2/src/payload.c/#L1424), big-endian byte order and raw marker. `typeof_atom` retains the exact width. | All bases, invalid names, offset narrowing, set-reference distinction, assignments and anonymous chain emission round trip |
+
+Full CT statement construction and evaluation remain separate from
+recognizing a key. A syntactically valid assignment can still fail native
+validation.
+
+### Verification for 16-05
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed 558 tests including 53 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,822 tests including the modular cases. Five local fidelity checks
+  skipped because the test runner could not find `nft`. The CLI suite was
+  excluded for this intermediate batch.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted inputs passed
+  modular semantic processing and produced 30 commands. The same 60
+  inputs still fail syntax parsing.
+- The isolated `nft --check` runner accepted 8-bit network and 1-bit
+  transport reads with CT mark and original-zone assignments. It confirmed
+  the unknown-base and zero-length errors and reported a 512-bit maximum
+  for a 65,536-bit read and a 513-bit TCP option. The comparison
+  `@nh,0,512 1 accept` passed parsing but failed later during rule processing
+  with a value-too-large diagnostic. The parser limit does not guarantee
+  that a particular comparison can be installed. No host rules were applied.
+
+15 of 54 semantic batches are complete. No grammar or corpus files changed.
 
 ## Batch 16-04 · 2026-12-21
 
