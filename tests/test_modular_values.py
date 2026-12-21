@@ -6,7 +6,8 @@ from nftables_lark import SemanticError, parse_modular
 
 def test_symbol_values_and_set_names_are_distinct():
     result = parse_modular('rule ip t c iifname "lan" ip saddr @lan meta mark 0xff')
-    iif, literal, ref, mark, number = result.expressions
+    iif, literal, address, ref, mark, number = result.expressions
+    assert address.key == "IPHDR_SADDR"
     assert (iif.key, mark.key) == ("NFT_META_IIFNAME", "NFT_META_MARK")
     assert [(e.kind, e.value) for e in (literal, ref, number)] == [
         ("symbol", "lan"), ("set", "lan"), ("symbol", "255")]
@@ -60,7 +61,8 @@ def test_forwarded_variables_and_verdict_target_keep_binding():
 
 def test_set_reference_forwarding():
     result = parse_modular('define myset = @addresses\nrule ip t c add $myset { ip saddr }')
-    name, use = result.expressions
+    name, use, address = result.expressions
+    assert address.key == "IPHDR_SADDR"
     assert (name.kind, name.value) == ("set", "addresses")
     assert use.value is result.variables[0]
 

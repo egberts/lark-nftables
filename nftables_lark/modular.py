@@ -228,6 +228,76 @@ class RawPayloadExpression:
     is_raw: bool = True
 
 
+@dataclass(frozen=True)
+class HeaderExpression:
+    protocol: str
+    key: str
+    offset: int
+    bits: int
+    datatype: str
+    span: SourceSpan
+    byteorder: str = "big"
+    is_raw: bool = False
+
+
+@dataclass(frozen=True)
+class IpOptionExpression:
+    option: str
+    key: str
+    offset: int
+    bits: int
+    datatype: str
+    flags: int
+    span: SourceSpan
+    byteorder: str = "big"
+
+
+# Bit offsets are relative to the selected header, including inner headers.
+_HEADER_PROTOCOLS = {
+    "eth_hdr_expr": "proto_eth", "vlan_hdr_expr": "proto_vlan",
+    "arp_hdr_expr": "proto_arp", "ip_hdr_expr": "proto_ip",
+}
+_HEADER_FIELDS = {
+    "ether daddr": ("ETHHDR_DADDR", 0, 48),
+    "ether saddr": ("ETHHDR_SADDR", 48, 48),
+    "ether type": ("ETHHDR_TYPE", 96, 16),
+    "vlan pcp": ("VLANHDR_PCP", 0, 3),
+    "vlan cfi": ("VLANHDR_CFI", 3, 1),
+    "vlan dei": ("VLANHDR_DEI", 3, 1),
+    "vlan id": ("VLANHDR_VID", 4, 12),
+    "vlan type": ("VLANHDR_TYPE", 16, 16),
+    "arp htype": ("ARPHDR_HRD", 0, 16),
+    "arp ptype": ("ARPHDR_PRO", 16, 16),
+    "arp hlen": ("ARPHDR_HLN", 32, 8),
+    "arp plen": ("ARPHDR_PLN", 40, 8),
+    "arp operation": ("ARPHDR_OP", 48, 16),
+    "arp saddr ether": ("ARPHDR_SADDR_ETHER", 64, 48),
+    "arp saddr ip": ("ARPHDR_SADDR_IP", 112, 32),
+    "arp daddr ether": ("ARPHDR_DADDR_ETHER", 144, 48),
+    "arp daddr ip": ("ARPHDR_DADDR_IP", 192, 32),
+    "ip version": ("IPHDR_VERSION", 0, 4),
+    "ip hdrlength": ("IPHDR_HDRLENGTH", 4, 4),
+    "ip dscp": ("IPHDR_DSCP", 8, 6),
+    "ip ecn": ("IPHDR_ECN", 14, 2),
+    "ip length": ("IPHDR_LENGTH", 16, 16),
+    "ip id": ("IPHDR_ID", 32, 16),
+    "ip frag-off": ("IPHDR_FRAG_OFF", 48, 16),
+    "ip ttl": ("IPHDR_TTL", 64, 8),
+    "ip protocol": ("IPHDR_PROTOCOL", 72, 8),
+    "ip checksum": ("IPHDR_CHECKSUM", 80, 16),
+    "ip saddr": ("IPHDR_SADDR", 96, 32),
+    "ip daddr": ("IPHDR_DADDR", 128, 32),
+}
+_IP_OPTION_FIELDS = {
+    "type": ("IPOPT_FIELD_TYPE", 0, 8, "integer"),
+    "length": ("IPOPT_FIELD_LENGTH", 8, 8, "integer"),
+    "value": ("IPOPT_FIELD_VALUE", 16, 16, "integer"),
+    "ptr": ("IPOPT_FIELD_PTR", 16, 8, "integer"),
+    "addr": ("IPOPT_FIELD_ADDR_0", 24, 32, "ipv4_addr"),
+}
+_NFT_EXTHDR_F_PRESENT = 1
+
+
 # Linux nf_tables.h and nfnetlink_osf.h enum values.
 _FIB_FLAGS = {"saddr": 1, "daddr": 2, "mark": 4, "iif": 8, "oif": 16}
 _FIB_PRESENT = 32
@@ -235,7 +305,8 @@ _FIB_RESULTS = {"oif": 1, "oifname": 2, "type": 3, "check": 1}
 _OSF_TTL = {"loose": 1, "skip": 2}
 _Expression = (CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
                | SocketExpression | TunnelExpression | NumgenExpression
-               | XfrmExpression | RouteExpression | CtExpression | RawPayloadExpression)
+               | XfrmExpression | RouteExpression | CtExpression | RawPayloadExpression
+               | HeaderExpression | IpOptionExpression)
 
 _MAX_EXPR_LEN_BITS = 512
 _PAYLOAD_BASES = {
@@ -688,9 +759,31 @@ class _Actions:
         return RawPayloadExpression(_PAYLOAD_BASES[spelling], start, self.raw_length(length),
                                     self.span(node))
 
+    def header(self, node):
+        tokens = tuple(_tokens(node))
+        if tokens[:2] == ("ip", "option"):
+            option = tokens[2]
+            field = tokens[3] if len(tokens) == 4 else "type"
+            if (option == "ra" and field in {"ptr", "addr"}) or (option != "ra" and field == "value"):
+                raise SemanticError("unknown ip option type/field", self.span(node.children[0]))
+            key, offset, bits, datatype = _IP_OPTION_FIELDS[field]
+            flags = _NFT_EXTHDR_F_PRESENT if field == "type" else 0
+            return IpOptionExpression("IPOPT_" + option.upper(), key, offset, bits, datatype,
+                                      flags, self.span(node))
+
+        key, offset, bits = _HEADER_FIELDS[" ".join(tokens)]
+        if tokens[0] == "arp" and len(tokens) == 3:
+            datatype = "ether_addr" if tokens[2] == "ether" else "ipv4_addr"
+        else:
+            term = DatatypeTerm("payload_expr", tokens)
+            datatype = resolve_datatype(term, "typeof", None, map_value=False)
+        return HeaderExpression(_HEADER_PROTOCOLS[node.data], key, offset, bits, datatype, self.span(node))
+
     def core_value(self, node):
         span = self.span(node)
         first = node.children[0]
+        if node.data in _HEADER_PROTOCOLS:
+            return self.header(node)
         if node.data == "initializer_expr":
             return self.initializers.get(id(node))
         if node.data == "meta_expr":
@@ -762,11 +855,13 @@ class _Actions:
             if node.data == "set_block_expr":
                 child, = node.children
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
-            if node.data in {"initializer_expr", "meta_expr", "fib_expr", "osf_expr",
-                             "socket_expr", "tunnel_expr", "numgen_expr",
-                             "xfrm_expr", "rt_expr", "ct_expr", "payload_raw_expr",
-                             "symbol_expr", "set_ref_symbol_expr", "integer_expr",
-                             "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr"}:
+            if node.data in _HEADER_PROTOCOLS or node.data in {
+                "initializer_expr", "meta_expr", "fib_expr", "osf_expr",
+                "socket_expr", "tunnel_expr", "numgen_expr",
+                "xfrm_expr", "rt_expr", "ct_expr", "payload_raw_expr",
+                "symbol_expr", "set_ref_symbol_expr", "integer_expr",
+                "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr",
+            }:
                 value = self.core_value(node)
                 if value is not None:
                     if owner is not None:
@@ -929,6 +1024,10 @@ class _Actions:
             return DatatypeAtom(" ".join(tokens), state.datatype, bits, order, state.span, term)
         if syntax == "rt_expr":
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
+        elif syntax == "payload_expr" and expr.children[0].data in _HEADER_PROTOCOLS:
+            header = self.header(expr.children[0])
+            return DatatypeAtom(" ".join(tokens), header.datatype, header.bits, header.byteorder,
+                                header.span, term)
         elif syntax == "payload_expr" and len(tokens) != 2:
             syntax = str(expr.children[0].data)
             if syntax == "payload_raw_expr":

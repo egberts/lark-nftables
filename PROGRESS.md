@@ -1,9 +1,73 @@
 # Project handoff · 2026-12-21
 
-**Batch 16-05 implemented on the opt-in modular path.** Resume with
-[batch 16-06](doc/compiler/semantic-batches.md#16-06--16_expr_selectors--35-actions)
+**Batch 16-06 implemented on the opt-in modular path.** Resume with
+[batch 16-07](doc/compiler/semantic-batches.md#16-07--16_expr_selectors--33-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 16-06 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) projects Ethernet, VLAN,
+ARP and IPv4 fields as `HeaderExpression` and IPv4 options as
+`IpOptionExpression`. They appear in source order on the result and
+owning statement. Callers unpacking `expressions` by position should now
+expect the selector before its comparison value or set reference.
+
+Offsets and widths count bits from the selected header or option.
+`typeof` retains the field's actual width, including sub-byte fields
+and compound ARP addresses. Inner header offsets remain relative to
+their own header. Resolving the enclosing tunnel belongs to later work.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("rule ip t c ip ttl 64 ip option ra exists")
+ttl, value, option, present = result.expressions
+assert (ttl.key, ttl.offset, ttl.bits, value.value) == ("IPHDR_TTL", 64, 8, "64")
+assert option.flags == 1 and present.value is True
+```
+
+### Action inventory
+
+The [eight productions and 35 explicit actions](doc/compiler/semantic-batches.md#16-06--16_expr_selectors--35-actions)
+are covered by the [header regressions](tests/test_modular_headers.py).
+`_Actions.header` builds the values, `project` assigns statement ownership,
+and `typeof_atom` reuses the same field metadata.
+
+| Bison alternatives | Implementation and regression coverage |
+| --- | --- |
+| `eth_hdr_expr` 1 and `eth_hdr_field` 1–3 | Ethernet source, destination and type, including an inner GRETAP selector |
+| `vlan_hdr_expr` 1 and `vlan_hdr_field` 1–5 | VLAN ID, PCP, type and distinct CFI and DEI keys for the same bit |
+| `arp_hdr_expr` 1 and `arp_hdr_field` 1–9 | Five fixed fields and four Ethernet or IPv4 address selectors, including concatenated map keys |
+| `ip_hdr_expr` 1 and `ip_hdr_field` 1–12 | All IPv4 fields, offsets, widths, source locations, GRE nesting and emitter round trip |
+| `ip_hdr_expr` 2–3 | Option fields, implicit and explicit type presence checks, assignment, five invalid combinations and included-file diagnostics at the IP token |
+
+The existing scanner handles Bison's closing scope markers. Reuse the
+option mappings in 16-07 when checking each option type and field alternative.
+
+### Verification for 16-06
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed 608 tests including 50 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,872 tests including the modular cases. Five local fidelity checks
+  skipped because the runner could not find `nft`. The CLI suite was
+  excluded for this intermediate batch.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted inputs passed
+  modular semantic processing and produced 30 commands. The same 60
+  inputs still fail syntax parsing.
+- Isolated `nft --check` runs with `describe` confirmed datatypes and
+  widths for all 29 named fields. Native checks accepted five option
+  matches and rejected RA with ptr or addr and RR, LSRR or SSRR with
+  value. The diagnostics identified the initial IP token.
+- For the [original assignment example](TODO), the parser accepts
+  `ip option ra length set $n` with a prior definition. The extra 15
+  before set in the original example is invalid syntax. The isolated
+  checker parsed `ip option ra length set 4` but reported “Operation not
+  supported” during rule processing. No host rules were applied.
+
+16 of 54 semantic batches are complete. No grammar or corpus files changed.
 
 ## Batch 16-05 · 2026-12-21
 

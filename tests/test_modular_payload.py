@@ -118,7 +118,8 @@ def test_raw_assignment_and_nested_ct_target_round_trip():
 
 
 def test_included_length_error_and_set_reference_disambiguation(tmp_path):
-    ref, = parse_modular("rule t c ip saddr @addresses").expressions
+    address, ref = parse_modular("rule t c ip saddr @addresses").expressions
+    assert address.key == "IPHDR_SADDR"
     assert (ref.kind, ref.value) == ("set", "addresses")
     path = tmp_path / "raw.nft"
     path.write_text("rule t c @nh,0,513 1")
