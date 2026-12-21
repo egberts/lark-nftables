@@ -1,9 +1,69 @@
 # Project handoff · 2026-12-21
 
-**Batch 16-07 implemented on the opt-in modular path.** Resume with
-[batch 16-08](doc/compiler/semantic-batches.md#16-08--16_expr_selectors--33-actions)
+**Batch 16-08 implemented on the opt-in modular path.** Resume with
+[batch 16-09](doc/compiler/semantic-batches.md#16-09--16_expr_selectors--25-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+**Testing cadence from 16-08 onward.** Run focused regressions for every
+batch. Run the broader suite excluding the CLI every fifth batch chat.
+The last run was 16-08. Count the next batch chat as 1 of 5 and carry
+the count forward in this handoff. With one batch per chat, the next
+broader run falls on 16-13.
+
+## Batch 16-08 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now returns `HeaderExpression`
+for all 18 AH, ESP, IPComp, UDP and UDP-Lite fields. Callers unpacking
+`expressions` by position should expect the selector before its value.
+Header-relative bit offsets, field widths and source spans are preserved.
+UDP-Lite uses the UDP field keys but retains its own protocol and spelling.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("map inet t m { typeof udp length : udplite csumcov; }")
+length, coverage = result.expressions
+assert length.key == coverage.key == "UDPHDR_LENGTH"
+assert (length.protocol, coverage.protocol) == ("proto_udp", "proto_udplite")
+assert result.declarations[0].value.value[0].spelling == "udplite csumcov"
+```
+
+### Action inventory
+
+The [11 productions and 33 explicit actions](doc/compiler/semantic-batches.md#16-08--16_expr_selectors--33-actions)
+use `_Actions.header` and `typeof_atom` with the protocol, field and
+datatype tables in the modular parser. The existing scanner closes the
+keyword scopes. No grammar, corpus or default parser files changed.
+
+| Bison alternatives | Implementation and regression coverage |
+| --- | --- |
+| `icmp6_hdr_field` 1–10 | Reverified the [16-07 field mappings](tests/test_modular_control_headers.py) and tested ICMPv6, AH and ESP sequence fields in adjacent statements. |
+| `auth_hdr_expr` 1 and `auth_hdr_field` 1–5 | Next header, header length, reserved, SPI and sequence. The reserved field is a 16-bit integer. |
+| `esp_hdr_expr` 1 and `esp_hdr_field` 1–2 | Both 32-bit fields use ESP-specific offsets and keys. |
+| `comp_hdr_expr` 1 and `comp_hdr_field` 1–3 | Next header, 8-bit flags bitmask and 16-bit CPI. |
+| `udp_hdr_expr` 1 and `udp_hdr_field` 1–4 | Service ports, length and checksum, including an assignment in an anonymous chain. |
+| `udplite_hdr_expr` 1 and `udplite_hdr_field` 1–4 | Service ports, checksum coverage and checksum. Coverage occupies the length slot at bit 32. |
+
+### Verification for 16-08
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 700 tests including 31 [new cases](tests/test_modular_transport_headers.py).
+  Coverage includes invalid field names, collection types, GRE inner
+  headers, included-file locations and an emission round trip.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,964 tests including the modular cases. Five local fidelity checks
+  skipped because the runner could not find `nft`. This run finished before
+  the testing cadence changed.
+- An isolated `nft --check` run with 28 `describe` commands confirmed
+  the native datatypes and widths of all 18 new fields and the 10 existing
+  ICMPv6 fields. No host rules were applied.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted inputs passed
+  modular semantic processing and produced 30 commands. The same 60 inputs
+  still fail syntax parsing.
+
+18 of 54 semantic batches are complete.
 
 ## Batch 16-07 · 2026-12-21
 

@@ -258,6 +258,8 @@ _HEADER_PROTOCOLS = {
     "arp_hdr_expr": "proto_arp", "ip_hdr_expr": "proto_ip",
     "icmp_hdr_expr": "proto_icmp", "igmp_hdr_expr": "proto_igmp",
     "ip6_hdr_expr": "proto_ip6", "icmp6_hdr_expr": "proto_icmp6",
+    "auth_hdr_expr": "proto_ah", "esp_hdr_expr": "proto_esp", "comp_hdr_expr": "proto_comp",
+    "udp_hdr_expr": "proto_udp", "udplite_hdr_expr": "proto_udplite",
 }
 _HEADER_FIELDS = {
     "ether daddr": ("ETHHDR_DADDR", 0, 48),
@@ -319,6 +321,25 @@ _HEADER_FIELDS = {
     "icmpv6 max-delay": ("ICMP6HDR_MAXDELAY", 32, 16),
     "icmpv6 taddr": ("ICMP6HDR_TADDR", 64, 128),
     "icmpv6 daddr": ("ICMP6HDR_DADDR", 192, 128),
+    "ah nexthdr": ("AHHDR_NEXTHDR", 0, 8),
+    "ah hdrlength": ("AHHDR_HDRLENGTH", 8, 8),
+    "ah reserved": ("AHHDR_RESERVED", 16, 16),
+    "ah spi": ("AHHDR_SPI", 32, 32),
+    "ah sequence": ("AHHDR_SEQUENCE", 64, 32),
+    "esp spi": ("ESPHDR_SPI", 0, 32),
+    "esp sequence": ("ESPHDR_SEQUENCE", 32, 32),
+    "comp nexthdr": ("COMPHDR_NEXTHDR", 0, 8),
+    "comp flags": ("COMPHDR_FLAGS", 8, 8),
+    "comp cpi": ("COMPHDR_CPI", 16, 16),
+    "udp sport": ("UDPHDR_SPORT", 0, 16),
+    "udp dport": ("UDPHDR_DPORT", 16, 16),
+    "udp length": ("UDPHDR_LENGTH", 32, 16),
+    "udp checksum": ("UDPHDR_CHECKSUM", 48, 16),
+    # UDP-Lite reuses UDP field keys, with coverage in the length slot.
+    "udplite sport": ("UDPHDR_SPORT", 0, 16),
+    "udplite dport": ("UDPHDR_DPORT", 16, 16),
+    "udplite csumcov": ("UDPHDR_LENGTH", 32, 16),
+    "udplite checksum": ("UDPHDR_CHECKSUM", 48, 16),
 }
 # Native field types for compound keys and fields where the legacy
 # datatype resolver uses generic integers or different spellings.
@@ -327,6 +348,7 @@ _HEADER_DATATYPES = {
     "ARPHDR_SADDR_IP": "ipv4_addr", "ARPHDR_DADDR_IP": "ipv4_addr",
     "ICMPHDR_CODE": "icmp_code", "ICMP6HDR_CODE": "icmpv6_code",
     "ICMP6HDR_PPTR": "integer", "ICMP6HDR_MTU": "integer",
+    "AHHDR_RESERVED": "integer", "COMPHDR_FLAGS": "bitmask",
 }
 _IP_OPTION_FIELDS = {
     "type": ("IPOPT_FIELD_TYPE", 0, 8, "integer"),
