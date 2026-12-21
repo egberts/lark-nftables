@@ -82,7 +82,8 @@ def test_priority_and_spans(kind, priority, expected):
 
 @pytest.mark.parametrize("device", ['device "eth0"', "device $nic", 'devices = { "eth0", $nic, lan }', "devices = $nic"])
 def test_devices_and_variable_priority(device):
-    source = f"table netdev t {{ chain c {{ type filter hook ingress {device} priority $p; }}; }}"
+    source = ('define nic = "eth1"\ndefine p = 0\n'
+              f"table netdev t {{ chain c {{ type filter hook ingress {device} priority $p; }}; }}")
     entry, = parse_modular(source).declarations
     hook = entry.value
     assert isinstance(hook.priority, Variable) and hook.priority.name == "p"

@@ -1,9 +1,56 @@
 # Project handoff · 2026-12-20
 
-**Batch 10-01 implemented on the opt-in modular path.** Resume with
-[batch 15-01](doc/compiler/semantic-batches.md#15-01--15_expr_core--21-actions)
+**Batch 15-01 implemented on the opt-in modular path.** Resume with
+[batch 15-02](doc/compiler/semantic-batches.md#15-02--15_expr_core--27-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 15-01 · 2026-12-20
+
+The [modular parser](nftables_lark/modular.py) now handles the
+[12 productions and 21 explicit actions](doc/compiler/semantic-batches.md#15-01--15_expr_core--21-actions)
+for device lists, collection types, policies, reject and queue operands,
+and variable references. The grammar and default parser are unchanged.
+
+- `_Actions.flowtable` handles both `flowtable_expr` alternatives, list
+  construction and both member forms. `DeviceList` distinguishes a whole
+  variable from an ordered tuple of members. Literal names must occupy
+  1–15 UTF-8 bytes. The grammar handles trailing commas and `opt_newline`.
+- `_Actions.collection` and `datatype` handle `data_type_atom_expr`,
+  concatenated `data_type_expr` and all five `type_identifier` alternatives.
+  `CollectionType` separates keys from map values. Each atom preserves
+  spelling, canonical type, location and available width and byte order.
+  Unmodeled metadata stays `None`. The [nftables classid type](https://sources.debian.org/src/nftables/1.1.3-1/src/meta.c/#L1175)
+  maps to the local `tc_handle` type.
+- `policy_expr` and `chain_policy` produce a `ChainPolicy` with accept
+  (1), drop (0) or a bound variable. `_Actions.operands` exposes numeric
+  and named `reject_with_expr` codes and simple `queue_expr` values or
+  range endpoints through `RuleStatement.operands`.
+- `_Actions.bind`, `directive` and `reference` resolve `variable_expr`
+  in source order across table, chain and anonymous chain scopes.
+  Definitions take effect after their initializer. Earlier uses retain
+  their original binding across redefinition or removal. Unknown names
+  raise a located `SemanticError` with a suggested visible name when close.
+
+**Compatibility change.** Supply definitions before use, including for
+hook priorities and devices. The modular path does not expand includes.
+`ModularResult.variables` records uses and their definition tokens, leaving
+full initializer evaluation to later batches.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("define low = 4\nrule ip t c queue num $low - 0x10")
+lo, hi = result.rules[0].statements[0].operands
+assert lo.value.definition.tokens == ("4",) and hi.value == 16
+```
+
+[Expression regressions](tests/test_modular_expressions.py) add 31 cases.
+All 276 modular tests passed. The grammar report matched the baseline
+with 27 accepted inputs and 60 syntax rejections. All 27 accepted inputs
+also passed modular semantic processing. The broader run excluded
+`tests/test_cli.py` and passed 1,540 tests. Five fidelity tests skipped
+because the `nft` executable was unavailable.
 
 ## Batch 10-01 · 2026-12-20
 

@@ -1,15 +1,18 @@
 """Opt-in modular CST and semantic projections for migrated productions."""
 from __future__ import annotations
 
+from collections import ChainMap
 from dataclasses import dataclass
+from difflib import get_close_matches
 from functools import lru_cache
 from pathlib import Path
 
 from lark import Lark, Token, Tree
 
-from .ast import ObjectDecl, Rule, SourceSpan, TokenStatement
+from .ast import DatatypeTerm, ObjectDecl, Rule, SourceSpan, TokenStatement
 from .context import _HOOKS
-from .datatypes import parse_integer
+from .datatypes import parse_integer, resolve_datatype
+from .element_types import datatype_width
 from .scanner import ScopedLexer
 
 GRAMMAR = Path(__file__).parent / "grammar"
@@ -42,9 +45,59 @@ class SemanticError(ValueError):
 
 
 @dataclass(frozen=True)
+class VariableDefinition:
+    name: str
+    tokens: tuple[str, ...]
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
 class Variable:
     name: str
+    datatype: str | None
+    span: SourceSpan
+    definition: VariableDefinition
+
+
+@dataclass(frozen=True)
+class DatatypeAtom:
+    spelling: str
     datatype: str
+    bits: int | None
+    byteorder: str | None
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class CollectionType:
+    name: str
+    kind: str
+    key: tuple[DatatypeAtom, ...]
+    value: tuple[DatatypeAtom, ...] | None
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class ChainPolicy:
+    chain: str
+    value: int | Variable
+    span: SourceSpan
+    bits: int = 32
+    byteorder: str = "host"
+
+
+@dataclass(frozen=True)
+class DeviceList:
+    name: str
+    kind: str
+    devices: tuple[str | Variable, ...] | Variable
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class Operand:
+    kind: str
+    value: int | str | Variable
     span: SourceSpan
 
 
@@ -72,7 +125,7 @@ class FlowtablePriority:
 class Declaration:
     family: str
     table: str
-    value: ObjectDecl | BaseChainHook | FlowtablePriority
+    value: ObjectDecl | BaseChainHook | FlowtablePriority | ChainPolicy | DeviceList | CollectionType
     command: str
 
 
@@ -83,6 +136,7 @@ class RuleStatement:
     span: SourceSpan
     rules: tuple[ModularRule, ...] = ()
     inner: RuleStatement | None = None
+    operands: tuple[Operand, ...] = ()
 
 
 @dataclass(slots=True)
@@ -107,6 +161,7 @@ class ModularResult:
     tree: Tree
     declarations: tuple[Declaration, ...]
     rules: tuple[ModularRule, ...] = ()
+    variables: tuple[Variable, ...] = ()
 
 
 _KINDS = {
@@ -114,6 +169,20 @@ _KINDS = {
     "secmark": "secmark", "synproxy": "synproxy",
 }
 _HOOK_NAMES = frozenset().union(*_HOOKS.values())
+
+# Preserve native representation when known. Do not assign a machine
+# byte order to a string or an opaque type.
+_BYTEORDER = {
+    **dict.fromkeys(("ipv4_addr", "ipv6_addr", "ether_addr", "ether_type", "inet_service",
+                     "arp_op", "dscp", "ecn"), "big"),
+    **dict.fromkeys(("mark", "tc_handle", "time", "uid", "gid", "iface_index",
+                     "realm", "ct_state", "ct_status"), "host"),
+}
+_VARIABLE_TYPES = {
+    "policy_expr": "policy", "extended_prio_spec": "integer",
+    "flowtable_expr_member": "ifname", "flowtable_expr": "ifname",
+    "dev_spec": "ifname", "queue_expr": "integer", "queue_stmt_expr_simple": "integer",
+}
 
 
 def _tokens(node):
@@ -142,22 +211,88 @@ def _child(row, *names):
 class _Actions:
     def __init__(self, source):
         self.source = source
+        self.variables: dict[int, Variable] = {}
 
     def span(self, node, end=None):
         start = node.meta if isinstance(node, Tree) else node
         last = start if end is None else (end.meta if isinstance(end, Tree) else end)
         return SourceSpan(start.line, start.column, last.end_line, last.end_column, self.source)
 
-    def validate_comments(self, tree):
-        # comment_spec applies to declarations and rules alike. Bison
-        # checks strlen after Flex strips quotes (libnftnl comment limit).
-        for node in tree.iter_subtrees_topdown():
-            if node.data == "comment_spec":
+    def bind(self, tree):
+        """Visit in source order. Bind a definition only after its initializer."""
+        scopes = ChainMap()
+        stack = [(tree, None, False)]
+        while stack:
+            node, parent, leaving = stack.pop()
+            kind = node.data
+            # Each left-recursive block spine represents a single scope.
+            opens = kind in {"table_block", "chain_block", "subchain_block"} and kind != parent
+            if leaving:
+                if opens:
+                    scopes = scopes.parents
+                elif kind == "common_block":
+                    self.directive(node, scopes)
+                continue
+            if opens:
+                scopes = scopes.new_child()
+            if opens or kind == "common_block":
+                stack.append((node, parent, True))
+            if kind == "variable_expr":
+                self.reference(node, parent, scopes)
+            elif kind == "comment_spec":
                 value = node.children[1]
                 if len(_text(value).encode("utf-8")) > _COMMENT_MAX_BYTES:
                     raise SemanticError(
                         f"comment too long, {_COMMENT_MAX_BYTES} bytes maximum allowed", self.span(value)
                     )
+            stack.extend((child, kind, False) for child in reversed(node.children)
+                         if isinstance(child, Tree))
+
+    def directive(self, node, scopes):
+        verb, ident = node.children[:2]
+        if verb.type == "INCLUDE":
+            return  # Include expansion belongs to the command layer.
+        name = _text(ident)
+        local = scopes.maps[0]
+        if verb.type == "UNDEFINE":
+            if name not in local:
+                raise SemanticError(f"undefined symbol '{name}'", self.span(ident))
+            del local[name]
+            return
+        if verb.type == "DEFINE" and name in local:
+            raise SemanticError(f"redefinition of symbol '{name}'", self.span(ident))
+        initializer = _child(node.children, "initializer_expr")
+        local[name] = VariableDefinition(name, tuple(_tokens(initializer)), self.span(ident))
+
+    def reference(self, node, parent, scopes):
+        ident = node.children[1]
+        name = _text(ident)
+        if name not in scopes:
+            message = f"unknown identifier '{name}'"
+            matches = get_close_matches(name, scopes, n=1)
+            if matches:
+                message += f"; did you mean identifier '{matches[0]}'?"
+            raise SemanticError(message, self.span(ident))
+        datatype = _VARIABLE_TYPES.get(parent)
+        self.variables[id(node)] = Variable(name, datatype, self.span(node), scopes[name])
+
+    def operand(self, node):
+        if isinstance(node, Token):
+            return Operand("symbol", str(node), self.span(node))
+        if node.data == "variable_expr":
+            return Operand("variable", self.variables[id(node)], self.span(node))
+        return Operand("integer", self.number(node.children[0]), self.span(node))
+
+    def operands(self, body):
+        if body.data == "reject_stmt":
+            for expr in body.find_data("reject_with_expr"):
+                yield self.operand(expr.children[0])
+        elif body.data == "queue_stmt":
+            for expr in body.iter_subtrees_topdown():
+                if expr.data == "queue_stmt_expr_simple":
+                    for item in expr.children:
+                        if isinstance(item, Tree):
+                            yield self.operand(item.children[0] if item.data == "queue_expr" else item)
 
     def statement(self, node, family, table, command):
         body, = node.children
@@ -172,7 +307,8 @@ class _Actions:
         # A meter owns a single stmt, not another member of stmt_list.
         child = _child(body.children, "stmt")
         inner = self.statement(child, family, table, command) if child is not None else None
-        return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner)
+        return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
+                             tuple(self.operands(body)))
 
     def rule(self, node, family, table, chain, command):
         # 10_base inlines rule_alloc. Only direct stmt children contribute
@@ -224,7 +360,7 @@ class _Actions:
             signed = -number if len(expr.children) == 2 else number
             return (signed + 2**31) % 2**32 - 2**31
         if expr.data == "variable_expr":
-            return Variable(_tokens(expr)[-1], "integer", self.span(expr))
+            return self.variables[id(expr)]
         name = str(expr.children[0])
         if offset:
             # snprintf into char[NFT_NAME_MAXLEN] in extended_prio_spec.
@@ -236,21 +372,48 @@ class _Actions:
             return None
         value = node.children[-1]
         if value.data == "flowtable_expr":
-            if len(value.children) == 1:
-                value = value.children[0]
-            else:
-                # Preorder preserves source order even for nested left-recursive
-                # lists and ignores the optional trailing comma and newline.
-                return tuple(
-                    self.device(member.children[0])
-                    for member in value.iter_subtrees_topdown()
-                    if member.data == "flowtable_expr_member"
-                )
+            devices = self.flowtable(value)
+            return (devices,) if isinstance(devices, Variable) else devices
         return (self.device(value),)
+
+    def flowtable(self, node):
+        if len(node.children) == 1:
+            return self.variables[id(node.children[0])]
+        # Preorder preserves the left-recursive list's source order and
+        # ignores the optional trailing comma and newline.
+        return tuple(self.device(member.children[0]) for member in node.iter_subtrees_topdown()
+                     if member.data == "flowtable_expr_member")
+
+    def datatype(self, node):
+        atoms = []
+        for atom in node.iter_subtrees_topdown():
+            if atom.data != "data_type_atom_expr":
+                continue
+            spelling, = _tokens(atom)
+            # The nftables classid spelling names the TC handle type.
+            canonical = "tc_handle" if spelling == "classid" else spelling
+            term = DatatypeTerm("type_identifier", (canonical,))
+            name = resolve_datatype(term, "type", None, map_value=False)
+            if name is None:
+                raise SemanticError(f"unknown datatype {spelling}", self.span(atom))
+            atoms.append(DatatypeAtom(
+                spelling, name, datatype_width(name), _BYTEORDER.get(name), self.span(atom)
+            ))
+        return tuple(atoms)
+
+    def collection(self, block, name):
+        for row in _members(block):
+            key = _child(row, "typeof_key_expr")
+            parts = key.children if key is not None else row
+            types = [item for item in parts if isinstance(item, Tree) and item.data == "data_type_expr"]
+            if types:
+                yield CollectionType(name, block.data.removesuffix("_block"), self.datatype(types[0]),
+                                     self.datatype(types[1]) if len(types) > 1 else None,
+                                     self.span(parts[0], types[-1]))
 
     def device(self, value):
         if value.data == "variable_expr":
-            return Variable(_tokens(value)[-1], "ifname", self.span(value))
+            return self.variables[id(value)]
         name = _text(value)
         if not name or len(name.encode()) >= 16:
             message = "interface name too long" if name else "empty interface name"
@@ -272,13 +435,21 @@ class _Actions:
             return Declaration(family, table, value, command)
 
         spec = _child(row, "obj_spec", "obj_identifier", "chain_spec", "chain_identifier",
-                      "flowtable_spec", "flowtable_identifier")
+                      "flowtable_spec", "flowtable_identifier", "set_spec", "set_identifier")
         if spec is None:
             return
         name = _text(spec.children[-1])
+        collection = _child(row, "set_block", "map_block")
+        if collection is not None:
+            for clause in self.collection(collection, name):
+                yield scoped(clause)
+            return
         flowtable = _child(row, "flowtable_block")
         if flowtable is not None:
             for entry in _members(flowtable):
+                devices = _child(entry, "flowtable_expr")
+                if devices is not None:
+                    yield scoped(DeviceList(name, "flowtable", self.flowtable(devices), self.span(devices)))
                 priority = _child(entry, "prio_spec")
                 if priority is not None:
                     yield scoped(FlowtablePriority(name, self.priority(priority.children[1]), self.span(priority)))
@@ -286,6 +457,16 @@ class _Actions:
         block = _child(row, "chain_block")
         if block is not None:
             for entry in _members(block):
+                policy = _child(entry, "policy_spec")
+                if policy is not None:
+                    expr = policy.children[1]
+                    item = expr.children[0]
+                    value = (self.variables[id(item)] if item.data == "variable_expr"
+                             else {"accept": 1, "drop": 0}[str(item.children[0])])
+                    yield scoped(ChainPolicy(name, value, self.span(expr)))
+                devices = _child(entry, "flowtable_expr")
+                if devices is not None:
+                    yield scoped(DeviceList(name, "chain", self.flowtable(devices), self.span(devices)))
                 hook = _child(entry, "hook_spec")
                 if hook is not None:
                     yield scoped(self.hook(name, hook))
@@ -312,7 +493,7 @@ class _Actions:
                 chain = position.children[0]
                 spec = chain.children[0]
             else:
-                spec = _child(cmd.children, "table_spec", "obj_spec", "chain_spec", "flowtable_spec")
+                spec = _child(cmd.children, "table_spec", "obj_spec", "chain_spec", "flowtable_spec", "set_spec")
             if spec is None:
                 continue
             if spec.data != "table_spec":
@@ -329,14 +510,18 @@ class _Actions:
 
 
 def parse_modular(text: str, source_name: str | None = None) -> ModularResult:
-    """Parse all modules. Retain the CST, declarations and ordered rules."""
+    """Parse the numbered grammar and bind variables in lexical source order.
+
+    References require visible definitions in the supplied text. Includes
+    are retained in the CST but are not expanded by this entry point.
+    """
     tree = build_parser().parse(text)
     actions = _Actions(source_name)
-    actions.validate_comments(tree)
+    actions.bind(tree)
     declarations, rules = [], []
     for value in actions.collect(tree):
         if isinstance(value, ModularRule):
             rules.append(value)
         else:
             declarations.append(value)
-    return ModularResult(tree, tuple(declarations), tuple(rules))
+    return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()))

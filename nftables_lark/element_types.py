@@ -25,6 +25,11 @@ _NUMERIC_WIDTHS = {
 }
 
 
+def datatype_width(name: str) -> int | None:
+    """Return the known width in bits, leaving variable-size types unspecified."""
+    return _NUMERIC_WIDTHS.get(name)
+
+
 def _address_datatype(spelling):
     # inet_aton parses native IPv4 octal/hex and abbreviated notation without
     # asking the system resolver to look up a hostname.
