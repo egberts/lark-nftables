@@ -1,18 +1,20 @@
 """Opt-in modular CST and semantic projections for migrated productions."""
 from __future__ import annotations
 
+import re
 from collections import ChainMap
 from dataclasses import dataclass
 from difflib import get_close_matches
 from functools import lru_cache
 from pathlib import Path
 
-from lark import Lark, Token, Tree
+from lark import Lark, Token, Tree, UnexpectedInput
 
 from .ast import DatatypeTerm, ObjectDecl, Rule, SourceSpan, TokenStatement
 from .context import _HOOKS
 from .datatypes import parse_integer, resolve_datatype
 from .element_types import datatype_width
+from .includes import DEFAULT_MAX_INCLUDE_DEPTH, IncludeResolver
 from .scanner import ScopedLexer
 
 GRAMMAR = Path(__file__).parent / "grammar"
@@ -28,11 +30,21 @@ stmt: verdict_stmt | match_stmt | meter_stmt | payload_stmt | stateful_stmt
 """
 
 
-@lru_cache(maxsize=1)
-def build_parser():
+# Numbered blocks whose recursive rows accept common_block directives.
+_INCLUDE_SCOPES = (
+    "table_block", "chain_block", "set_block", "map_block", "flowtable_block",
+    "counter_block", "quota_block", "ct_helper_block", "ct_timeout_block",
+    "ct_expect_block", "connlimit_block", "limit_block", "secmark_block",
+    "synproxy_block", "erspan_block", "geneve_block", "vxlan_block", "tunnel_block",
+)
+
+
+@lru_cache(maxsize=2)
+def build_parser(*, blocks=False):
     modules = sorted(GRAMMAR.glob("[0-9][0-9]_*.lark"))
     grammar = "\n".join(path.read_text(encoding="utf-8") for path in modules)
-    return Lark(grammar + "\n" + STMT, parser="lalr", start="input", propagate_positions=True,
+    return Lark(grammar + "\n" + STMT, parser="lalr", start=list(_INCLUDE_SCOPES) if blocks else "input",
+                propagate_positions=True,
                 _plugins={"ContextualLexer": ScopedLexer})
 
 
@@ -182,12 +194,21 @@ class ModularRule(Rule):
 
 
 @dataclass(frozen=True)
+class ModularCommand:
+    verb: str
+    body: Tree
+    tokens: tuple[str, ...]
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
 class ModularResult:
     tree: Tree
     declarations: tuple[Declaration, ...]
     rules: tuple[ModularRule, ...] = ()
     variables: tuple[Variable, ...] = ()
     expressions: tuple[CoreExpression | Verdict, ...] = ()
+    commands: tuple[ModularCommand, ...] = ()
 
 
 _KINDS = {
@@ -212,7 +233,16 @@ _VARIABLE_TYPES = {
 
 
 def _tokens(node):
-    return [str(t) for t in node.scan_values(lambda v: isinstance(v, Token))]
+    # A command may contain thousands of left-recursive block rows.
+    tokens = []
+    stack = [node]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, Tree):
+            stack.extend(reversed(item.children))
+        else:
+            tokens.append(str(item))
+    return tokens
 
 
 def _text(node):
@@ -234,15 +264,85 @@ def _child(row, *names):
     return next((v for v in row if isinstance(v, Tree) and v.data in names), None)
 
 
+def _lines(tree):
+    """The numbered input spine is right-recursive, with an optional EOF command."""
+    while tree.children:
+        yield tree.children[0]
+        if len(tree.children) == 1:
+            break
+        tree = tree.children[1]
+
+
+def _fragment(text, scope):
+    if scope == "input":
+        return build_parser().parse(text)
+    return build_parser(blocks=True).parse(text, start=scope)
+
+
+class _ModularIncludes(IncludeResolver):
+    """Splice whole rows into the numbered grammar's recursive lists."""
+
+    def __init__(self, include_paths, max_depth):
+        super().__init__(_fragment, include_paths, max_depth)
+        self.token_sources = {}
+
+    def _expand(self, tree, source_name, active, depth):
+        # Record provenance before joining spines from different files.
+        for node in tree.iter_subtrees_topdown():
+            node.meta.source_name = source_name
+            for child in node.children:
+                if isinstance(child, Token):
+                    self.token_sources[id(child)] = source_name
+        self._expand_scope(tree, source_name, active, depth)
+
+    def _expand_scope(self, node, source_name, active, depth):
+        top = node.data == "input"
+        rows = []
+        entries = ([line] for line in _lines(node)) if top else _members(node)
+        for row in entries:
+            item = row[0]
+            if top and item.data == "line":
+                item = item.children[0]
+            if (isinstance(item, Tree) and item.data == "common_block"
+                    and item.children[0].type == "INCLUDE"):
+                for fragment in self._fragments(item, node.data, source_name, active, depth):
+                    if top:
+                        rows.extend([line] for line in _lines(fragment))
+                    else:
+                        rows.extend(_members(fragment))
+                continue
+            rows.append(row)
+            # Only recurse at block boundaries, never once per list member.
+            stack = list(reversed(row))
+            while stack:
+                child = stack.pop()
+                if isinstance(child, Tree):
+                    if child.data in _INCLUDE_SCOPES:
+                        self._expand_scope(child, source_name, active, depth)
+                    else:
+                        stack.extend(reversed(child.children))
+
+        spine = Tree(node.data, [])
+        for row in reversed(rows) if top else rows:
+            if top and row[0].data == "base_cmd":
+                children = row  # EOF command has no following input.
+            else:
+                children = [*row, spine] if top else [spine, *row]
+            spine = Tree(node.data, children, node.meta)
+        node.children = spine.children
+
+
 class _Actions:
     def __init__(self, source):
         self.source = source
+        self.token_sources = {}
         self.variables: dict[int, Variable] = {}
 
     def span(self, node, end=None):
         start = node.meta if isinstance(node, Tree) else node
         last = start if end is None else (end.meta if isinstance(end, Tree) else end)
-        return SourceSpan(start.line, start.column, last.end_line, last.end_column, self.source)
+        source = getattr(start, "source_name", self.token_sources.get(id(node), self.source))
+        return SourceSpan(start.line, start.column, last.end_line, last.end_column, source)
 
     def bind(self, tree):
         """Visit in source order. Bind a definition only after its initializer."""
@@ -285,7 +385,7 @@ class _Actions:
                 raise SemanticError(f"undefined symbol '{name}'", self.span(ident))
             del local[name]
             return
-        if verb.type == "DEFINE" and name in local:
+        if verb.type == "DEFINE" and name in scopes:
             raise SemanticError(f"redefinition of symbol '{name}'", self.span(ident))
         initializer = _child(node.children, "initializer_expr")
         local[name] = VariableDefinition(name, tuple(_tokens(initializer)), self.span(ident))
@@ -553,8 +653,17 @@ class _Actions:
                 yield scoped(self.object(name, kind, config, self.span(row[0], end)))
                 return
 
-    def collect(self, tree):
-        for cmd in tree.iter_subtrees_topdown():
+    def commands(self, tree):
+        for line in _lines(tree):
+            base = line if line.data == "base_cmd" else line.children[0]
+            if base.data == "base_cmd":
+                body = base.children[-1]
+                yield ModularCommand(body.data.removesuffix("_cmd"), body,
+                                     tuple(_tokens(base)), self.span(line))
+
+    def collect(self, commands):
+        for entry in commands:
+            cmd = entry.body
             if cmd.data not in {"add_cmd", "create_cmd", "delete_cmd", "destroy_cmd",
                                 "insert_cmd", "replace_cmd"}:
                 continue
@@ -581,21 +690,80 @@ class _Actions:
                 yield from self.declaration(row, *scope, command)
 
 
-def parse_modular(text: str, source_name: str | None = None) -> ModularResult:
-    """Parse the numbered grammar and bind variables in lexical source order.
+class ModularSyntaxError(ValueError):
+    """Multiple syntax diagnostics collected without returning a partial result."""
 
-    References require visible definitions in the supplied text. Includes
-    are retained in the CST but are not expanded by this entry point.
+    def __init__(self, errors):
+        self.errors = tuple(errors)
+        super().__init__("\n".join(map(str, errors)))
+
+
+# Keep separators inside scanner strings and comments out of recovery.
+_RECOVERY = re.compile(r'"[^"]*"|#[^\n]*|[;\n]')
+
+
+def _parse_input(text, max_errors):
+    if max_errors < 1:
+        raise ValueError("max_errors must be positive")
+    parser = build_parser()
+    if max_errors == 1:
+        return parser.parse(text)
+    errors = []
+
+    def recover(error):
+        errors.append(error)
+        token = getattr(error, "token", None)
+        if len(errors) >= max_errors or getattr(token, "type", None) == "$END":
+            return False
+        cursor = error.interactive_parser
+        # Discard the incomplete production back to a common_block boundary.
+        state = cursor.parser_state
+        while "INCLUDE" not in cursor.accepts():
+            if not state.value_stack:
+                return False
+            state.value_stack.pop()
+            state.state_stack.pop()
+        if getattr(token, "type", None) in {"SEMICOLON", "NEWLINE"}:
+            return True
+        counter = cursor.lexer_thread.state.line_ctr
+        for match in _RECOVERY.finditer(text, counter.char_pos):
+            if match.group() in {";", "\n"}:
+                counter.feed(text[counter.char_pos:match.end()])
+                return True
+        return False
+
+    try:
+        tree = parser.parse(text, on_error=recover)
+    except UnexpectedInput as exc:
+        raise ModularSyntaxError(errors) from exc
+    if errors:
+        raise ModularSyntaxError(errors)
+    return tree
+
+
+def parse_modular(text: str, source_name: str | None = None, *, resolve_includes=False,
+                  include_paths=(), max_include_depth=DEFAULT_MAX_INCLUDE_DEPTH,
+                  max_errors=1) -> ModularResult:
+    """Project commands in source order. Only resolve_includes=True reads include files.
+
+    The default raises the first Lark syntax error. With max_errors > 1,
+    collect root input diagnostics up to the limit and raise ModularSyntaxError.
+    Included fragments and semantic actions remain fail-fast.
     """
-    tree = build_parser().parse(text)
+    tree = _parse_input(text, max_errors)
     actions = _Actions(source_name)
+    if resolve_includes:
+        resolver = _ModularIncludes(include_paths, max_include_depth)
+        resolver.expand(tree, source_name)
+        actions.token_sources = resolver.token_sources
     actions.bind(tree)
+    commands = tuple(actions.commands(tree))
     expressions = tuple(actions.project(tree))
     declarations, rules = [], []
-    for value in actions.collect(tree):
+    for value in actions.collect(commands):
         if isinstance(value, ModularRule):
             rules.append(value)
         else:
             declarations.append(value)
     return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()),
-                         expressions)
+                         expressions, commands)

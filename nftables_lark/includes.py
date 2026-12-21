@@ -88,15 +88,14 @@ class IncludeResolver:
         for child in node.children:
             if isinstance(child, Tree):
                 if child.data == "include_cmd":
-                    children.extend(
-                        self._include(child, node.data, source_name, active, depth)
-                    )
+                    for fragment in self._fragments(child, node.data, source_name, active, depth):
+                        children.extend(fragment.children)
                     continue
                 self._expand(child, source_name, active, depth)
             children.append(child)
         node.children = children
 
-    def _include(self, directive, scope, source_name, active, depth):
+    def _fragments(self, directive, scope, source_name, active, depth):
         location = f"{source_name}:{directive.meta.line}:{directive.meta.column}"
         pattern = str(directive.children[1])[1:-1]
         if not pattern or "\0" in pattern:
@@ -128,7 +127,7 @@ class IncludeResolver:
                         f"{str(exc).rstrip()}\n{context}"
                     ) from exc
                 self._expand(child, str(identity), (*active, identity), depth + 1)
-                yield from child.children
+                yield child
         except IncludeError as exc:
             raise IncludeError(f"{exc}\n  included from {location}") from exc
         except (OSError, UnicodeError, RuntimeError, ValueError) as exc:

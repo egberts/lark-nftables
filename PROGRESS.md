@@ -1,9 +1,70 @@
-# Project handoff · 2026-12-20
+# Project handoff · 2026-12-21
 
-**Batch 15-02 implemented on the opt-in modular path.** Resume with
-[batch 90-01](doc/compiler/semantic-batches.md#90-01--90_s8_top--26-actions)
+**Batch 90-01 implemented on the opt-in modular path.** Resume with
+[batch 16-01](doc/compiler/semantic-batches.md#16-01--16_expr_selectors--27-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 90-01 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now exposes ordered
+`ModularResult.commands`. Each `ModularCommand` carries the normalized verb,
+the selected grammar body, tokens without the outer separator and a source
+span. Existing rule and declaration projections consume this same sequence.
+Detailed command payloads remain scheduled for 90-02 onward.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("table ip t; list ruleset")
+assert [cmd.verb for cmd in result.commands] == ["add", "list"]
+assert result.commands[0].tokens == ("table", "ip", "t")
+```
+
+### Action inventory
+
+All [26 actions](doc/compiler/semantic-batches.md#90-01--90_s8_top--26-actions)
+are covered on the modular path. The [command tests](tests/test_modular_commands.py)
+exercise the following groups.
+
+| Bison alternative | Python implementation | Regression coverage |
+| --- | --- | --- |
+| `input` 2 and `line` 1–4 | `_lines` and `_Actions.commands` skip separators and directives, include the separator in terminated spans and emit the final EOF command once. | Empty input, mixed separators, EOF, 1,100-rule block |
+| `base_cmd` 1–16 | `_Actions.commands` forwards all 16 alternatives including implicit add. `ScopedLexer` handles keyword scope. | One dispatch case per alternative |
+| `common_block` 1 | `_ModularIncludes` uses the [shared resolver](nftables_lark/includes.py) to splice ordered input or block rows before binding. | Globs, nested blocks, source locations, cycles, depth, missing and unbalanced files, anonymous chain round trip |
+| `common_block` 2–4 | `_Actions.bind` and `directive` reject duplicate visible definitions, bind redefinitions after the initializer and remove local bindings. | Visible duplicate and cross-file bindings plus [15-01 lifetime tests](tests/test_modular_expressions.py) |
+| `common_block` 5 | `_parse_input` recovers at separators up to the requested error limit. | Root and nested syntax errors, quoted separators, abort limit |
+
+Bison's list allocation, string freeing and manual scanner termination at
+EOF are C-only operations. Python storage and Lark's input end handle them.
+
+### Behavior to remember
+
+- Use `parse_modular(text, source_name, resolve_includes=True, include_paths=[directory])`
+  for trusted files. Without that flag the CST retains includes and reads no
+  include files. The search defaults to the working directory. Each fragment
+  must balance independently. The default depth limit is 16.
+- A nested `define` now rejects an already visible outer name. Use
+  `redefine` for a local replacement.
+- By default syntax errors still raise Lark's first `UnexpectedInput`.
+  With `max_errors` above one, inspect `ModularSyntaxError.errors` for root
+  input diagnostics. Included files and semantic errors remain fail-fast.
+  Errors never return partially accepted commands.
+
+### Verification for 90-01
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 341 modular tests, including 31 new cases.
+- The full suite ran in two parts with 1,639 passes and zero failures.
+  `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,605 tests including the modular cases. Five native fidelity checks
+  skipped because the `nft` executable was unavailable.
+  `.venv/bin/python -m pytest -q -rs -p no:cacheprovider tests/test_cli.py`
+  passed all 34 CLI tests.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted samples passed
+  modular semantic processing and produced 30 commands. The same 60 samples
+  still fail syntax parsing.
 
 ## Batch 15-02 · 2026-12-20
 
