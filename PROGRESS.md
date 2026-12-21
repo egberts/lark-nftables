@@ -1,9 +1,62 @@
 # Project handoff · 2026-12-21
 
-**Batch 90-01 implemented on the opt-in modular path.** Resume with
-[batch 16-01](doc/compiler/semantic-batches.md#16-01--16_expr_selectors--27-actions)
+**Batch 16-01 implemented on the opt-in modular path.** Resume with
+[batch 16-02](doc/compiler/semantic-batches.md#16-02--16_expr_selectors--19-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 16-01 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now projects FIB and OS
+fingerprint selectors in source order on both the result and their owning
+statement. Set and map declarations preserve the difference between
+`type` and `typeof`, including ordered key and value terms and interval
+values. The numbered grammar and default parser are unchanged.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("map t m { typeof ip saddr : interval ip6 daddr . udp dport; }")
+clause = result.declarations[0].value
+assert clause.origin == "typeof" and clause.value_interval
+assert [atom.datatype for atom in clause.value] == ["ipv6_addr", "inet_service"]
+```
+
+### Action inventory
+
+The [12 productions and 27 explicit actions](doc/compiler/semantic-batches.md#16-01--16_expr_selectors--27-actions)
+are covered by [selector regressions](tests/test_modular_selectors.py).
+
+| Bison alternatives | Python owner and behavior | Regression coverage |
+| --- | --- | --- |
+| `primary_typeof_expr` 1, `typeof_expr` 1–2, `typeof_key_expr` 1–2 | `_Actions.collection`, `typeof` and `typeof_atom` preserve term tokens, locations and known datatypes. Only the outer concatenation is flattened. | Explicit and inferred keys, family-dependent CT addresses, hash input, raw payload, TCP options and unsupported tunnel serialization |
+| `typeof_verdict_expr` 1–2, `typeof_data_expr` 1–4 | `typeof_data` handles single and concatenated selectors, intervals, host-order 16-bit queue values and a nonconstant accept placeholder for verdict. | Three-part concatenation, interval, queue, verdict, unknown names and unsupported selector diagnostics |
+| `set_block_expr` 1–2 | `project` forwards a literal set tree or bound variable to `ModularResult.set_blocks`. | Variable initializer and literal element command |
+| `fib_expr` 1, `fib_result` 1–4, `fib_flag` 1–5, `fib_tuple` 1–2 | `fib` combines flag bits, checks address and interface combinations and translates check to OIF with the presence bit. | All results and flags, repeated bits, all three errors with tuple spans, collection keys and anonymous chains |
+| `osf_expr` 1–2, `osf_ttl` 1–3 | `core_value` retains the version flag and exact, loose or skipped TTL comparison. | All six combinations and an anonymous-chain emission round trip |
+
+The [tunnel expression operations](https://marc.info/?l=netfilter-devel&m=174837577701356&w=2)
+lack a serialization callback. The modular path rejects that selector where
+Bison checks for the callback. A serializable expression can still have
+unknown type metadata. Its selector term survives with `None` for unresolved
+fields, for example `ipsec in reqid`. Full set literal evaluation and
+object-map construction remain with later batches.
+
+### Verification for 16-01
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed 375 tests including all 34 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,639 tests, including the modular cases. Five native fidelity tests
+  skipped because the runner could not find `nft` on PATH. The CLI suite was
+  excluded for this intermediate batch.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted samples passed
+  modular semantic processing and produced 30 commands. The same 60 samples
+  still fail syntax parsing.
+- FIB and OSF constants were checked against the installed Linux headers
+  `nf_tables.h` and `nfnetlink_osf.h`. Native comparison could not run
+  because the sandbox denied Netlink socket initialization.
 
 ## Batch 90-01 · 2026-12-21
 

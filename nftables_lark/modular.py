@@ -74,10 +74,12 @@ class Variable:
 @dataclass(frozen=True)
 class DatatypeAtom:
     spelling: str
-    datatype: str
+    datatype: str | None
     bits: int | None
     byteorder: str | None
     span: SourceSpan
+    selector: DatatypeTerm | None = None
+    verdict: Verdict | None = None
 
 
 @dataclass(frozen=True)
@@ -87,6 +89,8 @@ class CollectionType:
     key: tuple[DatatypeAtom, ...]
     value: tuple[DatatypeAtom, ...] | None
     span: SourceSpan
+    origin: str = "type"
+    value_interval: bool = False
 
 
 @dataclass(frozen=True)
@@ -131,6 +135,31 @@ class Verdict:
     code: int
     target: CoreExpression | None
     span: SourceSpan
+    constant: bool = True
+
+
+@dataclass(frozen=True)
+class FibExpression:
+    flags: int
+    result: int
+    datatype: str
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class OsfExpression:
+    ttl: int
+    flags: int
+    span: SourceSpan
+    datatype: str = "string"
+
+
+# Linux nf_tables.h and nfnetlink_osf.h enum values.
+_FIB_FLAGS = {"saddr": 1, "daddr": 2, "mark": 4, "iif": 8, "oif": 16}
+_FIB_PRESENT = 32
+_FIB_RESULTS = {"oif": 1, "oifname": 2, "type": 3, "check": 1}
+_OSF_TTL = {"loose": 1, "skip": 2}
+_Expression = CoreExpression | Verdict | FibExpression | OsfExpression
 
 
 # NF_ACCEPT, NF_DROP and the internal nftables control-flow verdicts.
@@ -173,7 +202,7 @@ class RuleStatement:
     rules: tuple[ModularRule, ...] = ()
     inner: RuleStatement | None = None
     operands: tuple[Operand, ...] = ()
-    expressions: tuple[CoreExpression | Verdict, ...] = ()
+    expressions: tuple[_Expression, ...] = ()
 
 
 @dataclass(slots=True)
@@ -207,8 +236,9 @@ class ModularResult:
     declarations: tuple[Declaration, ...]
     rules: tuple[ModularRule, ...] = ()
     variables: tuple[Variable, ...] = ()
-    expressions: tuple[CoreExpression | Verdict, ...] = ()
+    expressions: tuple[_Expression, ...] = ()
     commands: tuple[ModularCommand, ...] = ()
+    set_blocks: tuple[Tree | Variable, ...] = ()
 
 
 _KINDS = {
@@ -402,9 +432,35 @@ class _Actions:
         datatype = _VARIABLE_TYPES.get(parent)
         self.variables[id(node)] = Variable(name, datatype, self.span(node), scopes[name])
 
+    def fib(self, node):
+        _, fields, result = node.children
+        flags = 0
+        for field in fields.iter_subtrees_topdown():
+            if field.data == "fib_flag":
+                flags |= _FIB_FLAGS[str(field.children[0])]
+        address_mask = _FIB_FLAGS["saddr"] | _FIB_FLAGS["daddr"]
+        addresses = flags & address_mask
+        if not addresses:
+            raise SemanticError("fib: need either saddr or daddr", self.span(fields))
+        if addresses == address_mask:
+            raise SemanticError("fib: saddr and daddr are mutually exclusive", self.span(fields))
+        if flags & _FIB_FLAGS["iif"] and flags & _FIB_FLAGS["oif"]:
+            raise SemanticError("fib: iif and oif are mutually exclusive", self.span(fields))
+        key = str(result.children[0])
+        if key == "check":
+            flags |= _FIB_PRESENT
+        datatype = resolve_datatype(DatatypeTerm("fib_expr", (key,)), "typeof", None, map_value=False)
+        return FibExpression(flags, _FIB_RESULTS[key], datatype, self.span(node))
+
     def core_value(self, node):
         span = self.span(node)
         first = node.children[0]
+        if node.data == "fib_expr":
+            return self.fib(node)
+        if node.data == "osf_expr":
+            _, ttl, field = node.children
+            mode = _OSF_TTL[str(ttl.children[-1])] if ttl.children else 0
+            return OsfExpression(mode, int(field.type == "HDRVERSION"), span)
         if node.data == "variable_expr":
             return CoreExpression("variable", self.variables[id(node)], span)
         if node.data == "chain_expr":
@@ -433,12 +489,16 @@ class _Actions:
     def project(self, tree):
         """Forward wrappers once and associate values with the nearest stmt."""
         self.by_statement = {}
+        self.set_blocks = []
         stack = [(tree, None)]
         while stack:
             node, owner = stack.pop()
             if node.data == "stmt":
                 owner = self.by_statement[id(node)] = []
-            if node.data in {"symbol_expr", "set_ref_symbol_expr", "integer_expr",
+            if node.data == "set_block_expr":
+                child, = node.children
+                self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
+            if node.data in {"fib_expr", "osf_expr", "symbol_expr", "set_ref_symbol_expr", "integer_expr",
                              "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr"}:
                 value = self.core_value(node)
                 if value is not None:
@@ -573,13 +633,78 @@ class _Actions:
             ))
         return tuple(atoms)
 
-    def collection(self, block, name):
+    def typeof_atom(self, selector, family, map_value, *, check=True):
+        expr, = selector.children
+        syntax = str(expr.data)
+        tokens = tuple(_tokens(expr))
+        # The tunnel expression ops have no build_udata callback. This is
+        # independent of whether a selector's datatype can be inferred.
+        if check and syntax == "tunnel_expr":
+            context = "map data type" if map_value else "primary expression type"
+            raise SemanticError(f"{context} 'tunnel' lacks typeof serialization", self.span(expr))
+        term = DatatypeTerm(syntax, tokens)
+        # Adapt numbered grammar spellings to the shared datatype resolver.
+        lookup = term
+        if syntax == "meta_expr" and len(tokens) == 1:
+            lookup = DatatypeTerm("meta_expr", ("meta", *tokens))
+        elif syntax == "rt_expr":
+            lookup = DatatypeTerm("rt_typeof_expr", tokens)
+        elif syntax == "payload_expr" and len(tokens) != 2:
+            syntax = str(expr.children[0].data)
+            if syntax == "payload_raw_expr":
+                syntax = "at_expr"
+            elif tokens[:2] == ("tcp", "option"):
+                syntax = "tcp_option_expr"
+            lookup = DatatypeTerm(syntax, tokens)
+        name = resolve_datatype(lookup, "typeof", family, map_value=map_value)
+        return DatatypeAtom(" ".join(tokens), name, datatype_width(name) if name else None,
+                            _BYTEORDER.get(name), self.span(expr), term)
+
+    def typeof(self, node, family):
+        # Only traverse the concatenation spine. A selector can itself
+        # contain nested expressions, e.g. the input of a jhash.
+        items = []
+        while len(node.children) > 1:
+            node, _, right = node.children
+            items.append(right.children[0])
+        items.append(node.children[0].children[0])
+        return tuple(self.typeof_atom(item, family, False) for item in reversed(items))
+
+    def typeof_data(self, data, family):
+        first = data.children[0]
+        if isinstance(first, Tree):
+            if len(first.children) == 1:
+                return (self.typeof_atom(first.children[0], family, True),), False
+            # Bison appends the final selector directly to the checked prefix.
+            prefix, _, last = first.children
+            final = self.typeof_atom(last, family, True, check=False)
+            return (*self.typeof(prefix, family), final), False
+        if first.type == "INTERVAL":
+            return self.typeof(data.children[1], family), True
+        span = self.span(first)
+        if first.type == "QUEUE":
+            return (DatatypeAtom("queue", "queue", 16, "host", span),), False
+        if first != "verdict":
+            raise SemanticError(f"map data type '{first}' lacks typeof serialization", span)
+        placeholder = Verdict("accept", _VERDICTS["accept"], None, span, constant=False)
+        return (DatatypeAtom("verdict", "verdict", None, None, span, verdict=placeholder),), False
+
+    def collection(self, block, name, family):
+        kind = block.data.removesuffix("_block")
         for row in _members(block):
             key = _child(row, "typeof_key_expr")
             parts = key.children if key is not None else row
+            inferred = _child(parts, "typeof_expr")
+            if inferred is not None:
+                atoms = self.typeof(inferred, family)
+                data = _child(parts, "typeof_data_expr")
+                values, interval = self.typeof_data(data, family) if data is not None else (None, False)
+                yield CollectionType(name, kind, atoms, values, self.span(parts[0], data or inferred),
+                                     "typeof", interval)
+                continue
             types = [item for item in parts if isinstance(item, Tree) and item.data == "data_type_expr"]
             if types:
-                yield CollectionType(name, block.data.removesuffix("_block"), self.datatype(types[0]),
+                yield CollectionType(name, kind, self.datatype(types[0]),
                                      self.datatype(types[1]) if len(types) > 1 else None,
                                      self.span(parts[0], types[-1]))
 
@@ -613,7 +738,7 @@ class _Actions:
         name = _text(spec.children[-1])
         collection = _child(row, "set_block", "map_block")
         if collection is not None:
-            for clause in self.collection(collection, name):
+            for clause in self.collection(collection, name, family):
                 yield scoped(clause)
             return
         flowtable = _child(row, "flowtable_block")
@@ -746,6 +871,9 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
                   max_errors=1) -> ModularResult:
     """Project commands in source order. Only resolve_includes=True reads include files.
 
+    The expressions tuple includes FIB and OSF selectors. Set block initializers
+    are forwarded as literal set trees or references to bound variables.
+
     The default raises the first Lark syntax error. With max_errors > 1,
     collect root input diagnostics up to the limit and raise ModularSyntaxError.
     Included fragments and semantic actions remain fail-fast.
@@ -766,4 +894,4 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
         else:
             declarations.append(value)
     return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()),
-                         expressions, commands)
+                         expressions, commands, tuple(actions.set_blocks))
