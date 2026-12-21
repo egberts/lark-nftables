@@ -1,9 +1,40 @@
 # Project handoff · 2026-12-20
 
-**Batch 00-03 implemented on the opt-in modular path.** Resume with
-[batch 00-04](doc/compiler/semantic-batches.md#00-04--00_scanner--12-actions)
+**Batch 00-04 implemented on the opt-in modular path.** Resume with
+[batch 00-05](doc/compiler/semantic-batches.md#00-05--00_scanner--8-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 00-04 · 2026-12-20
+
+[scanner.py](nftables_lark/scanner.py) handles the 12 close actions at
+[parser_bison.y lines 1124–1135](doc/parser_bison.y#L1124). Fifteen opening
+tokens share these scopes. The numbered grammar and keyword metadata
+are unchanged.
+
+| Scope suffixes | Behavior covered by [the scanner regressions](tests/test_modular_scanner.py) |
+| --- | --- |
+| quota, rate | Quota units and usage stay scoped. The rate clause takes over from limit, including byte rates and packet bursts. |
+| queue | Legacy queue arguments retain their scope after queue_stmt_alloc. The flags and to forms release their words at the next statement. |
+| reject, reset, tcp | TCP closes before reset in reject with tcp reset. Reset commands release plural object names at the next command. Raw TCP options recover TCP scope after @. |
+| rt, tproxy | rt, rt0, rt2 and srh share the routing scope. A family selector returns control to the routing or transparent proxy expression. |
+| sctp, sctp_chunk | Chunk fields use the nested scope. Both scopes close before the next statement or enclosing CT expression. |
+| secmark, socket | Secmark scope ends at command boundaries. Socket cgroupv2 requires level. A malformed selector leaves the cached parser clean. |
+
+The scanner checks the parser transition for queue_stmt_alloc alongside
+nat_stmt_alloc. This keeps the legacy queue scope visible after the opener
+has been reduced, including during callback-free lookahead.
+
+### Verification for 00-04
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular_scanner.py tests/test_modular_semantics.py`
+  passed 177 tests, including 41 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --ignore=tests/test_cli.py --tb=short`
+  passed 1,441 tests with zero failures. Five native fidelity checks skipped
+  because nft was unavailable. The default CLI suite was excluded.
+- `.venv/bin/python tools/batch_grammar.py` exited 1 and reproduced the
+  [prior syntax report](reports/modular-batches.txt) byte for byte.
+  The same 27 samples parsed and 60 were rejected.
 
 ## Batch 00-03 · 2026-12-20
 

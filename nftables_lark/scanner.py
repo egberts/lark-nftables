@@ -1,4 +1,4 @@
-"""Parser-local scanner conditions for the modular grammar (batches 00-01 through 00-03)."""
+"""Parser-local scanner conditions for the modular grammar (batches 00-01 through 00-04)."""
 from copy import copy
 import json
 from pathlib import Path
@@ -26,7 +26,14 @@ _OPENERS = {
     "MONITOR": "CMD_MONITOR", "SNAT": "STMT_NAT", "DNAT": "STMT_NAT",
     "MASQUERADE": "STMT_NAT", "REDIRECT": "STMT_NAT",
     "NUMGEN": "EXPR_NUMGEN", "OSF": "EXPR_OSF", "POLICY": "POLICY",
+    # 00-04. Routing headers RT0, RT2 and SRH (RT4) share the RT state.
+    "QUOTA": "QUOTA", "QUEUE": "EXPR_QUEUE", "RATE": "RATE",
+    "REJECT": "STMT_REJECT", "RESET": "CMD_RESET",
+    "RT": "EXPR_RT", "RT0": "EXPR_RT", "RT2": "EXPR_RT", "RT4": "EXPR_RT",
+    "SCTP": "SCTP", "CHUNK": "EXPR_SCTP_CHUNK", "SECMARK": "SECMARK",
+    "SOCKET": "EXPR_SOCKET", "TCP": "TCP", "TPROXY": "STMT_TPROXY",
 }
+_ALLOCATORS = {"nat_stmt_alloc": "STMT_NAT", "queue_stmt_alloc": "EXPR_QUEUE"}
 _WORDS = ("EXPR_STRING", "STRING")
 _GRE_FIELDS = {"HDRVERSION", "FLAGS", "PROTOCOL"}
 
@@ -52,15 +59,19 @@ def _scope_after_reductions(state, token):
     for i in range(len(stack) - 2, -1, -1):
         value = stack[i]
         if not isinstance(value, Token):
-            # SNAT/DNAT reduce to nat_stmt_alloc before the arguments.
-            # Check the goto edge: a real reduction yields a Tree, while
-            # the callback-free probe yields a list. A keyword_expr using
-            # the same spelling must not keep NAT active.
-            goto = probe.parse_conf.states[probe.state_stack[i]].get("nat_stmt_alloc")
-            if goto and goto[1] == probe.state_stack[i + 1]:
-                return "STMT_NAT"
+            # NAT and legacy queue forms reduce the opener before their
+            # arguments. The goto edge identifies the allocator both for
+            # real Trees and for callback-free list values in the probe.
+            transitions = probe.parse_conf.states[probe.state_stack[i]]
+            for rule, scope in _ALLOCATORS.items():
+                goto = transitions.get(rule)
+                if goto and goto[1] == probe.state_stack[i + 1]:
+                    return scope
             continue
         if value.type not in _OPENERS:
+            continue
+        # WITH TCP closes TCP before RESET in reject_opts (Bison 3832).
+        if value.type == "TCP" and token.type == "RESET" and i and stack[i-1] == "with":
             continue
         # TCP OPTION AT closes AT before its option type, not at the end
         # of tcp_hdr_expr (parser_bison.y:6158).

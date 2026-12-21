@@ -1,4 +1,4 @@
-"""Batches 00-01 through 00-03. Exercise the real numbered grammar and LALR lookahead."""
+"""Batches 00-01 through 00-04. Exercise the real numbered grammar and LALR lookahead."""
 import pytest
 from lark import Token, UnexpectedInput, UnexpectedToken
 
@@ -55,6 +55,26 @@ def tokens(source):
     ("numgen random mod 7 1", "mod", "MOD"),
     ('osf ttl loose name "Linux"', "loose", "LOOSE"),
     ('osf ttl skip version "Linux"', "skip", "SKIP"),
+    ("quota over 10 kbytes used 5 bytes", "used", "USED"),
+    ("queue num 3 bypass,fanout", "num", "QUEUENUM"),
+    ("queue flags bypass to 3", "bypass", "BYPASS"),
+    ("limit rate until 5/second burst 3 packets", "until", "UNTIL"),
+    ("limit rate 2 mbytes/second", "rate", "RATE"),
+    ("reject with icmpx type no-route", "icmpx", "ICMPX"),
+    ("reset tcp option mss", "mss", "MSS"),
+    ("rt ip nexthop 192.0.2.1", "nexthop", "NEXTHOP"),
+    ("rt0 addr[0] 1", "addr", "ADDR"),
+    ("rt2 addr 1", "addr", "ADDR"),
+    ("srh tag 1", "tag", "TAG"),
+    ("sctp vtag 1", "vtag", "VTAG"),
+    ("sctp chunk data tsn 42", "tsn", "TSN"),
+    ("sctp chunk init init-tag 1", "chunk", "CHUNK"),
+    ('socket cgroupv2 level 1 "x"', "level", "LEVEL"),
+    ("socket transparent 1", "transparent", "TRANSPARENT"),
+    ("socket wildcard 0", "wildcard", "WILDCARD"),
+    ("tcp option @mss,0,8 1", "mss", "MSS"),
+    ("tproxy ip to 192.0.2.1:80", "to", "TO"),
+    ("tproxy to :80", "to", "TO"),
 ])
 def test_scoped_keyword_then_jump_target(clause, word, keyword):
     stream = tokens(f"add rule ip t c {clause} jump {word}")
@@ -76,6 +96,8 @@ def test_lookahead_closes_ct_before_rhs(key, word):
     "destroy", "arp", "last", "ct mark", "ip ttl", "ip6 hoplimit",
     "gre ip ttl", "gretap ether daddr", "vlan pcp", "icmp code",
     "meta mark", "snat", "dnat", "ipsec", "numgen inc mod 4",
+    "socket mark", "sctp chunk data tsn", "tcp dport", "meta secmark", "ct secmark",
+    "rt mtu", "reset",
 ])
 def test_keyword_or_nested_selector_restores_enclosing_ct(inner):
     stream = tokens(f"add rule ip t c ct mark set {inner} | label counter packets 2 jump label")
@@ -95,6 +117,7 @@ def test_destroy_command_and_inner_counter_end_before_next_command():
     ("jhash seed mod 4 1", "SEED"), ("fwd to to", "TO"),
     ("snat to persistent", "PERSISTENT"), ("dnat to persistent", "PERSISTENT"),
     ("limit name burst", "BURST"), ("meta mark set nfproto", "NFPROTO"),
+    ("quota name used", "USED"), ("tproxy to to", "TO"),
 ])
 def test_scoped_word_cannot_be_silently_lexed_as_an_identifier(clause, expected):
     with pytest.raises(UnexpectedToken) as error:
@@ -182,6 +205,9 @@ def test_gre_scope_closes_before_inner_ip_header(tunnel):
     ("monitor destroy tables json", "tables", "TABLES"),
     ("monitor new rules xml", "new", "NEW"),
     ("monitor trace", "trace", "TRACE"),
+    ("reset counters", "counters", "COUNTERS"),
+    ("reset quotas", "quotas", "QUOTAS"),
+    ("reset rules", "rules", "RULES"),
 ])
 def test_command_scopes_end_before_next_table_name(command, word, kind):
     stream = tokens(f"{command}\nadd table ip {word}")
@@ -241,3 +267,52 @@ def test_nested_ipsec_selector_returns_to_hash_before_modulus():
         ("IN", "EXPR_IPSEC"), ("SPI", "EXPR_IPSEC"),
         ("MOD", "EXPR_HASH"), ("EXPR_STRING", None),
     ]
+
+
+@pytest.mark.parametrize("clause,expected", [
+    ("queue num 3 bypass,fanout", [
+        ("num", "EXPR_QUEUE"), ("bypass", "EXPR_QUEUE"), ("fanout", "EXPR_QUEUE"),
+    ]),
+    ("queue flags bypass to 3", [("bypass", "EXPR_QUEUE"), ("to", "EXPR_QUEUE")]),
+    ("limit rate 5/second burst 3 packets", [
+        ("rate", "LIMIT"), ("second", "RATE"), ("burst", "RATE"), ("packets", "RATE"),
+    ]),
+    ("reject with tcp reset", [
+        ("with", "STMT_REJECT"), ("tcp", "STMT_REJECT"), ("reset", "STMT_REJECT"),
+    ]),
+    ("sctp chunk data tsn 42", [
+        ("chunk", "SCTP"), ("data", "EXPR_SCTP_CHUNK"), ("tsn", "EXPR_SCTP_CHUNK"),
+    ]),
+    ("tcp option @mss,0,8 1", [("option", "TCP"), ("mss", "TCP")]),
+    ("tproxy ip to 192.0.2.1:80", [("ip", "STMT_TPROXY"), ("to", "STMT_TPROXY")]),
+])
+def test_nested_statement_scope_transitions(clause, expected):
+    from nftables_lark.scanner import _scope_after_reductions
+
+    parser = build_parser().parse_interactive(f"add rule inet t c {clause} counter")
+    words = {word for word, _ in expected} | {"counter"}
+    actual = [
+        (t.value, _scope_after_reductions(parser.parser_state, t))
+        for t in parser.iter_parse() if t.value in words
+    ]
+    parser.feed_eof()
+    assert actual == [*expected, ("counter", None)]
+
+
+def test_secmark_name_and_value_are_scoped_to_one_command():
+    from nftables_lark.scanner import _scope_after_reductions
+
+    parser = build_parser().parse_interactive('add secmark inet t sm "label"\nadd table ip sm')
+    scopes = [
+        (t.value, _scope_after_reductions(parser.parser_state, t))
+        for t in parser.iter_parse() if t.value in {"sm", '"label"'}
+    ]
+    parser.feed_eof()
+    assert scopes == [("sm", "SECMARK"), ('"label"', "SECMARK"), ("sm", None)]
+
+
+def test_missing_socket_level_does_not_leak_scope_to_next_parse():
+    with pytest.raises(UnexpectedToken) as error:
+        parse_modular('add rule ip t c socket cgroupv2 1 "x"')
+    assert "LEVEL" in error.value.expected
+    assert tokens("add table ip level")[-1].type == "EXPR_STRING"
