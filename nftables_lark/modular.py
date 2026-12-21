@@ -102,6 +102,30 @@ class Operand:
 
 
 @dataclass(frozen=True)
+class CoreExpression:
+    """A core value before contextual datatype or set resolution."""
+
+    kind: str
+    value: str | bool | Variable
+    span: SourceSpan
+    datatype: str | None = None
+    bits: int | None = None
+    byteorder: str | None = None
+
+
+@dataclass(frozen=True)
+class Verdict:
+    name: str
+    code: int
+    target: CoreExpression | None
+    span: SourceSpan
+
+
+# NF_ACCEPT, NF_DROP and the internal nftables control-flow verdicts.
+_VERDICTS = {"accept": 1, "drop": 0, "continue": -1, "jump": -3, "goto": -4, "return": -5}
+
+
+@dataclass(frozen=True)
 class BaseChainHook:
     chain: str
     chain_type: str
@@ -137,6 +161,7 @@ class RuleStatement:
     rules: tuple[ModularRule, ...] = ()
     inner: RuleStatement | None = None
     operands: tuple[Operand, ...] = ()
+    expressions: tuple[CoreExpression | Verdict, ...] = ()
 
 
 @dataclass(slots=True)
@@ -162,6 +187,7 @@ class ModularResult:
     declarations: tuple[Declaration, ...]
     rules: tuple[ModularRule, ...] = ()
     variables: tuple[Variable, ...] = ()
+    expressions: tuple[CoreExpression | Verdict, ...] = ()
 
 
 _KINDS = {
@@ -276,6 +302,52 @@ class _Actions:
         datatype = _VARIABLE_TYPES.get(parent)
         self.variables[id(node)] = Variable(name, datatype, self.span(node), scopes[name])
 
+    def core_value(self, node):
+        span = self.span(node)
+        first = node.children[0]
+        if node.data == "variable_expr":
+            return CoreExpression("variable", self.variables[id(node)], span)
+        if node.data == "chain_expr":
+            if first.data == "variable_expr":
+                return self.core_value(first)
+            name = _text(first)
+            return CoreExpression("constant", name, span, "string", len(name.encode()) * 8, "host")
+        if node.data == "verdict_expr":
+            name = str(first)
+            target = self.core_value(node.children[1]) if len(node.children) > 1 else None
+            return Verdict(name, _VERDICTS[name], target, span)
+        if node.data == "boolean_expr":
+            return CoreExpression("constant", first.children[0].type == "EXISTS", span,
+                                  "boolean", 8, "host")
+        if node.data == "set_ref_symbol_expr":
+            return CoreExpression("set", _text(node.children[1]), span)
+        if node.data == "integer_expr":
+            # Bison defers typing until evaluation, using decimal spelling.
+            return CoreExpression("symbol", str(self.number(first)), span)
+        if node.data == "keyword_expr":
+            return CoreExpression("symbol", str(first), span)
+        if node.data == "symbol_expr" and first.data == "string":
+            return CoreExpression("symbol", _text(first), span)
+        return None
+
+    def project(self, tree):
+        """Forward wrappers once and associate values with the nearest stmt."""
+        self.by_statement = {}
+        stack = [(tree, None)]
+        while stack:
+            node, owner = stack.pop()
+            if node.data == "stmt":
+                owner = self.by_statement[id(node)] = []
+            if node.data in {"symbol_expr", "set_ref_symbol_expr", "integer_expr",
+                             "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr"}:
+                value = self.core_value(node)
+                if value is not None:
+                    if owner is not None:
+                        owner.append(value)
+                    yield value
+                    continue
+            stack.extend((child, owner) for child in reversed(node.children) if isinstance(child, Tree))
+
     def operand(self, node):
         if isinstance(node, Token):
             return Operand("symbol", str(node), self.span(node))
@@ -308,7 +380,7 @@ class _Actions:
         child = _child(body.children, "stmt")
         inner = self.statement(child, family, table, command) if child is not None else None
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
-                             tuple(self.operands(body)))
+                             tuple(self.operands(body)), tuple(self.by_statement[id(node)]))
 
     def rule(self, node, family, table, chain, command):
         # 10_base inlines rule_alloc. Only direct stmt children contribute
@@ -518,10 +590,12 @@ def parse_modular(text: str, source_name: str | None = None) -> ModularResult:
     tree = build_parser().parse(text)
     actions = _Actions(source_name)
     actions.bind(tree)
+    expressions = tuple(actions.project(tree))
     declarations, rules = [], []
     for value in actions.collect(tree):
         if isinstance(value, ModularRule):
             rules.append(value)
         else:
             declarations.append(value)
-    return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()))
+    return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()),
+                         expressions)

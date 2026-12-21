@@ -1,9 +1,46 @@
 # Project handoff · 2026-12-20
 
-**Batch 15-01 implemented on the opt-in modular path.** Resume with
-[batch 15-02](doc/compiler/semantic-batches.md#15-02--15_expr_core--27-actions)
+**Batch 15-02 implemented on the opt-in modular path.** Resume with
+[batch 90-01](doc/compiler/semantic-batches.md#90-01--90_s8_top--26-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 15-02 · 2026-12-20
+
+The [modular parser](nftables_lark/modular.py) covers the
+[10 productions and 27 explicit actions](doc/compiler/semantic-batches.md#15-02--15_expr_core--27-actions).
+`ModularResult.expressions` lists core values in source order, including
+initializers. `RuleStatement.expressions` contains only that statement's
+values. A jump or goto owns its target. Nested statements own their values.
+
+- `_Actions.project` forwards both alternatives of `set_ref_expr` and
+  `symbol_stmt_expr` and the variable alternative of `symbol_expr` without
+  duplicating values. References reuse the bindings established in 15-01.
+- `_Actions.core_value` handles `symbol_expr` alternative 2,
+  `set_ref_symbol_expr` and `integer_expr`. It separates set names from
+  plain values and normalizes unsigned 64-bit integers to decimal symbols.
+  Original tokens remain available for emission.
+- Both `boolean_keys` alternatives feed `boolean_expr` as host-order 8-bit
+  constants. All 14 `keyword_expr` alternatives yield plain symbols.
+  The existing scanner handles the Bison lexer scope markers.
+- All six `verdict_expr` alternatives produce a `Verdict` with the native
+  code. Both `chain_expr` alternatives preserve the target as a bound
+  variable or a host-order string constant with its byte length in bits.
+
+These projections leave contextual typing, set lookup and chain existence
+checks to later evaluation. The grammar and default parser are unchanged.
+
+```python
+from nftables_lark import parse_modular
+
+number, verdict = parse_modular("rule ip t c meta mark 0xff jump dest").expressions
+assert number.value == "255" and verdict.target.value == "dest"
+```
+
+All 310 modular tests passed, including 34 new [core value regressions](tests/test_modular_values.py)
+covering source spans, overflow, bindings, statement ownership and emitter round trips.
+The separate run of existing tests excluded the CLI and the new file.
+It passed 1,540 tests. Five fidelity tests skipped because `nft` was unavailable.
 
 ## Batch 15-01 · 2026-12-20
 
