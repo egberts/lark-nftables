@@ -1,9 +1,54 @@
 # Project handoff · 2026-12-20
 
-**Batch 00-05 implemented on the opt-in modular path.** Resume with
-[batch 10-01](doc/compiler/semantic-batches.md#10-01--10_base--6-actions)
+**Batch 10-01 implemented on the opt-in modular path.** Resume with
+[batch 15-01](doc/compiler/semantic-batches.md#15-01--15_expr_core--21-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 10-01 · 2026-12-20
+
+The [modular parser](nftables_lark/modular.py) exposes ordered named-chain
+rules through `parse_modular(...).rules`. The CST and existing declarations
+remain available. Inline chains belong to the enclosing statement's
+`rules` tuple. A meter's `inner` statement is counted only within its owner.
+
+```python
+from nftables_lark import parse_modular
+
+rule, = parse_modular('add rule inet t last counter accept comment "ok"').rules
+assert rule.chain == "last" and rule.num_stmts == 2
+assert [stmt.kind for stmt in rule.statements] == ["counter_stmt", "verdict_stmt"]
+assert rule.comment == "ok"
+```
+
+| Production and alternatives | Implementation and [regression evidence](tests/test_modular_rules.py) |
+| --- | --- |
+| stmt_separator, both forms | The existing grammar consumes newlines and semicolons. Adjacent rules stay separate and blank lines create no statements. |
+| identifier, including LAST, and string | _text preserves unquoted values, including last and wildcard spellings. It removes only the surrounding double quotes. Raw tokens remain available for emission. |
+| comment_spec, alternative 1 | validate_comments checks the unquoted UTF-8 byte length against the [libnftnl limit](https://marc.info/?l=netfilter-devel&m=159903800323283&w=2) of 128. Overflow points to the offending value across declarations, ordinary rules and anonymous chains. |
+| rule, alternatives 1–2 | _Actions.rule distinguishes absent and empty comments. The body span excludes the comment, which has its own value span. Tests cover add, insert, replace, chain blocks and emitter round trips. |
+| stmt_list, alternatives 1–2, and stmt | _Actions.statement forwards the selected production and preserves statement order and spans. Nested chains and meters retain their own statements. |
+
+The numbered grammar inlines rule_alloc. The tuple length supplies its count.
+When reviewing [90-13](doc/compiler/semantic-batches.md#90-13--90_s8_top--15-actions),
+reuse that behavior. Python owns the statement storage, so Bison's linked-list
+allocation, splice and free operations need no separate implementation.
+Detailed operand semantics remain with the subsequent expression and
+statement batches. The default parser and numbered grammar files are unchanged.
+
+### Verification for 10-01
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular_rules.py tests/test_modular_scanner.py tests/test_modular_semantics.py`
+  passed all 245 tests, including 33 new rule cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short` ran in
+  two parts. With `--ignore=tests/test_cli.py`, 1,509 passed and five
+  native checks skipped because nft was unavailable. With `tests/test_cli.py`,
+  all 34 passed. Combined total was 1,543 passed, five skipped and zero
+  failures. The focused cases are included in the total.
+- The syntax comparison in `tools/batch_grammar.py` returned 1 with the
+  [existing report](reports/modular-batches.txt) unchanged. A separate
+  parse_modular pass projected all 27 accepted samples with 29 top-level
+  rules. The other 60 samples still fail syntax parsing.
 
 ## Batch 00-05 · 2026-12-20
 
