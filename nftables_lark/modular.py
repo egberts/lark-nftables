@@ -166,12 +166,37 @@ class OsfExpression:
     datatype: str = "string"
 
 
+@dataclass(frozen=True)
+class SocketExpression:
+    key: str
+    level: int
+    datatype: str
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class TunnelExpression:
+    key: str
+    datatype: str
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class NumgenExpression:
+    mode: str
+    modulus: int
+    offset: int
+    span: SourceSpan
+    datatype: str = "integer"
+
+
 # Linux nf_tables.h and nfnetlink_osf.h enum values.
 _FIB_FLAGS = {"saddr": 1, "daddr": 2, "mark": 4, "iif": 8, "oif": 16}
 _FIB_PRESENT = 32
 _FIB_RESULTS = {"oif": 1, "oifname": 2, "type": 3, "check": 1}
 _OSF_TTL = {"loose": 1, "skip": 2}
-_Expression = CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
+_Expression = (CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
+               | SocketExpression | TunnelExpression | NumgenExpression)
 
 # Scanner token names usually match their NFT_META_* suffixes.
 _META_SUFFIX = {
@@ -514,6 +539,27 @@ class _Actions:
         datatype = resolve_datatype(DatatypeTerm("fib_expr", (key,)), "typeof", None, map_value=False)
         return FibExpression(flags, _FIB_RESULTS[key], datatype, self.span(node))
 
+    def socket(self, node):
+        if len(node.children) == 2:
+            key, = node.children[1].children
+            level = 0
+        else:
+            _, key, _, number = node.children
+            level = self.number(number) & 0xffffffff
+        term = DatatypeTerm("socket_expr", ("socket", str(key)))
+        datatype = resolve_datatype(term, "typeof", None, map_value=False)
+        return SocketExpression("NFT_SOCKET_" + key.type, level, datatype, self.span(node))
+
+    def offset(self, node):
+        return self.number(node.children[1]) if node.children else 0
+
+    def numgen(self, node):
+        _, kind, _, modulus, offset = node.children
+        mode = "NFT_NG_INCREMENTAL" if kind.children[0].type == "INC" else "NFT_NG_RANDOM"
+        # The scanner accepts uint64_t. numgen_expr_alloc takes two uint32_t arguments.
+        return NumgenExpression(mode, self.number(modulus) & 0xffffffff,
+                                self.offset(offset) & 0xffffffff, self.span(node))
+
     def core_value(self, node):
         span = self.span(node)
         first = node.children[0]
@@ -521,6 +567,14 @@ class _Actions:
             return self.initializers.get(id(node))
         if node.data == "meta_expr":
             return self.meta(node)
+        if node.data == "socket_expr":
+            return self.socket(node)
+        if node.data == "tunnel_expr":
+            key, = node.children[1].children
+            datatype = "boolean" if key.type == "PATH" else "integer"
+            return TunnelExpression("NFT_TUNNEL_" + key.type, datatype, span)
+        if node.data == "numgen_expr":
+            return self.numgen(node)
         if node.data == "fib_expr":
             return self.fib(node)
         if node.data == "osf_expr":
@@ -561,10 +615,15 @@ class _Actions:
             node, owner = stack.pop()
             if node.data == "stmt":
                 owner = self.by_statement[id(node)] = []
+            if node.data == "offset_opt":
+                # Hash expressions also use offset_opt. Validate their NUM
+                # before the hash projection is added in batch 50-06.
+                self.offset(node)
             if node.data == "set_block_expr":
                 child, = node.children
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
             if node.data in {"initializer_expr", "meta_expr", "fib_expr", "osf_expr",
+                             "socket_expr", "tunnel_expr", "numgen_expr",
                              "symbol_expr", "set_ref_symbol_expr", "integer_expr",
                              "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr"}:
                 value = self.core_value(node)
@@ -944,7 +1003,7 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
                   max_errors=1) -> ModularResult:
     """Project commands in source order. Only resolve_includes=True reads include files.
 
-    The expressions tuple includes FIB and OSF selectors. Set block initializers
+    The expressions tuple includes values and selectors. Set block initializers
     are forwarded as literal set trees or references to bound variables.
 
     The default raises the first Lark syntax error. With max_errors > 1,

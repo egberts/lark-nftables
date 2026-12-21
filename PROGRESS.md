@@ -1,9 +1,66 @@
 # Project handoff · 2026-12-21
 
-**Batch 16-02 implemented on the opt-in modular path.** Resume with
-[batch 16-03](doc/compiler/semantic-batches.md#16-03--16_expr_selectors--35-actions)
+**Batch 16-03 implemented on the opt-in modular path.** Resume with
+[batch 16-04](doc/compiler/semantic-batches.md#16-04--16_expr_selectors--23-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 16-03 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now returns `SocketExpression`,
+`TunnelExpression` and `NumgenExpression` in source order on both the result
+and the owning statement. Positional consumers of `expressions` should
+expect these selectors before comparison values. Original tokens remain
+available for emission.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("rule inet t c socket mark 1 meta mark set numgen inc mod 8 offset 3")
+socket, value, generator = result.expressions
+assert socket.key == "NFT_SOCKET_MARK" and socket.level == 0
+assert value.value == "1" and (generator.modulus, generator.offset) == (8, 3)
+```
+
+### Action inventory
+
+All [eight productions and 35 actions](doc/compiler/semantic-batches.md#16-03--16_expr_selectors--35-actions)
+are covered by the [16-03 regressions](tests/test_modular_socket.py).
+
+| Bison alternatives | Python owner and behavior | Regression coverage |
+| --- | --- | --- |
+| `meta_key_unqualified` 1–22 | The 16-02 `_Actions.meta` and `_meta_key` mappings already handled these alternatives. | All 22 keys with and without the meta prefix, widths, byte orders, types and three compatibility spellings |
+| `socket_expr` 1–2 and `socket_key` 1–3 | `_Actions.socket` maps transparent, mark and wildcard to level zero and retains an explicit cgroupv2 level. | Source spans, statement ownership, four cgroupv2 contexts, invalid neighbors and numeric bounds |
+| `tunnel_key` 1–2 and `tunnel_expr` 1 | `core_value` projects the path boolean or integer ID. | Both keys, invalid spelling and anonymous chain round trip |
+| `offset_opt` 1–2, `numgen_type` 1–2 and `numgen_expr` 1 | `offset` and `numgen` retain the mode and modulus, defaulting an absent offset to zero. | Both modes, decimal, octal and hexadecimal arguments, narrowing, overflow and emission |
+
+The [original socket question](TODO) is resolved on the modular path.
+The [scanner](doc/scanner.l#L343) and [Bison production](doc/parser_bison.y#L5621)
+require `socket cgroupv2 level NUM`. It works in a match, assignment,
+`typeof` and `describe`. Bare `cgroup` is a metadata key. Neither
+`socket cgroup level NUM` nor `socket cgroupv2 NUM` is accepted.
+
+Numeric tokens first pass the unsigned 64-bit check. The projection uses
+32-bit fields for [socket levels](https://github.com/torvalds/linux/blob/master/net/netfilter/nft_socket.c)
+and [generator modulus and offset](https://home.regit.org/~regit/libnftables/html/numgen_8c_source.html).
+Kernel evaluation is outside this parser batch. Hash offsets share the
+token check. Full hash construction remains with 50-06.
+
+### Verification for 16-03
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 466 modular tests including 52 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,730 tests including the modular cases. Five native fidelity
+  checks skipped because the test runner could not find `nft`. The CLI
+  suite was excluded for this intermediate batch.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted inputs passed
+  modular semantic processing and produced 30 commands. The same 60
+  inputs still fail syntax parsing.
+
+13 of 54 semantic batches are complete. No grammar or corpus edits were
+needed for this batch.
 
 ## Batch 16-02 · 2026-12-21
 
