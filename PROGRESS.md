@@ -1,11 +1,163 @@
 # Project handoff · 2026-12-20
 
-**Resume with the semantic inventory and block audit.** An earlier request in “Add two-pass AST
-identifier collection” asked for another pass over `*_block` productions.
-Check secmark first. Its presence in the grammar does not establish that
-all command forms work. See [the plan](IMPLEMENTATION-PLAN.md).
+**Batch 00-03 implemented on the opt-in modular path.** Resume with
+[batch 00-04](doc/compiler/semantic-batches.md#00-04--00_scanner--12-actions)
+in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
+continues to use nftables.lark.
 
-## Where the project stands
+## Batch 00-03 · 2026-12-20
+
+[scanner.py](nftables_lark/scanner.py) now covers all twelve scope closures
+at [parser_bison.y lines 1112–1123](doc/parser_bison.y#L1112). Fifteen
+opening token types use these scopes. The numbered grammar files and
+keyword metadata are unchanged.
+
+| Scope suffixes | Behavior covered in [test_modular_scanner.py](tests/test_modular_scanner.py) |
+| --- | --- |
+| igmp, mh, osf | Header fields and OS fingerprint options become ordinary names after a match. |
+| import, list, monitor | Formats, event names and object names are released before the next command. |
+| ipsec, meta | A nested IPsec selector returns to the enclosing hash before mod. The secpath alias stays reserved in a meta assignment and becomes an identifier after a completed selector. |
+| limit, numgen | Rate and generator keywords are scoped. Reserved words cannot silently become unquoted limit names. |
+| nat | SNAT and DNAT keep NAT active through nat_stmt_alloc and family selection. Masquerade and redirect share the scope. A literal snat or dnat inside a CT assignment restores CT. |
+| policy | Set policies release memory and performance before a subsequent chain declaration. |
+
+The scanner checks the LALR transition for nat_stmt_alloc because reducing
+the opener removes its token from the stack. When a contextual keyword
+fails during lookahead, the scanner retries an identifier only if that
+interpretation succeeds outside the reserved scope. The retry retains
+the original source coordinates.
+
+### Verification for 00-03
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular_scanner.py tests/test_modular_semantics.py`
+  passed 136 cases on Lark 1.2.2, including 39 new regressions.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --ignore=tests/test_cli.py --tb=short`
+  passed 1,400 tests with zero failures. Five native checks skipped because
+  nft was unavailable. This run excluded the default CLI tests.
+- `.venv/bin/python tools/batch_grammar.py` reproduced the [existing report](reports/modular-batches.txt)
+  byte for byte. It exited 1 with 27 accepted and 60 rejected syntax samples.
+  The next batch covers quota, queue, rate and other scanner contexts.
+
+## Batch 00-02 · 2026-12-20
+
+[scanner.py](nftables_lark/scanner.py) now handles the 12 close actions
+at [parser_bison.y lines 1100–1111](doc/parser_bison.y#L1100). They cover
+15 opening tokens. The existing modular grammar and keyword metadata are
+unchanged.
+
+| Scope suffixes | Behavior and [regression tests](tests/test_modular_scanner.py) |
+| --- | --- |
+| eth, fib, frag, hbh, vlan | Field names can immediately be reused as jump targets after a match. |
+| export | XML, JSON and VM JSON stop reserving format words before the next command. |
+| fwd, ip, ip6 | Family names release their scope before a table name or forwarding destination. Header fields and IP options release theirs after the selector. |
+| gre | GRE header fields keep their scope. GRE and GRETAP release it before an inner header, exposing the enclosing CT expression until IP takes over. |
+| hash | JHASH and SYMHASH share a scope. Seed is reserved inside a hash and available again after a failed parse. |
+| icmp | ICMP and ICMPv6 share a scope. Code and max-delay can be reused outside the selector. |
+
+### Verification for 00-02
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular_scanner.py tests/test_modular_semantics.py`
+  passed 97 cases with Lark 1.2.2, including 33 new scanner cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --ignore=tests/test_cli.py --tb=short`
+  passed 1,361 cases. Five native fidelity checks skipped because nft was
+  unavailable. The default CLI suite was excluded from this modular change.
+- `.venv/bin/python tools/batch_grammar.py` still exits 1. Its output matches
+  the [prior report](reports/modular-batches.txt) byte for byte. The existing
+  60 syntax rejections out of 87 samples remain open.
+
+### Packaging decision
+
+Keep egberts/nft_lark as the upstream grammar and tester repository.
+Bundle the grammar files and keyword metadata with the consuming Python
+package via [pyproject.toml](pyproject.toml). No separate PyPI distribution
+is planned for the grammar. Release 1 was reported by the maintainer.
+Verify its tag and contents before attributing the local files to that release.
+
+## Batch 00-01 · 2026-12-20
+
+[scanner.py](nftables_lark/scanner.py) handles the twelve close actions at
+[parser_bison.y lines 1088–1099](doc/parser_bison.y#L1088). The modular
+parser loads [keyword conditions](nftables_lark/grammar/keyword_contexts.json)
+from the package. ScopedLexer checks the reductions triggered by the next
+word on a copy of the parser stacks with callbacks disabled. Reducing the
+owning production removes its opener and exposes the enclosing scope.
+No mutable scope stack is shared across parses. TCP option syntax closes
+the @ scope before the option type.
+
+| close_scope suffixes | Regression evidence in [test_modular_scanner.py](tests/test_modular_scanner.py) |
+| --- | --- |
+| ah, arp, comp, dccp, dst, esp | Selector fields become ordinary jump targets after the match. Shared TCP fields still work. |
+| at | Raw payload ll and nh, TCP option offsets and names after the expression. |
+| ct | The second label in `ct label label` is a string. Nested selectors restore the outer CT scope. Positions survive reclassification. |
+| counter, last, dup | Scoped arguments, quoted names and keyword reuse after a statement. |
+| destroy | Nested counter commands, command boundaries and restoration inside CT assignments. |
+
+The remaining scanner batches still rely on Lark's contextual choice for
+shared spellings. The lexer uses Lark's ContextualLexer plugin and parser
+state interfaces, exercised here with Lark 1.2.2. Rerun the interleaved and
+failed-parse tests when changing Lark versions.
+
+### Verification for 00-01
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_modular_scanner.py tests/test_modular_semantics.py --tb=short`
+  passed 64 cases, including 27 new scanner regressions.
+- Built a wheel from an isolated copy, checked it contained the keyword
+  metadata and parsed `add rule ip t c ct label label` from the unpacked wheel.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short` passed
+  1,362 tests in 496.61 seconds. Five native fidelity cases skipped because
+  the nft executable was unavailable.
+- `.venv/bin/python tools/batch_grammar.py` returned 1 and reproduced
+  [the earlier report](reports/modular-batches.txt) byte for byte. The 60
+  existing syntax rejections remain open.
+- [requirements.txt](requirements.txt) pins `lark==1.2.2` alongside the
+  editable test install. Both the imported module and distribution metadata
+  reported 1.2.2. The local backup labeled 1.3.1 imported lark-parser 0.12.0,
+  which rejects the lexer plugin option. A clean 1.3.1 remains unverified.
+
+## Batch 90-10 · 2026-12-20
+
+Based on master at `bffd6bd`. The [source index](doc/compiler/semantic-batches.md)
+groups 32 explicit actions in 12 productions. The numbered grammar files are
+now tracked. [modular.py](nftables_lark/modular.py) assembles them and supplies
+the missing stmt rule. The syntax comparison tool uses the same cached parser.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular('add secmark inet t sm { "label"; comment "audit"; }')
+entry, = result.declarations
+assert (entry.family, entry.table, entry.value.name) == ("inet", "t", "sm")
+```
+
+| Bison production and alternatives | Implementation | Regression evidence |
+| --- | --- | --- |
+| ct_expect_block, connlimit_block, limit_block, secmark_block, synproxy_block (1, 4, 5) | _Actions.object initializes one ObjectDecl, retains ordered configs and common statements, and raises SemanticError at a repeated comment. | test_object_accumulator, test_duplicate_comment_points_at_second_clause, test_block_order_and_separate_comment_owners |
+| hook_spec (1), chain_type (1–3) | _Actions.hook records a BaseChainHook with scoped owner, type, known hook, device expressions and source locations. | test_priority_and_spans, test_hook_errors |
+| prio_spec (1), extended_prio_name (1 and default), extended_prio_spec (1–5), int_num (1–2) | _Actions.priority preserves variables, normalizes named offsets and interprets 32-bit priority bits as signed. Flowtables share this conversion. | test_priority_and_spans, test_flowtable_uses_same_priority_semantics, test_delete_chain_and_numeric_overflow |
+| dev_spec (1–4) | _Actions.devices handles absent, literal, variable and list forms. Literal interface names must contain 1–15 bytes. | test_devices_and_variable_priority, test_interface_byte_boundary_and_trailing_comma, test_hook_errors |
+
+Python manages object lifetimes. Bison cleanup calls need no separate port.
+The modular result exposes the full CST and the migrated declarations only.
+Variable references carry type information pending symbol binding. Common
+directives remain in source order pending include and scope processing.
+Configuration payloads remain token sequences for their respective batches.
+The default parse API and its downstream compiler still use nftables.lark.
+
+### Verification for this batch
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_modular_semantics.py`
+  passed all 37 [regression cases](tests/test_modular_semantics.py), including
+  emission of modular objects and reparsing with both grammars.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --ignore=tests/test_cli.py --tb=short`
+  passed 1,301 tests with five skips because the nft executable was unavailable.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider tests/test_cli.py --tb=short`
+  passed all 34 CLI tests. Together the two suite runs gave 1,335 passes,
+  five skips and zero failures. The 37 focused cases are included in that total.
+- `.venv/bin/python tools/batch_grammar.py` reproduced the prior syntax report
+  byte for byte (27 accepted, 60 rejected, exit 1). The existing syntax gaps
+  remain open.
+
+## Earlier baseline at 0ec17da
 
 The available master checkout was at `0ec17da`. The original two-pass
 request is implemented in precompile.py. The repository also contains
@@ -37,6 +189,20 @@ The handoff retains those notes and leaves the other changes alone.
 
 ## Open task — Bison semantic actions
 
-The twelve numbered modules from 00_lexical.lark through 90_s8_top.lark and keyword_contexts.json are present locally and untracked at this snapshot. The active parser still loads nftables.lark. The earlier test results describe that parser. Integration and semantic parity remain open. Use the pending block audit as the first comparison batch.
+At the earlier baseline, the twelve numbered modules from 00_lexical.lark through 90_s8_top.lark and keyword_contexts.json were present locally and untracked. The active parser still loads nftables.lark. The earlier test results describe that parser. Integration and semantic parity remain open. Use the pending block audit as the first comparison batch.
 
 See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+
+## Semantic implementation queue
+
+The [implementation plan](IMPLEMENTATION-PLAN.md) sequences 54 batches.
+The pilot is recorded above. The source inventory
+covers 486 productions including 56 scanner close rules. It counts 1,218
+explicit action blocks across 440 productions, including shared and C-only work.
+
+The experimental `.venv/bin/python tools/batch_grammar.py` supplies stmt
+in memory. It accepted 27 of 87 existing syntax samples. Of 60 rejections,
+52 occurred at a closing brace. See [case details](reports/modular-batches.txt).
+This earlier comparison predates the scoped lexer in 00-01.
+It measures syntax differences only. The existing parser passed 136 selected
+corpus, compiler and analysis tests. Neither result certifies semantic parity.

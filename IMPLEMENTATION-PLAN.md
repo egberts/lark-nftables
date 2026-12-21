@@ -1,5 +1,37 @@
 # Implementation plan
 
+## Semantic implementation queue
+
+Use the [54 source batches](doc/compiler/semantic-batches.md) as individual
+implementation tasks. Start with **90-10** as a pilot for secmark and
+synproxy. Capture current behavior first. Revisit the pilot after the
+scanner and declaration work. Batch IDs describe source groups, not priority.
+
+| Order | Batches | Deliverable and acceptance check |
+| --- | --- | --- |
+| Pilot | 90-10 | Compare inline and braced object configuration, duplicates, locations and emitted output. |
+| 1 | 00-01 through 00-05, 10-01 | Restore scanner context and statement boundaries. Test keyword reuse and adjacent rules. |
+| 2 | 15-01 through 15-02, 90-01 | Build core values and ordered commands. Check includes, symbol lifetimes and invalid redefinitions. |
+| 3 | 16-01 through 16-13 | Translate selectors by protocol. Test field identity, widths and invalid combinations. |
+| 4 | 20-01, 30-01 through 30-02, 40-01 | Preserve verdict targets, stateful parameters and reporting options. Check jump and return behavior. |
+| 5 | 50-01 through 50-07 | Build matches and assignments. Check precedence, operand types and read/write order. |
+| 6 | 60-01, 70-01 through 70-02, 80-01 through 80-02 | Implement NAT, miscellaneous statements and collections. Check range bounds, nested statements and unsupported operations. |
+| 7 | 90-02 through 90-17 | Finish command and object construction, revisit 90-10, and verify scope, diagnostics and round trips. |
+
+For each batch, compare every listed action with existing Python code.
+Record the batch ID, source alternative, Python owner and test in PROGRESS.md.
+Classify each as covered, missing, or C-only with a reason. Implement missing
+behavior with positive and negative fixtures. Keep unresolved dependencies
+open. Close a batch only after its tests exercise the modular path. Run the
+full suite after each group. The estimate of 248 remaining semantics is
+unverified until this comparison is complete.
+
+Regenerate the source index from the repository root with
+`.venv/bin/python tools/plan_semantics.py > doc/compiler/semantic-batches.md`.
+Review changes to IDs before carrying forward completion records.
+
+## Existing grammar audit
+
 The initial identifier work is implemented. Resume with the grammar audit.
 The following order is suggested for the next development session.
 

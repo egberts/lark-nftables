@@ -27,3 +27,14 @@ primary_stmt_expr
        add limit T L burst oopsie  # burst cannot be defined without 'rate'
 add rule T C tcp flags syn tcp dport ssh meter flood { type ipv4_addr;  flags dynamic; timeout 10s; size 128000; }
 add rule ip filter INPUT tcp dport 80 meter http1 { tcp dport . ip saddr limit rate over 200/second } counter drop
+
+# Consider re-merge back to 'master'
+
+Only a human can perform this merge at a suitable time junction of zero conflict between Github web and ChatGPT app:
+
+    git fetch origin
+    git switch master
+    git pull --ff-only origin master
+    git merge origin/consolidate-python-project
+    git push origin master
+    gh repo edit --default-branch master

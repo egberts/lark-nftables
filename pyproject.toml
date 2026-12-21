@@ -17,7 +17,7 @@ test = ["pytest>=8,<9"]
 include = ["nftables_lark", "nftables_lark.*"]
 
 [tool.setuptools.package-data]
-nftables_lark = ["grammar/*.lark"]
+nftables_lark = ["grammar/*.lark", "grammar/keyword_contexts.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

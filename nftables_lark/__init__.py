@@ -1,5 +1,6 @@
 """Native nft command-file parser prototype (nftables v1.1.7 grammar subset)."""
 from .parser import parse, parse_tree
+from .modular import parse_modular, SemanticError
 from .emitter import emit
 from .includes import IncludeError
 from .precompile import collect_declarations, precompile
@@ -13,7 +14,7 @@ from .optimization import optimize_ir
 from .cfg import build_control_flow_graph
 
 __all__ = [
-    "parse", "parse_tree", "emit", "IncludeError", "collect_declarations", "precompile",
+    "parse", "parse_tree", "parse_modular", "SemanticError", "emit", "IncludeError", "collect_declarations", "precompile",
     "check_expressions", "evaluate_rule_constants", "analyze_control_flow", "analyze_dependencies",
     "analyze_ruleset", "lower_to_ir", "optimize_ir", "build_control_flow_graph",
 ]

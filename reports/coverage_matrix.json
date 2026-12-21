@@ -1,7 +1,7 @@
 {
-  "prototype": "/home/wolfe/work/git/lark-nftables/nftables_lark_prototype",
+  "prototype": "/home/wolfe/work/chatgpt/lark-nftables",
   "vim": {
-    "path": "/home/wolfe/work/git/lark-nftables/vim-syntax-nftables/syntax/nftables",
+    "path": "/home/wolfe/work/chatgpt/lark-nftables/doc/developer-notes/vim-syntax-nftables/syntax/nftables",
     "groups": [
       "add_cmd_block_table_flowtable_block_hook_keyword_priority",
       "add_cmd_block_table_flowtable_block_hook_keyword_priority_extended_int",
@@ -360,6 +360,8 @@
       "add_cmd_table_block_keyword_set_identifier",
       "add_cmd_table_block_keyword_synproxy",
       "add_cmd_table_block_keyword_synproxy_obj_identifier",
+      "add_cmd_table_block_keyword_tunnel",
+      "add_cmd_table_block_keyword_tunnel_obj_identifier",
       "add_cmd_table_block_limit_block_delimiters",
       "add_cmd_table_block_limit_block_keyword_rate",
       "add_cmd_table_block_limit_block_separator",
@@ -498,6 +500,7 @@
       "base_cmd_add_cmd_keyword_set",
       "base_cmd_add_cmd_keyword_synproxy",
       "base_cmd_add_cmd_keyword_table_imperative",
+      "base_cmd_add_cmd_keyword_tunnel",
       "base_cmd_add_cmd_rule_position_chain_spec_identifier",
       "base_cmd_add_ct_expectation_obj_spec_table_spec",
       "base_cmd_add_ct_helper_obj_spec_table_spec_family_spec",
@@ -517,6 +520,7 @@
       "base_cmd_destroy_delete_cmds_keyword_set",
       "base_cmd_destroy_delete_cmds_keyword_synproxy",
       "base_cmd_destroy_delete_cmds_keyword_table",
+      "base_cmd_destroy_delete_cmds_keyword_tunnel",
       "base_cmd_keyword_counter_keyword_table_last_error_always",
       "base_cmd_keyword_counter_keyword_table_obj_spec_obj_id",
       "base_cmd_keyword_counter_keyword_table_semicolon",
@@ -545,6 +549,7 @@
       "base_cmd_list_keyword_flowtables",
       "base_cmd_list_keyword_hooks",
       "base_cmd_list_keyword_table_end",
+      "base_cmd_list_keyword_tunnel",
       "base_cmd_list_keywords_sets_et_al_end",
       "base_cmd_list_keywords_tables_chains_ruleset_meters_flowtables_maps_end",
       "base_cmd_list_ruleset_end",
@@ -705,6 +710,7 @@
       "create_cmd_keyword_table_absolute_family_spec",
       "create_cmd_keyword_table_identifier_chain",
       "create_cmd_keyword_table_identifier_table",
+      "create_cmd_keyword_tunnel",
       "ct_expectation_block_separator",
       "ct_expr_ct_dir",
       "ct_expr_ct_key",
@@ -1283,6 +1289,9 @@
       "list_cmd_keyword_hooks_basehook_spec_basehook_device_name_keyword_device",
       "list_cmd_keyword_hooks_basehook_spec_basehook_device_name_string",
       "list_cmd_keyword_hooks_basehook_spec_ruleset_spec_family_spec_explicit",
+      "list_cmd_keyword_tunnel_family_spec_explicit",
+      "list_cmd_keyword_tunnel_obj_spec_identifier",
+      "list_cmd_keyword_tunnel_table_identifier",
       "list_cmd_keywords_counter_et_al_obj_spec",
       "list_cmd_keywords_sets_et_al_keyword_table",
       "list_cmd_keywords_sets_et_al_ruleset_spec",
@@ -2613,6 +2622,7 @@
       "stmt_keyword_limit",
       "stmt_keyword_quota",
       "stmt_keyword_rt",
+      "stmt_keyword_tunnel",
       "stmt_log_stmt_log_arg_keyword_flags",
       "stmt_log_stmt_log_arg_keyword_group",
       "stmt_log_stmt_log_arg_keyword_level",
@@ -2650,6 +2660,10 @@
       "stmt_objref_stmt_objref_stmt_ct_keyword_set",
       "stmt_objref_stmt_objref_stmt_ct_keyword_timeout",
       "stmt_objref_stmt_objref_stmt_ct_stmt_expr_symbol_stmt_expr_symbol_expr_string_quoted_string",
+      "stmt_objref_stmt_objref_stmt_tunnel_keyword_name",
+      "stmt_objref_stmt_objref_stmt_tunnel_stmt_expr_symbol_expr_string_quoted",
+      "stmt_objref_stmt_objref_stmt_tunnel_stmt_expr_symbol_expr_string_raw",
+      "stmt_objref_stmt_objref_stmt_tunnel_stmt_expr_symbol_expr_variable",
       "stmt_payload_stmt_set_ip_keyword_ip",
       "stmt_primary_stmt_expr_integer_expr_num",
       "stmt_reject_stmt_reject_stmt_alloc_keyword_reject",
@@ -2778,6 +2792,65 @@
       "time_type_set_block",
       "time_type_set_block_member_integer",
       "time_type_set_block_member_separator",
+      "tunnel_block",
+      "tunnel_cmd_obj_identifier",
+      "tunnel_cmd_obj_spec_table_spec_family_spec_explicit",
+      "tunnel_cmd_obj_spec_table_spec_identifier",
+      "tunnel_config_curly_brace_ahead",
+      "tunnel_config_erspan_block_delimiters",
+      "tunnel_config_erspan_keyword_direction",
+      "tunnel_config_erspan_keyword_egress",
+      "tunnel_config_erspan_keyword_hdrversion",
+      "tunnel_config_erspan_keyword_hdrversion_num",
+      "tunnel_config_erspan_keyword_id",
+      "tunnel_config_erspan_keyword_id_num",
+      "tunnel_config_erspan_keyword_index",
+      "tunnel_config_erspan_keyword_index_num",
+      "tunnel_config_erspan_keyword_ingress",
+      "tunnel_config_geneve_block_delimiters",
+      "tunnel_config_geneve_data_string_quoted_double",
+      "tunnel_config_geneve_data_string_quoted_single",
+      "tunnel_config_geneve_data_string_unquoted",
+      "tunnel_config_geneve_keyword_class",
+      "tunnel_config_geneve_keyword_class_num",
+      "tunnel_config_geneve_keyword_data",
+      "tunnel_config_geneve_keyword_opttype",
+      "tunnel_config_geneve_keyword_opttype_num",
+      "tunnel_config_ip6_keyword_daddr",
+      "tunnel_config_ip6_keyword_saddr",
+      "tunnel_config_ip6_symbol_expr_set_ref",
+      "tunnel_config_ip6_symbol_expr_value",
+      "tunnel_config_ip6_symbol_expr_variable",
+      "tunnel_config_ip_keyword_daddr",
+      "tunnel_config_ip_keyword_saddr",
+      "tunnel_config_ip_symbol_expr_set_ref",
+      "tunnel_config_ip_symbol_expr_value",
+      "tunnel_config_ip_symbol_expr_variable",
+      "tunnel_config_keyword_dport",
+      "tunnel_config_keyword_erspan",
+      "tunnel_config_keyword_geneve",
+      "tunnel_config_keyword_id",
+      "tunnel_config_keyword_id_num",
+      "tunnel_config_keyword_ip",
+      "tunnel_config_keyword_ip6",
+      "tunnel_config_keyword_sport",
+      "tunnel_config_keyword_tos",
+      "tunnel_config_keyword_ttl",
+      "tunnel_config_keyword_vxlan",
+      "tunnel_config_num",
+      "tunnel_config_stmt_separator",
+      "tunnel_config_vxlan_block_delimiters",
+      "tunnel_config_vxlan_keyword_gbp",
+      "tunnel_config_vxlan_keyword_gbp_num",
+      "tunnel_expr_keyword_id",
+      "tunnel_expr_keyword_path",
+      "tunnel_expr_keyword_tunnel",
+      "tunnel_expr_relational_op_1char",
+      "tunnel_expr_relational_op_2char",
+      "tunnel_expr_relational_op_keyword_in",
+      "tunnel_expr_relational_op_keyword_not",
+      "tunnel_expr_rhs_num",
+      "tunnel_expr_rhs_string",
       "verdict_expr_chain_expr_identifier",
       "verdict_expr_chain_expr_variable_expr",
       "verdict_expr_keyword_accept",
@@ -2815,7 +2888,7 @@
       "xfrm_expr_xfrm_dir_keyword_out"
     ],
     "url": "https://github.com/egberts/vim-syntax-nftables",
-    "matched": 1
+    "matched": 2
   },
   "ebnf": {
     "rules": [
@@ -4911,8 +4984,11 @@
     "rules": [
       "additive_expr",
       "and_expr",
+      "anonymous_chain",
+      "assignment_expr",
       "at_expr",
       "atom",
+      "basehook_spec",
       "basic_expr",
       "chain_block",
       "chain_cmd",
@@ -4926,15 +5002,23 @@
       "chain_stmt_block",
       "chain_type",
       "command",
+      "command_name",
       "command_object",
       "command_target",
       "command_verb",
       "comment_option",
+      "comment_text",
+      "common_block",
       "concat_expr",
       "connlimit_block",
       "connlimit_option",
+      "connlimit_stmt",
+      "counter_arg",
       "counter_args",
+      "counter_config",
+      "counter_object_config",
       "counter_stmt",
+      "create_object_cmd",
       "ct_expect_block",
       "ct_expect_option",
       "ct_expr",
@@ -4942,14 +5026,57 @@
       "ct_helper_option",
       "ct_l4proto",
       "ct_object_cmd",
+      "ct_object_config",
+      "ct_object_target",
       "ct_stmt",
       "ct_timeout_block",
       "ct_timeout_option",
+      "datatype_names",
       "define_cmd",
+      "define_initializer",
+      "delete_chain_block",
+      "delete_chain_item",
+      "delete_cmd",
+      "delete_device",
+      "delete_device_spec",
+      "delete_devices",
+      "delete_elem_attr",
+      "delete_elem_stmt",
+      "delete_flowtable_block",
+      "delete_flowtable_item",
+      "delete_name_or_handle",
+      "delete_named_ref",
+      "delete_priority",
+      "delete_set_expr",
+      "delete_set_member",
+      "delete_set_members",
+      "delete_string",
+      "delete_table_ref",
+      "delete_variable",
+      "delimited_command",
+      "describe_basic_expr",
+      "describe_cmd",
+      "describe_ct_field",
+      "describe_hash_input",
+      "describe_offset",
+      "describe_packet_field",
+      "describe_payload_base",
+      "describe_primary",
+      "describe_rhs",
+      "describe_selector",
+      "describe_symbol",
+      "describe_tcp_kind",
+      "describe_tcp_option",
+      "describe_xfrm_field",
+      "destroy_cmd",
       "devices_spec",
       "dup_stmt",
       "element_cmd",
+      "element_initializer",
+      "erspan_block",
+      "erspan_config",
       "exclusive_or_expr",
+      "export_cmd",
       "expr",
       "family_spec",
       "family_spec_explicit",
@@ -4960,39 +5087,68 @@
       "flowtable_block",
       "flowtable_cmd",
       "flowtable_decl",
+      "flowtable_device",
+      "flowtable_device_list",
+      "flowtable_device_sep",
       "flowtable_expr",
       "flowtable_option",
       "flowtable_spec",
+      "flush_cmd",
+      "frag_id_expr",
       "fwd_stmt",
+      "geneve_block",
+      "geneve_config",
+      "get_cmd",
+      "handle_spec",
+      "hook_device",
       "hook_name",
       "hook_spec",
       "identifier",
       "implicit_cmd",
       "implicit_rule",
+      "import_cmd",
       "include_cmd",
       "inclusive_or_expr",
       "input",
+      "insert_cmd",
       "integer_expr",
       "ipv4_cidr_expr",
       "ipv4_expr",
       "ipv6_expr",
+      "last_args",
+      "last_identifier",
+      "last_stmt",
+      "limit_config",
+      "limit_object_config",
       "limit_stmt",
       "line",
+      "list_cmd",
+      "list_cmd_spec_any",
+      "list_cmd_spec_table",
+      "list_named_ref",
       "list_sep",
+      "list_table_ref",
       "log_args",
       "log_stmt",
+      "log_tcp_flag",
       "mac_expr",
       "map_cmd",
       "map_decl",
       "map_rhs",
       "map_spec",
       "map_stmt",
+      "markup_format",
       "masq_stmt",
       "match_stmt",
       "meta_expr",
       "meta_stmt",
       "meter_stmt",
+      "monitor_cmd",
+      "monitor_event",
+      "monitor_object",
       "multiplicative_expr",
+      "named_object_ref",
+      "named_stateful_object_ref",
       "nat_args",
       "nat_stmt",
       "nat_target",
@@ -5002,6 +5158,7 @@
       "object_block",
       "object_cmd",
       "object_decl",
+      "object_map_expr",
       "object_option",
       "optstrip_stmt",
       "osf_expr",
@@ -5015,7 +5172,14 @@
       "protocol_value",
       "queue_args",
       "queue_stmt",
+      "quota_config",
+      "quota_object_config",
       "quota_stmt",
+      "quota_unit",
+      "quota_used",
+      "rate_args",
+      "rate_burst",
+      "rate_byte_unit",
       "rate_spec",
       "redefine_cmd",
       "redir_stmt",
@@ -5025,16 +5189,26 @@
       "reject_word",
       "relational_expr",
       "relational_op",
-      "rename_target",
+      "removal_command",
+      "removal_target",
+      "rename_cmd",
+      "replace_cmd",
+      "required_family_spec",
+      "reset_cmd",
       "rhs_expr",
       "rhs_value",
+      "rt_typeof_expr",
       "rule",
       "rule_cmd",
+      "rule_target",
+      "ruleset_spec",
       "secmark_block",
       "secmark_config",
+      "secmark_inline",
       "secmark_object_cmd",
       "secmark_option",
       "set_block",
+      "set_block_expr",
       "set_cmd",
       "set_decl",
       "set_elem",
@@ -5045,11 +5219,14 @@
       "set_literal",
       "set_option",
       "set_spec",
+      "set_stateful_stmt",
       "set_stmt",
       "set_stmt_op",
       "set_type_spec",
       "shift_expr",
       "socket_expr",
+      "socket_level_expr",
+      "statement_string",
       "stmt",
       "stmt_expr",
       "stmt_separator",
@@ -5058,6 +5235,7 @@
       "synproxy_args",
       "synproxy_block",
       "synproxy_config",
+      "synproxy_inline",
       "synproxy_object_cmd",
       "synproxy_option",
       "synproxy_option_arg",
@@ -5067,12 +5245,28 @@
       "table_item",
       "table_option",
       "table_spec",
+      "table_syntax",
+      "tcp_option_expr",
       "time_spec",
       "timeout_state",
       "timeout_states",
       "tproxy_stmt",
       "ttl_spec",
+      "tunnel_address",
+      "tunnel_block",
+      "tunnel_cmd",
+      "tunnel_comment",
+      "tunnel_config",
+      "tunnel_identifier",
+      "tunnel_stmt",
+      "tunnel_string",
+      "tunnel_typeof_expr",
+      "typeof_component",
+      "typeof_concat",
       "typeof_expr",
+      "typeof_tcp_option",
+      "typeof_tcp_option_kind",
+      "typeof_value",
       "unary_expr",
       "undefine_cmd",
       "unit",
@@ -5092,11 +5286,15 @@
       "verdict_expr",
       "verdict_stmt",
       "vmap_rhs",
-      "wildcard_expr"
+      "vxlan_block",
+      "vxlan_config",
+      "wildcard_expr",
+      "wire_header"
     ],
     "terminals": [
       "accept",
       "add",
+      "address_field",
       "ah",
       "ampersand",
       "arp",
@@ -5110,6 +5308,7 @@
       "caret",
       "chain",
       "chains",
+      "class",
       "colon",
       "comma",
       "comment",
@@ -5119,24 +5318,66 @@
       "count",
       "counter",
       "counters",
+      "counts",
       "create",
       "ct",
+      "ct_count_ref",
+      "ct_tuple_dir",
       "dash",
+      "data",
       "dccp",
       "define",
       "delete",
+      "delete_chain_type",
+      "delete_name",
+      "delete_string",
       "describe",
+      "describe_boolean",
+      "describe_cgroupv2",
+      "describe_chunk",
+      "describe_ct_dir",
+      "describe_direction",
+      "describe_ext_header",
+      "describe_glob",
+      "describe_header_addr",
+      "describe_ip_option",
+      "describe_ip_option_field",
+      "describe_ipsec",
+      "describe_numgen_type",
+      "describe_option",
+      "describe_osf_key",
+      "describe_raw_base",
+      "describe_rt0",
+      "describe_rt2",
+      "describe_rt4",
+      "describe_rt4_field",
+      "describe_rt_field",
+      "describe_rt_key",
+      "describe_sctp_chunk",
+      "describe_seed",
+      "describe_sid",
+      "describe_socket_key",
+      "describe_spnum",
+      "describe_tcp_option",
+      "describe_tcp_option_field",
+      "describe_tunnel_key",
+      "describe_xfrm_key",
       "destroy",
+      "device",
       "devices",
+      "direction",
       "dnat",
       "dollar",
       "dot",
       "dport",
       "drop",
       "dup",
+      "duration",
+      "egress",
       "element",
       "elements",
       "eq",
+      "erspan",
       "esp",
       "ether",
       "expectation",
@@ -5147,9 +5388,11 @@
       "flags",
       "flow",
       "flowtable",
+      "flowtable_device",
       "flowtables",
       "flush",
       "fwd",
+      "gbp",
       "gc_interval",
       "geneve",
       "get",
@@ -5159,23 +5402,34 @@
       "group",
       "gt",
       "gte",
+      "handle",
+      "handle_number",
+      "hdrversion",
       "helper",
+      "helpers",
       "hook",
+      "hooks",
       "icmp",
       "icmp6",
+      "id",
       "ident",
       "igmp",
       "import",
       "include",
+      "index",
       "inet",
+      "ingress",
       "insert",
       "ip",
       "ip6",
       "ipv4",
       "ipv4_cidr",
       "ipv6",
+      "jhash",
+      "json",
       "jump",
       "l3protocol",
+      "last",
       "lbrace",
       "lbracket",
       "level",
@@ -5184,6 +5438,8 @@
       "line_cont",
       "list",
       "log",
+      "log_options",
+      "log_sequence",
       "loose",
       "lparen",
       "lshift",
@@ -5191,15 +5447,20 @@
       "lte",
       "mac",
       "map",
+      "map_update",
       "maps",
       "masq",
       "meta",
       "meter",
+      "meters",
       "mod",
       "monitor",
       "mss",
+      "name",
       "neq",
       "netdev",
+      "never",
+      "new",
       "not",
       "notrack",
       "num",
@@ -5208,6 +5469,7 @@
       "offload",
       "offset",
       "optstrip",
+      "opttype",
       "osf",
       "over",
       "packets",
@@ -5223,6 +5485,7 @@
       "quota",
       "quotas",
       "rate",
+      "rate_byte_unit",
       "rbrace",
       "rbracket",
       "redefine",
@@ -5236,12 +5499,15 @@
       "rshift",
       "rt",
       "rule",
+      "rules",
       "ruleset",
       "sack_perm",
       "sctp",
       "secmark",
+      "secmarks",
       "semicolon",
       "set",
+      "set_policy",
       "sets",
       "size",
       "skip",
@@ -5249,8 +5515,11 @@
       "snaplen",
       "snat",
       "socket",
+      "sport",
       "string",
+      "symhash",
       "synproxy",
+      "synproxys",
       "table",
       "tables",
       "tcp",
@@ -5258,41 +5527,63 @@
       "timeout",
       "timestamp",
       "to",
+      "tos",
       "tproxy",
+      "trace",
       "ttl",
+      "tunnel",
+      "tunnel_ip6_bracket",
+      "tunnel_number",
+      "tunnel_ref",
+      "tunnels",
       "type",
+      "type_interval",
       "typeof",
+      "typeof_cgroupv2",
+      "typeof_frag",
+      "typeof_tcp_length",
+      "typeof_tcp_maxseg",
+      "typeof_tcp_mptcp",
+      "typeof_tcp_other",
+      "typeof_tcp_sack",
+      "typeof_tcp_sack_field",
+      "typeof_tcp_subtype",
+      "typeof_tcp_timestamp_field",
+      "typeof_tcp_window",
       "udp",
       "udplite",
       "undefine",
       "until",
       "update",
+      "used",
       "vlan",
+      "vm",
       "vmap",
       "vxlan",
       "with",
-      "wscale"
+      "wscale",
+      "xml"
     ]
   },
   "coverage": {
     "ebnf_rules": [
-      75,
+      104,
       433
     ],
     "bison_rules": [
-      86,
+      125,
       486
     ],
     "ebnf_terms": [
-      154,
+      178,
       359
     ],
     "bison_tokens": [
-      155,
+      190,
       398
     ],
     "scanner_tokens": [
-      155,
+      190,
       398
     ]
   },
@@ -5307,7 +5598,6 @@
       "auth_hdr_field",
       "base_cmd",
       "basehook_device_name",
-      "basehook_spec",
       "basic_rhs_expr",
       "basic_stmt_expr",
       "boolean_expr",
@@ -5373,15 +5663,11 @@
       "close_scope_vlan",
       "close_scope_xt",
       "comment_spec",
-      "common_block",
       "comp_hdr_expr",
       "comp_hdr_field",
       "concat_rhs_expr",
       "concat_stmt_expr",
-      "connlimit_stmt",
-      "counter_arg",
       "counter_block",
-      "counter_config",
       "counter_obj",
       "counter_stmt_alloc",
       "create_cmd",
@@ -5402,9 +5688,6 @@
       "data_type_expr",
       "dccp_hdr_expr",
       "dccp_hdr_field",
-      "delete_cmd",
-      "describe_cmd",
-      "destroy_cmd",
       "dev_spec",
       "dst_hdr_expr",
       "dst_hdr_field",
@@ -5414,7 +5697,6 @@
       "eth_hdr_field",
       "exclusive_or_rhs_expr",
       "exclusive_or_stmt_expr",
-      "export_cmd",
       "extended_prio_name",
       "extended_prio_spec",
       "exthdr_exists_expr",
@@ -5426,16 +5708,13 @@
       "flowtable_expr_member",
       "flowtable_identifier",
       "flowtableid_spec",
-      "flush_cmd",
       "frag_hdr_expr",
       "frag_hdr_field",
       "geneve_hdr_expr",
       "geneve_hdr_field",
-      "get_cmd",
       "gre_hdr_expr",
       "gre_hdr_field",
       "gretap_hdr_expr",
-      "handle_spec",
       "hash_expr",
       "hbh_hdr_expr",
       "hbh_hdr_field",
@@ -5445,13 +5724,11 @@
       "icmp_hdr_field",
       "igmp_hdr_expr",
       "igmp_hdr_field",
-      "import_cmd",
       "index_spec",
       "initializer_expr",
       "inner_eth_expr",
       "inner_expr",
       "inner_inet_expr",
-      "insert_cmd",
       "int_num",
       "ip6_hdr_expr",
       "ip6_hdr_field",
@@ -5460,18 +5737,15 @@
       "ip_option_field",
       "ip_option_type",
       "keyword_expr",
-      "last_stmt",
       "level_type",
       "limit_block",
       "limit_burst_bytes",
       "limit_burst_pkts",
       "limit_bytes",
-      "limit_config",
       "limit_mode",
       "limit_obj",
       "limit_rate_bytes",
       "limit_rate_pkts",
-      "list_cmd",
       "list_rhs_expr",
       "log_arg",
       "log_flag_tcp",
@@ -5485,7 +5759,6 @@
       "map_expr",
       "map_stmt_expr",
       "map_stmt_expr_set",
-      "markup_format",
       "masq_stmt_alloc",
       "masq_stmt_args",
       "meta_key",
@@ -5496,10 +5769,7 @@
       "meter_stmt_alloc",
       "mh_hdr_expr",
       "mh_hdr_field",
-      "monitor_cmd",
-      "monitor_event",
       "monitor_format",
-      "monitor_object",
       "multiton_rhs_expr",
       "multiton_stmt_expr",
       "nat_stmt_alloc",
@@ -5539,11 +5809,8 @@
       "queue_stmt_flag",
       "queue_stmt_flags",
       "quota_block",
-      "quota_config",
       "quota_mode",
       "quota_obj",
-      "quota_unit",
-      "quota_used",
       "range_rhs_expr",
       "range_stmt_expr",
       "redir_stmt_alloc",
@@ -5551,9 +5818,6 @@
       "reject_opts",
       "reject_stmt_alloc",
       "reject_with_expr",
-      "rename_cmd",
-      "replace_cmd",
-      "reset_cmd",
       "rt0_hdr_expr",
       "rt0_hdr_field",
       "rt2_hdr_expr",
@@ -5567,7 +5831,6 @@
       "rule_alloc",
       "rule_position",
       "ruleid_spec",
-      "ruleset_spec",
       "sctp_chunk_alloc",
       "sctp_chunk_common_field",
       "sctp_chunk_data_field",
@@ -5578,7 +5841,6 @@
       "sctp_hdr_field",
       "secmark_obj",
       "set_block_alloc",
-      "set_block_expr",
       "set_elem_expr",
       "set_elem_expr_alloc",
       "set_elem_expr_option",
@@ -5667,7 +5929,6 @@
       "auth_hdr_field",
       "base_cmd",
       "basehook_device_name",
-      "basehook_spec",
       "basic_rhs_expr",
       "basic_stmt_expr",
       "boolean_expr",
@@ -5736,17 +5997,13 @@
       "close_scope_vlan",
       "close_scope_xt",
       "comment_spec",
-      "common_block",
       "comp_hdr_expr",
       "comp_hdr_field",
       "concat_rhs_expr",
       "concat_stmt_expr",
       "connlimit_config",
       "connlimit_obj",
-      "connlimit_stmt",
-      "counter_arg",
       "counter_block",
-      "counter_config",
       "counter_obj",
       "counter_stmt_alloc",
       "create_cmd",
@@ -5769,22 +6026,16 @@
       "data_type_expr",
       "dccp_hdr_expr",
       "dccp_hdr_field",
-      "delete_cmd",
-      "describe_cmd",
-      "destroy_cmd",
       "dev_spec",
       "dst_hdr_expr",
       "dst_hdr_field",
-      "erspan_block",
       "erspan_block_alloc",
-      "erspan_config",
       "esp_hdr_expr",
       "esp_hdr_field",
       "eth_hdr_expr",
       "eth_hdr_field",
       "exclusive_or_rhs_expr",
       "exclusive_or_stmt_expr",
-      "export_cmd",
       "extended_prio_name",
       "extended_prio_spec",
       "exthdr_exists_expr",
@@ -5797,19 +6048,14 @@
       "flowtable_identifier",
       "flowtable_list_expr",
       "flowtableid_spec",
-      "flush_cmd",
       "frag_hdr_expr",
       "frag_hdr_field",
-      "geneve_block",
       "geneve_block_alloc",
-      "geneve_config",
       "geneve_hdr_expr",
       "geneve_hdr_field",
-      "get_cmd",
       "gre_hdr_expr",
       "gre_hdr_field",
       "gretap_hdr_expr",
-      "handle_spec",
       "hash_expr",
       "hbh_hdr_expr",
       "hbh_hdr_field",
@@ -5819,7 +6065,6 @@
       "icmp_hdr_field",
       "igmp_hdr_expr",
       "igmp_hdr_field",
-      "import_cmd",
       "inclusive_or_rhs_expr",
       "inclusive_or_stmt_expr",
       "index_spec",
@@ -5827,7 +6072,6 @@
       "inner_eth_expr",
       "inner_expr",
       "inner_inet_expr",
-      "insert_cmd",
       "int_num",
       "ip6_hdr_expr",
       "ip6_hdr_field",
@@ -5836,23 +6080,17 @@
       "ip_option_field",
       "ip_option_type",
       "keyword_expr",
-      "last_args",
-      "last_stmt",
       "last_stmt_alloc",
       "level_type",
       "limit_args",
       "limit_block",
       "limit_burst_bytes",
       "limit_burst_pkts",
-      "limit_config",
       "limit_mode",
       "limit_obj",
       "limit_rate_bytes",
       "limit_rate_pkts",
       "limit_stmt_alloc",
-      "list_cmd",
-      "list_cmd_spec_any",
-      "list_cmd_spec_table",
       "list_rhs_expr",
       "list_stmt_expr",
       "log_arg",
@@ -5868,7 +6106,6 @@
       "map_expr",
       "map_stmt_expr",
       "map_stmt_expr_set",
-      "markup_format",
       "masq_stmt_alloc",
       "masq_stmt_args",
       "meta_key",
@@ -5878,10 +6115,7 @@
       "meter_key_expr_alloc",
       "mh_hdr_expr",
       "mh_hdr_field",
-      "monitor_cmd",
-      "monitor_event",
       "monitor_format",
-      "monitor_object",
       "multiton_rhs_expr",
       "multiton_stmt_expr",
       "nat_stmt_alloc",
@@ -5926,11 +6160,9 @@
       "queue_stmt_flags",
       "quota_args",
       "quota_block",
-      "quota_config",
       "quota_mode",
       "quota_obj",
       "quota_stmt_alloc",
-      "quota_used",
       "range_rhs_expr",
       "range_stmt_expr",
       "redir_stmt_alloc",
@@ -5938,9 +6170,6 @@
       "reject_opts",
       "reject_stmt_alloc",
       "reject_with_expr",
-      "rename_cmd",
-      "replace_cmd",
-      "reset_cmd",
       "rt0_hdr_expr",
       "rt0_hdr_field",
       "rt2_hdr_expr",
@@ -5954,7 +6183,6 @@
       "rule_alloc",
       "rule_position",
       "ruleid_spec",
-      "ruleset_spec",
       "sctp_chunk_alloc",
       "sctp_chunk_common_field",
       "sctp_chunk_data_field",
@@ -5966,7 +6194,6 @@
       "secmark_obj",
       "selector_expr",
       "set_block_alloc",
-      "set_block_expr",
       "set_elem_expr",
       "set_elem_expr_alloc",
       "set_elem_expr_option",
@@ -6028,8 +6255,6 @@
       "th_hdr_field",
       "time_spec_or_num_s",
       "time_unit",
-      "tunnel_block",
-      "tunnel_config",
       "tunnel_expr",
       "tunnel_key",
       "tunnel_obj",
@@ -6047,9 +6272,7 @@
       "verdict_map_stmt",
       "vlan_hdr_expr",
       "vlan_hdr_field",
-      "vxlan_block",
       "vxlan_block_alloc",
-      "vxlan_config",
       "vxlan_hdr_expr",
       "vxlan_hdr_field",
       "xfrm_dir",
@@ -6085,11 +6308,8 @@
       "cum_tsn_ack",
       "cwr",
       "daddr",
-      "data",
       "day",
       "dei",
-      "device",
-      "direction",
       "doff",
       "dscp",
       "dst",
@@ -6110,22 +6330,17 @@
       "frag_off",
       "fully_random",
       "gateway",
-      "handle",
       "hbh",
       "hdrlength",
-      "hdrversion",
       "heartbeat",
       "heartbeat_ack",
-      "helpers",
       "hlen",
-      "hooks",
       "hoplimit",
       "hour",
       "htype",
       "ibridgename",
       "ibriport",
       "icmpx",
-      "id",
       "identifier",
       "iif",
       "iifgroup",
@@ -6133,17 +6348,13 @@
       "iiftype",
       "in",
       "inc",
-      "index",
       "init",
       "init_ack",
       "init_tag",
       "init_tsn",
       "interval",
       "ipsec",
-      "jhash",
-      "json",
       "label",
-      "last",
       "last_ent",
       "left",
       "length",
@@ -6155,7 +6366,6 @@
       "maxdelay",
       "md5sig",
       "memory",
-      "meters",
       "mh",
       "minute",
       "missing",
@@ -6163,9 +6373,7 @@
       "mptcp",
       "mrt",
       "mtu",
-      "name",
       "network_hdr",
-      "never",
       "new_cum_tsn",
       "newline",
       "nexthdr",
@@ -6215,14 +6423,12 @@
       "rt2",
       "rt4",
       "rtclassid",
-      "rules",
       "sack",
       "sack0",
       "sack1",
       "sack2",
       "sack3",
       "saddr",
-      "secmarks",
       "second",
       "seed",
       "seg_left",
@@ -6236,33 +6442,26 @@
       "skuid",
       "spi",
       "spnum",
-      "sport",
       "ssn",
       "ssrr",
       "state",
       "status",
       "stream",
       "subtype",
-      "symhash",
-      "synproxys",
       "tag",
       "time",
       "token_eof",
-      "trace",
       "transparent",
       "transport_hdr",
       "tsecr",
       "tsn",
       "tsval",
       "urgptr",
-      "used",
       "value",
-      "vm",
       "vtag",
       "week",
       "wildcard",
       "window",
-      "xml",
       "xt",
       "zone"
     ],
@@ -6287,12 +6486,10 @@
       "check",
       "checksum",
       "chunk",
-      "class",
       "classid",
       "code",
       "cookie_ack",
       "cookie_echo",
-      "counts",
       "cpi",
       "cpu",
       "crit",
@@ -6301,12 +6498,9 @@
       "cum_tsn_ack",
       "cwr",
       "daddr",
-      "data",
       "day",
       "debug_token",
       "dei",
-      "device",
-      "direction",
       "doff",
       "dscp",
       "dst",
@@ -6314,12 +6508,10 @@
       "echo",
       "ecn",
       "ecne",
-      "egress",
       "emerg",
       "eol",
       "err",
       "error",
-      "erspan",
       "event",
       "exists",
       "expiration",
@@ -6332,16 +6524,11 @@
       "frag_off",
       "fully_random",
       "gateway",
-      "gbp",
-      "handle",
       "hbh",
       "hdrlength",
-      "hdrversion",
       "heartbeat",
       "heartbeat_ack",
-      "helpers",
       "hlen",
-      "hooks",
       "hoplimit",
       "hour",
       "htype",
@@ -6349,7 +6536,6 @@
       "ibrpvid",
       "ibrvproto",
       "icmpx",
-      "id",
       "iif",
       "iifgroup",
       "iifkind",
@@ -6357,22 +6543,17 @@
       "iiftype",
       "in",
       "inc",
-      "index",
       "info",
-      "ingress",
       "init",
       "init_ack",
       "init_tag",
       "init_tsn",
       "interval",
       "ipsec",
-      "jhash",
-      "json",
       "junk",
       "kbytes",
       "l4proto",
       "label",
-      "last",
       "last_ent",
       "left",
       "length",
@@ -6385,7 +6566,6 @@
       "mbytes",
       "md5sig",
       "memory",
-      "meters",
       "mh",
       "minute",
       "missing",
@@ -6393,11 +6573,8 @@
       "mptcp",
       "mrt",
       "mtu",
-      "name",
       "nat",
       "network_hdr",
-      "never",
-      "new",
       "new_cum_tsn",
       "newline",
       "nexthdr",
@@ -6419,7 +6596,6 @@
       "operation",
       "option",
       "options",
-      "opttype",
       "original",
       "out",
       "path",
@@ -6452,7 +6628,6 @@
       "rt2",
       "rt4",
       "rtclassid",
-      "rules",
       "sack",
       "sack0",
       "sack1",
@@ -6461,7 +6636,6 @@
       "saddr",
       "sdif",
       "sdifname",
-      "secmarks",
       "second",
       "seed",
       "seg_left",
@@ -6475,39 +6649,29 @@
       "skuid",
       "spi",
       "spnum",
-      "sport",
       "ssn",
       "ssrr",
       "state",
       "status",
       "stream",
       "subtype",
-      "symhash",
-      "synproxys",
       "taddr",
       "tag",
       "time",
       "token_eof",
-      "tos",
-      "trace",
       "transparent",
       "transport_hdr",
       "tsecr",
       "tsn",
       "tsval",
-      "tunnel",
-      "tunnels",
       "urgptr",
-      "used",
       "value",
-      "vm",
       "vni",
       "vtag",
       "warn",
       "week",
       "wildcard",
       "window",
-      "xml",
       "xt",
       "zone"
     ],
@@ -6532,12 +6696,10 @@
       "check",
       "checksum",
       "chunk",
-      "class",
       "classid",
       "code",
       "cookie_ack",
       "cookie_echo",
-      "counts",
       "cpi",
       "cpu",
       "crit",
@@ -6546,12 +6708,9 @@
       "cum_tsn_ack",
       "cwr",
       "daddr",
-      "data",
       "day",
       "debug_token",
       "dei",
-      "device",
-      "direction",
       "doff",
       "dscp",
       "dst",
@@ -6559,12 +6718,10 @@
       "echo",
       "ecn",
       "ecne",
-      "egress",
       "emerg",
       "eol",
       "err",
       "error",
-      "erspan",
       "event",
       "exists",
       "expiration",
@@ -6577,16 +6734,11 @@
       "frag_off",
       "fully_random",
       "gateway",
-      "gbp",
-      "handle",
       "hbh",
       "hdrlength",
-      "hdrversion",
       "heartbeat",
       "heartbeat_ack",
-      "helpers",
       "hlen",
-      "hooks",
       "hoplimit",
       "hour",
       "htype",
@@ -6594,7 +6746,6 @@
       "ibrpvid",
       "ibrvproto",
       "icmpx",
-      "id",
       "iif",
       "iifgroup",
       "iifkind",
@@ -6602,22 +6753,17 @@
       "iiftype",
       "in",
       "inc",
-      "index",
       "info",
-      "ingress",
       "init",
       "init_ack",
       "init_tag",
       "init_tsn",
       "interval",
       "ipsec",
-      "jhash",
-      "json",
       "junk",
       "kbytes",
       "l4proto",
       "label",
-      "last",
       "last_ent",
       "left",
       "length",
@@ -6630,7 +6776,6 @@
       "mbytes",
       "md5sig",
       "memory",
-      "meters",
       "mh",
       "minute",
       "missing",
@@ -6638,11 +6783,8 @@
       "mptcp",
       "mrt",
       "mtu",
-      "name",
       "nat",
       "network_hdr",
-      "never",
-      "new",
       "new_cum_tsn",
       "newline",
       "nexthdr",
@@ -6664,7 +6806,6 @@
       "operation",
       "option",
       "options",
-      "opttype",
       "original",
       "out",
       "path",
@@ -6697,7 +6838,6 @@
       "rt2",
       "rt4",
       "rtclassid",
-      "rules",
       "sack",
       "sack0",
       "sack1",
@@ -6706,7 +6846,6 @@
       "saddr",
       "sdif",
       "sdifname",
-      "secmarks",
       "second",
       "seed",
       "seg_left",
@@ -6720,46 +6859,36 @@
       "skuid",
       "spi",
       "spnum",
-      "sport",
       "ssn",
       "ssrr",
       "state",
       "status",
       "stream",
       "subtype",
-      "symhash",
-      "synproxys",
       "taddr",
       "tag",
       "time",
       "token_eof",
-      "tos",
-      "trace",
       "transparent",
       "transport_hdr",
       "tsecr",
       "tsn",
       "tsval",
-      "tunnel",
-      "tunnels",
       "urgptr",
-      "used",
       "value",
-      "vm",
       "vni",
       "vtag",
       "warn",
       "week",
       "wildcard",
       "window",
-      "xml",
       "xt",
       "zone"
     ]
   },
-  "matched_lark_rules": 86,
-  "matched_lark_terminals": 156,
-  "vim_matched": 1,
+  "matched_lark_rules": 126,
+  "matched_lark_terminals": 191,
+  "vim_matched": 2,
   "vim_unmatched": [
     "add_cmd_block_table_flowtable_block_hook_keyword_priority",
     "add_cmd_block_table_flowtable_block_hook_keyword_priority_extended_int",
@@ -7118,6 +7247,8 @@
     "add_cmd_table_block_keyword_set_identifier",
     "add_cmd_table_block_keyword_synproxy",
     "add_cmd_table_block_keyword_synproxy_obj_identifier",
+    "add_cmd_table_block_keyword_tunnel",
+    "add_cmd_table_block_keyword_tunnel_obj_identifier",
     "add_cmd_table_block_limit_block_delimiters",
     "add_cmd_table_block_limit_block_keyword_rate",
     "add_cmd_table_block_limit_block_separator",
@@ -7256,6 +7387,7 @@
     "base_cmd_add_cmd_keyword_set",
     "base_cmd_add_cmd_keyword_synproxy",
     "base_cmd_add_cmd_keyword_table_imperative",
+    "base_cmd_add_cmd_keyword_tunnel",
     "base_cmd_add_cmd_rule_position_chain_spec_identifier",
     "base_cmd_add_ct_expectation_obj_spec_table_spec",
     "base_cmd_add_ct_helper_obj_spec_table_spec_family_spec",
@@ -7275,6 +7407,7 @@
     "base_cmd_destroy_delete_cmds_keyword_set",
     "base_cmd_destroy_delete_cmds_keyword_synproxy",
     "base_cmd_destroy_delete_cmds_keyword_table",
+    "base_cmd_destroy_delete_cmds_keyword_tunnel",
     "base_cmd_keyword_counter_keyword_table_last_error_always",
     "base_cmd_keyword_counter_keyword_table_obj_spec_obj_id",
     "base_cmd_keyword_counter_keyword_table_semicolon",
@@ -7303,6 +7436,7 @@
     "base_cmd_list_keyword_flowtables",
     "base_cmd_list_keyword_hooks",
     "base_cmd_list_keyword_table_end",
+    "base_cmd_list_keyword_tunnel",
     "base_cmd_list_keywords_sets_et_al_end",
     "base_cmd_list_keywords_tables_chains_ruleset_meters_flowtables_maps_end",
     "base_cmd_list_ruleset_end",
@@ -7463,6 +7597,7 @@
     "create_cmd_keyword_table_absolute_family_spec",
     "create_cmd_keyword_table_identifier_chain",
     "create_cmd_keyword_table_identifier_table",
+    "create_cmd_keyword_tunnel",
     "ct_expectation_block_separator",
     "ct_expr_ct_dir",
     "ct_expr_ct_key",
@@ -8037,6 +8172,9 @@
     "list_cmd_keyword_hooks_basehook_spec_basehook_device_name_keyword_device",
     "list_cmd_keyword_hooks_basehook_spec_basehook_device_name_string",
     "list_cmd_keyword_hooks_basehook_spec_ruleset_spec_family_spec_explicit",
+    "list_cmd_keyword_tunnel_family_spec_explicit",
+    "list_cmd_keyword_tunnel_obj_spec_identifier",
+    "list_cmd_keyword_tunnel_table_identifier",
     "list_cmd_keywords_counter_et_al_obj_spec",
     "list_cmd_keywords_sets_et_al_keyword_table",
     "list_cmd_keywords_sets_et_al_ruleset_spec",
@@ -9367,6 +9505,7 @@
     "stmt_keyword_limit",
     "stmt_keyword_quota",
     "stmt_keyword_rt",
+    "stmt_keyword_tunnel",
     "stmt_log_stmt_log_arg_keyword_flags",
     "stmt_log_stmt_log_arg_keyword_group",
     "stmt_log_stmt_log_arg_keyword_level",
@@ -9404,6 +9543,10 @@
     "stmt_objref_stmt_objref_stmt_ct_keyword_set",
     "stmt_objref_stmt_objref_stmt_ct_keyword_timeout",
     "stmt_objref_stmt_objref_stmt_ct_stmt_expr_symbol_stmt_expr_symbol_expr_string_quoted_string",
+    "stmt_objref_stmt_objref_stmt_tunnel_keyword_name",
+    "stmt_objref_stmt_objref_stmt_tunnel_stmt_expr_symbol_expr_string_quoted",
+    "stmt_objref_stmt_objref_stmt_tunnel_stmt_expr_symbol_expr_string_raw",
+    "stmt_objref_stmt_objref_stmt_tunnel_stmt_expr_symbol_expr_variable",
     "stmt_payload_stmt_set_ip_keyword_ip",
     "stmt_primary_stmt_expr_integer_expr_num",
     "stmt_reject_stmt_reject_stmt_alloc_keyword_reject",
@@ -9526,6 +9669,64 @@
     "time_type_set_block",
     "time_type_set_block_member_integer",
     "time_type_set_block_member_separator",
+    "tunnel_cmd_obj_identifier",
+    "tunnel_cmd_obj_spec_table_spec_family_spec_explicit",
+    "tunnel_cmd_obj_spec_table_spec_identifier",
+    "tunnel_config_curly_brace_ahead",
+    "tunnel_config_erspan_block_delimiters",
+    "tunnel_config_erspan_keyword_direction",
+    "tunnel_config_erspan_keyword_egress",
+    "tunnel_config_erspan_keyword_hdrversion",
+    "tunnel_config_erspan_keyword_hdrversion_num",
+    "tunnel_config_erspan_keyword_id",
+    "tunnel_config_erspan_keyword_id_num",
+    "tunnel_config_erspan_keyword_index",
+    "tunnel_config_erspan_keyword_index_num",
+    "tunnel_config_erspan_keyword_ingress",
+    "tunnel_config_geneve_block_delimiters",
+    "tunnel_config_geneve_data_string_quoted_double",
+    "tunnel_config_geneve_data_string_quoted_single",
+    "tunnel_config_geneve_data_string_unquoted",
+    "tunnel_config_geneve_keyword_class",
+    "tunnel_config_geneve_keyword_class_num",
+    "tunnel_config_geneve_keyword_data",
+    "tunnel_config_geneve_keyword_opttype",
+    "tunnel_config_geneve_keyword_opttype_num",
+    "tunnel_config_ip6_keyword_daddr",
+    "tunnel_config_ip6_keyword_saddr",
+    "tunnel_config_ip6_symbol_expr_set_ref",
+    "tunnel_config_ip6_symbol_expr_value",
+    "tunnel_config_ip6_symbol_expr_variable",
+    "tunnel_config_ip_keyword_daddr",
+    "tunnel_config_ip_keyword_saddr",
+    "tunnel_config_ip_symbol_expr_set_ref",
+    "tunnel_config_ip_symbol_expr_value",
+    "tunnel_config_ip_symbol_expr_variable",
+    "tunnel_config_keyword_dport",
+    "tunnel_config_keyword_erspan",
+    "tunnel_config_keyword_geneve",
+    "tunnel_config_keyword_id",
+    "tunnel_config_keyword_id_num",
+    "tunnel_config_keyword_ip",
+    "tunnel_config_keyword_ip6",
+    "tunnel_config_keyword_sport",
+    "tunnel_config_keyword_tos",
+    "tunnel_config_keyword_ttl",
+    "tunnel_config_keyword_vxlan",
+    "tunnel_config_num",
+    "tunnel_config_stmt_separator",
+    "tunnel_config_vxlan_block_delimiters",
+    "tunnel_config_vxlan_keyword_gbp",
+    "tunnel_config_vxlan_keyword_gbp_num",
+    "tunnel_expr_keyword_id",
+    "tunnel_expr_keyword_path",
+    "tunnel_expr_keyword_tunnel",
+    "tunnel_expr_relational_op_1char",
+    "tunnel_expr_relational_op_2char",
+    "tunnel_expr_relational_op_keyword_in",
+    "tunnel_expr_relational_op_keyword_not",
+    "tunnel_expr_rhs_num",
+    "tunnel_expr_rhs_string",
     "verdict_expr_chain_expr_identifier",
     "verdict_expr_chain_expr_variable_expr",
     "verdict_expr_keyword_accept",
@@ -9592,6 +9793,11 @@
     },
     {
       "kind": "production",
+      "name": "anonymous_chain",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "arp_hdr_expr",
       "ebnf": true,
       "bison": true
@@ -9601,6 +9807,11 @@
       "name": "arp_hdr_field",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "assignment_expr",
+      "lark": true
     },
     {
       "kind": "production",
@@ -9640,7 +9851,8 @@
       "kind": "production",
       "name": "basehook_spec",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10119,6 +10331,11 @@
     },
     {
       "kind": "production",
+      "name": "command_name",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "command_object",
       "lark": true
     },
@@ -10145,9 +10362,15 @@
     },
     {
       "kind": "production",
+      "name": "comment_text",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "common_block",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10205,13 +10428,15 @@
       "kind": "production",
       "name": "connlimit_stmt",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
       "name": "counter_arg",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10229,13 +10454,19 @@
       "kind": "production",
       "name": "counter_config",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
       "name": "counter_obj",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "counter_object_config",
+      "lark": true
     },
     {
       "kind": "production",
@@ -10255,6 +10486,11 @@
       "name": "create_cmd",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "create_object_cmd",
+      "lark": true
     },
     {
       "kind": "production",
@@ -10381,6 +10617,16 @@
     },
     {
       "kind": "production",
+      "name": "ct_object_config",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "ct_object_target",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "ct_stmt",
       "ebnf": true,
       "bison": true,
@@ -10418,6 +10664,11 @@
     },
     {
       "kind": "production",
+      "name": "datatype_names",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "dccp_hdr_expr",
       "ebnf": true,
       "bison": true
@@ -10435,21 +10686,189 @@
     },
     {
       "kind": "production",
+      "name": "define_initializer",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_chain_block",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_chain_item",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "delete_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_device",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_device_spec",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_devices",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_elem_attr",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_elem_stmt",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_flowtable_block",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_flowtable_item",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_name_or_handle",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_named_ref",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_priority",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_set_expr",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_set_member",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_set_members",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_string",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_table_ref",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delete_variable",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "delimited_command",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_basic_expr",
+      "lark": true
     },
     {
       "kind": "production",
       "name": "describe_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_ct_field",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_hash_input",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_offset",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_packet_field",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_payload_base",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_primary",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_rhs",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_selector",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_symbol",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_tcp_kind",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_tcp_option",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "describe_xfrm_field",
+      "lark": true
     },
     {
       "kind": "production",
       "name": "destroy_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10488,8 +10907,14 @@
     },
     {
       "kind": "production",
+      "name": "element_initializer",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "erspan_block",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10499,7 +10924,8 @@
     {
       "kind": "production",
       "name": "erspan_config",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10547,7 +10973,8 @@
       "kind": "production",
       "name": "export_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10662,6 +11089,21 @@
     },
     {
       "kind": "production",
+      "name": "flowtable_device",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "flowtable_device_list",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "flowtable_device_sep",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "flowtable_expr",
       "ebnf": true,
       "bison": true,
@@ -10706,7 +11148,8 @@
       "kind": "production",
       "name": "flush_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10722,6 +11165,11 @@
     },
     {
       "kind": "production",
+      "name": "frag_id_expr",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "fwd_stmt",
       "ebnf": true,
       "bison": true,
@@ -10730,7 +11178,8 @@
     {
       "kind": "production",
       "name": "geneve_block",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10740,7 +11189,8 @@
     {
       "kind": "production",
       "name": "geneve_config",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10758,7 +11208,8 @@
       "kind": "production",
       "name": "get_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10782,7 +11233,8 @@
       "kind": "production",
       "name": "handle_spec",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10801,6 +11253,11 @@
       "name": "hbh_hdr_field",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "hook_device",
+      "lark": true
     },
     {
       "kind": "production",
@@ -10874,7 +11331,8 @@
       "kind": "production",
       "name": "import_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -10938,7 +11396,8 @@
       "kind": "production",
       "name": "insert_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11013,13 +11472,20 @@
     {
       "kind": "production",
       "name": "last_args",
-      "bison": true
+      "bison": true,
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "last_identifier",
+      "lark": true
     },
     {
       "kind": "production",
       "name": "last_stmt",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11064,7 +11530,8 @@
       "kind": "production",
       "name": "limit_config",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11077,6 +11544,11 @@
       "name": "limit_obj",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "limit_object_config",
+      "lark": true
     },
     {
       "kind": "production",
@@ -11114,17 +11586,25 @@
       "kind": "production",
       "name": "list_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
       "name": "list_cmd_spec_any",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
       "name": "list_cmd_spec_table",
-      "bison": true
+      "bison": true,
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "list_named_ref",
+      "lark": true
     },
     {
       "kind": "production",
@@ -11141,6 +11621,11 @@
       "kind": "production",
       "name": "list_stmt_expr",
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "list_table_ref",
+      "lark": true
     },
     {
       "kind": "production",
@@ -11183,6 +11668,11 @@
       "name": "log_stmt_alloc",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "log_tcp_flag",
+      "lark": true
     },
     {
       "kind": "production",
@@ -11268,7 +11758,8 @@
       "kind": "production",
       "name": "markup_format",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11368,13 +11859,15 @@
       "kind": "production",
       "name": "monitor_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
       "name": "monitor_event",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11386,7 +11879,8 @@
       "kind": "production",
       "name": "monitor_object",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11404,6 +11898,16 @@
       "name": "multiton_stmt_expr",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "named_object_ref",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "named_stateful_object_ref",
+      "lark": true
     },
     {
       "kind": "production",
@@ -11507,6 +12011,11 @@
     {
       "kind": "production",
       "name": "object_decl",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "object_map_expr",
       "lark": true
     },
     {
@@ -11786,7 +12295,8 @@
       "kind": "production",
       "name": "quota_config",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11799,6 +12309,11 @@
       "name": "quota_obj",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "quota_object_config",
+      "lark": true
     },
     {
       "kind": "production",
@@ -11815,13 +12330,15 @@
     {
       "kind": "production",
       "name": "quota_unit",
-      "ebnf": true
+      "ebnf": true,
+      "lark": true
     },
     {
       "kind": "production",
       "name": "quota_used",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -11834,6 +12351,21 @@
       "name": "range_stmt_expr",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "rate_args",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "rate_burst",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "rate_byte_unit",
+      "lark": true
     },
     {
       "kind": "production",
@@ -11920,26 +12452,39 @@
     },
     {
       "kind": "production",
-      "name": "rename_cmd",
-      "ebnf": true,
-      "bison": true
+      "name": "removal_command",
+      "lark": true
     },
     {
       "kind": "production",
-      "name": "rename_target",
+      "name": "removal_target",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "rename_cmd",
+      "ebnf": true,
+      "bison": true,
       "lark": true
     },
     {
       "kind": "production",
       "name": "replace_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "required_family_spec",
+      "lark": true
     },
     {
       "kind": "production",
       "name": "reset_cmd",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -12015,6 +12560,11 @@
     },
     {
       "kind": "production",
+      "name": "rt_typeof_expr",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "rule",
       "ebnf": true,
       "bison": true,
@@ -12039,6 +12589,11 @@
     },
     {
       "kind": "production",
+      "name": "rule_target",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "ruleid_spec",
       "ebnf": true,
       "bison": true
@@ -12047,7 +12602,8 @@
       "kind": "production",
       "name": "ruleset_spec",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -12113,6 +12669,11 @@
     },
     {
       "kind": "production",
+      "name": "secmark_inline",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "secmark_obj",
       "ebnf": true,
       "bison": true
@@ -12149,7 +12710,8 @@
       "kind": "production",
       "name": "set_block_expr",
       "ebnf": true,
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -12354,6 +12916,11 @@
     },
     {
       "kind": "production",
+      "name": "set_stateful_stmt",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "set_stmt",
       "ebnf": true,
       "bison": true,
@@ -12410,6 +12977,11 @@
     },
     {
       "kind": "production",
+      "name": "socket_level_expr",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "stateful_stmt",
       "ebnf": true,
       "bison": true
@@ -12419,6 +12991,11 @@
       "name": "stateful_stmt_list",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "statement_string",
+      "lark": true
     },
     {
       "kind": "production",
@@ -12499,6 +13076,11 @@
       "name": "synproxy_config",
       "ebnf": true,
       "bison": true,
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "synproxy_inline",
       "lark": true
     },
     {
@@ -12612,6 +13194,11 @@
     },
     {
       "kind": "production",
+      "name": "table_syntax",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "tableid_spec",
       "ebnf": true,
       "bison": true
@@ -12646,6 +13233,11 @@
       "name": "tcp_hdr_option_type",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "tcp_option_expr",
+      "lark": true
     },
     {
       "kind": "production",
@@ -12740,18 +13332,41 @@
     },
     {
       "kind": "production",
+      "name": "tunnel_address",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "tunnel_block",
-      "bison": true
+      "bison": true,
+      "lark": true,
+      "vim": true
+    },
+    {
+      "kind": "production",
+      "name": "tunnel_cmd",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "tunnel_comment",
+      "lark": true
     },
     {
       "kind": "production",
       "name": "tunnel_config",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
       "name": "tunnel_expr",
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "tunnel_identifier",
+      "lark": true
     },
     {
       "kind": "production",
@@ -12765,9 +13380,34 @@
     },
     {
       "kind": "production",
+      "name": "tunnel_stmt",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "tunnel_string",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "tunnel_typeof_expr",
+      "lark": true
+    },
+    {
+      "kind": "production",
       "name": "type_identifier",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "typeof_component",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "typeof_concat",
+      "lark": true
     },
     {
       "kind": "production",
@@ -12787,6 +13427,21 @@
       "name": "typeof_key_expr",
       "ebnf": true,
       "bison": true
+    },
+    {
+      "kind": "production",
+      "name": "typeof_tcp_option",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "typeof_tcp_option_kind",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "typeof_value",
+      "lark": true
     },
     {
       "kind": "production",
@@ -12957,7 +13612,8 @@
     {
       "kind": "production",
       "name": "vxlan_block",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -12967,7 +13623,8 @@
     {
       "kind": "production",
       "name": "vxlan_config",
-      "bison": true
+      "bison": true,
+      "lark": true
     },
     {
       "kind": "production",
@@ -12986,6 +13643,11 @@
     {
       "kind": "production",
       "name": "wildcard_expr",
+      "lark": true
+    },
+    {
+      "kind": "production",
+      "name": "wire_header",
       "lark": true
     },
     {
@@ -13067,6 +13729,11 @@
       "ebnf": true,
       "bison": true,
       "scanner": true
+    },
+    {
+      "kind": "terminal",
+      "name": "address_field",
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13280,7 +13947,8 @@
       "kind": "terminal",
       "name": "class",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13386,7 +14054,8 @@
       "kind": "terminal",
       "name": "counts",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13439,6 +14108,16 @@
     },
     {
       "kind": "terminal",
+      "name": "ct_count_ref",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "ct_tuple_dir",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
       "name": "cum_tsn_ack",
       "ebnf": true,
       "bison": true,
@@ -13471,7 +14150,8 @@
       "name": "data",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13519,10 +14199,175 @@
     },
     {
       "kind": "terminal",
+      "name": "delete_chain_type",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "delete_name",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "delete_string",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
       "name": "describe",
       "ebnf": true,
       "bison": true,
       "scanner": true,
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_boolean",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_cgroupv2",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_chunk",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_ct_dir",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_direction",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_ext_header",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_glob",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_header_addr",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_ip_option",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_ip_option_field",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_ipsec",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_numgen_type",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_option",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_osf_key",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_raw_base",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_rt0",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_rt2",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_rt4",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_rt4_field",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_rt_field",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_rt_key",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_sctp_chunk",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_seed",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_sid",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_socket_key",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_spnum",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_tcp_option",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_tcp_option_field",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_tunnel_key",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "describe_xfrm_key",
       "lark": true
     },
     {
@@ -13538,7 +14383,8 @@
       "name": "device",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13553,7 +14399,8 @@
       "name": "direction",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13623,6 +14470,11 @@
     },
     {
       "kind": "terminal",
+      "name": "duration",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
       "name": "dynamic",
       "ebnf": true,
       "bison": true,
@@ -13653,7 +14505,8 @@
       "kind": "terminal",
       "name": "egress",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13709,7 +14562,8 @@
       "kind": "terminal",
       "name": "erspan",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13841,6 +14695,11 @@
     },
     {
       "kind": "terminal",
+      "name": "flowtable_device",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
       "name": "flowtables",
       "ebnf": true,
       "bison": true,
@@ -13902,7 +14761,8 @@
       "kind": "terminal",
       "name": "gbp",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -13981,7 +14841,13 @@
       "name": "handle",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "handle_number",
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14002,7 +14868,8 @@
       "name": "hdrversion",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14031,7 +14898,8 @@
       "name": "helpers",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14053,7 +14921,8 @@
       "name": "hooks",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14128,7 +14997,8 @@
       "name": "id",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14217,7 +15087,8 @@
       "name": "index",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14237,7 +15108,8 @@
       "kind": "terminal",
       "name": "ingress",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14325,14 +15197,16 @@
       "name": "jhash",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
       "name": "json",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14380,7 +15254,8 @@
       "name": "last",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14467,6 +15342,16 @@
     },
     {
       "kind": "terminal",
+      "name": "log_options",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "log_sequence",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
       "name": "loose",
       "bison": true,
       "scanner": true,
@@ -14526,6 +15411,11 @@
       "ebnf": true,
       "bison": true,
       "scanner": true,
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "map_update",
       "lark": true
     },
     {
@@ -14603,7 +15493,8 @@
       "name": "meters",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14683,7 +15574,8 @@
       "name": "name",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14719,13 +15611,15 @@
       "name": "never",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
       "name": "new",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -14938,7 +15832,8 @@
       "kind": "terminal",
       "name": "opttype",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15195,6 +16090,11 @@
     },
     {
       "kind": "terminal",
+      "name": "rate_byte_unit",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
       "name": "rbrace",
       "lark": true
     },
@@ -15371,7 +16271,8 @@
       "name": "rules",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15464,7 +16365,8 @@
       "name": "secmarks",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15515,6 +16417,11 @@
       "ebnf": true,
       "bison": true,
       "scanner": true,
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "set_policy",
       "lark": true
     },
     {
@@ -15633,7 +16540,8 @@
       "name": "sport",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15690,7 +16598,8 @@
       "name": "symhash",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15705,7 +16614,8 @@
       "name": "synproxys",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15791,7 +16701,8 @@
       "kind": "terminal",
       "name": "tos",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15806,7 +16717,8 @@
       "name": "trace",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15855,13 +16767,30 @@
       "kind": "terminal",
       "name": "tunnel",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "tunnel_ip6_bracket",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "tunnel_number",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "tunnel_ref",
+      "lark": true
     },
     {
       "kind": "terminal",
       "name": "tunnels",
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15873,10 +16802,70 @@
     },
     {
       "kind": "terminal",
+      "name": "type_interval",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
       "name": "typeof",
       "ebnf": true,
       "bison": true,
       "scanner": true,
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_cgroupv2",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_frag",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_length",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_maxseg",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_mptcp",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_other",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_sack",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_sack_field",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_subtype",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_timestamp_field",
+      "lark": true
+    },
+    {
+      "kind": "terminal",
+      "name": "typeof_tcp_window",
       "lark": true
     },
     {
@@ -15931,7 +16920,8 @@
       "name": "used",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -15953,7 +16943,8 @@
       "name": "vm",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",
@@ -16032,7 +17023,8 @@
       "name": "xml",
       "ebnf": true,
       "bison": true,
-      "scanner": true
+      "scanner": true,
+      "lark": true
     },
     {
       "kind": "terminal",

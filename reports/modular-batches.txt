@@ -1,0 +1,66 @@
+  FAIL anon_chain at 2:12 Unexpected token Token('CHAIN', 'chain') at line 2, column 12.
+  FAIL arp at 2:41 Unexpected token Token('RBRACE', '}') at line 2, column 41.
+  FAIL bitops at 2:43 Unexpected token Token('RBRACE', '}') at line 2, column 43.
+  FAIL cmd_block at 2:19 Unexpected token Token('RBRACE', '}') at line 2, column 19.
+  FAIL comments at 3:19 Unexpected token Token('RBRACE', '}') at line 3, column 19.
+  FAIL concat at 2:53 Unexpected token Token('RBRACE', '}') at line 2, column 53.
+  FAIL counter_args at 2:38 Unexpected token Token('RBRACE', '}') at line 2, column 38.
+  FAIL counter_named at 2:30 Unexpected token Token('RBRACE', '}') at line 2, column 30.
+  FAIL ct_direction at 2:41 Unexpected token Token('RBRACE', '}') at line 2, column 41.
+  FAIL ct_helper at 2:28 Unexpected token Token('RBRACE', '}') at line 2, column 28.
+  FAIL ct_stmt at 2:28 Unexpected token Token('RBRACE', '}') at line 2, column 28.
+Batch 1/5: 9/20 accepted
+  FAIL ct_timeout at 2:23 Unexpected token Token('QUOTED_STRING', '"my_timeout"') at line 2, column 23.
+  FAIL define at 2:41 Unexpected token Token('RBRACE', '}') at line 2, column 41.
+  FAIL dnat at 1:43 Unexpected token Token('RBRACE', '}') at line 1, column 43.
+  FAIL dport_map at 2:42 Unexpected token Token('RBRACE', '}') at line 2, column 42.
+  FAIL dup at 2:27 Unexpected token Token('RBRACE', '}') at line 2, column 27.
+  FAIL ether_type at 2:33 Unexpected token Token('RBRACE', '}') at line 2, column 33.
+  FAIL exthdr at 2:38 Unexpected token Token('RBRACE', '}') at line 2, column 38.
+  FAIL fib at 2:39 Unexpected token Token('ACCEPT', 'accept') at line 2, column 39.
+  FAIL flow_add at 2:25 Unexpected token Token('RBRACE', '}') at line 2, column 25.
+  FAIL fwd at 2:26 Unexpected token Token('RBRACE', '}') at line 2, column 26.
+  FAIL goto_chain at 2:23 Unexpected token Token('RBRACE', '}') at line 2, column 23.
+  FAIL ip6_fields at 2:41 Unexpected token Token('RBRACE', '}') at line 2, column 41.
+  FAIL ip_fields at 2:60 Unexpected token Token('RBRACE', '}') at line 2, column 60.
+  FAIL ipv6 at 2:41 Unexpected token Token('RBRACE', '}') at line 2, column 41.
+Batch 2/5: 6/20 accepted
+  FAIL jump at 2:23 Unexpected token Token('RBRACE', '}') at line 2, column 23.
+  FAIL jump_var at 2:18 Unexpected token Token('CHAIN', 'chain') at line 2, column 18.
+  FAIL limit at 2:40 Unexpected token Token('RBRACE', '}') at line 2, column 40.
+  FAIL log at 2:37 Unexpected token Token('RBRACE', '}') at line 2, column 37.
+  FAIL log2 at 2:92 Unexpected token Token('RBRACE', '}') at line 2, column 92.
+  FAIL mac at 2:49 Unexpected token Token('RBRACE', '}') at line 2, column 49.
+  FAIL map_literal at 2:22 No terminal matches 'v' in the current parser context, at line 2 col 22
+  FAIL map_stmt at 2:12 Unexpected token Token('MAP', 'map') at line 2, column 12.
+  FAIL map_stmt2 at 2:30 Unexpected token Token('ACCEPT', 'accept') at line 2, column 30.
+  FAIL masq at 1:35 Unexpected token Token('RBRACE', '}') at line 1, column 35.
+  FAIL meta_stmt at 2:30 Unexpected token Token('RBRACE', '}') at line 2, column 30.
+  FAIL multi_rule at 2:40 Unexpected token Token('RBRACE', '}') at line 2, column 40.
+  FAIL nat at 2:28 Unexpected token Token('RBRACE', '}') at line 2, column 28.
+  FAIL not at 2:39 Unexpected token Token('RBRACE', '}') at line 2, column 39.
+  FAIL numgen at 2:41 Unexpected token Token('RBRACE', '}') at line 2, column 41.
+  FAIL one_line_chain_config at 1:60 Unexpected token Token('RBRACE', '}') at line 1, column 60.
+  FAIL one_line_table_flags at 1:30 Unexpected token Token('RBRACE', '}') at line 1, column 30.
+Batch 3/5: 3/20 accepted
+  FAIL osf at 2:45 Unexpected token Token('RBRACE', '}') at line 2, column 45.
+  FAIL payload_stmt at 2:33 Unexpected token Token('RBRACE', '}') at line 2, column 33.
+  FAIL prefix at 2:39 Unexpected token Token('RBRACE', '}') at line 2, column 39.
+  FAIL queue at 2:26 Unexpected token Token('RBRACE', '}') at line 2, column 26.
+  FAIL quota at 2:39 Unexpected token Token('RBRACE', '}') at line 2, column 39.
+  FAIL range at 2:39 Unexpected token Token('RBRACE', '}') at line 2, column 39.
+  FAIL raw at 2:32 Unexpected token Token('RBRACE', '}') at line 2, column 32.
+  FAIL redefine at 1:14 Unexpected token Token('$END', '') at line 1, column 14.
+  FAIL redir at 1:42 Unexpected token Token('RBRACE', '}') at line 1, column 42.
+  FAIL reject2 at 2:51 Unexpected token Token('RBRACE', '}') at line 2, column 51.
+  FAIL set_literal at 2:49 Unexpected token Token('RBRACE', '}') at line 2, column 49.
+  FAIL set_stmt at 2:36 Unexpected token Token('RBRACE', '}') at line 2, column 36.
+  FAIL socket at 2:40 Unexpected token Token('RBRACE', '}') at line 2, column 40.
+  FAIL synproxy at 2:59 Unexpected token Token('RBRACE', '}') at line 2, column 59.
+Batch 4/5: 6/20 accepted
+  FAIL tproxy at 2:28 Unexpected token Token('RBRACE', '}') at line 2, column 28.
+  FAIL two_matches at 2:53 Unexpected token Token('RBRACE', '}') at line 2, column 53.
+  FAIL vlan at 2:30 Unexpected token Token('RBRACE', '}') at line 2, column 30.
+  FAIL word_ops at 2:43 Unexpected token Token('RBRACE', '}') at line 2, column 43.
+Batch 5/5: 3/7 accepted
+Modular syntax: 27 accepted, 60 rejected
