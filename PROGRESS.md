@@ -1,9 +1,72 @@
 # Project handoff · 2026-12-21
 
-**Batch 16-01 implemented on the opt-in modular path.** Resume with
-[batch 16-02](doc/compiler/semantic-batches.md#16-02--16_expr_selectors--19-actions)
+**Batch 16-02 implemented on the opt-in modular path.** Resume with
+[batch 16-03](doc/compiler/semantic-batches.md#16-03--16_expr_selectors--35-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 16-02 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now includes packet metadata
+selectors in `ModularResult.expressions` and the owning statement's
+`expressions` tuple. **Callers that unpack by position must account for
+the selector before its comparison value.** Assignment targets are available
+separately as `RuleStatement.meta_key`. A variable definition retains its
+original tokens and the initializer referenced by later uses.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("define x = -1; rule t c meta length $x")
+constant, selector, use = result.expressions
+assert constant.value == -1 and use.value.definition.initializer is constant
+assert selector.key == "NFT_META_LEN" and selector.bits == 32
+```
+
+### Action inventory
+
+The [four productions and 19 explicit actions](doc/compiler/semantic-batches.md#16-02--16_expr_selectors--19-actions)
+are covered by [metadata and initializer regressions](tests/test_modular_meta.py).
+The [core value tests](tests/test_modular_values.py) also check the updated
+expression order.
+
+| Bison alternatives | Python owner and behavior | Regression coverage |
+| --- | --- | --- |
+| `initializer_expr` 1–4 | `_Actions.directive` forwards RHS and list trees, creates an empty set or narrows the negated unsigned token to a signed host-order 32-bit constant. `core_value` returns the bound object once. | Empty set, redefinition, decimal, octal, hexadecimal, wraparound, overflow, malformed negatives and locations |
+| `meta_expr` 1–2 and `meta_key` 1–2 | `_Actions.meta`, `_meta_token` and `_meta_key` preserve the source spelling and prefix while normalizing key identity. `statement` separates assignment targets from values. | Explicit and bare keys, compatibility spelling, assignment forms, flow, notrack and anonymous-chain emission round trip |
+| `meta_key_qualified` 1–15 | `MetaExpression` records the symbolic kernel key, datatype, width, byte order and location. `typeof_atom` uses the same metadata. | All 15 qualified keys, shared type metadata, unknown key and contextual use of bare ibrpvid |
+
+The [nftables metadata templates](https://sources.debian.org/src/nftables/1.1.3-1/src/meta.c/#L1681)
+supply field widths and byte orders. That release predates
+[ibrhwaddr](https://lwn.net/Articles/1049470/), modeled here as a 48-bit
+Ethernet address in network order. The remaining unqualified key inventory
+and tests belong to 16-03. Full evaluation of forwarded RHS trees is deferred.
+
+### Grammar status
+
+12 of 54 semantic batches are complete. The plan does not assign a batch
+number to the first grammar edit. Fix confirmed syntax discrepancies when
+encountered. The default parser switch requires a separate parity review.
+
+The corpus report matched the [baseline](reports/modular-batches.txt).
+`tools.batch_grammar.main()` returned 1 with 27 accepted and 60 rejected
+samples. All 27 accepted samples passed modular processing and produced
+30 commands. Of the 60 rejected samples, 52 first failed at a closing brace.
+In a separate in-memory retry, inserting only a semicolon before each
+offending closing brace made 50 samples parse. The
+[Bison chain rule](doc/parser_bison.y#L2197) and
+[numbered chain rule](nftables_lark/grammar/90_s8_top.lark#L235)
+both require a separator. Review the fixtures before relaxing that rule.
+No grammar or corpus files changed.
+
+### Verification for 16-02
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 414 modular tests, including 39 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,678 tests including the modular cases. Five native fidelity tests
+  skipped because the runner could not find `nft`. The CLI suite was excluded
+  for this intermediate batch.
 
 ## Batch 16-01 · 2026-12-21
 
@@ -147,7 +210,7 @@ checks to later evaluation. The grammar and default parser are unchanged.
 ```python
 from nftables_lark import parse_modular
 
-number, verdict = parse_modular("rule ip t c meta mark 0xff jump dest").expressions
+selector, number, verdict = parse_modular("rule ip t c meta mark 0xff jump dest").expressions
 assert number.value == "255" and verdict.target.value == "dest"
 ```
 

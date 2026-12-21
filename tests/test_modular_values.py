@@ -6,9 +6,11 @@ from nftables_lark import SemanticError, parse_modular
 
 def test_symbol_values_and_set_names_are_distinct():
     result = parse_modular('rule ip t c iifname "lan" ip saddr @lan meta mark 0xff')
-    assert [(e.kind, e.value) for e in result.expressions] == [
+    iif, literal, ref, mark, number = result.expressions
+    assert (iif.key, mark.key) == ("NFT_META_IIFNAME", "NFT_META_MARK")
+    assert [(e.kind, e.value) for e in (literal, ref, number)] == [
         ("symbol", "lan"), ("set", "lan"), ("symbol", "255")]
-    assert result.expressions[1].span.column == 36
+    assert ref.span.column == 36
 
 
 def test_integer_overflow_in_initializer():
@@ -18,13 +20,13 @@ def test_integer_overflow_in_initializer():
 
 @pytest.mark.parametrize("word", "ether ip ip6 vlan arp dnat snat ecn reset destroy original reply label last".split())
 def test_keyword_symbols(word):
-    value, = parse_modular(f"rule ip t c meta mark {word}").expressions
+    _, value = parse_modular(f"rule ip t c meta mark {word}").expressions
     assert (value.kind, value.value) == ("symbol", word)
 
 
 @pytest.mark.parametrize("word, expected", [("exists", True), ("missing", False)])
 def test_boolean_constants(word, expected):
-    value, = parse_modular(f"rule ip t c meta mark {word}").expressions
+    _, value = parse_modular(f"rule ip t c meta mark {word}").expressions
     assert value.value is expected
     assert (value.kind, value.datatype, value.bits, value.byteorder) == ("constant", "boolean", 8, "host")
 
@@ -49,7 +51,7 @@ def test_verdict_and_chain_target(word, code):
 
 def test_forwarded_variables_and_verdict_target_keep_binding():
     result = parse_modular('define destination_name = "target"\nrule ip t c iifname $destination_name jump $destination_name')
-    literal, use, verdict = result.expressions
+    literal, _, use, verdict = result.expressions
     assert literal.value == "target"
     assert use.value is result.variables[0]
     assert verdict.target.value is result.variables[1]
@@ -84,7 +86,7 @@ def test_integer_symbols_round_trip_with_original_spelling():
     table = Table("ip", "t", chains=[Chain("c", rules=[rule])])
     result = parse_modular(emit(Document(tables=[table])))
     assert result.rules[0].tokens == rule.tokens
-    number, verdict = result.expressions
+    _, number, verdict = result.expressions
     assert (number.value, verdict.target.value) == ("15", "dest")
 
 

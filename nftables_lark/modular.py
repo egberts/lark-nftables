@@ -61,6 +61,7 @@ class VariableDefinition:
     name: str
     tokens: tuple[str, ...]
     span: SourceSpan
+    initializer: Tree | CoreExpression
 
 
 @dataclass(frozen=True)
@@ -122,7 +123,7 @@ class CoreExpression:
     """A core value before contextual datatype or set resolution."""
 
     kind: str
-    value: str | bool | Variable
+    value: str | int | bool | tuple[()] | Variable
     span: SourceSpan
     datatype: str | None = None
     bits: int | None = None
@@ -136,6 +137,17 @@ class Verdict:
     target: CoreExpression | None
     span: SourceSpan
     constant: bool = True
+
+
+@dataclass(frozen=True)
+class MetaExpression:
+    key: str
+    spelling: str
+    qualified: bool
+    datatype: str
+    bits: int
+    byteorder: str
+    span: SourceSpan
 
 
 @dataclass(frozen=True)
@@ -159,7 +171,31 @@ _FIB_FLAGS = {"saddr": 1, "daddr": 2, "mark": 4, "iif": 8, "oif": 16}
 _FIB_PRESENT = 32
 _FIB_RESULTS = {"oif": 1, "oifname": 2, "type": 3, "check": 1}
 _OSF_TTL = {"loose": 1, "skip": 2}
-_Expression = CoreExpression | Verdict | FibExpression | OsfExpression
+_Expression = CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
+
+# Scanner token names usually match their NFT_META_* suffixes.
+_META_SUFFIX = {
+    "LENGTH": "LEN", "RANDOM": "PRANDOM", "IBRPVID": "BRI_IIFPVID",
+    "IBRVPROTO": "BRI_IIFVPROTO", "BROUTE": "BRI_BROUTE", "BRIFHWADDR": "BRI_IIFHWADDR",
+    "IBRIDGENAME": "BRI_IIFNAME", "OBRIDGENAME": "BRI_OIFNAME", "IPSEC": "SECPATH",
+    "TIME": "TIME_NS", "DAY": "TIME_DAY", "HOUR": "TIME_HOUR",
+}
+_META_ALIASES = {"ibriport": "ibrname", "obriport": "obrname", "secpath": "ipsec"}
+_META_BITS = {
+    "length": 32, "random": 32, "secmark": 32, "ibrpvid": 16, "broute": 1,
+    "ibrhwaddr": 48, "nftrace": 1, "cpu": 32, "cgroup": 32, "ipsec": 8,
+}
+_META_BIG_ENDIAN = {"protocol", "random", "ibrvproto", "ibrhwaddr"}
+
+
+def _meta_token(key):
+    if key.data == "meta_key":
+        key, = key.children
+    return key.children[0]
+
+
+def _meta_key(token):
+    return "NFT_META_" + _META_SUFFIX.get(token.type, token.type)
 
 
 # NF_ACCEPT, NF_DROP and the internal nftables control-flow verdicts.
@@ -203,6 +239,7 @@ class RuleStatement:
     inner: RuleStatement | None = None
     operands: tuple[Operand, ...] = ()
     expressions: tuple[_Expression, ...] = ()
+    meta_key: str | None = None
 
 
 @dataclass(slots=True)
@@ -367,6 +404,7 @@ class _Actions:
         self.source = source
         self.token_sources = {}
         self.variables: dict[int, Variable] = {}
+        self.initializers: dict[int, CoreExpression] = {}
 
     def span(self, node, end=None):
         start = node.meta if isinstance(node, Tree) else node
@@ -418,7 +456,19 @@ class _Actions:
         if verb.type == "DEFINE" and name in scopes:
             raise SemanticError(f"redefinition of symbol '{name}'", self.span(ident))
         initializer = _child(node.children, "initializer_expr")
-        local[name] = VariableDefinition(name, tuple(_tokens(initializer)), self.span(ident))
+        first = initializer.children[0]
+        if isinstance(first, Tree):
+            value = first  # Forward rhs_expr and list_rhs_expr unchanged.
+        else:
+            if first.type == "LBRACE":
+                value = CoreExpression("set", (), self.span(initializer))
+            else:
+                # Bison assigns the negated uint64_t token to an int32_t.
+                raw = -self.number(initializer.children[1])
+                signed = (raw + (1 << 31)) % (1 << 32) - (1 << 31)
+                value = CoreExpression("constant", signed, self.span(initializer), "integer", 32, "host")
+            self.initializers[id(initializer)] = value
+        local[name] = VariableDefinition(name, tuple(_tokens(initializer)), self.span(ident), value)
 
     def reference(self, node, parent, scopes):
         ident = node.children[1]
@@ -431,6 +481,18 @@ class _Actions:
             raise SemanticError(message, self.span(ident))
         datatype = _VARIABLE_TYPES.get(parent)
         self.variables[id(node)] = Variable(name, datatype, self.span(node), scopes[name])
+
+    def meta(self, node):
+        token = _meta_token(node.children[-1])
+        spelling = str(token)
+        name = _META_ALIASES.get(spelling, spelling)
+        term = DatatypeTerm("meta_expr", ("meta", name))
+        datatype = ("ether_addr" if name == "ibrhwaddr" else
+                    resolve_datatype(term, "typeof", None, map_value=False))
+        bits = 128 if datatype == "ifname" else _META_BITS.get(name, datatype_width(datatype))
+        order = "big" if name in _META_BIG_ENDIAN else "host"
+        return MetaExpression(_meta_key(token), spelling, len(node.children) == 2,
+                              datatype, bits, order, self.span(node))
 
     def fib(self, node):
         _, fields, result = node.children
@@ -455,6 +517,10 @@ class _Actions:
     def core_value(self, node):
         span = self.span(node)
         first = node.children[0]
+        if node.data == "initializer_expr":
+            return self.initializers.get(id(node))
+        if node.data == "meta_expr":
+            return self.meta(node)
         if node.data == "fib_expr":
             return self.fib(node)
         if node.data == "osf_expr":
@@ -498,7 +564,8 @@ class _Actions:
             if node.data == "set_block_expr":
                 child, = node.children
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
-            if node.data in {"fib_expr", "osf_expr", "symbol_expr", "set_ref_symbol_expr", "integer_expr",
+            if node.data in {"initializer_expr", "meta_expr", "fib_expr", "osf_expr",
+                             "symbol_expr", "set_ref_symbol_expr", "integer_expr",
                              "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr"}:
                 value = self.core_value(node)
                 if value is not None:
@@ -539,8 +606,13 @@ class _Actions:
         # A meter owns a single stmt, not another member of stmt_list.
         child = _child(body.children, "stmt")
         inner = self.statement(child, family, table, command) if child is not None else None
+        target = None
+        if body.data == "meta_stmt":
+            key = _child(body.children, "meta_key", "meta_key_unqualified")
+            if key is not None:  # NOTRACK and FLOW have no assignment target.
+                target = _meta_key(_meta_token(key))
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
-                             tuple(self.operands(body)), tuple(self.by_statement[id(node)]))
+                             tuple(self.operands(body)), tuple(self.by_statement[id(node)]), target)
 
     def rule(self, node, family, table, chain, command):
         # 10_base inlines rule_alloc. Only direct stmt children contribute
@@ -645,9 +717,10 @@ class _Actions:
         term = DatatypeTerm(syntax, tokens)
         # Adapt numbered grammar spellings to the shared datatype resolver.
         lookup = term
-        if syntax == "meta_expr" and len(tokens) == 1:
-            lookup = DatatypeTerm("meta_expr", ("meta", *tokens))
-        elif syntax == "rt_expr":
+        if syntax == "meta_expr":
+            meta = self.meta(expr)
+            return DatatypeAtom(" ".join(tokens), meta.datatype, meta.bits, meta.byteorder, meta.span, term)
+        if syntax == "rt_expr":
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
         elif syntax == "payload_expr" and len(tokens) != 2:
             syntax = str(expr.children[0].data)
