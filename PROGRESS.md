@@ -1,9 +1,58 @@
 # Project handoff · 2026-12-21
 
-**Batch 16-03 implemented on the opt-in modular path.** Resume with
-[batch 16-04](doc/compiler/semantic-batches.md#16-04--16_expr_selectors--23-actions)
+**Batch 16-04 implemented on the opt-in modular path.** Resume with
+[batch 16-05](doc/compiler/semantic-batches.md#16-05--16_expr_selectors--36-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 16-04 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now records IPsec state,
+routing and connection-tracking selectors as `XfrmExpression`,
+`RouteExpression` and `CtExpression`. They appear before their comparison
+values in `ModularResult.expressions` and the owning statement's tuple.
+Callers unpacking these tuples by position should account for the new entries.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("rule inet t c ipsec in spnum 2 spi 10 ct reply packets 4")
+state, spi, ct, count = result.expressions
+assert (state.spnum, state.key, spi.value) == (2, "NFT_XFRM_KEY_SPI", "10")
+assert (ct.direction, ct.key, count.value) == (1, "NFT_CT_PKTS", "4")
+```
+
+### Action inventory
+
+The [10 productions and 23 explicit actions](doc/compiler/semantic-batches.md#16-04--16_expr_selectors--23-actions)
+are covered by the [routing regressions](tests/test_modular_routing.py).
+
+| Bison alternatives | Python owner and behavior | Regression coverage |
+| --- | --- | --- |
+| `xfrm_spnum`, `xfrm_dir`, `xfrm_state_key`, `xfrm_state_proto_key` and `xfrm_expr`, each 1–2 | `_Actions.xfrm` defaults the policy index to zero, checks the range 0–255 and records inbound (0) or outbound (1) policy. `typeof_atom` retains SPI, request ID and address types. | Both directions, both state keys, all four address keys, numeric boundaries, included-file error spans and map types |
+| `nf_key_proto` 1–2, `rt_expr` 1–2 and `rt_key` 1–4 | `_NF_PROTOCOLS` and `_Actions.route` preserve explicit family selection. Only an explicit IPv6 next hop changes the routing key to `NFT_RT_NEXTHOP6`. | Implicit and explicit route keys, class ID, MTU, IPsec, invalid forms, assignment order |
+| `ct_expr` 1–3 and `ct_dir` 1–2 | `_Actions.ct` distinguishes absent (−1), original (0) and reply (1) directions, including protocol-specific addresses. | All three forms, counters, protocol fields, address families, contextual keywords and anonymous chain emission |
+
+Unqualified next-hop and connection-tracking address expressions leave
+their datatype open for later protocol resolution. The implicit routing
+key starts at `NFT_RT_NEXTHOP4`, matching Bison. Collection type inference
+can use the enclosing family for CT addresses. The complete CT key inventory
+and raw payload actions remain scheduled for 16-05.
+
+### Verification for 16-04
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed 505 tests including 39 new cases.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,769 tests including the modular cases. Five native fidelity
+  checks skipped because the runner could not find `nft`. The CLI suite
+  was excluded for this intermediate batch.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted inputs passed
+  modular semantic processing and produced 30 commands. The same 60
+  inputs still fail syntax parsing.
+
+14 of 54 semantic batches are complete. No grammar or corpus files changed.
 
 ## Batch 16-03 · 2026-12-21
 
@@ -159,7 +208,7 @@ The [tunnel expression operations](https://marc.info/?l=netfilter-devel&m=174837
 lack a serialization callback. The modular path rejects that selector where
 Bison checks for the callback. A serializable expression can still have
 unknown type metadata. Its selector term survives with `None` for unresolved
-fields, for example `ipsec in reqid`. Full set literal evaluation and
+fields, for example `ct original saddr` in an inet table. Full set literal evaluation and
 object-map construction remain with later batches.
 
 ### Verification for 16-01

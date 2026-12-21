@@ -190,13 +190,51 @@ class NumgenExpression:
     datatype: str = "integer"
 
 
+@dataclass(frozen=True)
+class XfrmExpression:
+    key: str
+    direction: int
+    spnum: int
+    protocol: str | None
+    datatype: str
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class RouteExpression:
+    key: str
+    protocol: str | None
+    implicit: bool
+    datatype: str | None
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class CtExpression:
+    key: str
+    direction: int
+    datatype: str | None
+    span: SourceSpan
+
+
 # Linux nf_tables.h and nfnetlink_osf.h enum values.
 _FIB_FLAGS = {"saddr": 1, "daddr": 2, "mark": 4, "iif": 8, "oif": 16}
 _FIB_PRESENT = 32
 _FIB_RESULTS = {"oif": 1, "oifname": 2, "type": 3, "check": 1}
 _OSF_TTL = {"loose": 1, "skip": 2}
 _Expression = (CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
-               | SocketExpression | TunnelExpression | NumgenExpression)
+               | SocketExpression | TunnelExpression | NumgenExpression
+               | XfrmExpression | RouteExpression | CtExpression)
+
+_NF_PROTOCOLS = {"IP": "NFPROTO_IPV4", "IP6": "NFPROTO_IPV6"}
+_ROUTE_KEYS = {
+    "CLASSID": "NFT_RT_CLASSID", "NEXTHOP": "NFT_RT_NEXTHOP4",
+    "MTU": "NFT_RT_TCPMSS", "IPSEC": "NFT_RT_XFRM",
+}
+_CT_SUFFIX = {
+    "SADDR": "SRC", "DADDR": "DST", "LABEL": "LABELS",
+    "EVENT": "EVENTMASK", "PACKETS": "PKTS",
+}
 
 # Scanner token names usually match their NFT_META_* suffixes.
 _META_SUFFIX = {
@@ -560,6 +598,47 @@ class _Actions:
         return NumgenExpression(mode, self.number(modulus) & 0xffffffff,
                                 self.offset(offset) & 0xffffffff, self.span(node))
 
+    def xfrm(self, node):
+        _, direction, index, *rest = node.children
+        spnum = self.number(index.children[1]) if index.children else 0
+        if spnum > 255:
+            raise SemanticError("value too large", self.span(index))
+        key = rest[-1].children[0].type
+        protocol = None
+        datatype = "integer"
+        if len(rest) == 2:
+            protocol = _NF_PROTOCOLS[rest[0].children[0].type]
+            ipv6 = protocol == "NFPROTO_IPV6"
+            key += "_IP6" if ipv6 else "_IP4"
+            datatype = "ipv6_addr" if ipv6 else "ipv4_addr"
+        policy = {"IN": 0, "OUT": 1}[direction.children[0].type]
+        return XfrmExpression("NFT_XFRM_KEY_" + key, policy, spnum, protocol, datatype, self.span(node))
+
+    def route(self, node):
+        proto = _child(node.children, "nf_key_proto")
+        protocol = _NF_PROTOCOLS[proto.children[0].type] if proto is not None else None
+        key = _ROUTE_KEYS[node.children[-1].children[0].type]
+        if protocol == "NFPROTO_IPV6" and key == "NFT_RT_NEXTHOP4":
+            key = "NFT_RT_NEXTHOP6"
+        term = DatatypeTerm("rt_typeof_expr", tuple(_tokens(node)))
+        datatype = resolve_datatype(term, "typeof", None, map_value=False)
+        return RouteExpression(key, protocol, proto is None, datatype, self.span(node))
+
+    def ct(self, node):
+        direction = -1
+        if len(node.children) == 3:
+            direction = {"ORIGINAL": 0, "REPLY": 1}[node.children[1].children[0].type]
+        field = node.children[-1]
+        token = field.children[-1]
+        if isinstance(token, Tree):  # ct_key_dir_optional
+            token, = token.children
+        suffix = _CT_SUFFIX.get(token.type, token.type)
+        if field.data == "ct_key_proto_field":
+            suffix += "_" + field.children[0].type
+        term = DatatypeTerm("ct_expr", tuple(_tokens(node)))
+        datatype = resolve_datatype(term, "typeof", None, map_value=False)
+        return CtExpression("NFT_CT_" + suffix, direction, datatype, self.span(node))
+
     def core_value(self, node):
         span = self.span(node)
         first = node.children[0]
@@ -567,6 +646,12 @@ class _Actions:
             return self.initializers.get(id(node))
         if node.data == "meta_expr":
             return self.meta(node)
+        if node.data == "xfrm_expr":
+            return self.xfrm(node)
+        if node.data == "rt_expr":
+            return self.route(node)
+        if node.data == "ct_expr":
+            return self.ct(node)
         if node.data == "socket_expr":
             return self.socket(node)
         if node.data == "tunnel_expr":
@@ -624,6 +709,7 @@ class _Actions:
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
             if node.data in {"initializer_expr", "meta_expr", "fib_expr", "osf_expr",
                              "socket_expr", "tunnel_expr", "numgen_expr",
+                             "xfrm_expr", "rt_expr", "ct_expr",
                              "symbol_expr", "set_ref_symbol_expr", "integer_expr",
                              "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr"}:
                 value = self.core_value(node)
@@ -779,6 +865,11 @@ class _Actions:
         if syntax == "meta_expr":
             meta = self.meta(expr)
             return DatatypeAtom(" ".join(tokens), meta.datatype, meta.bits, meta.byteorder, meta.span, term)
+        if syntax == "xfrm_expr":
+            state = self.xfrm(expr)
+            bits = 32 if state.datatype == "integer" else datatype_width(state.datatype)
+            order = "host" if state.key == "NFT_XFRM_KEY_REQID" else "big"
+            return DatatypeAtom(" ".join(tokens), state.datatype, bits, order, state.span, term)
         if syntax == "rt_expr":
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
         elif syntax == "payload_expr" and len(tokens) != 2:

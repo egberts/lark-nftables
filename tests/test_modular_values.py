@@ -93,7 +93,8 @@ def test_integer_symbols_round_trip_with_original_spelling():
 @pytest.mark.parametrize("word", ["original", "reply", "label"])
 def test_ct_context_keywords(word):
     result = parse_modular(f"rule ip t c ct direction {word}")
-    value, = result.expressions
+    selector, value = result.expressions
+    assert selector.key == "NFT_CT_DIRECTION"
     assert (value.kind, value.value) == ("symbol", word)
 
 

@@ -116,9 +116,9 @@ add element t s { 8080 }''')
 
 
 def test_serializable_selector_with_deferred_type_is_preserved():
-    decl, = parse_modular("set t s { typeof ipsec in reqid; }").declarations
+    decl, = parse_modular("set inet t s { typeof ct original saddr; }").declarations
     atom, = decl.value.key
-    assert atom.selector.syntax == "xfrm_expr"
+    assert atom.selector.syntax == "ct_expr"
     assert atom.datatype is None and atom.bits is None
 
 
