@@ -1,9 +1,61 @@
 # Project handoff · 2026-12-21
 
-**Batch 16-06 implemented on the opt-in modular path.** Resume with
-[batch 16-07](doc/compiler/semantic-batches.md#16-07--16_expr_selectors--33-actions)
+**Batch 16-07 implemented on the opt-in modular path.** Resume with
+[batch 16-08](doc/compiler/semantic-batches.md#16-08--16_expr_selectors--33-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
+
+## Batch 16-07 · 2026-12-21
+
+The [modular parser](nftables_lark/modular.py) now projects ICMP, IGMP,
+IPv6 and ICMPv6 selectors as `HeaderExpression`. Callers unpacking the
+result or statement `expressions` tuple should expect these selectors before
+their comparison values. Offsets and widths are in bits relative to the
+selected header. The same metadata is available in `typeof` declarations.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular("rule ip6 t c ip6 hoplimit 64 icmpv6 type echo-request accept")
+hop, limit, kind, name, verdict = result.expressions
+assert (hop.offset, hop.bits, limit.value) == (56, 8, "64")
+assert (kind.datatype, name.value, verdict.name) == ("icmpv6_type", "echo-request", "accept")
+```
+
+### Action inventory
+
+The [nine productions and 33 explicit actions](doc/compiler/semantic-batches.md#16-07--16_expr_selectors--33-actions)
+are covered by the [control header regressions](tests/test_modular_control_headers.py).
+`_Actions.header` uses `_HEADER_PROTOCOLS` and `_HEADER_FIELDS` for field
+identity and layout. `_HEADER_DATATYPES` supplies native types for keys the
+legacy resolver handles differently, including `icmp_code` and `icmpv6_code`.
+The existing scanner handles Bison's closing scope markers.
+
+| Bison alternatives | Implementation and regression coverage |
+| --- | --- |
+| `ip_option_type` 1–4 and `ip_option_field` 1–5 | The 16-06 mappings in `_Actions.header` and `_IP_OPTION_FIELDS` passed all 20 combinations, including five invalid pairs and the presence flag for type. |
+| `icmp_hdr_expr` 1 and `icmp_hdr_field` 1–7 | All seven fields, including the overlapping echo, gateway and MTU layouts. |
+| `igmp_hdr_expr` 1 and `igmp_hdr_field` 1–4 | Type, checksum, maximum response time and group, including the 32-bit integer group field. |
+| `ip6_hdr_expr` 1 and `ip6_hdr_field` 1–9 | All nine fields, including the traffic class bits, 20-bit flow label, hop-limit assignment and both 128-bit addresses. |
+| `icmp6_hdr_expr` 1 | The expression handler accepts all ten grammar fields, including param-problem and max-delay. Reuse these mappings and tests when reviewing `icmp6_hdr_field` in 16-08. |
+
+### Verification for 16-07
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed 669 tests including 61 new cases. Tests cover invalid neighbors,
+  GRE inner headers, included anonymous chains, emission and reparsing.
+- `.venv/bin/python -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py`
+  passed 1,933 tests including the modular cases. Five local fidelity checks
+  skipped because the runner could not find `nft`. The CLI suite was
+  excluded for this intermediate batch.
+- An isolated `nft --check` run with 30 `describe` commands confirmed
+  every new header field's datatype and width. No host rules were applied.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt). All 27 accepted inputs passed
+  modular semantic processing and produced 30 commands. The same 60 inputs
+  still fail syntax parsing.
+
+17 of 54 semantic batches are complete. No grammar or corpus files changed.
 
 ## Batch 16-06 · 2026-12-21
 

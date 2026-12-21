@@ -256,6 +256,8 @@ class IpOptionExpression:
 _HEADER_PROTOCOLS = {
     "eth_hdr_expr": "proto_eth", "vlan_hdr_expr": "proto_vlan",
     "arp_hdr_expr": "proto_arp", "ip_hdr_expr": "proto_ip",
+    "icmp_hdr_expr": "proto_icmp", "igmp_hdr_expr": "proto_igmp",
+    "ip6_hdr_expr": "proto_ip6", "icmp6_hdr_expr": "proto_icmp6",
 }
 _HEADER_FIELDS = {
     "ether daddr": ("ETHHDR_DADDR", 0, 48),
@@ -287,6 +289,44 @@ _HEADER_FIELDS = {
     "ip checksum": ("IPHDR_CHECKSUM", 80, 16),
     "ip saddr": ("IPHDR_SADDR", 96, 32),
     "ip daddr": ("IPHDR_DADDR", 128, 32),
+    "icmp type": ("ICMPHDR_TYPE", 0, 8),
+    "icmp code": ("ICMPHDR_CODE", 8, 8),
+    "icmp checksum": ("ICMPHDR_CHECKSUM", 16, 16),
+    "icmp id": ("ICMPHDR_ID", 32, 16),
+    "icmp sequence": ("ICMPHDR_SEQ", 48, 16),
+    "icmp gateway": ("ICMPHDR_GATEWAY", 32, 32),
+    "icmp mtu": ("ICMPHDR_MTU", 48, 16),
+    "igmp type": ("IGMPHDR_TYPE", 0, 8),
+    "igmp mrt": ("IGMPHDR_MRT", 8, 8),
+    "igmp checksum": ("IGMPHDR_CHECKSUM", 16, 16),
+    "igmp group": ("IGMPHDR_GROUP", 32, 32),
+    "ip6 version": ("IP6HDR_VERSION", 0, 4),
+    "ip6 dscp": ("IP6HDR_DSCP", 4, 6),
+    "ip6 ecn": ("IP6HDR_ECN", 10, 2),
+    "ip6 flowlabel": ("IP6HDR_FLOWLABEL", 12, 20),
+    "ip6 length": ("IP6HDR_LENGTH", 32, 16),
+    "ip6 nexthdr": ("IP6HDR_NEXTHDR", 48, 8),
+    "ip6 hoplimit": ("IP6HDR_HOPLIMIT", 56, 8),
+    "ip6 saddr": ("IP6HDR_SADDR", 64, 128),
+    "ip6 daddr": ("IP6HDR_DADDR", 192, 128),
+    "icmpv6 type": ("ICMP6HDR_TYPE", 0, 8),
+    "icmpv6 code": ("ICMP6HDR_CODE", 8, 8),
+    "icmpv6 checksum": ("ICMP6HDR_CHECKSUM", 16, 16),
+    "icmpv6 param-problem": ("ICMP6HDR_PPTR", 32, 32),
+    "icmpv6 mtu": ("ICMP6HDR_MTU", 32, 32),
+    "icmpv6 id": ("ICMP6HDR_ID", 32, 16),
+    "icmpv6 sequence": ("ICMP6HDR_SEQ", 48, 16),
+    "icmpv6 max-delay": ("ICMP6HDR_MAXDELAY", 32, 16),
+    "icmpv6 taddr": ("ICMP6HDR_TADDR", 64, 128),
+    "icmpv6 daddr": ("ICMP6HDR_DADDR", 192, 128),
+}
+# Native field types for compound keys and fields where the legacy
+# datatype resolver uses generic integers or different spellings.
+_HEADER_DATATYPES = {
+    "ARPHDR_SADDR_ETHER": "ether_addr", "ARPHDR_DADDR_ETHER": "ether_addr",
+    "ARPHDR_SADDR_IP": "ipv4_addr", "ARPHDR_DADDR_IP": "ipv4_addr",
+    "ICMPHDR_CODE": "icmp_code", "ICMP6HDR_CODE": "icmpv6_code",
+    "ICMP6HDR_PPTR": "integer", "ICMP6HDR_MTU": "integer",
 }
 _IP_OPTION_FIELDS = {
     "type": ("IPOPT_FIELD_TYPE", 0, 8, "integer"),
@@ -772,9 +812,8 @@ class _Actions:
                                       flags, self.span(node))
 
         key, offset, bits = _HEADER_FIELDS[" ".join(tokens)]
-        if tokens[0] == "arp" and len(tokens) == 3:
-            datatype = "ether_addr" if tokens[2] == "ether" else "ipv4_addr"
-        else:
+        datatype = _HEADER_DATATYPES.get(key)
+        if datatype is None:
             term = DatatypeTerm("payload_expr", tokens)
             datatype = resolve_datatype(term, "typeof", None, map_value=False)
         return HeaderExpression(_HEADER_PROTOCOLS[node.data], key, offset, bits, datatype, self.span(node))
