@@ -1,12 +1,41 @@
 # Project handoff · 2026-12-22
 
-**Batch 16-12 is complete on the opt-in modular path.** Resume with
-[16-13](doc/compiler/semantic-batches.md#16-13--16_expr_selectors--28-actions).
+**Batch 16-13 completes the selector batches on the opt-in modular path.**
+Resume with [20-01, verdict statements](doc/compiler/semantic-batches.md#20-01--20_s1_verdict--2-actions).
 The default parser and grammar are unchanged.
 
-**Testing cadence.** Run focused regressions for each batch. The broader
-non-CLI run for 16-12 completes the five-chat cycle. Start the next cycle
-at 1 of 5 with the next batch chat.
+**Testing cadence.** Run focused regressions for each batch. The last
+broader non-CLI run was 16-12. Batch 16-13 is chat 1 of 5 in the new cycle.
+
+## Batch 16-13 · 2026-12-22
+
+The [28 Bison actions](doc/compiler/semantic-batches.md#16-13--16_expr_selectors--28-actions)
+are covered by the [modular projection](nftables_lark/modular.py) and
+[extension header regressions](tests/test_modular_extension_headers.py).
+`ExtensionHeaderExpression` extends `HeaderExpression` with the IPv6
+next-header number (`raw_type`) and presence flags.
+
+- RT2 retains its 128-bit address at bit 64. Segment routing (`srh`)
+  adds last-entry, flags, tag and two SID templates. RT0 and SRH share
+  Bison's index arithmetic and the allocator's unsigned byte conversion.
+  `srh sid[0]` selects the tag. Unpopulated slots produce a semantic
+  error at the numeric token.
+- Fragment offset, reserved2 and more-fragments occupy 13, 2 and 1 bits
+  starting at bits 16, 29 and 31. Destination options and mobility headers
+  retain native widths and datatypes, including `mh_type`.
+- `exthdr hbh`, `rt`, `frag`, `dst` and `mh` use each descriptor's
+  next-header field with the presence flag. Their `typeof` result is a
+  one-bit Boolean. Ordinary next-header fields remain eight-bit `inet_proto`.
+
+### Verification for 16-13
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 971 tests, including 41 new cases covering fields, presence,
+  invalid neighbors, source spans, concatenated types and an included
+  anonymous chain through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output
+  identical to the [syntax baseline](reports/modular-batches.txt).
+  The same 27 cases were accepted and 60 rejected.
 
 ## Batch 16-12 · 2026-12-22
 

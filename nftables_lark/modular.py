@@ -240,6 +240,12 @@ class HeaderExpression:
     is_raw: bool = False
 
 
+@dataclass(frozen=True, kw_only=True)
+class ExtensionHeaderExpression(HeaderExpression):
+    raw_type: int
+    flags: int = 0
+
+
 @dataclass(frozen=True)
 class IpOptionExpression:
     option: str
@@ -302,6 +308,8 @@ _HEADER_PROTOCOLS = {
     "sctp_hdr_expr": "proto_sctp", "th_hdr_expr": "proto_th",
     "hbh_hdr_expr": "exthdr_hbh", "rt_hdr_expr": "exthdr_rt",
     "rt0_hdr_expr": "exthdr_rt0", "rt2_hdr_expr": "exthdr_rt2",
+    "rt4_hdr_expr": "exthdr_rt4", "frag_hdr_expr": "exthdr_frag",
+    "dst_hdr_expr": "exthdr_dst", "mh_hdr_expr": "exthdr_mh",
 }
 _HEADER_FIELDS = {
     "ether daddr": ("ETHHDR_DADDR", 0, 48),
@@ -399,13 +407,6 @@ _HEADER_FIELDS = {
     "dccp type": ("DCCPHDR_TYPE", 67, 4),
     "th sport": ("THDR_SPORT", 0, 16),
     "th dport": ("THDR_DPORT", 16, 16),
-    "hbh nexthdr": ("HBHHDR_NEXTHDR", 0, 8),
-    "hbh hdrlength": ("HBHHDR_HDRLENGTH", 8, 8),
-    "rt nexthdr": ("RTHDR_NEXTHDR", 0, 8),
-    "rt hdrlength": ("RTHDR_HDRLENGTH", 8, 8),
-    "rt type": ("RTHDR_TYPE", 16, 8),
-    "rt seg-left": ("RTHDR_SEG_LEFT", 24, 8),
-    "rt2 addr": ("RT2HDR_ADDR", 64, 128),
     "sctp sport": ("SCTPHDR_SPORT", 0, 16),
     "sctp dport": ("SCTPHDR_DPORT", 16, 16),
     "sctp vtag": ("SCTPHDR_VTAG", 32, 32),
@@ -415,15 +416,56 @@ _HEADER_FIELDS = {
 # datatype resolver uses generic integers or different spellings.
 _HEADER_DATATYPES = {
     "THDR_SPORT": "inet_service", "THDR_DPORT": "inet_service",
-    "HBHHDR_NEXTHDR": "inet_proto", "HBHHDR_HDRLENGTH": "integer",
-    "RTHDR_NEXTHDR": "inet_proto", "RTHDR_HDRLENGTH": "integer",
-    "RTHDR_TYPE": "integer", "RTHDR_SEG_LEFT": "integer",
-    "RT2HDR_ADDR": "ipv6_addr",
     "ARPHDR_SADDR_ETHER": "ether_addr", "ARPHDR_DADDR_ETHER": "ether_addr",
     "ARPHDR_SADDR_IP": "ipv4_addr", "ARPHDR_DADDR_IP": "ipv4_addr",
     "ICMPHDR_CODE": "icmp_code", "ICMP6HDR_CODE": "icmpv6_code",
     "ICMP6HDR_PPTR": "integer", "ICMP6HDR_MTU": "integer",
     "AHHDR_RESERVED": "integer", "COMPHDR_FLAGS": "bitmask",
+}
+# exthdr.c descriptors use the IPv6 next-header number, including 43
+# for each routing subtype. Templates carry bit offsets and widths.
+_EXTHDR_TYPES = {
+    "exthdr_hbh": 0, "exthdr_rt": 43, "exthdr_rt0": 43, "exthdr_rt2": 43,
+    "exthdr_rt4": 43, "exthdr_frag": 44, "exthdr_dst": 60, "exthdr_mh": 135,
+}
+_EXTHDR_FIELDS = {
+    "hbh nexthdr": ("HBHHDR_NEXTHDR", 0, 8, "inet_proto"),
+    "hbh hdrlength": ("HBHHDR_HDRLENGTH", 8, 8, "integer"),
+    "rt nexthdr": ("RTHDR_NEXTHDR", 0, 8, "inet_proto"),
+    "rt hdrlength": ("RTHDR_HDRLENGTH", 8, 8, "integer"),
+    "rt type": ("RTHDR_TYPE", 16, 8, "integer"),
+    "rt seg-left": ("RTHDR_SEG_LEFT", 24, 8, "integer"),
+    "rt2 addr": ("RT2HDR_ADDR", 64, 128, "ipv6_addr"),
+    "srh last-entry": ("RT4HDR_LASTENT", 32, 8, "integer"),
+    "srh flags": ("RT4HDR_FLAGS", 40, 8, "integer"),
+    "srh tag": ("RT4HDR_TAG", 48, 16, "integer"),
+    "frag nexthdr": ("FRAGHDR_NEXTHDR", 0, 8, "inet_proto"),
+    "frag reserved": ("FRAGHDR_RESERVED", 8, 8, "integer"),
+    "frag frag-off": ("FRAGHDR_FRAG_OFF", 16, 13, "integer"),
+    "frag reserved2": ("FRAGHDR_RESERVED2", 29, 2, "integer"),
+    "frag more-fragments": ("FRAGHDR_MFRAGS", 31, 1, "integer"),
+    "frag id": ("FRAGHDR_ID", 32, 32, "integer"),
+    "dst nexthdr": ("DSTHDR_NEXTHDR", 0, 8, "inet_proto"),
+    "dst hdrlength": ("DSTHDR_HDRLENGTH", 8, 8, "integer"),
+    "mh nexthdr": ("MHHDR_NEXTHDR", 0, 8, "inet_proto"),
+    "mh hdrlength": ("MHHDR_HDRLENGTH", 8, 8, "integer"),
+    "mh type": ("MHHDR_TYPE", 16, 8, "mh_type"),
+    "mh reserved": ("MHHDR_RESERVED", 24, 8, "integer"),
+    "mh checksum": ("MHHDR_CHECKSUM", 32, 16, "integer"),
+}
+# Slots preceding the first address remain reachable through index zero
+# and uint8_t narrowing in exthdr_expr_alloc.
+_ROUTING_TEMPLATES = {
+    "rt0": (2, (
+        None, ("RT0HDR_RESERVED", 32, 8, "integer"),
+        ("RT0HDR_ADDR_1", 64, 128, "ipv6_addr"),
+        ("RT0HDR_ADDR_1 + 1", 192, 128, "ipv6_addr"),
+    )),
+    "srh": (4, (
+        None, _EXTHDR_FIELDS["srh last-entry"], _EXTHDR_FIELDS["srh flags"],
+        _EXTHDR_FIELDS["srh tag"], ("RT4HDR_SID_1", 64, 128, "ipv6_addr"),
+        ("RT4HDR_SID_1 + 1", 192, 128, "ipv6_addr"),
+    )),
 }
 _IP_OPTION_FIELDS = {
     "type": ("IPOPT_FIELD_TYPE", 0, 8, "integer"),
@@ -1153,7 +1195,34 @@ class _Actions:
         return SctpChunkExpression(chunk_type, key, offset, bits, datatype,
                                    flags, self.span(node))
 
+    def extension_header(self, node):
+        tokens = tuple(_tokens(node))
+        flags = 0
+        if node.data == "exthdr_exists_expr":
+            # exthdr_find_proto selects the generic descriptor and slot 1.
+            protocol = "exthdr_" + tokens[1]
+            template = _EXTHDR_FIELDS[tokens[1] + " nexthdr"]
+            flags = _NFT_EXTHDR_F_PRESENT
+        else:
+            protocol = _HEADER_PROTOCOLS[node.data]
+            if tokens[0] in _ROUTING_TEMPLATES and tokens[1] in {"addr", "sid"}:
+                number = node.children[1].children[2]
+                first, templates = _ROUTING_TEMPLATES[tokens[0]]
+                slot = (first + self.number(number) - 1) & 0xff
+                if not 0 < slot < len(templates):
+                    label = "rt0 address" if tokens[0] == "rt0" else "srh sid"
+                    raise SemanticError(f"unknown {label} index", self.span(number))
+                template = templates[slot]
+            else:
+                template = _EXTHDR_FIELDS[" ".join(tokens)]
+        return ExtensionHeaderExpression(protocol, *template, self.span(node),
+                                         raw_type=_EXTHDR_TYPES[protocol], flags=flags)
+
     def header(self, node):
+        protocol = _HEADER_PROTOCOLS[node.data]
+        if protocol in _EXTHDR_TYPES:
+            return self.extension_header(node)
+
         tokens = tuple(_tokens(node))
         if tokens[:2] == ("ip", "option"):
             option = tokens[2]
@@ -1171,31 +1240,19 @@ class _Actions:
         if tokens[:2] == ("sctp", "chunk"):
             return self.sctp_chunk(node)
 
-        if node.data == "rt0_hdr_expr":
-            number = node.children[1].children[2]
-            # Bison computes RT0HDR_ADDR_1 + index - 1, then
-            # exthdr_expr_alloc takes a uint8_t template index.
-            slot = (1 + self.number(number)) & 0xff
-            if slot == 1:
-                return HeaderExpression("exthdr_rt0", "RT0HDR_RESERVED", 32, 8,
-                                        "integer", self.span(node))
-            if slot not in (2, 3):
-                raise SemanticError("unknown rt0 address index", self.span(number))
-            key = "RT0HDR_ADDR_1" if slot == 2 else "RT0HDR_ADDR_1 + 1"
-            return HeaderExpression("exthdr_rt0", key, 64 + 128 * (slot - 2),
-                                    128, "ipv6_addr", self.span(node))
-
         key, offset, bits = _HEADER_FIELDS[" ".join(tokens)]
         datatype = _HEADER_DATATYPES.get(key)
         if datatype is None:
             term = DatatypeTerm("payload_expr", tokens)
             datatype = resolve_datatype(term, "typeof", None, map_value=False)
-        return HeaderExpression(_HEADER_PROTOCOLS[node.data], key, offset, bits, datatype, self.span(node),
+        return HeaderExpression(protocol, key, offset, bits, datatype, self.span(node),
                                 is_raw=node.data == "th_hdr_expr")
 
     def core_value(self, node):
         span = self.span(node)
         first = node.children[0]
+        if node.data == "exthdr_exists_expr":
+            return self.extension_header(node)
         if node.data in _HEADER_PROTOCOLS:
             return self.header(node)
         if node.data == "initializer_expr":
@@ -1270,7 +1327,7 @@ class _Actions:
                 child, = node.children
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
             if node.data in _HEADER_PROTOCOLS or node.data in {
-                "initializer_expr", "meta_expr", "fib_expr", "osf_expr",
+                "exthdr_exists_expr", "initializer_expr", "meta_expr", "fib_expr", "osf_expr",
                 "socket_expr", "tunnel_expr", "numgen_expr",
                 "xfrm_expr", "rt_expr", "ct_expr", "payload_raw_expr",
                 "symbol_expr", "set_ref_symbol_expr", "integer_expr",
@@ -1436,6 +1493,8 @@ class _Actions:
             bits = 32 if state.datatype == "integer" else datatype_width(state.datatype)
             order = "host" if state.key == "NFT_XFRM_KEY_REQID" else "big"
             return DatatypeAtom(" ".join(tokens), state.datatype, bits, order, state.span, term)
+        if syntax == "exthdr_exists_expr":
+            return DatatypeAtom(" ".join(tokens), "boolean", 1, None, self.span(expr), term)
         if syntax == "rt_expr":
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
         elif syntax in {"payload_expr", "exthdr_expr"} and expr.children[0].data in _HEADER_PROTOCOLS:
