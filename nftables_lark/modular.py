@@ -252,6 +252,19 @@ class IpOptionExpression:
     byteorder: str = "big"
 
 
+@dataclass(frozen=True)
+class TcpOptionExpression:
+    kind: int
+    field: str
+    offset: int
+    bits: int
+    datatype: str
+    flags: int
+    span: SourceSpan
+    byteorder: str = "big"
+    is_raw: bool = False
+
+
 # Bit offsets are relative to the selected header, including inner headers.
 _HEADER_PROTOCOLS = {
     "eth_hdr_expr": "proto_eth", "vlan_hdr_expr": "proto_vlan",
@@ -260,6 +273,7 @@ _HEADER_PROTOCOLS = {
     "ip6_hdr_expr": "proto_ip6", "icmp6_hdr_expr": "proto_icmp6",
     "auth_hdr_expr": "proto_ah", "esp_hdr_expr": "proto_esp", "comp_hdr_expr": "proto_comp",
     "udp_hdr_expr": "proto_udp", "udplite_hdr_expr": "proto_udplite",
+    "tcp_hdr_expr": "proto_tcp",
 }
 _HEADER_FIELDS = {
     "ether daddr": ("ETHHDR_DADDR", 0, 48),
@@ -340,6 +354,16 @@ _HEADER_FIELDS = {
     "udplite dport": ("UDPHDR_DPORT", 16, 16),
     "udplite csumcov": ("UDPHDR_LENGTH", 32, 16),
     "udplite checksum": ("UDPHDR_CHECKSUM", 48, 16),
+    "tcp sport": ("TCPHDR_SPORT", 0, 16),
+    "tcp dport": ("TCPHDR_DPORT", 16, 16),
+    "tcp sequence": ("TCPHDR_SEQ", 32, 32),
+    "tcp ackseq": ("TCPHDR_ACKSEQ", 64, 32),
+    "tcp doff": ("TCPHDR_DOFF", 96, 4),
+    "tcp reserved": ("TCPHDR_RESERVED", 100, 4),
+    "tcp flags": ("TCPHDR_FLAGS", 104, 8),
+    "tcp window": ("TCPHDR_WINDOW", 112, 16),
+    "tcp checksum": ("TCPHDR_CHECKSUM", 128, 16),
+    "tcp urgptr": ("TCPHDR_URGPTR", 144, 16),
 }
 # Native field types for compound keys and fields where the legacy
 # datatype resolver uses generic integers or different spellings.
@@ -357,6 +381,61 @@ _IP_OPTION_FIELDS = {
     "ptr": ("IPOPT_FIELD_PTR", 16, 8, "integer"),
     "addr": ("IPOPT_FIELD_ADDR_0", 24, 32, "ipv4_addr"),
 }
+# tcpopt_expr_alloc and tcpopt_init_raw use these internal kind and field
+# indices. SACK1-3 are out-of-band aliases that select later SACK pairs.
+_TCP_OPTION_KINDS = {
+    "ECHO": 8, "EOL": 0, "FASTOPEN": 34, "MD5SIG": 19, "MPTCP": 30,
+    "MSS": 2, "NOP": 1, "SACK_PERM": 4, "TIMESTAMP": 8, "WINDOW": 3,
+    "SACK": 5, "SACK0": 5, "SACK1": 256, "SACK2": 257, "SACK3": 258,
+}
+_TCP_OPTION_FIELD_INDEX = {
+    "LENGTH": 1, "SIZE": 2, "LEFT": 2, "RIGHT": 3, "COUNT": 2,
+    "TSVAL": 2, "TSECR": 3, "SUBTYPE": 2,
+}
+_TCP_OPTION_COMMON_FIELDS = (
+    ("TCPOPT_COMMON_KIND", 0, 8, "integer"),
+    ("TCPOPT_COMMON_LENGTH", 8, 8, "integer"),
+)
+_TCP_OPTION_DESCRIPTORS = {
+    0: (("TCPOPT_COMMON_KIND", 0, 8, "integer"),),
+    1: (("TCPOPT_COMMON_KIND", 0, 8, "integer"),),
+    2: (
+        ("TCPOPT_MAXSEG_KIND", 0, 8, "integer"),
+        ("TCPOPT_MAXSEG_LENGTH", 8, 8, "integer"),
+        ("TCPOPT_MAXSEG_SIZE", 16, 16, "integer"),
+    ),
+    3: (
+        ("TCPOPT_WINDOW_KIND", 0, 8, "integer"),
+        ("TCPOPT_WINDOW_LENGTH", 8, 8, "integer"),
+        ("TCPOPT_WINDOW_COUNT", 16, 8, "integer"),
+    ),
+    4: _TCP_OPTION_COMMON_FIELDS,
+    5: (
+        ("TCPOPT_SACK_KIND", 0, 8, "integer"),
+        ("TCPOPT_SACK_LENGTH", 8, 8, "integer"),
+        ("TCPOPT_SACK_LEFT", 16, 32, "integer"),
+        ("TCPOPT_SACK_RIGHT", 48, 32, "integer"),
+        ("TCPOPT_SACK_LEFT1", 80, 32, "integer"),
+        ("TCPOPT_SACK_RIGHT1", 112, 32, "integer"),
+        ("TCPOPT_SACK_LEFT2", 144, 32, "integer"),
+        ("TCPOPT_SACK_RIGHT2", 176, 32, "integer"),
+        ("TCPOPT_SACK_LEFT3", 208, 32, "integer"),
+        ("TCPOPT_SACK_RIGHT3", 240, 32, "integer"),
+    ),
+    8: (
+        ("TCPOPT_TS_KIND", 0, 8, "integer"),
+        ("TCPOPT_TS_LENGTH", 8, 8, "integer"),
+        ("TCPOPT_TS_TSVAL", 16, 32, "integer"),
+        ("TCPOPT_TS_TSECR", 48, 32, "integer"),
+    ),
+    19: _TCP_OPTION_COMMON_FIELDS,
+    30: (
+        ("TCPOPT_MPTCP_KIND", 0, 8, "integer"),
+        ("TCPOPT_MPTCP_LENGTH", 8, 8, "integer"),
+        ("TCPOPT_MPTCP_SUBTYPE", 16, 4, "integer"),
+    ),
+    34: _TCP_OPTION_COMMON_FIELDS,
+}
 _NFT_EXTHDR_F_PRESENT = 1
 
 
@@ -368,7 +447,7 @@ _OSF_TTL = {"loose": 1, "skip": 2}
 _Expression = (CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
                | SocketExpression | TunnelExpression | NumgenExpression
                | XfrmExpression | RouteExpression | CtExpression | RawPayloadExpression
-               | HeaderExpression | IpOptionExpression)
+               | HeaderExpression | IpOptionExpression | TcpOptionExpression)
 
 _MAX_EXPR_LEN_BITS = 512
 _PAYLOAD_BASES = {
@@ -821,6 +900,75 @@ class _Actions:
         return RawPayloadExpression(_PAYLOAD_BASES[spelling], start, self.raw_length(length),
                                     self.span(node))
 
+    def tcp_option_kind(self, node):
+        while isinstance(node, Tree) and node.data in {"tcp_hdr_option_type", "tcp_hdr_option_sack"}:
+            node, = node.children
+        if node.type == "NUM":
+            kind = self.number(node)
+            if kind > 255:
+                raise SemanticError("value too large", self.span(node))
+            return kind
+        return _TCP_OPTION_KINDS[node.type]
+
+    def tcp_option_field_index(self, node):
+        token = node if isinstance(node, Token) else next(node.scan_values(
+            lambda item: isinstance(item, Token)))
+        return _TCP_OPTION_FIELD_INDEX[token.type]
+
+    @staticmethod
+    def normalize_tcp_option(kind, field):
+        if kind in {256, 257, 258}:
+            pair = kind - 255
+            kind = 5
+            if field in {2, 3}:
+                field += 2 * pair
+        return kind, field
+
+    def tcp_option_alloc(self, kind, field, node, flags=0):
+        kind, field = self.normalize_tcp_option(kind, field)
+        fields = _TCP_OPTION_DESCRIPTORS.get(kind)
+        if fields is None:
+            if kind > 255:
+                raise SemanticError("Could not find a tcp option template", self.span(node.children[0]))
+            if field in {0, 1}:
+                key, offset, bits, datatype = _TCP_OPTION_COMMON_FIELDS[field]
+            else:
+                key, offset, bits, datatype = "TCPOPT_UNKNOWN", 0, 8, "integer"
+        else:
+            if field >= len(fields):
+                raise SemanticError("Could not find a tcp option template", self.span(node.children[0]))
+            key, offset, bits, datatype = fields[field]
+        return TcpOptionExpression(kind, key, offset, bits, datatype, flags,
+                                   self.span(node))
+
+    def tcp_option(self, node):
+        children = node.children
+        if len(children) == 3:
+            if children[2].data == "tcp_hdr_option_type":
+                kind = self.tcp_option_kind(children[2])
+                return self.tcp_option_alloc(kind, 0, node, _NFT_EXTHDR_F_PRESENT)
+            kind_node, field_node = children[2].children
+            kind = self.tcp_option_kind(kind_node)
+            field = self.tcp_option_field_index(field_node)
+            return self.tcp_option_alloc(kind, field, node)
+
+        # TCP option @<type>,<offset>,<length> (tcpopt_init_raw).
+        raw_kind = self.tcp_option_kind(children[3])
+        initial = self.tcp_option_alloc(raw_kind, 0, node)
+        offset_token = children[5]
+        length_node = children[7]
+        offset = self.number(offset_token) & 0xffffffff
+        bits = self.raw_length(length_node)
+        fields = _TCP_OPTION_DESCRIPTORS.get(raw_kind & 0xff)
+        if fields is not None:
+            match = next((item for item in fields if item[1] == offset and item[2] == bits), None)
+            if match is not None:
+                key, _, _, datatype = match
+                return TcpOptionExpression(initial.kind, key, offset, bits, datatype, 0,
+                                           self.span(node), is_raw=True)
+        return TcpOptionExpression(initial.kind, "TCPOPT_UNKNOWN", offset, bits, "integer", 0,
+                                   self.span(node), is_raw=True)
+
     def header(self, node):
         tokens = tuple(_tokens(node))
         if tokens[:2] == ("ip", "option"):
@@ -832,6 +980,8 @@ class _Actions:
             flags = _NFT_EXTHDR_F_PRESENT if field == "type" else 0
             return IpOptionExpression("IPOPT_" + option.upper(), key, offset, bits, datatype,
                                       flags, self.span(node))
+        if tokens[:2] == ("tcp", "option"):
+            return self.tcp_option(node)
 
         key, offset, bits = _HEADER_FIELDS[" ".join(tokens)]
         datatype = _HEADER_DATATYPES.get(key)
@@ -1087,6 +1237,10 @@ class _Actions:
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
         elif syntax == "payload_expr" and expr.children[0].data in _HEADER_PROTOCOLS:
             header = self.header(expr.children[0])
+            if isinstance(header, TcpOptionExpression) and \
+                    header.flags & _NFT_EXTHDR_F_PRESENT:
+                return DatatypeAtom(" ".join(tokens), "boolean", 1, None,
+                                    header.span, term)
             return DatatypeAtom(" ".join(tokens), header.datatype, header.bits, header.byteorder,
                                 header.span, term)
         elif syntax == "payload_expr" and len(tokens) != 2:

@@ -1,15 +1,66 @@
-# Project handoff · 2026-12-21
+# Project handoff · 2026-12-22
 
-**Batch 16-08 implemented on the opt-in modular path.** Resume with
-[batch 16-09](doc/compiler/semantic-batches.md#16-09--16_expr_selectors--25-actions)
+**Batch 16-09 implemented on the opt-in modular path.** Resume with
+[batch 16-10](doc/compiler/semantic-batches.md#16-10--16_expr_selectors--24-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
 
 **Testing cadence from 16-08 onward.** Run focused regressions for every
 batch. Run the broader suite excluding the CLI every fifth batch chat.
-The last run was 16-08. Count the next batch chat as 1 of 5 and carry
-the count forward in this handoff. With one batch per chat, the next
-broader run falls on 16-13.
+The last broader run was 16-08. The next batch chat, 16-10, counts as
+2 of 5. With one batch per chat, the next broader run falls on 16-13.
+
+## Batch 16-09 · 2026-12-22
+
+The [modular parser](nftables_lark/modular.py) now returns `HeaderExpression`
+for all ten TCP header fields and `TcpOptionExpression` for TCP option
+presence, kind-and-field and raw `@type,offset,length` selectors. Inner
+Ethernet, VLAN, ARP and IPv4/TCP selectors remain relative to their own
+header through GRE, GRETAP, VXLAN and GENEVE nesting.
+
+```python
+from nftables_lark import parse_modular
+
+option, = parse_modular("describe tcp option sack2 right").expressions
+assert (option.kind, option.field, option.offset, option.bits) == (
+    5, "TCPOPT_SACK_RIGHT2", 176, 32)
+raw, = parse_modular("describe tcp option @ 2 , 16 , 16").expressions
+assert (raw.field, raw.offset, raw.bits) == (
+    "TCPOPT_MAXSEG_SIZE", 16, 16)
+assert raw.is_raw
+```
+
+### Action inventory
+
+The [five productions and 25 explicit actions](doc/compiler/semantic-batches.md#16-09--16_expr_selectors--25-actions)
+are covered by the [TCP header regressions](tests/test_modular_tcp_headers.py).
+`_HEADER_PROTOCOLS`, `_HEADER_FIELDS`, `_TCP_OPTION_KINDS`,
+`_TCP_OPTION_FIELD_INDEX` and `_TCP_OPTION_DESCRIPTORS` supply protocol
+identity, offsets, widths, datatypes and template keys. The existing
+scanner closes the TCP scope; no grammar, corpus or default parser files
+changed.
+
+| Bison alternatives | Implementation and regression coverage |
+| --- | --- |
+| `tcp_hdr_expr` 1 and `tcp_hdr_field` 1–10 | Ports are 16-bit `inet_service`; sequence/acknowledgement are 32-bit; doff and reserved are 4-bit; flags are 8-bit `tcp_flag`; window/checksum/urgent pointer are 16-bit integers. |
+| `tcp_hdr_expr` 2 and `tcp_hdr_option_type` 1–12 | Presence resolves the kind field at offset 0 with `flags=1`; ECHO and TIMESTAMP share kind 8. Numeric kinds above 255 fail at the number token. |
+| `tcp_hdr_expr` 3, `tcp_hdr_option_kind_and_field` 1–6 and `tcp_hdr_option_sack` 1–5 | Kind-and-field maps maximum segment, SACK pairs, window count, timestamp values and MPTCP subtype; SACK1–3 select later pairs through 240/256 bits. EOL/NOP length requests report `Could not find a tcp option template` at `tcp`. |
+| `tcp_hdr_expr` 4 | Raw options share `payload_raw_len` validation and 512-bit limit, narrow offsets to 32 bits and raw types to 8 bits after SACK normalization, then match descriptor templates by offset and length. |
+| `inner_eth_expr` — | Verified inner Ethernet/VLAN/ARP and TCP fields/options under GRETAP, GRE, VXLAN and GENEVE. |
+
+### Verification for 16-09
+
+- Focused modular suite at completion passed 786 tests including 86
+  [new TCP cases](tests/test_modular_tcp_headers.py). Coverage includes
+  all option kinds and fields, raw template matching and unmatched slices,
+  sub-byte widths, invalid syntax neighbors, `typeof`, inner headers,
+  included-file locations and an emission round trip.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt) (27 accepted, 60 rejected).
+- No host rules were applied. Per the testing cadence this was focused
+  modular verification rather than the broader suite.
+
+19 of 54 semantic batches are complete.
 
 ## Batch 16-08 · 2026-12-21
 

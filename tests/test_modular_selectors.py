@@ -84,7 +84,8 @@ map t v { typeof tcp dport : verdict; }''')
     assert (queue.datatype, queue.bits, queue.byteorder) == ("queue", 16, "host")
     assert verdict.datatype == "verdict"
     assert verdict.verdict.code == 1 and not verdict.verdict.constant
-    assert result.expressions == ()
+    ports = [expr for expr in result.expressions if expr.key == "TCPHDR_DPORT"]
+    assert len(ports) == 2
 
 
 @pytest.mark.parametrize("source,phrase,word", [
