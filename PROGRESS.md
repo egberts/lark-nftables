@@ -1,14 +1,65 @@
 # Project handoff · 2026-12-22
 
-**Batch 16-09 implemented on the opt-in modular path.** Resume with
-[batch 16-10](doc/compiler/semantic-batches.md#16-10--16_expr_selectors--24-actions)
+**Batches 16-09 and 16-10 implemented on the opt-in modular path.** Resume
+with [batch 16-11](doc/compiler/semantic-batches.md#16-11--16_expr_selectors--34-actions)
 in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
 
 **Testing cadence from 16-08 onward.** Run focused regressions for every
 batch. Run the broader suite excluding the CLI every fifth batch chat.
-The last broader run was 16-08. The next batch chat, 16-10, counts as
-2 of 5. With one batch per chat, the next broader run falls on 16-13.
+The last broader run was 16-08. Batch chats 16-09 and 16-10 count
+as 2 of 5. With one batch per chat, the next broader run falls on 16-13.
+
+## Batch 16-10 · 2026-12-22
+
+The [modular parser](nftables_lark/modular.py) now returns
+`DccpOptionExpression` for DCCP option presence selectors and projects
+all three DCCP header fields as `HeaderExpression`. The TCP option
+helper productions are implemented through `TcpOptionExpression` and
+the shared option tables. Callers unpacking `expressions` by position
+should expect the selector before its comparison value or `exists`
+boolean.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular(
+    "map inet t m { typeof dccp type : dccp option 255; }")
+header, option = result.expressions
+assert (header.key, header.offset, header.bits, header.datatype) == (
+    "DCCPHDR_TYPE", 67, 4, "dccp_pkttype")
+assert (option.type, option.kind, option.flags) == (255, 128, 1)
+assert result.declarations[0].value.value[0].datatype == "boolean"
+```
+
+### Action inventory
+
+The [eight productions and 24 explicit actions](doc/compiler/semantic-batches.md#16-10--16_expr_selectors--24-actions)
+are covered by the [TCP option regressions](tests/test_modular_tcp_headers.py)
+and [DCCP regressions](tests/test_modular_dccp_headers.py). No grammar,
+corpus or default parser files changed.
+
+| Bison alternatives | Implementation and regression coverage |
+| --- | --- |
+| `tcp_hdr_option_type` 1–12 | All named kinds, numeric kinds in decimal and hexadecimal, and the 8-bit upper limit reported at the number token. |
+| `tcpopt_field_sack` 1–2 and `tcpopt_field_maxseg` 1 / `tcpopt_field_mptcp` 1 | Left/right SACK pairs, including SACK1–3 shifted pairs, plus maximum-segment size and MPTCP subtype. |
+| `tcpopt_field_window` 1 and `tcpopt_field_tsopt` 1–2 | Window count and both timestamp fields. `tcp_hdr_option_kind_and_field` also supports the shared `length` field and rejects EOL/NOP length templates. |
+| `dccp_hdr_expr` 1 and `dccp_hdr_field` 1–3 | Service ports use `inet_service`; the 4-bit type field sits at bit 67 and uses `dccp_pkttype`. |
+| `dccp_hdr_expr` 2 | Numeric option types fold into native descriptor kinds: 3–31 to 3, 45–127 to 45, and 128–255 to 128. Values above 255 fail with `value too large` at `dccp`; all descriptors share the `DCCPOPT_FIELD_TYPE` template. |
+
+### Verification for 16-10
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed 822 tests including 36 [new DCCP cases](tests/test_modular_dccp_headers.py).
+  Coverage includes descriptor-range folding, numeric spellings and errors,
+  nested tunnel headers, included-file locations, `typeof` presence
+  (`boolean`, 1 bit) and an emission round trip.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt): 27 accepted, 60 rejected.
+- No host rules were applied. Per the testing cadence this was focused
+  modular verification; the next broader run falls on 16-13.
+
+20 of 54 semantic batches are complete.
 
 ## Batch 16-09 · 2026-12-22
 

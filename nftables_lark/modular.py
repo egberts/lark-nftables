@@ -265,6 +265,19 @@ class TcpOptionExpression:
     is_raw: bool = False
 
 
+@dataclass(frozen=True)
+class DccpOptionExpression:
+    type: int
+    kind: int
+    field: str
+    offset: int
+    bits: int
+    datatype: str
+    flags: int
+    span: SourceSpan
+    byteorder: str = "big"
+
+
 # Bit offsets are relative to the selected header, including inner headers.
 _HEADER_PROTOCOLS = {
     "eth_hdr_expr": "proto_eth", "vlan_hdr_expr": "proto_vlan",
@@ -273,7 +286,7 @@ _HEADER_PROTOCOLS = {
     "ip6_hdr_expr": "proto_ip6", "icmp6_hdr_expr": "proto_icmp6",
     "auth_hdr_expr": "proto_ah", "esp_hdr_expr": "proto_esp", "comp_hdr_expr": "proto_comp",
     "udp_hdr_expr": "proto_udp", "udplite_hdr_expr": "proto_udplite",
-    "tcp_hdr_expr": "proto_tcp",
+    "tcp_hdr_expr": "proto_tcp", "dccp_hdr_expr": "proto_dccp",
 }
 _HEADER_FIELDS = {
     "ether daddr": ("ETHHDR_DADDR", 0, 48),
@@ -364,6 +377,11 @@ _HEADER_FIELDS = {
     "tcp window": ("TCPHDR_WINDOW", 112, 16),
     "tcp checksum": ("TCPHDR_CHECKSUM", 128, 16),
     "tcp urgptr": ("TCPHDR_URGPTR", 144, 16),
+    "dccp sport": ("DCCPHDR_SPORT", 0, 16),
+    "dccp dport": ("DCCPHDR_DPORT", 16, 16),
+    # The four-bit type field follows the 8-bit data offset and reserved
+    # bits at the start of the third 32-bit word.
+    "dccp type": ("DCCPHDR_TYPE", 67, 4),
 }
 # Native field types for compound keys and fields where the legacy
 # datatype resolver uses generic integers or different spellings.
@@ -392,6 +410,17 @@ _TCP_OPTION_FIELD_INDEX = {
     "LENGTH": 1, "SIZE": 2, "LEFT": 2, "RIGHT": 3, "COUNT": 2,
     "TSVAL": 2, "TSECR": 3, "SUBTYPE": 2,
 }
+# dccpopt_find_desc folds the wire option type into the descriptor that
+# owns the shared 8-bit type template.
+def _dccp_option_kind(kind):
+    if 3 <= kind <= 31:
+        return 3
+    if 45 <= kind <= 127:
+        return 45
+    if kind >= 128:
+        return 128
+    return kind
+
 _TCP_OPTION_COMMON_FIELDS = (
     ("TCPOPT_COMMON_KIND", 0, 8, "integer"),
     ("TCPOPT_COMMON_LENGTH", 8, 8, "integer"),
@@ -447,7 +476,8 @@ _OSF_TTL = {"loose": 1, "skip": 2}
 _Expression = (CoreExpression | Verdict | FibExpression | OsfExpression | MetaExpression
                | SocketExpression | TunnelExpression | NumgenExpression
                | XfrmExpression | RouteExpression | CtExpression | RawPayloadExpression
-               | HeaderExpression | IpOptionExpression | TcpOptionExpression)
+               | HeaderExpression | IpOptionExpression | TcpOptionExpression
+               | DccpOptionExpression)
 
 _MAX_EXPR_LEN_BITS = 512
 _PAYLOAD_BASES = {
@@ -969,6 +999,15 @@ class _Actions:
         return TcpOptionExpression(initial.kind, "TCPOPT_UNKNOWN", offset, bits, "integer", 0,
                                    self.span(node), is_raw=True)
 
+    def dccp_option(self, node):
+        kind = self.number(node.children[2])
+        if kind > 255:
+            # Bison reports the first token of dccp_hdr_expr, not the number.
+            raise SemanticError("value too large", self.span(node.children[0]))
+        return DccpOptionExpression(kind, _dccp_option_kind(kind), "DCCPOPT_FIELD_TYPE",
+                                    0, 8, "integer", _NFT_EXTHDR_F_PRESENT,
+                                    self.span(node))
+
     def header(self, node):
         tokens = tuple(_tokens(node))
         if tokens[:2] == ("ip", "option"):
@@ -982,6 +1021,8 @@ class _Actions:
                                       flags, self.span(node))
         if tokens[:2] == ("tcp", "option"):
             return self.tcp_option(node)
+        if tokens[:2] == ("dccp", "option"):
+            return self.dccp_option(node)
 
         key, offset, bits = _HEADER_FIELDS[" ".join(tokens)]
         datatype = _HEADER_DATATYPES.get(key)
@@ -1237,7 +1278,7 @@ class _Actions:
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
         elif syntax == "payload_expr" and expr.children[0].data in _HEADER_PROTOCOLS:
             header = self.header(expr.children[0])
-            if isinstance(header, TcpOptionExpression) and \
+            if isinstance(header, (TcpOptionExpression, DccpOptionExpression)) and \
                     header.flags & _NFT_EXTHDR_F_PRESENT:
                 return DatatypeAtom(" ".join(tokens), "boolean", 1, None,
                                     header.span, term)
