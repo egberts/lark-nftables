@@ -1,14 +1,75 @@
 # Project handoff · 2026-12-22
 
-**Batches 16-09 and 16-10 implemented on the opt-in modular path.** Resume
-with [batch 16-11](doc/compiler/semantic-batches.md#16-11--16_expr_selectors--34-actions)
+**Batches 16-09 through 16-11 implemented on the opt-in modular path.** Resume
+with [batch 16-12](doc/compiler/semantic-batches.md#16-12--16_expr_selectors--32-actions)
 in the [implementation plan](doc/IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
 
 **Testing cadence from 16-08 onward.** Run focused regressions for every
 batch. Run the broader suite excluding the CLI every fifth batch chat.
-The last broader run was 16-08. Batch chats 16-09 and 16-10 count
-as 2 of 5. With one batch per chat, the next broader run falls on 16-13.
+The last broader run was 16-08. Batch chats 16-09, 16-10 and 16-11 count
+as 3 of 5. With one batch per chat, the next broader run falls on 16-13.
+
+## Batch 16-11 · 2026-12-22
+
+The [modular parser](nftables_lark/modular.py) now implements the SCTP chunk
+type and field enum actions and exposes their results through
+`SctpChunkExpression`. To make those actions observable on the modular path,
+SCTP header fields also project as `HeaderExpression` (`proto_sctp`) and all
+SCTP chunk selector templates allocate as `SctpChunkExpression`. Those
+selector allocations are consumer support for this batch; the formal
+`sctp_hdr_expr` and `sctp_chunk_alloc` productions remain in the 16-12
+inventory.
+
+```python
+from nftables_lark import parse_modular
+
+result = parse_modular(
+    "map inet t m { typeof sctp chunk data : sctp chunk init flags; }")
+presence, flags = result.expressions
+assert (presence.type, presence.field, presence.flags) == (
+    0, "SCTP_CHUNK_COMMON_TYPE", 1)
+assert (flags.type, flags.offset, flags.bits) == (
+    1, 8, 8)
+assert result.declarations[0].value.key[0].datatype == "boolean"
+```
+
+### Action inventory
+
+The [five productions and 34 explicit actions](doc/compiler/semantic-batches.md#16-11--16_expr_selectors--34-actions)
+are covered by the [SCTP chunk regressions](tests/test_modular_sctp_chunks.py).
+`_SCTP_CHUNK_TYPES`, the four field-index tables, and the chunk template
+tables supply wire type values, field indices, offsets, widths and template
+keys. No grammar, corpus or default parser files changed.
+
+| Bison alternatives | Implementation and regression coverage |
+| --- | --- |
+| `sctp_chunk_type` 1–18 | All wire chunk types from DATA (0) through ASCONF (193) parse bare as presence selectors with `flags=1` and the common `type` template at offset 0, 8 bits. |
+| `sctp_chunk_common_field` 1–3 | Type, flags and length map to common template indices 0–2 at bits 0/8/16 with widths 8/8/16; explicit fields clear the presence flag. |
+| `sctp_chunk_data_field` 1–4 | Data chunk fields: TSN 32 bits at 32, stream 16 at 64, SSN 16 at 80, PPID 32 at 96. |
+| `sctp_chunk_init_field` 1–5 | Both INIT and INIT-ACK share init tag 32/32, a-rwnd 32/64, outbound streams 16/96, inbound streams 16/112 and initial TSN 32/128. |
+| `sctp_chunk_sack_field` 1–4 | SACK fields: cumulative TSN ack 32/32, a-rwnd 32/64, gap ack blocks 16/96 and duplicate TSNs 16/112. |
+
+`SctpChunkExpression` also covers common-only chunks and the special
+SHUTDOWN, ECNE, CWR, ASCONF-ACK, FORWARD-TSN and ASCONF fields at offset 32,
+32 bits. All template fields use `integer` with big-endian byte order; the
+four SCTP header fields are service ports at bits 0/16 plus vtag 32/32 and
+checksum 32/64.
+
+### Verification for 16-11
+
+- `.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed 905 tests including 83 [new SCTP cases](tests/test_modular_sctp_chunks.py).
+  Coverage includes every enum spelling, common-only and special chunks,
+  header fields, invalid syntax neighbors, inner tunnel selectors, `typeof`
+  presence (`boolean`, 1 bit), statement ownership, included-file locations
+  and an emission round trip.
+- `tools.batch_grammar.main()` returned 1 with output identical to the
+  [baseline](reports/modular-batches.txt): 27 accepted, 60 rejected.
+- No host rules were applied. Per the testing cadence this was focused
+  modular verification; the next broader run falls on 16-13.
+
+21 of 54 semantic batches are complete.
 
 ## Batch 16-10 · 2026-12-22
 

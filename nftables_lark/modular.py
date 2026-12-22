@@ -278,6 +278,18 @@ class DccpOptionExpression:
     byteorder: str = "big"
 
 
+@dataclass(frozen=True)
+class SctpChunkExpression:
+    type: int
+    field: str
+    offset: int
+    bits: int
+    datatype: str
+    flags: int
+    span: SourceSpan
+    byteorder: str = "big"
+
+
 # Bit offsets are relative to the selected header, including inner headers.
 _HEADER_PROTOCOLS = {
     "eth_hdr_expr": "proto_eth", "vlan_hdr_expr": "proto_vlan",
@@ -287,6 +299,7 @@ _HEADER_PROTOCOLS = {
     "auth_hdr_expr": "proto_ah", "esp_hdr_expr": "proto_esp", "comp_hdr_expr": "proto_comp",
     "udp_hdr_expr": "proto_udp", "udplite_hdr_expr": "proto_udplite",
     "tcp_hdr_expr": "proto_tcp", "dccp_hdr_expr": "proto_dccp",
+    "sctp_hdr_expr": "proto_sctp",
 }
 _HEADER_FIELDS = {
     "ether daddr": ("ETHHDR_DADDR", 0, 48),
@@ -382,6 +395,10 @@ _HEADER_FIELDS = {
     # The four-bit type field follows the 8-bit data offset and reserved
     # bits at the start of the third 32-bit word.
     "dccp type": ("DCCPHDR_TYPE", 67, 4),
+    "sctp sport": ("SCTPHDR_SPORT", 0, 16),
+    "sctp dport": ("SCTPHDR_DPORT", 16, 16),
+    "sctp vtag": ("SCTPHDR_VTAG", 32, 32),
+    "sctp checksum": ("SCTPHDR_CHECKSUM", 64, 32),
 }
 # Native field types for compound keys and fields where the legacy
 # datatype resolver uses generic integers or different spellings.
@@ -465,6 +482,75 @@ _TCP_OPTION_DESCRIPTORS = {
     ),
     34: _TCP_OPTION_COMMON_FIELDS,
 }
+# sctp_chunk.h wire chunk types and per-chunk template field indices.
+_SCTP_CHUNK_TYPES = {
+    "DATA": 0, "INIT": 1, "INIT_ACK": 2, "SACK": 3,
+    "HEARTBEAT": 4, "HEARTBEAT_ACK": 5, "ABORT": 6, "SHUTDOWN": 7,
+    "SHUTDOWN_ACK": 8, "ERROR": 9, "COOKIE_ECHO": 10, "COOKIE_ACK": 11,
+    "ECNE": 12, "CWR": 13, "SHUTDOWN_COMPLETE": 14,
+    "ASCONF_ACK": 128, "FORWARD_TSN": 192, "ASCONF": 193,
+}
+_SCTP_CHUNK_COMMON_FIELDS = {"TYPE": 0, "FLAGS": 1, "LENGTH": 2}
+_SCTP_CHUNK_DATA_FIELDS = {"TSN": 3, "STREAM": 4, "SSN": 5, "PPID": 6}
+_SCTP_CHUNK_INIT_FIELDS = {
+    "INIT_TAG": 3, "A_RWND": 4, "NUM_OSTREAMS": 5,
+    "NUM_ISTREAMS": 6, "INIT_TSN": 7,
+}
+_SCTP_CHUNK_SACK_FIELDS = {
+    "CUM_TSN_ACK": 3, "A_RWND": 4, "NUM_GACK_BLOCKS": 5,
+    "NUM_DUP_TSNS": 6,
+}
+_SCTP_CHUNK_SPECIAL_FIELDS = {
+    "CUM_TSN_ACK": 3, "LOWEST_TSN": 3, "SEQNO": 3, "NEW_CUM_TSN": 3,
+}
+_SCTP_CHUNK_COMMON_TEMPLATES = (
+    ("SCTP_CHUNK_COMMON_TYPE", 0, 8, "integer"),
+    ("SCTP_CHUNK_COMMON_FLAGS", 8, 8, "integer"),
+    ("SCTP_CHUNK_COMMON_LENGTH", 16, 16, "integer"),
+)
+_SCTP_CHUNK_DATA_TEMPLATES = (
+    ("SCTP_CHUNK_DATA_TSN", 32, 32, "integer"),
+    ("SCTP_CHUNK_DATA_STREAM", 64, 16, "integer"),
+    ("SCTP_CHUNK_DATA_SSN", 80, 16, "integer"),
+    ("SCTP_CHUNK_DATA_PPID", 96, 32, "integer"),
+)
+_SCTP_CHUNK_INIT_TEMPLATES = (
+    ("SCTP_CHUNK_INIT_TAG", 32, 32, "integer"),
+    ("SCTP_CHUNK_INIT_RWND", 64, 32, "integer"),
+    ("SCTP_CHUNK_INIT_OSTREAMS", 96, 16, "integer"),
+    ("SCTP_CHUNK_INIT_ISTREAMS", 112, 16, "integer"),
+    ("SCTP_CHUNK_INIT_TSN", 128, 32, "integer"),
+)
+_SCTP_CHUNK_SACK_TEMPLATES = (
+    ("SCTP_CHUNK_SACK_CTSN_ACK", 32, 32, "integer"),
+    ("SCTP_CHUNK_SACK_RWND", 64, 32, "integer"),
+    ("SCTP_CHUNK_SACK_GACK_BLOCKS", 96, 16, "integer"),
+    ("SCTP_CHUNK_SACK_DUP_TSNS", 112, 16, "integer"),
+)
+_SCTP_CHUNK_SHUTDOWN_TEMPLATES = _SCTP_CHUNK_COMMON_TEMPLATES + (
+    ("SCTP_CHUNK_SHUTDOWN_CTSN_ACK", 32, 32, "integer"),
+)
+_SCTP_CHUNK_ECNE_CWR_TEMPLATES = _SCTP_CHUNK_COMMON_TEMPLATES + (
+    ("SCTP_CHUNK_ECNE_CWR_MIN_TSN", 32, 32, "integer"),
+)
+_SCTP_CHUNK_ASCONF_TEMPLATES = _SCTP_CHUNK_COMMON_TEMPLATES + (
+    ("SCTP_CHUNK_ASCONF_SEQNO", 32, 32, "integer"),
+)
+_SCTP_CHUNK_FORWARD_TSN_TEMPLATES = _SCTP_CHUNK_COMMON_TEMPLATES + (
+    ("SCTP_CHUNK_FORWARD_TSN_NCTSN", 32, 32, "integer"),
+)
+_SCTP_CHUNK_TEMPLATES = {
+    0: _SCTP_CHUNK_COMMON_TEMPLATES + _SCTP_CHUNK_DATA_TEMPLATES,
+    1: _SCTP_CHUNK_COMMON_TEMPLATES + _SCTP_CHUNK_INIT_TEMPLATES,
+    2: _SCTP_CHUNK_COMMON_TEMPLATES + _SCTP_CHUNK_INIT_TEMPLATES,
+    3: _SCTP_CHUNK_COMMON_TEMPLATES + _SCTP_CHUNK_SACK_TEMPLATES,
+    7: _SCTP_CHUNK_SHUTDOWN_TEMPLATES,
+    12: _SCTP_CHUNK_ECNE_CWR_TEMPLATES,
+    13: _SCTP_CHUNK_ECNE_CWR_TEMPLATES,
+    128: _SCTP_CHUNK_ASCONF_TEMPLATES,
+    192: _SCTP_CHUNK_FORWARD_TSN_TEMPLATES,
+    193: _SCTP_CHUNK_ASCONF_TEMPLATES,
+}
 _NFT_EXTHDR_F_PRESENT = 1
 
 
@@ -477,7 +563,7 @@ _Expression = (CoreExpression | Verdict | FibExpression | OsfExpression | MetaEx
                | SocketExpression | TunnelExpression | NumgenExpression
                | XfrmExpression | RouteExpression | CtExpression | RawPayloadExpression
                | HeaderExpression | IpOptionExpression | TcpOptionExpression
-               | DccpOptionExpression)
+               | DccpOptionExpression | SctpChunkExpression)
 
 _MAX_EXPR_LEN_BITS = 512
 _PAYLOAD_BASES = {
@@ -1008,6 +1094,49 @@ class _Actions:
                                     0, 8, "integer", _NFT_EXTHDR_F_PRESENT,
                                     self.span(node))
 
+    @staticmethod
+    def sctp_chunk_enum(node, values):
+        token = node if isinstance(node, Token) else next(node.scan_values(
+            lambda item: isinstance(item, Token)))
+        return values[token.type]
+
+    def sctp_chunk_type(self, node):
+        return self.sctp_chunk_enum(node, _SCTP_CHUNK_TYPES)
+
+    def sctp_chunk_common_field(self, node):
+        return self.sctp_chunk_enum(node, _SCTP_CHUNK_COMMON_FIELDS)
+
+    def sctp_chunk_data_field(self, node):
+        return self.sctp_chunk_enum(node, _SCTP_CHUNK_DATA_FIELDS)
+
+    def sctp_chunk_init_field(self, node):
+        return self.sctp_chunk_enum(node, _SCTP_CHUNK_INIT_FIELDS)
+
+    def sctp_chunk_sack_field(self, node):
+        return self.sctp_chunk_enum(node, _SCTP_CHUNK_SACK_FIELDS)
+
+    def sctp_chunk(self, node):
+        alloc = next(node.find_data("sctp_chunk_alloc"))
+        first, *rest = alloc.children
+        if isinstance(first, Tree):
+            chunk_type = self.sctp_chunk_type(first)
+        else:
+            chunk_type = _SCTP_CHUNK_TYPES[first.type]
+        if rest:
+            field_node, = rest
+            if isinstance(field_node, Tree):
+                field = getattr(self, field_node.data)(field_node)
+            else:
+                field = _SCTP_CHUNK_SPECIAL_FIELDS[field_node.type]
+            flags = 0
+        else:
+            field = 0
+            flags = _NFT_EXTHDR_F_PRESENT
+        templates = _SCTP_CHUNK_TEMPLATES.get(chunk_type, _SCTP_CHUNK_COMMON_TEMPLATES)
+        key, offset, bits, datatype = templates[field]
+        return SctpChunkExpression(chunk_type, key, offset, bits, datatype,
+                                   flags, self.span(node))
+
     def header(self, node):
         tokens = tuple(_tokens(node))
         if tokens[:2] == ("ip", "option"):
@@ -1023,6 +1152,8 @@ class _Actions:
             return self.tcp_option(node)
         if tokens[:2] == ("dccp", "option"):
             return self.dccp_option(node)
+        if tokens[:2] == ("sctp", "chunk"):
+            return self.sctp_chunk(node)
 
         key, offset, bits = _HEADER_FIELDS[" ".join(tokens)]
         datatype = _HEADER_DATATYPES.get(key)
@@ -1278,7 +1409,8 @@ class _Actions:
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
         elif syntax == "payload_expr" and expr.children[0].data in _HEADER_PROTOCOLS:
             header = self.header(expr.children[0])
-            if isinstance(header, (TcpOptionExpression, DccpOptionExpression)) and \
+            if isinstance(header, (TcpOptionExpression, DccpOptionExpression,
+                                   SctpChunkExpression)) and \
                     header.flags & _NFT_EXTHDR_F_PRESENT:
                 return DatatypeAtom(" ".join(tokens), "boolean", 1, None,
                                     header.span, term)
