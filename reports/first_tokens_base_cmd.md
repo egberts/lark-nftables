@@ -83,4 +83,4 @@ The empty `family_spec` production is reduced on these lookaheads, which is what
 
 For each affected command starter, compare constructed command kinds, object targets and source spans after the action port.
 
-See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../doc/IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

@@ -131,4 +131,4 @@ Shift destinations in direct entry state 54.
 
 For each affected rule starter, compare statement kinds, operand values and action order in ordinary and anonymous chains.
 
-See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../doc/IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

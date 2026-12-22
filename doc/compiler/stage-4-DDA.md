@@ -240,4 +240,4 @@ and values observable outside the analyzed scope.
 
 Map stateful reads and writes from Bison actions to dependency facts. Test a mark assignment followed by a read across a branch merge.
 
-See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

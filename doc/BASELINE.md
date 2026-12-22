@@ -296,4 +296,4 @@ concentrated in the stateful scanner and the semantic-action layer identified in
 
 Retain this historical syntax baseline. Run the same corpus through the numbered modules and record differences in acceptance, AST values, locations and diagnostics before switching parsers.
 
-See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

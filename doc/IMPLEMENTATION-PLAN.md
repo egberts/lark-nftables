@@ -2,7 +2,7 @@
 
 ## Semantic implementation queue
 
-Use the [54 source batches](doc/compiler/semantic-batches.md) as individual
+Use the [54 source batches](compiler/semantic-batches.md) as individual
 implementation tasks. Start with **90-10** as a pilot for secmark and
 synproxy. Capture current behavior first. Revisit the pilot after the
 scanner and declaration work. Batch IDs describe source groups, not priority.
@@ -43,7 +43,7 @@ The following order is suggested for the next development session.
 2. **Triage the original examples.** Test socket level syntax in a match,
    assignment, typeof and describe. Check the scanner spelling of cgroup
    versus cgroupv2. Isolate burst without rate, option length assignment
-   and each meter form in [TODO](TODO). Confirm expected acceptance before
+   and each meter form in [TODO](../TODO.md). Confirm expected acceptance before
    changing the grammar. Keep a negative neighbor for every positive case.
 3. **Verify the AST contract.** Check source spans, identifier kind, scope
    and binding. Compare regular and anonymous chains. Reparse emitted text
@@ -59,7 +59,7 @@ results. A parser fixture cannot verify behavior in another repository.
 
 ## Port all Bison semantic actions to the modular grammar
 
-**Open task.** Cover the entire semantic layer of [parser_bison.y](doc/parser_bison.y).
+**Open task.** Cover the entire semantic layer of [parser_bison.y](parser_bison.y).
 The estimate of roughly 348 items is provisional. Count productions,
 alternatives and actions separately. The historical 486 headers count
 productions only. Use the [grammar provenance](REFERENCES.md) and

@@ -49,7 +49,7 @@ def main():
     print("Source SHA-256 `" + hashlib.sha256(SOURCE.read_bytes()).hexdigest() + "`.\n")
     print(f"{len(rows)} productions, {sum(bool(a) for _, _, a in rows)} with explicit actions, "
           f"{sum(len(a) for _, _, a in rows)} outer action blocks. These are source counts, "
-          "not estimates of missing Python behavior. See the [implementation plan](../../IMPLEMENTATION-PLAN.md) for the workflow.\n")
+          "not estimates of missing Python behavior. See the [implementation plan](../IMPLEMENTATION-PLAN.md) for the workflow.\n")
     print("Each entry lists the production header line and then alternative@action-line pairs. "
           "A dash means review default propagation. The harness supplies `stmt`. "
           "Scanner actions are grouped separately. Keep completion evidence outside this generated index.\n")

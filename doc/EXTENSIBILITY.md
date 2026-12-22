@@ -464,4 +464,4 @@ Use `--` before a filename that looks like an option.
 
 Use the numbered grammar modules for the planned family-by-family port. Start with the existing block audit and record which actions already have tested Python equivalents.
 
-See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

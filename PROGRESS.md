@@ -2,7 +2,7 @@
 
 **Batches 16-09 and 16-10 implemented on the opt-in modular path.** Resume
 with [batch 16-11](doc/compiler/semantic-batches.md#16-11--16_expr_selectors--34-actions)
-in the [implementation plan](IMPLEMENTATION-PLAN.md). The default parser
+in the [implementation plan](doc/IMPLEMENTATION-PLAN.md). The default parser
 continues to use nftables.lark.
 
 **Testing cadence from 16-08 onward.** Run focused regressions for every
@@ -275,7 +275,7 @@ option mappings in 16-07 when checking each option type and field alternative.
   widths for all 29 named fields. Native checks accepted five option
   matches and rejected RA with ptr or addr and RR, LSRR or SSRR with
   value. The diagnostics identified the initial IP token.
-- For the [original assignment example](TODO), the parser accepts
+- For the [original assignment example](TODO.md), the parser accepts
   `ip option ra length set $n` with a prior definition. The extra 15
   before set in the original example is invalid syntax. The isolated
   checker parsed `ip option ra length set 4` but reported “Operation not
@@ -418,7 +418,7 @@ are covered by the [16-03 regressions](tests/test_modular_socket.py).
 | `tunnel_key` 1–2 and `tunnel_expr` 1 | `core_value` projects the path boolean or integer ID. | Both keys, invalid spelling and anonymous chain round trip |
 | `offset_opt` 1–2, `numgen_type` 1–2 and `numgen_expr` 1 | `offset` and `numgen` retain the mode and modulus, defaulting an absent offset to zero. | Both modes, decimal, octal and hexadecimal arguments, narrowing, overflow and emission |
 
-The [original socket question](TODO) is resolved on the modular path.
+The [original socket question](TODO.md) is resolved on the modular path.
 The [scanner](doc/scanner.l#L343) and [Bison production](doc/parser_bison.y#L5621)
 require `socket cgroupv2 level NUM`. It works in a match, assignment,
 `typeof` and `describe`. Bare `cgroup` is a metadata key. Neither
@@ -975,7 +975,7 @@ The available master checkout was at `0ec17da`. The original two-pass
 request is implemented in precompile.py. The repository also contains
 typed rule analysis, IR lowering and optimization, control-flow and execution
 graphs, data dependencies and symbolic IPv4 propagation. See the
-[source map](SOURCE-MAPPING.md) for the corresponding tests.
+[source map](doc/SOURCE-MAPPING.md) for the corresponding tests.
 
 Earlier chat work covered typeof, explicit add/create forms, rename and
 address comments. Recheck those areas against this checkout before claiming
@@ -987,11 +987,11 @@ The handoff retains those notes and leaves the other changes alone.
 
 - `.venv/bin/python -m nftables_lark tests/sample.nft --tree` produced an
   input tree with a table command.
-- The [specification example](PROJECT_SPEC.md) resolved the forward jump.
+- The [specification example](doc/PROJECT_SPEC.md) resolved the forward jump.
   Changing the declaration to c produced an unresolved binding and diagnostic.
   Both documents emitted and reparsed successfully.
 - The local Bison digest differs from the inventory note. See
-  [references](REFERENCES.md) before refreshing reports.
+  [references](doc/REFERENCES.md) before refreshing reports.
 - `.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_precompile.py`
   passed all 18 tests. The same command without the test path ran the full
   suite in 477.69 seconds with 1,298 passed and 5 skipped. This run did
@@ -1003,11 +1003,11 @@ The handoff retains those notes and leaves the other changes alone.
 
 At the earlier baseline, the twelve numbered modules from 00_lexical.lark through 90_s8_top.lark and keyword_contexts.json were present locally and untracked. The active parser still loads nftables.lark. The earlier test results describe that parser. Integration and semantic parity remain open. Use the pending block audit as the first comparison batch.
 
-See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](doc/IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
 
 ## Semantic implementation queue
 
-The [implementation plan](IMPLEMENTATION-PLAN.md) sequences 54 batches.
+The [implementation plan](doc/IMPLEMENTATION-PLAN.md) sequences 54 batches.
 The pilot is recorded above. The source inventory
 covers 486 productions including 56 scanner close rules. It counts 1,218
 explicit action blocks across 440 productions, including shared and C-only work.

@@ -2,6 +2,6 @@ Canonical source: `parser_bison.y` from the user's ChatGPT Library.\nSource SHA-
 
 ## Open task — Bison semantic actions
 
-Pin the source revision of the [contributed grammar](https://github.com/egberts/nft-lark/grammar) and the digest of the Bison file used for the action inventory. Resolve the historical digest discrepancy documented in [references](../REFERENCES.md).
+Pin the source revision of the [contributed grammar](https://github.com/egberts/nft-lark/grammar) and the digest of the Bison file used for the action inventory. Resolve the historical digest discrepancy documented in [references](REFERENCES.md).
 
-See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

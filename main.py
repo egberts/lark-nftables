@@ -22,7 +22,7 @@ import os
 import sys
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.16.7"
 SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parent
 REEXEC_ENV = "NFTABLES_LARK_REEXEC"

@@ -11,7 +11,7 @@ Better  yet, subsume this ChatGPT thread, recap summary into doc/compiler/ subdi
 ## Resume here
 
 The two passes exist. See PROGRESS.md for the current baseline and
-IMPLEMENTATION-PLAN.md for the remaining audit. The notes below predate
+doc/IMPLEMENTATION-PLAN.md for the remaining audit. The notes below predate
 this handoff. Treat each example as a reproducer to investigate.
 
 ## Original working notes

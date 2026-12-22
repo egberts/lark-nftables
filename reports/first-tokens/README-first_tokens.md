@@ -7,4 +7,4 @@ In short, a feed list into an autocompletion function of LSP, editors, compilers
 
 Pair first-token comparisons with tests of scanner context restoration after each affected production in the modular grammar.
 
-See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../../doc/IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

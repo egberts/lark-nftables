@@ -19,14 +19,14 @@ are relative to `tests/`. Start with the row where behavior first diverges.
 
 ## Tracing a grammar discrepancy
 
-Find the spelling in [scanner.l](doc/scanner.l), follow its token into
-[parser_bison.y](doc/parser_bison.y), then search the
-[loaded grammar](nftables_lark/grammar/nftables.lark) for the production
+Find the spelling in [scanner.l](scanner.l), follow its token into
+[parser_bison.y](parser_bison.y), then search the
+[loaded grammar](../nftables_lark/grammar/nftables.lark) for the production
 and its callers. Check aliases before searching ast_builder.py. For a CLI
-failure, reproduce through the same entry point. [test_cli.py](tests/test_cli.py)
-launches [main.py](main.py), while Python module execution uses
-[__main__.py](nftables_lark/__main__.py). The checkout also has
-[lark_nft](lark_nft).
+failure, reproduce through the same entry point. [test_cli.py](../tests/test_cli.py)
+launches [main.py](../main.py), while Python module execution uses
+[__main__.py](../nftables_lark/__main__.py). The checkout also has
+[lark_nft](../lark_nft).
 
 ## Open task — Bison semantic actions
 
@@ -40,6 +40,6 @@ Use this proposed mapping to assign each Bison action to a Python owner. Paths a
 | 50_s4_expr, 60_s5_nat, 70_s6_misc | Matches, assignments, translations and other statements | ast_builder.py, rule_analysis.py, lowering.py |
 | 80_s7_sets, 90_s8_top | Collections, command order, declarations and scopes | element_types.py, includes.py, precompile.py |
 
-For example, the input action at doc/parser_bison.y lines 1070–1077 appends commands in source order and assigns locations. The recursive form in 90_s8_top.lark differs. Test two distinct commands and verify their order and spans.
+For example, the input action at parser_bison.y lines 1070–1077 appends commands in source order and assigns locations. The recursive form in 90_s8_top.lark differs. Test two distinct commands and verify their order and spans.
 
 See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

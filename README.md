@@ -131,4 +131,4 @@ construct matrix.
 
 The next compiler task is to integrate the twelve numbered Lark modules and reproduce the semantic behavior of doc/parser_bison.y. The parser still loads nftables_lark/grammar/nftables.lark. See the plan for the migration and test criteria.
 
-See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](doc/IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

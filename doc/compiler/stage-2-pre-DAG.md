@@ -50,4 +50,4 @@ validation. Runtime-dependent boundaries terminate the modeled path.
 
 Trace expression and statement actions into typed IR. Compare operator precedence, literal widths and statement order before optimization.
 
-See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

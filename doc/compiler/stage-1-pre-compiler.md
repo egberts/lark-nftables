@@ -510,4 +510,4 @@ Constant evaluation and type resolution will likely need to cooperate rather tha
 
 Map declaration, scope and variable actions to identifier sites. Test shadowing, forward references and diagnostic spans after modular parsing.
 
-See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

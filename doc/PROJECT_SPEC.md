@@ -3,7 +3,7 @@
 This Python prototype reads native nftables command files for offline
 inspection, canonical emission and static analysis. The reference target
 is the repository's nftables 1.1.7 grammar subset. The original compiler
-request is preserved in [TODO](TODO).
+request is preserved in [TODO](../TODO.md).
 
 ## Observable behavior
 
@@ -32,6 +32,6 @@ See [limitations](KNOWN-LIMITATIONS.md) for how to interpret results.
 
 ## Open task — Bison semantic actions
 
-Account for the entire semantic behavior of doc/parser_bison.y across the modular grammar. Roughly 348 items is a planning estimate. Completion requires evidence for every alternative with an action, including implicit behavior relied on by callers. Preserve values, ordering, locations, scope transitions and diagnostics. Explain any C-only bookkeeping with no Python equivalent.
+Account for the entire semantic behavior of parser_bison.y across the modular grammar. Roughly 348 items is a planning estimate. Completion requires evidence for every alternative with an action, including implicit behavior relied on by callers. Preserve values, ordering, locations, scope transitions and diagnostics. Explain any C-only bookkeeping with no Python equivalent.
 
 See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

@@ -37,4 +37,4 @@ semantic-analysis code.
 
 Extend production mapping to individual alternatives and action positions. Keep separate rows when multiple Bison alternatives collapse into one Lark rule. Track scanner transitions even when the corresponding rule is omitted.
 
-See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

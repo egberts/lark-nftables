@@ -7,7 +7,7 @@
   fidelity tests may skip without nft or sufficient netlink privileges.
 - Ordinary `socket_expr` uses a generic identifier and optional expression.
   Dedicated `typeof` and `describe` forms mention `cgroupv2 level`. Test
-  each context independently before closing the socket note in [TODO](TODO).
+  each context independently before closing the socket note in [TODO](../TODO.md).
 - The limit, option and meter lines in TODO are investigation inputs.
   Separate syntax failures from missing declarations and type errors.
 - The README describes several entry points. The package module exposes

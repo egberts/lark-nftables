@@ -170,4 +170,4 @@ extensions have no assigned later stage.
 
 Check that translated predicates and effects preserve packet partitions. Require an uncertainty diagnostic when an action has no precise packet model.
 
-See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).

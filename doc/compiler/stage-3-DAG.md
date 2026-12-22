@@ -71,4 +71,4 @@ reach them.
 
 Trace verdict actions through jump, goto and return lowering. Verify that a shared target reached by two callers preserves both continuations.
 
-See the [semantic port plan](../../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
+See the [semantic port plan](../IMPLEMENTATION-PLAN.md#port-all-bison-semantic-actions-to-the-modular-grammar).
