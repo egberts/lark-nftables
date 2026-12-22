@@ -155,8 +155,7 @@ set_elem_stmt: counter_stmt
              | quota_stmt
              | last_stmt
 
-// verdict_map_stmt: concat_expr VMAP verdict_map_expr (stage 1 defers this
-// form of verdict_stmt to the expression stage).
+// Map operands for the verdict_stmt alternative in 20_s1_verdict.lark.
 verdict_map_stmt: concat_expr VMAP verdict_map_expr
 verdict_map_expr: LBRACE verdict_map_list_expr RBRACE
                 | set_ref_expr

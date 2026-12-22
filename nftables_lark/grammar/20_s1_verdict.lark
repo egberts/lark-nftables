@@ -1,4 +1,3 @@
-// Stage 1: smallest stmt family -- verdicts.  (parser_bison.y verdict_expr is
-// in 15_expr.lark)
-// A vmap form of verdict_stmt (concat_expr VMAP ...) arrives with the expression stage.
-verdict_stmt: verdict_expr
+// Both alternatives allocate a verdict statement. The expression stage
+// defines the map syntax, including inline entries and set references.
+verdict_stmt: verdict_expr | verdict_map_stmt

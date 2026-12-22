@@ -1,11 +1,38 @@
 # Project handoff · 2026-12-22
 
-**Batch 16-13 completes the selector batches on the opt-in modular path.**
-Resume with [20-01, verdict statements](doc/compiler/semantic-batches.md#20-01--20_s1_verdict--2-actions).
-The default parser and grammar are unchanged.
+**Batch 20-01 is complete on the opt-in modular path.** Resume with
+[30-01, stateful statements](doc/compiler/semantic-batches.md#30-01--30_s2_stateful--15-actions).
+The default parser and its grammar are unchanged.
 
 **Testing cadence.** Run focused regressions for each batch. The last
-broader non-CLI run was 16-12. Batch 16-13 is chat 1 of 5 in the new cycle.
+broader non-CLI run was 16-12. Batch 20-01 is chat 2 of 5 in this cycle.
+
+## Batch 20-01 · 2026-12-22
+
+Both [verdict_stmt actions](doc/parser_bison.y#L3398) now populate
+[RuleStatement.verdict](nftables_lark/modular.py). Direct verdicts reuse
+the projected `Verdict` and its bound jump or goto target. Other statement
+kinds leave the field unset, including anonymous chain wrappers.
+
+The [numbered verdict grammar](nftables_lark/grammar/20_s1_verdict.lark)
+now reaches the existing `verdict_map_stmt` alternative. A `vmap` is one
+statement. Its `VerdictMapExpression` retains the key and mapping tokens,
+their individual spans and the whole expression span. Projected selectors,
+references and member verdicts remain available in statement order.
+[Batch 50-01](doc/compiler/semantic-batches.md#50-01--50_s4_expr--26-actions)
+still owns construction of the map, set and individual mapping expressions.
+
+### Verification for 20-01
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 992 tests, including 21 [new cases](tests/test_modular_verdict_statements.py).
+  They cover direct verdicts, inline and named maps, concatenated keys,
+  variable bindings, malformed input, meters and an included anonymous
+  chain through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with 27 accepted
+  and 60 rejected. Only the [map_literal diagnostic](reports/modular-batches.txt)
+  changed. The parser now consumes the map and reaches the chain's closing
+  brace at column 55, where the fixture lacks a rule separator.
 
 ## Batch 16-13 · 2026-12-22
 

@@ -31,7 +31,7 @@ Batch 2/5: 6/20 accepted
   FAIL log at 2:37 Unexpected token Token('RBRACE', '}') at line 2, column 37.
   FAIL log2 at 2:92 Unexpected token Token('RBRACE', '}') at line 2, column 92.
   FAIL mac at 2:49 Unexpected token Token('RBRACE', '}') at line 2, column 49.
-  FAIL map_literal at 2:22 No terminal matches 'v' in the current parser context, at line 2 col 22
+  FAIL map_literal at 2:55 Unexpected token Token('RBRACE', '}') at line 2, column 55.
   FAIL map_stmt at 2:12 Unexpected token Token('MAP', 'map') at line 2, column 12.
   FAIL map_stmt2 at 2:30 Unexpected token Token('ACCEPT', 'accept') at line 2, column 30.
   FAIL masq at 1:35 Unexpected token Token('RBRACE', '}') at line 1, column 35.

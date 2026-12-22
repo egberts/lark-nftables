@@ -697,6 +697,17 @@ class Declaration:
 
 
 @dataclass(frozen=True)
+class VerdictMapExpression:
+    """Keep the two operands intact until map lowering in batch 50-01."""
+
+    key_tokens: tuple[str, ...]
+    key_span: SourceSpan
+    mapping_tokens: tuple[str, ...]
+    mapping_span: SourceSpan
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
 class RuleStatement:
     kind: str
     tokens: tuple[str, ...]
@@ -708,6 +719,7 @@ class RuleStatement:
     meta_key: str | None = None
     ct_key: str | None = None
     ct_direction: int | None = None
+    verdict: Verdict | VerdictMapExpression | None = None
 
 
 @dataclass(slots=True)
@@ -1378,8 +1390,21 @@ class _Actions:
             if key is not None:  # NOTRACK and FLOW have no assignment target.
                 target = _meta_key(_meta_token(key))
         ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
+        expressions = tuple(self.by_statement[id(node)])
+        verdict = None
+        if body.data == "verdict_stmt":
+            value, = body.children
+            if value.data == "verdict_expr":
+                # Reuse the projected verdict, including its bound chain target.
+                verdict, = expressions
+            else:
+                key, _, mapping = value.children
+                verdict = VerdictMapExpression(
+                    tuple(_tokens(key)), self.span(key),
+                    tuple(_tokens(mapping)), self.span(mapping), self.span(value),
+                )
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
-                             tuple(self.operands(body)), tuple(self.by_statement[id(node)]),
+                             tuple(self.operands(body)), expressions, verdict=verdict,
                              meta_key=target, ct_key=ct_key, ct_direction=direction)
 
     def rule(self, node, family, table, chain, command):
