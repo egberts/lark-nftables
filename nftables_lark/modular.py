@@ -299,7 +299,9 @@ _HEADER_PROTOCOLS = {
     "auth_hdr_expr": "proto_ah", "esp_hdr_expr": "proto_esp", "comp_hdr_expr": "proto_comp",
     "udp_hdr_expr": "proto_udp", "udplite_hdr_expr": "proto_udplite",
     "tcp_hdr_expr": "proto_tcp", "dccp_hdr_expr": "proto_dccp",
-    "sctp_hdr_expr": "proto_sctp",
+    "sctp_hdr_expr": "proto_sctp", "th_hdr_expr": "proto_th",
+    "hbh_hdr_expr": "exthdr_hbh", "rt_hdr_expr": "exthdr_rt",
+    "rt0_hdr_expr": "exthdr_rt0", "rt2_hdr_expr": "exthdr_rt2",
 }
 _HEADER_FIELDS = {
     "ether daddr": ("ETHHDR_DADDR", 0, 48),
@@ -395,6 +397,15 @@ _HEADER_FIELDS = {
     # The four-bit type field follows the 8-bit data offset and reserved
     # bits at the start of the third 32-bit word.
     "dccp type": ("DCCPHDR_TYPE", 67, 4),
+    "th sport": ("THDR_SPORT", 0, 16),
+    "th dport": ("THDR_DPORT", 16, 16),
+    "hbh nexthdr": ("HBHHDR_NEXTHDR", 0, 8),
+    "hbh hdrlength": ("HBHHDR_HDRLENGTH", 8, 8),
+    "rt nexthdr": ("RTHDR_NEXTHDR", 0, 8),
+    "rt hdrlength": ("RTHDR_HDRLENGTH", 8, 8),
+    "rt type": ("RTHDR_TYPE", 16, 8),
+    "rt seg-left": ("RTHDR_SEG_LEFT", 24, 8),
+    "rt2 addr": ("RT2HDR_ADDR", 64, 128),
     "sctp sport": ("SCTPHDR_SPORT", 0, 16),
     "sctp dport": ("SCTPHDR_DPORT", 16, 16),
     "sctp vtag": ("SCTPHDR_VTAG", 32, 32),
@@ -403,6 +414,11 @@ _HEADER_FIELDS = {
 # Native field types for compound keys and fields where the legacy
 # datatype resolver uses generic integers or different spellings.
 _HEADER_DATATYPES = {
+    "THDR_SPORT": "inet_service", "THDR_DPORT": "inet_service",
+    "HBHHDR_NEXTHDR": "inet_proto", "HBHHDR_HDRLENGTH": "integer",
+    "RTHDR_NEXTHDR": "inet_proto", "RTHDR_HDRLENGTH": "integer",
+    "RTHDR_TYPE": "integer", "RTHDR_SEG_LEFT": "integer",
+    "RT2HDR_ADDR": "ipv6_addr",
     "ARPHDR_SADDR_ETHER": "ether_addr", "ARPHDR_DADDR_ETHER": "ether_addr",
     "ARPHDR_SADDR_IP": "ipv4_addr", "ARPHDR_DADDR_IP": "ipv4_addr",
     "ICMPHDR_CODE": "icmp_code", "ICMP6HDR_CODE": "icmpv6_code",
@@ -1155,12 +1171,27 @@ class _Actions:
         if tokens[:2] == ("sctp", "chunk"):
             return self.sctp_chunk(node)
 
+        if node.data == "rt0_hdr_expr":
+            number = node.children[1].children[2]
+            # Bison computes RT0HDR_ADDR_1 + index - 1, then
+            # exthdr_expr_alloc takes a uint8_t template index.
+            slot = (1 + self.number(number)) & 0xff
+            if slot == 1:
+                return HeaderExpression("exthdr_rt0", "RT0HDR_RESERVED", 32, 8,
+                                        "integer", self.span(node))
+            if slot not in (2, 3):
+                raise SemanticError("unknown rt0 address index", self.span(number))
+            key = "RT0HDR_ADDR_1" if slot == 2 else "RT0HDR_ADDR_1 + 1"
+            return HeaderExpression("exthdr_rt0", key, 64 + 128 * (slot - 2),
+                                    128, "ipv6_addr", self.span(node))
+
         key, offset, bits = _HEADER_FIELDS[" ".join(tokens)]
         datatype = _HEADER_DATATYPES.get(key)
         if datatype is None:
             term = DatatypeTerm("payload_expr", tokens)
             datatype = resolve_datatype(term, "typeof", None, map_value=False)
-        return HeaderExpression(_HEADER_PROTOCOLS[node.data], key, offset, bits, datatype, self.span(node))
+        return HeaderExpression(_HEADER_PROTOCOLS[node.data], key, offset, bits, datatype, self.span(node),
+                                is_raw=node.data == "th_hdr_expr")
 
     def core_value(self, node):
         span = self.span(node)
@@ -1407,7 +1438,7 @@ class _Actions:
             return DatatypeAtom(" ".join(tokens), state.datatype, bits, order, state.span, term)
         if syntax == "rt_expr":
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
-        elif syntax == "payload_expr" and expr.children[0].data in _HEADER_PROTOCOLS:
+        elif syntax in {"payload_expr", "exthdr_expr"} and expr.children[0].data in _HEADER_PROTOCOLS:
             header = self.header(expr.children[0])
             if isinstance(header, (TcpOptionExpression, DccpOptionExpression,
                                    SctpChunkExpression)) and \

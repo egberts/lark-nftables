@@ -7,7 +7,6 @@ the prototype tree:
 * ``doc/nftables.ebnf``                 (W3C-style EBNF)
 * ``doc/parser_bison.y``                (authoritative Bison grammar)
 * ``doc/scanner.l``                     (authoritative flex scanner)
-* ``doc/nftables-tokens-first-level.dot`` (Bison LALR automaton; first-token oracle)
 * the egberts ``vim-syntax-nftables``   (supplementary lexical reference;
   see ``doc/Vimscript.url``)
 

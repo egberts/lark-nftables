@@ -6,7 +6,7 @@ This is an analysis of the `nftables_lark/` package against these references.
 - `doc/scanner.l` (1,420 lines)
 - `doc/nftables.ebnf` (801 lines)
 - `doc/nftables-railroad-chart.xhtml.pdf`
-- `doc/nftables-tokens-first-level.dot` and `.png` (the Bison LALR automaton)
+- `doc/nftables-tokens-first-level.dot` and the reference PNG (first-level design)
 - `production_inventory.{csv,json}`
 - the egberts Vim syntax reference (`doc/Vimscript.url` →
   https://github.com/egberts/vim-syntax-nftables; local copy at
@@ -72,11 +72,9 @@ common table/chain/rule path is compact.  The detailed matrix is in
 
 ### Top-level first-token detector
 
-The hardest part of the grammar is the decision made at the start of every
-top-level line.  Bison reaches that decision immediately after reducing `input`;
-the corresponding state is **state 1** in
-`doc/nftables-tokens-first-level.dot`.  Extracting that state gives the complete,
-authoritative dispatch table:
+After reducing `input`, Bison dispatches the next top-level line.
+The following groups reflect the current grammar. The design diagram
+preserves the original PNG, which predates the `tunnel` starter.
 
 | Kind | First tokens |
 |---|---|
@@ -98,43 +96,18 @@ This is implemented twice, deliberately:
   top-level statements while respecting comments, quoted strings, line
   continuations, and nested `{ ... }` / `( ... )` groups, then classifies each
   statement's first token.
-- `tools/first_tokens_base_cmd.py` reads the DOT file, extracts state 1, writes
-  `reports/first_tokens_base_cmd.{md,json}`, and verifies that the runtime constant sets
-  match the automaton (`--check`).
-
-The CLI exposes the detector without invoking Lark:
+- `tests/test_first_tokens.py` asks Bison for temporary XML, follows the
+  initial `input` transition and checks the runtime groups and identifier
+  lookaheads. Without Bison, only that comparison skips.
 
 ```sh
 python3 main.py rules.nft --first-tokens
 python3 main.py rules.nft --first-tokens --json
-python3 tools/first_tokens_base_cmd.py --check
+.venv/bin/python -m pytest -q tests/test_first_tokens.py -k 'not test_cli_'
 ```
 
-`tools/first_token_rules.py` reports the first tokens of Bison's `rule`
-nonterminal. It compares direct rule entry states and lists the additional
-tokens accepted by enclosing chain blocks. Run the tool to generate
-`reports/first_tokens_rules.{md,json}` or pass `--check` to verify both files.
-
-`tools/first_tokens_all.py` computes grammar-wide FIRST sets from Bison's
-XML output. Run it with Bison installed to generate
-`reports/first-tokens/first_tokens_all.json` and
-`first_tokens_<nonterminal>.json` in the same directory for each production
-with children. The combined catalog also includes empty-only helpers.
-
-```sh
-python3 tools/first_tokens_all.py
-python3 tools/first_tokens_all.py --check
-```
-
-`first_tokens` identifies the terminals that can start a production.
-`nullable` indicates whether the production can consume no input.
-`alternatives` lists the Bison rule number, ordered children, and FIRST set
-for each alternative. The terminal catalog keeps the Bison symbol and
-human-readable label separate from the literal `spellings` found in
-`scanner.l`. A completion client can use those spellings as insertion text
-and handle value, layout, and parser-recovery tokens separately. FIRST sets
-describe production entry points. Completion after a partial expression
-also needs the current grammar and scanner context.
+For future editor completion work, pair FIRST sets with scanner scope and
+parser context. Test scope restoration after each affected production.
 
 The Lark `line` rule now mirrors the same dispatch: implicit declarations
 (`table`, `chain`, `set`, `map`, `flowtable`, `element`, `rule`), object forms
@@ -160,7 +133,7 @@ identifier.  `family_spec` is optional, matching Bison's empty production.
 - `define`, `redefine`, and `undefine` preserved as statements, and nested
   `include` resolution in file-backed CLI parsing.
 - Bison state-1 first-token detection, exposed as `--first-tokens` and verified
-  against the DOT automaton by `tools/first_tokens_base_cmd.py`.
+  against Bison by `tests/test_first_tokens.py`.
 - Rule statement families: verdicts, relational matches, payload/meta/ct
   matches and assignments, counters, limits, quotas, logging, rejection, NAT,
   masquerade, redirect, queue, dup, fwd, tproxy, synproxy, notrack, flow,

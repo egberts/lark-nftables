@@ -1,14 +1,63 @@
 # Project handoff · 2026-12-22
 
-**Batches 16-09 through 16-11 implemented on the opt-in modular path.** Resume
-with [batch 16-12](doc/compiler/semantic-batches.md#16-12--16_expr_selectors--32-actions)
-in the [implementation plan](doc/IMPLEMENTATION-PLAN.md). The default parser
-continues to use nftables.lark.
+**Batch 16-12 is complete on the opt-in modular path.** Resume with
+[16-13](doc/compiler/semantic-batches.md#16-13--16_expr_selectors--28-actions).
+The default parser and grammar are unchanged.
 
-**Testing cadence from 16-08 onward.** Run focused regressions for every
-batch. Run the broader suite excluding the CLI every fifth batch chat.
-The last broader run was 16-08. Batch chats 16-09, 16-10 and 16-11 count
-as 3 of 5. With one batch per chat, the next broader run falls on 16-13.
+**Testing cadence.** Run focused regressions for each batch. The broader
+non-CLI run for 16-12 completes the five-chat cycle. Start the next cycle
+at 1 of 5 with the next batch chat.
+
+## Batch 16-12 · 2026-12-22
+
+The [32 Bison actions](doc/compiler/semantic-batches.md#16-12--16_expr_selectors--32-actions)
+use the [modular selector projection](nftables_lark/modular.py). The 12
+SCTP chunk allocations, two SCTP expression alternatives and four SCTP
+header fields reuse the templates implemented in 16-11. Existing
+[SCTP regressions](tests/test_modular_sctp_chunks.py) cover those alternatives.
+
+- `th sport` and `th dport` have raw 16-bit `inet_service` fields at bit
+  offsets 0 and 16. IPv6 hop-by-hop and routing headers expose protocol,
+  length, type and segments-left fields with their descriptor widths.
+- `rt0 addr[1]` and `addr[2]` select IPv6 addresses at bits 64 and 192.
+  Bison's index arithmetic and the allocator's unsigned byte conversion
+  make index 0 select the reserved byte at bit 32. Unpopulated template
+  slots raise a semantic error at the index. `rt2 addr` uses bit 64.
+  Its field enum remains in the 16-13 inventory.
+- The [new regressions](tests/test_modular_routing_headers.py) exercise
+  type inference, spans, invalid selectors, mixed SCTP rules, included
+  anonymous chains and an emit/reparse round trip.
+
+### First-level diagram and parser reports
+
+The approved [first-level DOT](doc/nftables-tokens-first-level.dot)
+reconstructs the [original PNG](doc/nftables-tokens-first-level.png).
+Graphviz rendered 53 nodes and 52 edges at 1933 × 1604 locally.
+The current grammar includes `tunnel` while the historical diagram omits it.
+
+The [dispatch regression](tests/test_first_tokens.py) now generates temporary
+Bison XML directly from `doc/parser_bison.y`. It checks token groups and
+identifier lookaheads without a stored automaton or FIRST reports. The
+focused non-CLI run passed 77 tests with two CLI cases deselected.
+
+Retained the grammar comparison, coverage matrix, nft fidelity and semantic
+planning tools. Verified that `tools/coverage_matrix.py` still generates
+Markdown, CSV and JSON with 1,153 rows in a separate output directory.
+The checked-in coverage reports are unchanged.
+
+### Verification for 16-12
+
+- `.venv/bin/python -B -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py -k 'not test_cli_'`
+  passed 2,188 tests, including 22 new selector cases. Seven additional
+  CLI cases were deselected. Five fidelity checks skipped because the
+  runner could not find the `nft` executable.
+
+## Batch 16-09 review · 2026-12-22
+
+The existing modular TCP implementation remains in place. All 89 TCP
+regressions passed, including new checks for kind 255, the 512-bit limit
+and error spans at lengths 0 and 513. Fixed the numeric kind assertion
+so the raw 256 case checks the actual error span.
 
 ## Batch 16-11 · 2026-12-22
 

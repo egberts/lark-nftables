@@ -133,6 +133,20 @@ def test_tcp_raw_option_template_lookup(spec, kind, field, offset, bits):
     assert (expr.datatype, expr.is_raw) == ("integer", True)
 
 
+@pytest.mark.parametrize("length", [0, 513])
+def test_tcp_raw_option_rejects_invalid_width_at_length_token(length):
+    text = f"describe tcp option @ 255 , 0 , {length}"
+    with pytest.raises(SemanticError, match="raw payload length") as caught:
+        parse_modular(text)
+    span = caught.value.span
+    assert (span.column, span.end_column) == (text.rindex(str(length)) + 1, len(text) + 1)
+
+
+def test_tcp_raw_option_accepts_maximum_kind_and_width():
+    expr, = parse_modular("describe tcp option @ 255 , 0 , 512").expressions
+    assert (expr.kind, expr.field, expr.bits, expr.is_raw) == (255, "TCPOPT_UNKNOWN", 512, True)
+
+
 def test_tcp_raw_option_offset_and_length_validation():
     narrow, = parse_modular("describe tcp option @mss,0x100000010,16").expressions
     assert (narrow.offset, narrow.bits, narrow.field) == (16, 16, "TCPOPT_MAXSEG_SIZE")
@@ -153,7 +167,7 @@ def test_tcp_option_numeric_kind_limit(spec):
         parse_modular(text)
     token = spec.split()[-1] if "@" not in spec else "256"
     span = caught.value.span
-    assert text[span.column - 1:span.end_column - 1] == "0x100" if "0x100" in spec else token
+    assert text[span.column - 1:span.end_column - 1] == token
 
 
 @pytest.mark.parametrize("spec", [

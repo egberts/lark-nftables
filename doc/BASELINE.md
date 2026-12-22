@@ -20,9 +20,6 @@ From the repository root:
 # coverage matrix against EBNF, Bison, scanner, and the Vim syntax file
 python3 tools/coverage_matrix.py
 
-# verify runtime first-token groups and the PNG against Bison state 1
-python3 tools/first_tokens_base_cmd.py --check
-
 # differential check; exits 3 when nft is not installed
 python3 tools/nft_fidelity.py
 ```
@@ -36,9 +33,10 @@ first-token keyword. Run the focused check after changing token support:
     tests/test_first_tokens.py -q
 ```
 
-The DOT is the reference for dispatch. Regenerate its first-level PNG with
-`python3 tools/first_tokens_base_cmd.py --render-png` when the reference changes.
-Rendering uses Graphviz. Verifying the checked-in PNG requires only Python.
+The master first-level diagram is `doc/nftables-tokens-first-level.png`.
+Its editable reconstruction is `doc/nftables-tokens-first-level.dot`.
+With Bison installed, the first-token test generates temporary XML from
+`doc/parser_bison.y` to check runtime dispatch independently of the diagram.
 
 The canonical standalone CLI remains:
 
@@ -81,7 +79,7 @@ rejected.  This is the phase-3 boundary between *syntax acceptance* and
 | Implicit top-level declarations | `table inet t`, `chain inet t c`, `set ...`, `map ...`, `flowtable ...`, `element ...`, `rule ...` without `add` | `TokenStatement` or `Table` |
 | Commands | `add`, `insert`, `replace`, `delete`, `flush`, `list`, `rename`, … | `TokenStatement(kind="command")` |
 | Defines/includes | `define x = ...`, `redefine x = ...`, `undefine x`, `include "f.nft"` | `TokenStatement` |
-| First-token dispatch | state 1 of `doc/nftables-tokens-first-level.dot` | `nftables_lark/first_tokens.py` |
+| First-token dispatch | the state after `input` in Bison’s parser for `doc/parser_bison.y` |
 | Verdicts | `accept`, `drop`, `return`, `continue`, `jump x`, `goto x` | tokens preserved |
 | Payload/meta/ct matches | `ip saddr`, `tcp dport`, `meta mark`, `ct state`, `ether type` | tokens preserved |
 | Statements | `counter`, `limit`, `quota`, `log`, `reject`, `snat`/`dnat`, `masq`, `redirect`, `queue`, `dup`, `fwd`, `tproxy`, `synproxy`, `notrack`, `flow`, `ct set`, `meta set`, payload assignment | tokens preserved |

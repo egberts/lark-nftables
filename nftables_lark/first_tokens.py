@@ -2,8 +2,7 @@
 
 The trickiest part of nftables syntax is deciding what a top-level line *is*
 before parsing the rest of it.  In the authoritative Bison grammar this is the
-single state you reach immediately after ``input`` (state 1 in
-``doc/nftables-tokens-first-level.dot``): it accepts a fixed set of keywords and,
+state reached immediately after ``input``. It accepts a fixed set of keywords and,
 through the empty ``family_spec`` production, an arbitrary identifier.
 
 The detector in this module mirrors that state.  It is deliberately independent
@@ -26,7 +25,7 @@ import re
 
 # ---------------------------------------------------------------------------
 # The complete first-token set from Bison state 1
-# (doc/nftables-tokens-first-level.dot, nftables v1.1.7).
+# (doc/parser_bison.y, nftables v1.1.7).
 # ---------------------------------------------------------------------------
 EOF_TOKEN = "end of file"
 

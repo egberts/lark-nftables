@@ -1,9 +1,12 @@
 """Tests for the Bison state-1 top-level first-token detector."""
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -12,6 +15,7 @@ from helpers import assert_round_trip
 from nftables_lark import parse_tree
 from nftables_lark.first_tokens import (
     COMMON_BLOCK_KEYWORDS,
+    EOF_TOKEN,
     EXPLICIT_COMMAND_KEYWORDS,
     FAMILY_KEYWORDS,
     FIRST_TOKEN_KEYWORDS,
@@ -34,7 +38,6 @@ from nftables_lark.parser import build_parser
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MAIN = REPO_ROOT / "main.py"
-FIRST_TOKENS_TOOL = REPO_ROOT / "tools" / "first_tokens_base_cmd.py"
 FIRST_LEVEL_PNG = REPO_ROOT / "doc" / "nftables-tokens-first-level.png"
 
 # Every literal token leaving Bison state 1, with one minimal line that is
@@ -85,14 +88,39 @@ FIRST_TOKEN_LINES = {
 }
 
 
-def test_first_level_references_and_runtime_match_bison():
-    completed = subprocess.run(
-        [sys.executable, str(FIRST_TOKENS_TOOL), "--check"],
-        capture_output=True,
-        text=True,
-        timeout=120,
+@pytest.mark.skipif(not shutil.which("bison"), reason="Bison is unavailable")
+def test_first_level_references_and_runtime_match_bison(tmp_path):
+    # Generate the automaton only for this test. The design diagram stays independent.
+    xml = tmp_path / "parser.xml"
+    subprocess.run(
+        ["bison", f"--xml={xml}", "-o", str(tmp_path / "parser.c"),
+         str(REPO_ROOT / "doc" / "parser_bison.y")],
+        check=True, timeout=120,
     )
-    assert completed.returncode == 0, completed.stdout + completed.stderr
+    report = ET.parse(xml)
+    states = {s.get("number"): s for s in report.findall("automaton/state")}
+    rules = {r.get("number"): r.findtext("lhs") for r in report.findall("grammar/rules/rule")}
+    entry = states["0"].find(".//transition[@symbol='input']")
+    dispatcher = states[entry.attrib["state"]]
+    groups = {}
+    for shift in dispatcher.findall(".//transition[@type='shift']"):
+        if shift.get("symbol") == "error":
+            continue
+        target = states[shift.attrib["state"]]
+        kernel = target.find("itemset/item[@dot!='0']")
+        production = rules[kernel.attrib["rule-number"]]
+        groups.setdefault(production, set()).add(json.loads(shift.attrib["symbol"]))
+    assert groups == {
+        "$accept": {EOF_TOKEN},
+        "stmt_separator": SEPARATOR_KEYWORDS,
+        "common_block": COMMON_BLOCK_KEYWORDS,
+        "base_cmd": EXPLICIT_COMMAND_KEYWORDS,
+        "add_cmd": IMPLICIT_COMMAND_KEYWORDS,
+        "family_spec_explicit": FAMILY_KEYWORDS,
+    }
+    reductions = dispatcher.findall(".//reduction[@enabled='true']")
+    assert {rules[r.attrib["rule"]] for r in reductions} == {"family_spec"}
+    assert {json.loads(r.attrib["symbol"]) for r in reductions} == IDENTIFIER_LOOKAHEADS
 
 
 def test_keyword_sets_are_partitioned():
@@ -110,19 +138,10 @@ def test_keyword_sets_are_partitioned():
     assert IDENTIFIER_LOOKAHEADS == {"string", "last"}
 
 
-def test_stale_first_level_png_fails_the_check(tmp_path):
-    png = bytearray(FIRST_LEVEL_PNG.read_bytes())
-    png[40] ^= 1
-    stale_path = tmp_path / "stale.png"
-    stale_path.write_bytes(png)
-    completed = subprocess.run(
-        [sys.executable, str(FIRST_TOKENS_TOOL), "--check", "--png", str(stale_path)],
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    assert completed.returncode == 1
-    assert "PNG differs from the dispatcher diagram" in completed.stderr
+def test_reviewed_first_level_diagram_and_reference_png():
+    # Keep the original image unmodified. Review both files when changing the diagram.
+    pair = FIRST_LEVEL_PNG.with_suffix(".dot").read_bytes() + FIRST_LEVEL_PNG.read_bytes()
+    assert hashlib.sha256(pair).hexdigest() == "4caf1a5e633f39d8db6a21b49c193cb031a0f41ad9ca3723461de347a91e5474"
 
 
 @pytest.mark.parametrize(
@@ -271,3 +290,16 @@ def test_cli_first_tokens_json_mode():
         KIND_IMPLICIT_COMMAND,
         KIND_IDENTIFIER,
     ]
+
+
+def test_reference_diagram_preserves_first_level_paths():
+    diagram = FIRST_LEVEL_PNG.with_suffix(".dot").read_text()
+    assert "start -> { line EOF }" in diagram
+    assert 'line -> { common_block base_cmd ";" }' in diagram
+    assert "rule_position -> chain_spec -> table_spec" in diagram
+    assert "table_spec -> { family_spec table_identifier }" in diagram
+    assert "family_spec -> family_spec_explicit" in diagram
+    assert 'table_identifier -> "regex([A-Za-z][A-Za-z0-9]{0,63})"' in diagram
+    assert "State 0" not in diagram
+    assert "tunnel" not in diagram  # The historical PNG predates this starter.
+    assert "tunnel" in IMPLICIT_COMMAND_KEYWORDS
