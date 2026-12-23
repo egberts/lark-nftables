@@ -1,6 +1,6 @@
 """Batch 50-01 structured statement values and verdict maps."""
 import pytest
-from lark import Tree, UnexpectedInput
+from lark import UnexpectedInput
 
 from nftables_lark import emit, parse_modular
 from nftables_lark.ast import Chain, Document, Table
@@ -28,9 +28,9 @@ def test_primary_statement_forwarding(spec):
 
 
 @pytest.mark.parametrize("spec", ["symhash mod 4", "jhash ip saddr mod 8 seed 42"])
-def test_hash_primary_preserves_subtree(spec):
+def test_hash_primary_projects_parameters(spec):
     _, value = assignment(spec)
-    assert isinstance(value, Tree) and value.data == "hash_expr"
+    assert (value.modulus, value.seed) == ((4, 0) if spec.startswith("symhash") else (8, 42))
 
 
 @pytest.mark.parametrize("operator,op", [

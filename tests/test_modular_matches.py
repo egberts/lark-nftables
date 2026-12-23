@@ -1,6 +1,6 @@
 """Batch 50-02 statement maps, prefixes, ranges and match expressions."""
 import pytest
-from lark import Tree, UnexpectedInput
+from lark import UnexpectedInput
 
 from nftables_lark import SemanticError, emit, parse_modular
 from nftables_lark.ast import Chain, Document, Table
@@ -51,7 +51,7 @@ def test_range_endpoints_and_forwarding():
     direct = rule_statement("meta mark set ct mark")
     assert direct.statement_values[0] is direct.expressions[0]
     listing = rule_statement("meta mark set foo,bar").statement_values[0]
-    assert listing.data == "list_stmt_expr"
+    assert [item.value for item in listing.items] == ["foo", "bar"]
 
 
 def test_assignment_map_preserves_bound_reference():
@@ -78,9 +78,9 @@ def test_match_forwards_primary(selector):
     assert not stmt.statement_values
 
 
-def test_hash_selector_retains_hash_subtree():
+def test_hash_selector_reuses_input():
     stmt = rule_statement("jhash ip saddr mod 4 == 1")
-    assert isinstance(stmt.match.left, Tree) and stmt.match.left.data == "hash_expr"
+    assert stmt.match.left.expr is stmt.expressions[0]
     assert stmt.match.right is stmt.expressions[-1]
 
 

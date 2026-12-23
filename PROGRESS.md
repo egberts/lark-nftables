@@ -1,11 +1,37 @@
 # Project handoff · 2026-12-23
 
-**Batch 50-05 is complete on the opt-in modular path.** Resume with
-[50-06, hashes, statement lists, CT and payload actions](doc/compiler/semantic-batches.md#50-06--50_s4_expr--18-actions).
+**Batch 50-06 is complete on the opt-in modular path.** Resume with
+[50-07, GRE fields, GRETAP and extension-header forwarding](doc/compiler/semantic-batches.md#50-07--50_s4_expr--4-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The broader non-CLI suite ran at 50-05. Run it again
-after five more implementation chats unless requested sooner.
+**Testing cadence.** The last broader non-CLI run was 50-05. Batch 50-06
+is chat 1 of 5 in this cycle.
+
+## Batch 50-06 · 2026-12-23
+
+The [18 actions and three forwarding productions](doc/compiler/semantic-batches.md#50-06--50_s4_expr--18-actions)
+now project structured values in the [modular parser](nftables_lark/modular.py).
+
+- `ModularResult.hashes` lists Jenkins and symmetric hashes in source order.
+  Jenkins inputs retain their expression trees. An explicit zero seed remains
+  distinct from an omitted seed. Modulus, seed and offset narrow to 32 bits
+  after unsigned 64-bit validation.
+- Statement lists preserve order, duplicates and comma spans. `RuleStatement.ct`
+  records direction and distinguishes helper object references from CT writes.
+  `RuleStatement.payload` pairs the assignment target and value and distinguishes
+  extension-header writes from ordinary payload writes.
+- VXLAN and Geneve inner expressions include the tunnel keyword in the
+  structured span. GRE keeps the inner span. The flat expression inventory
+  preserves leaf locations. Direct GRE field templates are already wired
+  for the GRE header action, so reuse them when checking 50-07.
+
+### Verification for 50-06
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,320 tests, including 29 [new cases](tests/test_modular_hash_writes.py).
+  Earlier match and statement tests now assert structured hashes and lists.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 50-05 · 2026-12-23
 

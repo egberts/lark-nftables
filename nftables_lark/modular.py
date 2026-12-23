@@ -239,6 +239,7 @@ class HeaderExpression:
     span: SourceSpan
     byteorder: str = "big"
     is_raw: bool = False
+    inner_desc: str | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -257,6 +258,7 @@ class IpOptionExpression:
     flags: int
     span: SourceSpan
     byteorder: str = "big"
+    inner_desc: str | None = None
 
 
 @dataclass(frozen=True)
@@ -270,6 +272,7 @@ class TcpOptionExpression:
     span: SourceSpan
     byteorder: str = "big"
     is_raw: bool = False
+    inner_desc: str | None = None
 
 
 @dataclass(frozen=True)
@@ -283,6 +286,7 @@ class DccpOptionExpression:
     flags: int
     span: SourceSpan
     byteorder: str = "big"
+    inner_desc: str | None = None
 
 
 @dataclass(frozen=True)
@@ -295,7 +299,18 @@ class SctpChunkExpression:
     flags: int
     span: SourceSpan
     byteorder: str = "big"
+    inner_desc: str | None = None
 
+
+_TUNNEL_FIELDS = {
+    "vxlan vni": ("VXLANHDR_VNI", 32, 24, "integer"),
+    "vxlan flags": ("VXLANHDR_FLAGS", 0, 8, "bitmask"),
+    "geneve vni": ("GNVHDR_VNI", 32, 24, "integer"),
+    "geneve type": ("GNVHDR_TYPE", 16, 16, "ether_type"),
+    "gre version": ("GREHDR_VERSION", 13, 3, "integer"),
+    "gre flags": ("GREHDR_FLAGS", 0, 5, "integer"),
+    "gre protocol": ("GREHDR_PROTOCOL", 16, 16, "ether_type"),
+}
 
 # Bit offsets are relative to the selected header, including inner headers.
 _HEADER_PROTOCOLS = {
@@ -795,9 +810,21 @@ class ListExpression:
         return value
 
 
-# Pending productions such as hash_expr retain their original subtree.
+@dataclass(frozen=True)
+class HashExpression:
+    type: str
+    modulus: int
+    seed_set: bool
+    seed: int
+    offset: int
+    expr: _Value | None
+    span: SourceSpan
+    datatype: str = "integer"
+
+
+
 _Value = (_Expression | BinaryExpression | ConcatExpression | PrefixExpression
-          | RangeExpression | MapExpression | MappingExpression | SetExpression | ListExpression | Tree)
+          | RangeExpression | MapExpression | MappingExpression | SetExpression | ListExpression | HashExpression | Tree)
 
 
 @dataclass(frozen=True)
@@ -948,6 +975,24 @@ class MetaStatement:
 
 
 @dataclass(frozen=True)
+class CtStatement:
+    kind: str
+    key: str
+    direction: int
+    value: _Value
+    span: SourceSpan
+    object_type: str | None = None
+
+
+@dataclass(frozen=True)
+class PayloadStatement:
+    kind: str
+    target: _Value
+    value: _Value
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
 class RuleStatement:
     kind: str
     tokens: tuple[str, ...]
@@ -966,6 +1011,8 @@ class RuleStatement:
     statement_values: tuple[_Value, ...] = ()
     match: MatchExpression | None = None
     meta: MetaStatement | None = None
+    ct: CtStatement | None = None
+    payload: PayloadStatement | None = None
 
 
 @dataclass(slots=True)
@@ -1007,6 +1054,7 @@ class ModularResult:
     stateful: tuple[_Stateful, ...] = ()
     set_expressions: tuple[SetExpression, ...] = ()
     initializer_values: tuple[_Value, ...] = ()
+    hashes: tuple[HashExpression, ...] = ()
 
 
 _KINDS = {
@@ -1767,11 +1815,26 @@ class _Actions:
                 # TCP option slices share this production. Raw payload
                 # selectors consume their length directly and skip children.
                 self.raw_length(node)
-            if node.data == "offset_opt":
-                # Hash expressions also use offset_opt. Validate their NUM
-                # before the hash projection is added in batch 50-06.
-                self.offset(node)
-            if node.data in {"set_expr", "initializer_expr"}:
+            if node.data in {"vxlan_hdr_expr", "geneve_hdr_expr", "gre_hdr_expr"}:
+                tunnel, child = node.children
+                protocol = "proto_" + str(tunnel)
+                if child.data.endswith("_hdr_field"):
+                    fields = _TUNNEL_FIELDS[" ".join(_tokens(node))]
+                    value = HeaderExpression(protocol, *fields, self.span(node),
+                                             inner_desc=None if tunnel == "gre" else protocol)
+                    self.projected[id(node)] = value
+                else:
+                    while child.data in {"inner_expr", "inner_eth_expr", "inner_inet_expr"}:
+                        child, = child.children
+                    # Preserve the leaf location in the flat expression inventory.
+                    value = replace(self.header(child), inner_desc=protocol)
+                    self.projected[id(child)] = value
+                    self.projected[id(node)] = value if tunnel == "gre" else replace(value, span=self.span(node))
+                if owner is not None:
+                    self.by_statement[owner].append(value)
+                yield value
+                continue
+            if node.data in {"set_expr", "initializer_expr", "hash_expr"}:
                 roots.append(node)
             if node.data == "set_block_expr":
                 child, = node.children
@@ -1792,16 +1855,19 @@ class _Actions:
                     continue
             stack.extend((child, owner) for child in reversed(node.children) if isinstance(child, Tree))
 
-        # Set literals also occur outside rules, in definitions and element
-        # commands. Fold after all leaf and stateful projections are available.
+        # Fold structured roots, including those outside rules, once all
+        # leaf and stateful projections are available.
         self.set_expressions = []
         self.initializer_values = []
+        self.hashes = []
         for root in roots:
             value = self.projected.get(id(root))
             if value is None:
                 value = self.expression_value(root)
             if root.data == "set_expr":
                 self.set_expressions.append(value)
+            elif root.data == "hash_expr":
+                self.hashes.append(value)
             else:
                 self.initializer_values.append(value)
 
@@ -1856,11 +1922,11 @@ class _Actions:
         values = {}
 
         def resolve(node):
-            if node.data == "list_rhs_expr":
+            if node.data in {"list_rhs_expr", "list_stmt_expr"}:
                 # Unwind only once, when the completed list is consumed.
                 items, commas = [], []
                 cursor = node
-                while cursor.data == "list_rhs_expr":
+                while cursor.data == node.data:
                     cursor, comma, right = cursor.children
                     items.append(values[id(right)])
                     commas.append(self.span(comma))
@@ -1902,7 +1968,17 @@ class _Actions:
                 value = SetExpression(tuple(values[id(children[1])]), self.span(node))
                 self.projected[id(node)] = value
             elif node.data == "hash_expr":
-                value = node
+                jenkins = children[0].type == "JHASH"
+                seeded = len(children) == 7
+                # hash_expr_alloc narrows all three numeric arguments to uint32_t.
+                value = HashExpression(
+                    "NFT_HASH_JENKINS" if jenkins else "NFT_HASH_SYM",
+                    self.number(children[3 if jenkins else 2]) & 0xffffffff,
+                    seeded, self.number(children[5]) & 0xffffffff if seeded else 0,
+                    self.offset(children[-1]) & 0xffffffff,
+                    resolve(children[1]) if jenkins else None, self.span(node),
+                )
+                self.projected[id(node)] = value
             elif len(children) == 1 and isinstance(children[0], Tree):
                 value = resolve(children[0])
             elif len(children) == 3 and isinstance(children[1], Token):
@@ -2032,6 +2108,16 @@ class _Actions:
         values = tuple(self.expression_value(root) for root in roots)
         meta = self.meta_statement(body, values) if body.data == "meta_stmt" else None
         ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
+        ct = payload = None
+        if body.data == "ct_stmt":
+            helper = ct_key == "NFT_CT_HELPER" and direction == -1
+            ct = CtStatement("objref" if helper else "ct", ct_key, direction, values[0],
+                             self.span(body), "NFT_OBJECT_CT_HELPER" if helper else None)
+        elif body.data == "payload_stmt":
+            target = self.expression_value(body.children[0])
+            extension = isinstance(target, (ExtensionHeaderExpression, IpOptionExpression,
+                                            TcpOptionExpression, DccpOptionExpression, SctpChunkExpression))
+            payload = PayloadStatement("exthdr" if extension else "payload", target, values[0], self.span(body))
         expressions = tuple(self.by_statement[id(node)])
         verdict = None
         if body.data == "verdict_stmt":
@@ -2044,7 +2130,7 @@ class _Actions:
         match = self.match_expression(body.children[0]) if body.data == "match_stmt" else None
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
                              tuple(self.operands(body)), expressions, verdict=verdict, match=match,
-                             statement_values=values, meta=meta,
+                             statement_values=values, meta=meta, ct=ct, payload=payload,
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=meta.key if meta else None, ct_key=ct_key, ct_direction=direction)
@@ -2401,8 +2487,8 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
     The expressions tuple includes values and selectors. Structured roots
     are available through statement_values, match and the expression field
     on describe commands. set_blocks retains the original trees and bound
-    variables. set_expressions and initializer_values expose structured
-    literals and definition values in source order.
+    variables. set_expressions, initializer_values and hashes expose
+    structured literals, definition values and hash expressions in source order.
 
     The default raises the first Lark syntax error. With max_errors > 1,
     collect root input diagnostics up to the limit and raise ModularSyntaxError.
@@ -2426,4 +2512,5 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
     return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()),
                          expressions, commands, tuple(actions.set_blocks),
                          tuple(actions.time_specs.values()), tuple(actions.stateful.values()),
-                         tuple(actions.set_expressions), tuple(actions.initializer_values))
+                         tuple(actions.set_expressions), tuple(actions.initializer_values),
+                         tuple(actions.hashes))
