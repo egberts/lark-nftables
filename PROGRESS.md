@@ -1,11 +1,43 @@
 # Project handoff · 2026-12-23
 
-**Batch 40-01 is complete on the opt-in modular path.** Resume with
-[50-01, verdict maps and expressions](doc/compiler/semantic-batches.md#50-01--50_s4_expr--26-actions).
-This batch required no grammar changes.
+**Batch 50-01 is complete on the opt-in modular path.** Resume with
+[50-02, statement maps, ranges and match expressions](doc/compiler/semantic-batches.md#50-02--50_s4_expr--27-actions).
+The default parser and grammar files are unchanged.
 
-**Testing cadence.** The broader non-CLI run for 40-01 completes the
-five-chat cycle. Count the next batch chat as 1 of 5.
+**Testing cadence.** The last broader non-CLI run was 40-01. Batch 50-01
+is chat 1 of 5 in the new cycle.
+
+## Batch 50-01 · 2026-12-23
+
+The [26 actions and two forwarding productions](doc/compiler/semantic-batches.md#50-01--50_s4_expr--26-actions)
+now expose structured [modular expressions](nftables_lark/modular.py)
+alongside the existing flat expressions and emitter tokens.
+
+- For a verdict map, `stmt.verdict.key` is the lookup expression.
+  `stmt.verdict.mappings` is a named or bound reference, or a
+  `VerdictMapSet` spanning the braces. Its ordered entries retain keys,
+  verdicts, element tokens, spans and attached stateful statements.
+  The entry span follows Bison's set element location before the colon.
+- `stmt.statement_values` holds the roots of statement expressions.
+  Operators preserve precedence, associativity and operator spans.
+  Concatenations retain ordered parts, dot spans and Bison's expanded
+  locations for the third and subsequent parts. Forwarded leaves reuse
+  the objects in `stmt.expressions`.
+- A `MapExpression` exposes the forwarded set operand for ordinary
+  assignment maps. Review this wrapper in 50-02. Hashes, ordinary set
+  literals and other pending productions retain their Lark subtrees
+  until their dedicated batches.
+
+### Verification for 50-01
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,150 tests, including 38 [new cases](tests/test_modular_statement_values.py).
+  Coverage includes operator aliases, grouping, concatenations, named
+  and inline maps, wildcard entries, invalid syntax and an included
+  anonymous chain through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output
+  identical to the [syntax baseline](reports/modular-batches.txt).
+  The same 27 cases were accepted and 60 rejected.
 
 ## Batch 40-01 · 2026-12-23
 

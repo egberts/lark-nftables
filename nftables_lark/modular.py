@@ -698,14 +698,65 @@ class Declaration:
 
 
 @dataclass(frozen=True)
-class VerdictMapExpression:
-    """Keep the two operands intact until map lowering in batch 50-01."""
+class BinaryExpression:
+    op: str
+    left: _Value
+    right: _Value
+    span: SourceSpan
+    operator_span: SourceSpan
 
+
+@dataclass(frozen=True)
+class ConcatExpression:
+    parts: tuple[_Value, ...]
+    span: SourceSpan
+    dot_spans: tuple[SourceSpan, ...]
+    part_spans: tuple[SourceSpan, ...]
+
+
+# Productions awaiting their own action batches (e.g. hash_expr and
+# set_expr) retain the original subtree rather than losing its operands.
+_Value = _Expression | BinaryExpression | ConcatExpression | Tree
+
+
+@dataclass(frozen=True)
+class MapExpression:
+    key: _Value
+    mappings: CoreExpression | Tree
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class VerdictMapEntry:
+    key: _Value
+    verdict: Verdict
+    span: SourceSpan
+    key_span: SourceSpan
+    element_tokens: tuple[str, ...]
+    stateful: tuple[_Stateful, ...]
+
+
+@dataclass(frozen=True)
+class VerdictMapSet:
+    entries: tuple[VerdictMapEntry, ...]
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class VerdictMapExpression:
     key_tokens: tuple[str, ...]
     key_span: SourceSpan
     mapping_tokens: tuple[str, ...]
     mapping_span: SourceSpan
     span: SourceSpan
+    key: _Value
+    mappings: VerdictMapSet | CoreExpression
+
+
+_BINARY_OPS = {
+    "LSHIFT": "OP_LSHIFT", "RSHIFT": "OP_RSHIFT", "AMPERSAND": "OP_AND",
+    "CARET": "OP_XOR", "PIPE": "OP_OR",
+}
 
 
 @dataclass(frozen=True)
@@ -822,6 +873,7 @@ class RuleStatement:
     stateful: _Stateful | None = None
     log: LogStatement | None = None
     reject: RejectStatement | None = None
+    statement_values: tuple[_Value | MapExpression, ...] = ()
 
 
 @dataclass(slots=True)
@@ -1583,17 +1635,22 @@ class _Actions:
     def project(self, tree):
         """Forward wrappers once and associate values with the nearest stmt."""
         self.by_statement = {}
+        self.projected = {}
+        self.statement_roots = {}
         self.set_blocks = []
         stack = [(tree, None)]
         while stack:
             node, owner = stack.pop()
             if node.data == "stmt":
-                owner = self.by_statement[id(node)] = []
+                owner = id(node)
+                self.by_statement[owner] = []
+            if node.data == "stmt_expr" and owner is not None:
+                self.statement_roots.setdefault(owner, []).append(node)
             if node.data == "reject_stmt":
                 reject = self.rejects[id(node)] = self.reject_statement(node)
                 if reject.expr is not None:
                     if owner is not None:
-                        owner.append(reject.expr)
+                        self.by_statement[owner].append(reject.expr)
                     yield reject.expr
                 continue
             if node.data in _STATEFUL_NODES:
@@ -1618,11 +1675,87 @@ class _Actions:
             }:
                 value = self.core_value(node)
                 if value is not None:
+                    self.projected[id(node)] = value
                     if owner is not None:
-                        owner.append(value)
+                        self.by_statement[owner].append(value)
                     yield value
                     continue
             stack.extend((child, owner) for child in reversed(node.children) if isinstance(child, Tree))
+
+    def expression_value(self, root):
+        """Fold operator spines bottom-up, reusing the original projected leaves."""
+        values = {}
+
+        def resolve(node):
+            # Only the outermost dot needs to allocate a concatenation.
+            if id(node) in values:
+                return values[id(node)]
+            parts, dots, spans = [], [], []
+            cursor = node
+            while id(cursor) not in values:
+                left, dot, right = cursor.children
+                parts.append(values[id(right)])
+                dots.append(self.span(dot))
+                # handle_concat_expr extends third and later operands to the dot.
+                spans.append(self.span(dot, right) if len(left.children) == 3 else self.span(right))
+                cursor = left
+            parts.append(values[id(cursor)])
+            spans.append(self.span(cursor))
+            return ConcatExpression(tuple(reversed(parts)), self.span(node),
+                                    tuple(reversed(dots)), tuple(reversed(spans)))
+
+        for node in root.iter_subtrees():
+            children = node.children
+            if id(node) in self.projected:
+                value = self.projected[id(node)]
+            elif node.data in {"set_expr", "hash_expr"}:
+                value = node
+            elif len(children) == 1 and isinstance(children[0], Tree):
+                value = resolve(children[0])
+            elif len(children) == 3 and isinstance(children[1], Token):
+                left, op, right = children
+                if op.type == "DOT":
+                    continue
+                if op.type in _BINARY_OPS:
+                    value = BinaryExpression(_BINARY_OPS[op.type], resolve(left), resolve(right),
+                                             self.span(node), self.span(op))
+                elif op.type == "MAP":
+                    value = MapExpression(resolve(left), resolve(right), self.span(node))
+                else:
+                    value = node
+            elif len(children) == 3 and children[0] == "(":
+                value = resolve(children[1])
+            elif node.data == "set_elem_key_expr" and children[0] == "*":
+                value = CoreExpression("wildcard", "*", self.span(node))
+            elif node.data == "protocol_value":
+                value = CoreExpression("symbol", str(children[0]), self.span(node))
+            else:
+                value = node
+            values[id(node)] = value
+        return resolve(root)
+
+    def verdict_map(self, node):
+        key, _, mapping = node.children
+        if len(mapping.children) == 1:
+            mappings = self.expression_value(mapping.children[0])
+        else:
+            entries = []
+            for member in mapping.iter_subtrees_topdown():
+                if member.data != "verdict_map_list_member_expr":
+                    continue
+                _, element, _, verdict, _ = member.children
+                key_node = element.children[0].children[0]
+                stateful = tuple(self.stateful[id(item)] for item in element.iter_subtrees_topdown()
+                                 if id(item) in self.stateful)
+                entries.append(VerdictMapEntry(
+                    self.expression_value(key_node), self.projected[id(verdict)],
+                    self.span(element), self.span(key_node), tuple(_tokens(element)), stateful,
+                ))
+            mappings = VerdictMapSet(tuple(entries), self.span(mapping))
+        return VerdictMapExpression(
+            tuple(_tokens(key)), self.span(key), tuple(_tokens(mapping)), self.span(mapping),
+            self.span(node), self.expression_value(key), mappings,
+        )
 
     def operand(self, node):
         if isinstance(node, Token):
@@ -1669,13 +1802,11 @@ class _Actions:
                 # Reuse the projected verdict, including its bound chain target.
                 verdict, = expressions
             else:
-                key, _, mapping = value.children
-                verdict = VerdictMapExpression(
-                    tuple(_tokens(key)), self.span(key),
-                    tuple(_tokens(mapping)), self.span(mapping), self.span(value),
-                )
+                verdict = self.verdict_map(value)
+        roots = self.statement_roots.get(id(node), ())
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
                              tuple(self.operands(body)), expressions, verdict=verdict,
+                             statement_values=tuple(self.expression_value(root) for root in roots),
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=target, ct_key=ct_key, ct_direction=direction)
