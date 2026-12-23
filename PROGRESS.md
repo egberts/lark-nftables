@@ -1,11 +1,41 @@
 # Project handoff · 2026-12-23
 
-**Batch 50-02 is complete on the opt-in modular path.** Resume with
-[50-03, concatenations, maps and set elements](doc/compiler/semantic-batches.md#50-03--50_s4_expr--13-actions).
+**Batch 50-03 is complete on the opt-in modular path.** Resume with
+[50-04, element options and relational expressions](doc/compiler/semantic-batches.md#50-04--50_s4_expr--24-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 40-01. Batch 50-02
-is chat 2 of 5 in this cycle.
+**Testing cadence.** The last broader non-CLI run was 40-01. Batch 50-03
+is chat 3 of 5 in this cycle.
+
+## Batch 50-03 · 2026-12-23
+
+The [13 actions and three forwarding productions](doc/compiler/semantic-batches.md#50-03--50_s4_expr--13-actions)
+now expose ordinary set literals and mapping elements through the
+[modular parser](nftables_lark/modular.py).
+
+- `ModularResult.set_expressions` lists typed literals in source order,
+  including nested sets. `initializer_values` exposes structured definition
+  values. The original `set_blocks` and variable initializer trees remain
+  available. Definitions and element commands now validate prefix lengths
+  even outside rules.
+- `SetExpression.elements` preserves order, duplicates, wildcard keys and
+  nested sets. A trailing comma adds no element. A `MappingExpression`
+  pairs a key and value inside an element, preserving the location before
+  the colon. A `MapExpression` represents a lookup against a literal or reference.
+- The expression projection reuses concatenation, prefix and range handling
+  from 50-01 and 50-02. Stateful statements before and after element options
+  stay attached in source order. Options retain their syntax trees until 50-04.
+
+### Verification for 50-03
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,223 tests, including 24 [new set cases](tests/test_modular_sets.py).
+  Coverage includes mapped verdicts, symbolic and computed ranges, nested
+  sets, numeric overflow, invalid syntax, and an included anonymous chain
+  through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output
+  identical to the [syntax baseline](reports/modular-batches.txt).
+  The same 27 cases were accepted and 60 rejected.
 
 ## Batch 50-02 · 2026-12-23
 

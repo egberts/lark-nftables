@@ -744,10 +744,34 @@ class MapExpression:
     span: SourceSpan
 
 
-# Productions awaiting their own action batches (e.g. hash_expr and
-# set_expr) retain the original subtree rather than losing its operands.
+@dataclass(frozen=True)
+class MappingExpression:
+    """One key : value pair, distinct from a map lookup."""
+
+    key: _Value
+    value: _Value
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class SetElementExpression:
+    key: _Value
+    span: SourceSpan
+    key_span: SourceSpan
+    options: Tree | None = None
+    stateful: tuple[_Stateful, ...] = ()
+
+
+@dataclass(frozen=True)
+class SetExpression:
+    elements: tuple[SetElementExpression, ...]
+    span: SourceSpan
+    data = "set_expr"  # Preserve the production tag on inline map operands.
+
+
+# Pending productions such as hash_expr retain their original subtree.
 _Value = (_Expression | BinaryExpression | ConcatExpression | PrefixExpression
-          | RangeExpression | MapExpression | Tree)
+          | RangeExpression | MapExpression | MappingExpression | SetExpression | Tree)
 
 
 @dataclass(frozen=True)
@@ -947,6 +971,8 @@ class ModularResult:
     set_blocks: tuple[Tree | Variable, ...] = ()
     time_specs: tuple[TimeSpec, ...] = ()
     stateful: tuple[_Stateful, ...] = ()
+    set_expressions: tuple[SetExpression, ...] = ()
+    initializer_values: tuple[_Value, ...] = ()
 
 
 _KINDS = {
@@ -1673,6 +1699,7 @@ class _Actions:
         self.projected = {}
         self.statement_roots = {}
         self.set_blocks = []
+        roots = []
         stack = [(tree, None)]
         while stack:
             node, owner = stack.pop()
@@ -1698,6 +1725,8 @@ class _Actions:
                 # Hash expressions also use offset_opt. Validate their NUM
                 # before the hash projection is added in batch 50-06.
                 self.offset(node)
+            if node.data in {"set_expr", "initializer_expr"}:
+                roots.append(node)
             if node.data == "set_block_expr":
                 child, = node.children
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
@@ -1716,6 +1745,38 @@ class _Actions:
                     yield value
                     continue
             stack.extend((child, owner) for child in reversed(node.children) if isinstance(child, Tree))
+
+        # Set literals also occur outside rules, in definitions and element
+        # commands. Fold after all leaf and stateful projections are available.
+        self.set_expressions = []
+        self.initializer_values = []
+        for root in roots:
+            value = self.projected.get(id(root))
+            if value is None:
+                value = self.expression_value(root)
+            if root.data == "set_expr":
+                self.set_expressions.append(value)
+            else:
+                self.initializer_values.append(value)
+
+    def set_member(self, node, resolve):
+        _, element, *rest = node.children
+        if element.data == "set_expr":
+            return SetElementExpression(resolve(element), self.span(node), self.span(element))
+
+        key_node = element.children[0].children[0]
+        key = resolve(key_node)
+        if len(rest) == 3:
+            # Bison replaces just the element's key. The mapping location
+            # covers the original element, before the colon and value.
+            _, rhs, _ = rest
+            key = MappingExpression(key, resolve(rhs), self.span(element))
+        options = _child(element.children, "set_elem_expr_options")
+        # Pre-option statements belong to set_elem_expr_alloc, and the
+        # post-option list is appended to them by set_elem_expr.
+        stateful = tuple(self.stateful[id(item)] for item in element.iter_subtrees_topdown()
+                         if id(item) in self.stateful)
+        return SetElementExpression(key, self.span(element), self.span(key_node), options, stateful)
 
     def expression_value(self, root):
         """Fold operator spines bottom-up, reusing the original projected leaves."""
@@ -1743,7 +1804,21 @@ class _Actions:
             children = node.children
             if id(node) in self.projected:
                 value = self.projected[id(node)]
-            elif node.data in {"set_expr", "hash_expr"}:
+            elif node.data == "set_list_member_expr":
+                value = self.set_member(node, resolve)
+            elif node.data == "set_list_expr":
+                # Reuse a single accumulator along the left-recursive spine.
+                if len(children) == 1:
+                    value = [resolve(children[0])]
+                else:
+                    previous, _, member = children
+                    value = values[id(previous)]
+                    if member.data == "set_list_member_expr":
+                        value.append(resolve(member))
+            elif node.data == "set_expr":
+                value = SetExpression(tuple(values[id(children[1])]), self.span(node))
+                self.projected[id(node)] = value
+            elif node.data == "hash_expr":
                 value = node
             elif len(children) == 1 and isinstance(children[0], Tree):
                 value = resolve(children[0])
@@ -2227,8 +2302,9 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
 
     The expressions tuple includes values and selectors. Structured roots
     are available through statement_values, match and the expression field
-    on describe commands. Set block initializers
-    are forwarded as literal set trees or references to bound variables.
+    on describe commands. set_blocks retains the original trees and bound
+    variables. set_expressions and initializer_values expose structured
+    literals and definition values in source order.
 
     The default raises the first Lark syntax error. With max_errors > 1,
     collect root input diagnostics up to the limit and raise ModularSyntaxError.
@@ -2251,4 +2327,5 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
             declarations.append(value)
     return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()),
                          expressions, commands, tuple(actions.set_blocks),
-                         tuple(actions.time_specs.values()), tuple(actions.stateful.values()))
+                         tuple(actions.time_specs.values()), tuple(actions.stateful.values()),
+                         tuple(actions.set_expressions), tuple(actions.initializer_values))
