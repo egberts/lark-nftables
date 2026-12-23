@@ -49,13 +49,21 @@ def test_tcp_header_fields(spec, key, offset, bits, datatype):
     ("42", 42, "TCPOPT_COMMON_KIND"),
     ("0x2a", 42, "TCPOPT_COMMON_KIND"),
 ])
-def test_tcp_option_presence(word, kind, field):
+@pytest.mark.parametrize("strip", [False, True], ids=["presence", "strip"])
+def test_tcp_option_kind(word, kind, field, strip):
     spec = "tcp option " + word
-    source = "describe " + spec
-    expr, = parse_modular(source, "options.nft").expressions
+    if strip:
+        spec = "reset " + spec
+    source = ("rule inet t c " if strip else "describe ") + spec
+    result = parse_modular(source, "options.nft")
+    expr, = result.expressions
+    if strip:
+        stmt, = result.rules[0].statements
+        assert stmt.optstrip.expr is expr is stmt.expressions[0]
+        assert stmt.optstrip.span == stmt.span == expr.span
     assert (expr.kind, expr.field) == (kind, field)
     assert (expr.offset, expr.bits, expr.datatype) == (0, 8, "integer")
-    assert (expr.flags, expr.byteorder, expr.is_raw) == (1, "big", False)
+    assert (expr.flags, expr.byteorder, expr.is_raw) == (0 if strip else 1, "big", False)
     assert expr.span.source_name == "options.nft"
     assert source[expr.span.column - 1:expr.span.end_column - 1] == spec
 
@@ -272,3 +280,29 @@ def test_included_tcp_option_errors_report_file(tmp_path):
     with pytest.raises(SemanticError, match="raw payload length 513 exceeds") as caught:
         parse_modular('include "bad.nft";', resolve_includes=True, include_paths=[tmp_path])
     assert caught.value.span.source_name == str(path)
+
+
+@pytest.mark.parametrize("word", ["256", "0x100", "18446744073709551615"])
+def test_optstrip_kind_limit(word):
+    source = f"rule inet t c reset tcp option {word}"
+    with pytest.raises(SemanticError, match="value too large") as caught:
+        parse_modular(source)
+    span = caught.value.span
+    assert source[span.column - 1:span.end_column - 1] == word
+
+
+def test_optstrip_included_chain_round_trip(tmp_path):
+    child = tmp_path / "strip.nft"
+    child.write_text("jump { reset tcp option 255 counter reset tcp option sack3; }")
+    result = parse_modular('chain inet t c { include "strip.nft"; }',
+                           resolve_includes=True, include_paths=[tmp_path])
+    outer, = result.rules[0].statements
+    assert outer.optstrip is None and not outer.expressions
+    first, counter, last = outer.rules[0].statements
+    assert first.optstrip.span.source_name == last.optstrip.expr.span.source_name == str(child)
+    assert counter.optstrip is None
+    table = Table("inet", "t", chains=[Chain("c", rules=list(result.rules))])
+    again = parse_modular(emit(Document(tables=[table])))
+    first, counter, last = again.rules[0].statements[0].rules[0].statements
+    assert (first.optstrip.expr.kind, last.optstrip.expr.kind) == (255, 5)
+    assert counter.kind == "counter_stmt"

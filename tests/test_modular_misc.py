@@ -122,3 +122,30 @@ def test_included_queue_hash_and_statement_ownership(tmp_path):
 def test_incomplete_statements(body):
     with pytest.raises(UnexpectedInput):
         statement(body)
+
+
+@pytest.mark.parametrize("args,location", [
+    ("num 5 bypass num $lo - $hi fanout", "num $lo - $hi"),
+    ("flags bypass,fanout num $lo - $hi", "$lo - $hi"),
+    ("flags fanout,bypass to $lo - $hi", "$lo - $hi"),
+])
+def test_queue_range_bindings_and_location(args, location):
+    line = "rule inet t c queue " + args
+    result = parse_modular("define lo = 3\ndefine hi = 7\n" + line)
+    stmt = result.rules[0].statements[0]
+    queue = stmt.queue
+    assert queue.flags == 3
+    target = queue.queue
+    assert isinstance(target, RangeExpression)
+    assert target.left is stmt.expressions[-2]
+    assert target.right is stmt.expressions[-1]
+    assert target.left.value is stmt.operands[-2].value
+    assert target.right.value is stmt.operands[-1].value
+    assert line[target.span.column - 1:target.span.end_column - 1] == location
+    assert line[target.left.span.column - 1:target.left.span.end_column - 1] == "$lo"
+
+
+@pytest.mark.parametrize("body", ["queue num 1 -", "queue flags bypass, to 1", "queue to 1 - 2 - 3"])
+def test_invalid_queue_arguments(body):
+    with pytest.raises(UnexpectedInput):
+        statement(body)

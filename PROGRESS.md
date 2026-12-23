@@ -1,11 +1,37 @@
 # Project handoff · 2026-12-23
 
-**Batch 70-01 is complete on the opt-in modular path.** Resume with
-[70-02, queue arguments and TCP option stripping](doc/compiler/semantic-batches.md#70-02--70_s6_misc--7-actions).
+**Batch 70-02 is complete on the opt-in modular path.** Resume with
+[80-01, subchains, stateful statements and object references](doc/compiler/semantic-batches.md#80-01--80_s7_sets--15-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** This is chat 4 of 5 since the broader non-CLI run
-at 50-05. Run that suite again with 70-02.
+**Testing cadence.** The broader non-CLI suite ran at 70-02. Run it again
+after five more implementation chats unless requested sooner.
+
+## Batch 70-02 · 2026-12-23
+
+The [seven actions and queue forwarding production](doc/compiler/semantic-batches.md#70-02--70_s6_misc--7-actions)
+complete the planned 70-series batches in the [modular parser](nftables_lark/modular.py).
+
+- `RuleStatement.optstrip.expr` exposes the TCP option kind selected by
+  `reset tcp option`. Both the statement and expression span the entire reset.
+  The expression uses the existing TCP option templates with the presence
+  flag clear. Indexed SACK names normalize to kind 5. Numeric kinds above
+  255 raise a located error.
+- Verified the queue actions implemented with 70-01. Both syntaxes preserve
+  bound range endpoints and combine flags. Repeated legacy `num` arguments
+  replace the target and include the final `num` in its span. Modern targets
+  keep the expression span.
+
+### Verification for 70-02
+
+- Added 29 regression cases across [TCP options](tests/test_modular_tcp_headers.py)
+  and [queue arguments](tests/test_modular_misc.py), including an included
+  anonymous chain through emission and reparsing.
+- `.venv/bin/python -B -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py -k 'not test_cli_'`
+  passed 2,703 tests. Seven CLI tests were deselected. Five native fidelity
+  tests skipped because the runner could not find `nft`.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 70-01 · 2026-12-23
 

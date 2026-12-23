@@ -1049,6 +1049,12 @@ class FwdStatement:
 
 
 @dataclass(frozen=True)
+class OptstripStatement:
+    expr: TcpOptionExpression
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
 class QueueStatement:
     queue: _Value | None
     flags: int
@@ -1082,6 +1088,7 @@ class RuleStatement:
     dup: DupStatement | None = None
     fwd: FwdStatement | None = None
     queue: QueueStatement | None = None
+    optstrip: OptstripStatement | None = None
 
 
 @dataclass(slots=True)
@@ -1543,7 +1550,9 @@ class _Actions:
                                     self.span(node))
 
     def tcp_option_kind(self, node):
-        while isinstance(node, Tree) and node.data in {"tcp_hdr_option_type", "tcp_hdr_option_sack"}:
+        while isinstance(node, Tree) and node.data in {
+            "tcp_hdr_option_type", "tcp_hdr_option_sack", "optstrip_option_type",
+        }:
             node, = node.children
         if node.type == "NUM":
             kind = self.number(node)
@@ -1719,6 +1728,9 @@ class _Actions:
     def core_value(self, node):
         span = self.span(node)
         first = node.children[0]
+        if node.data == "optstrip_stmt":
+            # RESET selects the kind field without the option presence flag.
+            return self.tcp_option_alloc(self.tcp_option_kind(node.children[-1]), 0, node)
         if node.data == "exthdr_exists_expr":
             return self.extension_header(node)
         if node.data in _HEADER_PROTOCOLS:
@@ -1922,7 +1934,7 @@ class _Actions:
                 self.set_blocks.append(self.variables[id(child)] if child.data == "variable_expr" else child)
             if node.data in _HEADER_PROTOCOLS or node.data in {
                 "exthdr_exists_expr", "initializer_expr", "meta_expr", "fib_expr", "osf_expr",
-                "socket_expr", "tunnel_expr", "numgen_expr",
+                "socket_expr", "tunnel_expr", "numgen_expr", "optstrip_stmt",
                 "xfrm_expr", "rt_expr", "ct_expr", "payload_raw_expr",
                 "symbol_expr", "set_ref_symbol_expr", "integer_expr",
                 "boolean_expr", "keyword_expr", "protocol_value", "verdict_expr", "variable_expr",
@@ -2261,6 +2273,9 @@ class _Actions:
         ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
         synproxy = self.synproxy_statement(body) if body.data == "synproxy_stmt" else None
         queue = self.queue_statement(body) if body.data == "queue_stmt" else None
+        optstrip = None
+        if body.data == "optstrip_stmt":
+            optstrip = OptstripStatement(self.projected[id(body)], self.span(body))
         dup = fwd = None
         if body.data == "dup_stmt":
             dup = DupStatement(values[0], values[1] if len(values) == 2 else None, self.span(body))
@@ -2297,6 +2312,7 @@ class _Actions:
                              tuple(self.operands(body)), expressions, verdict=verdict, match=match,
                              statement_values=values, meta=meta, ct=ct, payload=payload,
                              nat=nat, tproxy=tproxy, synproxy=synproxy, queue=queue, dup=dup, fwd=fwd,
+                             optstrip=optstrip,
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=meta.key if meta else None, ct_key=ct_key, ct_direction=direction)
