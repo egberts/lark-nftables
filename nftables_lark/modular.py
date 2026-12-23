@@ -302,6 +302,7 @@ class SctpChunkExpression:
     inner_desc: str | None = None
 
 
+_TUNNEL_HEADERS = {"vxlan_hdr_expr", "geneve_hdr_expr", "gre_hdr_expr", "gretap_hdr_expr"}
 _TUNNEL_FIELDS = {
     "vxlan vni": ("VXLANHDR_VNI", 32, 24, "integer"),
     "vxlan flags": ("VXLANHDR_FLAGS", 0, 8, "bitmask"),
@@ -1815,7 +1816,7 @@ class _Actions:
                 # TCP option slices share this production. Raw payload
                 # selectors consume their length directly and skip children.
                 self.raw_length(node)
-            if node.data in {"vxlan_hdr_expr", "geneve_hdr_expr", "gre_hdr_expr"}:
+            if node.data in _TUNNEL_HEADERS:
                 tunnel, child = node.children
                 protocol = "proto_" + str(tunnel)
                 if child.data.endswith("_hdr_field"):
@@ -1829,7 +1830,10 @@ class _Actions:
                     # Preserve the leaf location in the flat expression inventory.
                     value = replace(self.header(child), inner_desc=protocol)
                     self.projected[id(child)] = value
-                    self.projected[id(node)] = value if tunnel == "gre" else replace(value, span=self.span(node))
+                    # Only VXLAN and Geneve widen the forwarded location.
+                    self.projected[id(node)] = (
+                        replace(value, span=self.span(node)) if tunnel in {"vxlan", "geneve"} else value
+                    )
                 if owner is not None:
                     self.by_statement[owner].append(value)
                 yield value
@@ -2250,8 +2254,10 @@ class _Actions:
             return DatatypeAtom(" ".join(tokens), "boolean", 1, None, self.span(expr), term)
         if syntax == "rt_expr":
             lookup = DatatypeTerm("rt_typeof_expr", tokens)
-        elif syntax in {"payload_expr", "exthdr_expr"} and expr.children[0].data in _HEADER_PROTOCOLS:
-            header = self.header(expr.children[0])
+        elif syntax in {"payload_expr", "exthdr_expr"} and (
+            expr.children[0].data in _HEADER_PROTOCOLS or expr.children[0].data in _TUNNEL_HEADERS
+        ):
+            header = self.projected[id(expr.children[0])]
             if isinstance(header, (TcpOptionExpression, DccpOptionExpression,
                                    SctpChunkExpression)) and \
                     header.flags & _NFT_EXTHDR_F_PRESENT:

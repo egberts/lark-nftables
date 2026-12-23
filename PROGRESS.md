@@ -1,11 +1,30 @@
 # Project handoff · 2026-12-23
 
-**Batch 50-06 is complete on the opt-in modular path.** Resume with
-[50-07, GRE fields, GRETAP and extension-header forwarding](doc/compiler/semantic-batches.md#50-07--50_s4_expr--4-actions).
+**Batch 50-07 is complete on the opt-in modular path.** Resume with
+[60-01, NAT, TPROXY, masquerade and redirect](doc/compiler/semantic-batches.md#60-01--60_s5_nat--34-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 50-05. Batch 50-06
-is chat 1 of 5 in this cycle.
+**Testing cadence.** The last broader non-CLI run was 50-05. Batch 50-07
+is chat 2 of 5 in this cycle.
+
+## Batch 50-07 · 2026-12-23
+
+The [four actions and extension-header forwarding production](doc/compiler/semantic-batches.md#50-07--50_s4_expr--4-actions)
+complete the planned 50-series batches in the [modular parser](nftables_lark/modular.py).
+
+- GRETAP sets `inner_desc` to `proto_gretap` and preserves the inner
+  expression and its source span for both Ethernet and IP payloads.
+- Header `typeof` selectors reuse projected headers, including tunnel fields
+  and inner options. GRE version, flags and protocol reuse the 50-06 field
+  templates. Direct GRE fields have no inner descriptor.
+- All eight extension-header alternatives forward the original typed leaf.
+
+### Verification for 50-07
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,342 tests, including 22 [new cases](tests/test_modular_gretap.py).
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 50-06 · 2026-12-23
 
