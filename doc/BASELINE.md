@@ -33,10 +33,13 @@ first-token keyword. Run the focused check after changing token support:
     tests/test_first_tokens.py -q
 ```
 
-The master first-level diagram is `doc/nftables-tokens-first-level.png`.
-Its editable reconstruction is `doc/nftables-tokens-first-level.dot`.
-With Bison installed, the first-token test generates temporary XML from
-`doc/parser_bison.y` to check runtime dispatch independently of the diagram.
+The authoritative first-level diagram is
+`doc/nftables-tokens-first-level.png`; its hand-reviewed DOT transcription is
+`doc/nftables-tokens-first-level.dot`. The DOT is the MASTER checked-in
+reference for dispatch. **Do not modify it with AI or automated tools, and do
+not regenerate it from Bison output.** With Bison installed, the first-token
+test generates temporary XML from `doc/parser_bison.y` to check runtime
+dispatch independently of the diagram.
 
 The canonical standalone CLI remains:
 

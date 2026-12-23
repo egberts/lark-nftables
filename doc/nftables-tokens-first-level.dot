@@ -1,10 +1,17 @@
-// Reconstructed from nftables-tokens-first-level.png. The complete
-// automaton used for runtime checks lives in parser_bison.dot.
+// ============================================================================
+// NOT TO BE MODIFIED BY AI OR BY AUTOMATED REWRITES.
+// Hand-reviewed transcription of the authoritative reference PNG
+// doc/nftables-tokens-first-level.png.  Do not regenerate, reformat, or replace
+// this file from parser_bison.y or any generated parser output.  The runtime
+// first-token checks use doc/parser_bison.y directly via Bison XML.
+// ============================================================================
 digraph first_level {
     rankdir=LR
     pad="0.0625,0.06944"
     label="First Token in nftables nft CLI"
-    node [style=filled, fillcolor=lightgrey, fixedsize=true, width=0.75, height=0.5]
+    graph [fontname="Liberation Serif", fontsize=14]
+    node [style=filled, fillcolor=lightgrey, fixedsize=true, width=0.75, height=0.5,
+          fontname="Liberation Serif", fontsize=14]
     start [width=1.08854, shape=Mdiamond]
     node [shape=box]
     start -> { line EOF }

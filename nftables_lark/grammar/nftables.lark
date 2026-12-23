@@ -7,8 +7,8 @@
 // arguments cannot be parsed as a separate implicit rule.
 input: (line | delimited_command stmt_separator)* delimited_command?
 
-// Top-level line dispatch mirrors parser_bison.y ``line`` and the Bison
-// automaton state 1 (doc/nftables-tokens-first-level.dot).  ``base_cmd`` has an
+// Top-level line dispatch mirrors parser_bison.y ``line`` and the state
+// immediately following Bison's initial ``input`` transition.  ``base_cmd`` has an
 // implicit (empty) verb, so declarations such as ``table inet t { ... }``,
 // object commands such as ``counter inet t c { ... }`` and shorthand rules
 // such as ``inet t c accept`` are all top-level lines.

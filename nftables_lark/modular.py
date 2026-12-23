@@ -5,6 +5,7 @@ import re
 from collections import ChainMap
 from dataclasses import dataclass
 from difflib import get_close_matches
+from enum import IntEnum
 from functools import lru_cache
 from pathlib import Path
 
@@ -708,6 +709,104 @@ class VerdictMapExpression:
 
 
 @dataclass(frozen=True)
+class TimeSpec:
+    milliseconds: int
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class CounterStatement:
+    packets: int
+    bytes: int
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class LastStatement:
+    used: int  # milliseconds
+    set: bool
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class ConnlimitStatement:
+    count: int
+    flags: int
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class QuotaStatement:
+    bytes: int
+    used: int
+    flags: int
+    span: SourceSpan
+
+
+class LimitType(IntEnum):
+    NFT_LIMIT_PKTS = 0
+    NFT_LIMIT_PKT_BYTES = 1
+
+
+@dataclass(frozen=True)
+class LimitStatement:
+    rate: int
+    unit: int  # seconds
+    burst: int
+    type: LimitType
+    flags: int
+    rate_byte_scale: int | None
+    burst_byte_scale: int | None
+    span: SourceSpan
+
+
+_Stateful = CounterStatement | LastStatement | ConnlimitStatement | QuotaStatement | LimitStatement
+_LIMIT_SECONDS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800}
+_BYTE_SCALES = {"bytes": 1, "kbytes": 1024, "mbytes": 1024 * 1024}
+_TIME_UNITS = {
+    "d": ("Day", 86400000), "h": ("Hour", 3600000), "m": ("Minute", 60000),
+    "s": ("Second", 1000), "ms": ("Millisecond", 1),
+}
+_STATEFUL_NODES = {
+    "counter_stmt", "last_stmt", "connlimit_stmt", "quota_stmt", "limit_stmt",
+    "quota_config", "limit_config",
+}
+
+
+@dataclass(frozen=True)
+class LogStatement:
+    span: SourceSpan
+    prefix: str | None = None
+    group: int = 0
+    snaplen: int = 0
+    qthreshold: int = 0
+    level: int = 0
+    flags: int = 0
+    logflags: int = 0
+
+
+@dataclass(frozen=True)
+class RejectStatement:
+    span: SourceSpan
+    type: int
+    family: int = 0
+    icmp_code: int = 0
+    expr: CoreExpression | None = None
+
+
+_LOG_LEVELS = ("emerg", "alert", "crit", "err", "warn", "notice", "info", "debug", "audit")
+_LOG_OPTIONS = {"prefix": 1, "snaplen": 2, "group": 4, "qthreshold": 8, "level": 16}
+_LOG_FLAGS = {"ip": 0x04, "skuid": 0x08, "ether": 0x20, "all": 0x2f}
+_LOG_TCP_FLAGS = {"sequence": 1, "options": 2}
+# nft_reject_types, NFPROTO family, and the parser's code datatype.
+_REJECT_CODES = {
+    "icmp": (0, 2, "icmp_code"),
+    "icmpv6": (0, 10, "icmpv6_code"),
+    "icmpx": (2, 0, "icmpx_code"),
+}
+
+
+@dataclass(frozen=True)
 class RuleStatement:
     kind: str
     tokens: tuple[str, ...]
@@ -720,6 +819,9 @@ class RuleStatement:
     ct_key: str | None = None
     ct_direction: int | None = None
     verdict: Verdict | VerdictMapExpression | None = None
+    stateful: _Stateful | None = None
+    log: LogStatement | None = None
+    reject: RejectStatement | None = None
 
 
 @dataclass(slots=True)
@@ -756,6 +858,8 @@ class ModularResult:
     expressions: tuple[_Expression, ...] = ()
     commands: tuple[ModularCommand, ...] = ()
     set_blocks: tuple[Tree | Variable, ...] = ()
+    time_specs: tuple[TimeSpec, ...] = ()
+    stateful: tuple[_Stateful, ...] = ()
 
 
 _KINDS = {
@@ -885,6 +989,10 @@ class _Actions:
         self.token_sources = {}
         self.variables: dict[int, Variable] = {}
         self.initializers: dict[int, CoreExpression] = {}
+        self.time_specs: dict[int, TimeSpec] = {}
+        self.stateful: dict[int, _Stateful] = {}
+        self.logs: dict[int, LogStatement] = {}
+        self.rejects: dict[int, RejectStatement] = {}
 
     def span(self, node, end=None):
         start = node.meta if isinstance(node, Tree) else node
@@ -911,7 +1019,11 @@ class _Actions:
                 scopes = scopes.new_child()
             if opens or kind == "common_block":
                 stack.append((node, parent, True))
-            if kind == "variable_expr":
+            if kind == "log_stmt":
+                self.logs[id(node)] = self.log_statement(node, scopes)
+            elif kind == "time_spec":
+                self.time_specs[id(node)] = self.time_spec(node)
+            elif kind == "variable_expr":
                 self.reference(node, parent, scopes)
             elif kind == "comment_spec":
                 value = node.children[1]
@@ -950,17 +1062,80 @@ class _Actions:
             self.initializers[id(initializer)] = value
         local[name] = VariableDefinition(name, tuple(_tokens(initializer)), self.span(ident), value)
 
-    def reference(self, node, parent, scopes):
-        ident = node.children[1]
-        name = _text(ident)
+    def lookup_definition(self, name, ident, scopes):
         if name not in scopes:
             message = f"unknown identifier '{name}'"
             matches = get_close_matches(name, scopes, n=1)
             if matches:
                 message += f"; did you mean identifier '{matches[0]}'?"
             raise SemanticError(message, self.span(ident))
+        return scopes[name]
+
+    def reference(self, node, parent, scopes):
+        ident = node.children[1]
+        name = _text(ident)
+        definition = self.lookup_definition(name, ident, scopes)
         datatype = _VARIABLE_TYPES.get(parent)
-        self.variables[id(node)] = Variable(name, datatype, self.span(node), scopes[name])
+        self.variables[id(node)] = Variable(name, datatype, self.span(node), definition)
+
+    def log_prefix(self, string, scopes):
+        def expand(match):
+            definition = self.lookup_definition(match.group(1), string, scopes)
+            # Follow aliases through their original bindings, even after a redefine.
+            while len(definition.tokens) == 2 and definition.tokens[0] == "$":
+                ref = next(definition.initializer.find_data("variable_expr"))
+                definition = self.variables[id(ref)].definition
+            if isinstance(definition.initializer, CoreExpression):
+                if definition.initializer.kind == "constant":
+                    return str(definition.initializer.value)
+            elif len(definition.tokens) == 1:
+                token = next(definition.initializer.scan_values(lambda item: isinstance(item, Token)))
+                if token.type == "NUM":
+                    return str(self.number(token))
+                return str(token)[1:-1] if token.type == "QUOTED_STRING" else str(token)
+            raise SemanticError("log prefix requires a scalar identifier", self.span(string))
+
+        # str_preprocess leaves dollar signs followed by a digit literal.
+        return re.sub(r"[$](?![0-9])([A-Za-z0-9_]*)", expand, _text(string))
+
+    def log_statement(self, node, scopes):
+        options = {}
+        flags = logflags = 0
+        for arg in node.children[1:]:
+            keyword, value = arg.children
+            name = str(keyword)
+            if name == "flags":
+                flag, *rest = value.children
+                if flag.type == "TCP":
+                    for item in rest[0].children:
+                        if isinstance(item, Tree):
+                            logflags |= _LOG_TCP_FLAGS[str(item.children[0])]
+                else:
+                    logflags |= _LOG_FLAGS[str(flag)]
+                continue
+            if name == "prefix":
+                options[name] = self.log_prefix(value, scopes)
+            elif name == "level":
+                options[name] = _LOG_LEVELS.index(str(value.children[0]))
+            else:
+                if name == "queue-threshold":
+                    name = "qthreshold"
+                options[name] = self.number(value) & (0xffffffff if name == "snaplen" else 0xffff)
+            flags |= _LOG_OPTIONS[name]
+        return LogStatement(self.span(node), flags=flags, logflags=logflags, **options)
+
+    def reject_statement(self, node):
+        span = self.span(node)
+        opts = _child(node.children, "reject_opts")
+        if opts is None:
+            return RejectStatement(span, type=-1, icmp_code=-1)
+        protocol = str(opts.children[1])
+        if protocol == "tcp":
+            return RejectStatement(span, type=1)
+        kind, family, datatype = _REJECT_CODES[protocol]
+        operand = self.operand(opts.children[-1].children[0])
+        expr = CoreExpression("symbol", str(operand.value), operand.span, datatype, 8, "big")
+        return RejectStatement(span, type=kind, family=family, expr=expr)
 
     def meta(self, node):
         token = _meta_token(node.children[-1])
@@ -1318,6 +1493,93 @@ class _Actions:
             return CoreExpression("symbol", _text(first), span)
         return None
 
+    def time_spec(self, node):
+        token, = node.children
+        span = self.span(token)
+        # datatype.c time_parse: only a final "ms" is milliseconds.
+        units = set()
+        digits = ""
+        total = 0
+        for i, char in enumerate(token):
+            if "0" <= char <= "9":
+                if len(digits) == 8:
+                    raise SemanticError("value too large", span)
+                digits += char
+                continue
+            if char not in _TIME_UNITS:
+                raise SemanticError("wrong time format", span)
+            unit = "ms" if char == "m" and token[i:] == "ms" else char
+            name, multiplier = _TIME_UNITS[unit]
+            if unit in units:
+                raise SemanticError(f"{name} has been specified twice", span)
+            units.add(unit)
+            total += int(digits or "0") * multiplier
+            digits = ""
+            if unit == "ms":
+                break
+        return TimeSpec(total if units else int(digits) * 1000, span)
+
+    @staticmethod
+    def byte_scale(unit):
+        return _BYTE_SCALES[str(unit.children[0])]
+
+    def byte_count(self, number, unit):
+        return (self.number(number) * self.byte_scale(unit)) & 0xffffffffffffffff
+
+    def stateful_value(self, node):
+        children = node.children
+        span = self.span(node)
+        if node.data == "counter_stmt":
+            counts = {"packets": 0, "bytes": 0}
+            for arg in children[1:]:
+                key, number = arg.children
+                counts[str(key)] = self.number(number)
+            return CounterStatement(counts["packets"], counts["bytes"], span)
+        if node.data == "last_stmt":
+            args = _child(children, "last_args")
+            spec = _child(args.children, "time_spec") if args else None
+            used = self.time_specs[id(spec)].milliseconds if spec else 0
+            return LastStatement(used, spec is not None, span)
+        if node.data == "connlimit_stmt":
+            count = self.number(children[-1]) & 0xffffffff
+            return ConnlimitStatement(count, int(children[-2].type == "OVER"), span)
+
+        mode = _child(children, "quota_mode", "limit_mode")
+        flags = int(mode is not None and mode.children[0].type == "OVER")
+        if node.data in {"quota_stmt", "quota_config"}:
+            number = next(c for c in children if isinstance(c, Token) and c.type == "NUM")
+            total = self.byte_count(number, _child(children, "bytes_unit"))
+            usage = _child(children, "quota_used")
+            used = self.byte_count(*usage.children[1:]) if usage else 0
+            return QuotaStatement(total, used, flags, span)
+
+        return self.limit_value(node, flags)
+
+    def limit_value(self, node, flags):
+        rate = _child(node.children, "limit_rate_pkts", "limit_rate_bytes")
+        burst = _child(node.children, "limit_burst_pkts", "limit_burst_bytes")
+        interval = rate.children[-1]
+        seconds = _LIMIT_SECONDS[str(interval.children[0])]
+        rate_scale = burst_scale = None
+        if rate.data == "limit_rate_pkts":
+            kind = LimitType.NFT_LIMIT_PKTS
+            amount = self.number(rate.children[0])
+            size = 5 if burst is None else self.number(burst.children[1])
+            # Only limit_args checks zero, before assignment to uint32_t.
+            if node.data == "limit_stmt" and size == 0:
+                raise SemanticError("packet limit burst must be > 0", self.span(burst))
+        else:
+            kind = LimitType.NFT_LIMIT_PKT_BYTES
+            rate_scale = self.byte_scale(rate.children[1])
+            amount = self.byte_count(*rate.children[:2])
+            size = 0
+            if burst is not None:
+                burst_scale = self.byte_scale(burst.children[2])
+                size = self.byte_count(*burst.children[1:])
+        return LimitStatement(rate=amount, unit=seconds, burst=size & 0xffffffff,
+                              type=kind, flags=flags, rate_byte_scale=rate_scale,
+                              burst_byte_scale=burst_scale, span=self.span(node))
+
     def project(self, tree):
         """Forward wrappers once and associate values with the nearest stmt."""
         self.by_statement = {}
@@ -1327,6 +1589,15 @@ class _Actions:
             node, owner = stack.pop()
             if node.data == "stmt":
                 owner = self.by_statement[id(node)] = []
+            if node.data == "reject_stmt":
+                reject = self.rejects[id(node)] = self.reject_statement(node)
+                if reject.expr is not None:
+                    if owner is not None:
+                        owner.append(reject.expr)
+                    yield reject.expr
+                continue
+            if node.data in _STATEFUL_NODES:
+                self.stateful[id(node)] = self.stateful_value(node)
             if node.data == "payload_raw_len":
                 # TCP option slices share this production. Raw payload
                 # selectors consume their length directly and skip children.
@@ -1405,6 +1676,8 @@ class _Actions:
                 )
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
                              tuple(self.operands(body)), expressions, verdict=verdict,
+                             stateful=self.stateful.get(id(body)),
+                             log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=target, ct_key=ct_key, ct_direction=direction)
 
     def rule(self, node, family, table, chain, command):
@@ -1778,4 +2051,5 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
         else:
             declarations.append(value)
     return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()),
-                         expressions, commands, tuple(actions.set_blocks))
+                         expressions, commands, tuple(actions.set_blocks),
+                         tuple(actions.time_specs.values()), tuple(actions.stateful.values()))

@@ -1,11 +1,95 @@
-# Project handoff · 2026-12-22
+# Project handoff · 2026-12-23
 
-**Batch 20-01 is complete on the opt-in modular path.** Resume with
-[30-01, stateful statements](doc/compiler/semantic-batches.md#30-01--30_s2_stateful--15-actions).
-The default parser and its grammar are unchanged.
+**Batch 40-01 is complete on the opt-in modular path.** Resume with
+[50-01, verdict maps and expressions](doc/compiler/semantic-batches.md#50-01--50_s4_expr--26-actions).
+This batch required no grammar changes.
 
-**Testing cadence.** Run focused regressions for each batch. The last
-broader non-CLI run was 16-12. Batch 20-01 is chat 2 of 5 in this cycle.
+**Testing cadence.** The broader non-CLI run for 40-01 completes the
+five-chat cycle. Count the next batch chat as 1 of 5.
+
+## Batch 40-01 · 2026-12-23
+
+The [31 reporting actions](doc/compiler/semantic-batches.md#40-01--40_s3_report--31-actions)
+now populate [RuleStatement.log and RuleStatement.reject](nftables_lark/modular.py).
+
+- Logging distinguishes explicitly supplied options from packet-detail
+  flags. Repeated options keep the last value. Detail flags accumulate
+  by bitwise OR. All nine levels, 16-bit group and queue threshold, and
+  32-bit snapshot length follow the native statement fields.
+- Prefix expansion uses scalar definitions and aliases visible at the
+  statement. Dollar signs before digits stay literal. Unknown identifiers
+  report the prefix span. Compound initializers are unsupported as prefix
+  substitutions. Original tokens remain available to the emitter.
+- Bare reject retains the unspecified type and code. TCP reset, ICMP,
+  ICMPv6 and ICMPX retain their respective types and families. Numeric
+  and symbolic codes share an eight-bit typed expression with the
+  enclosing statement while preserving the original operand.
+
+### Verification for 40-01
+
+- `.venv/bin/python -B -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py -k 'not test_cli_'`
+  passed 2,370 tests including 49 [new reporting cases](tests/test_modular_reporting.py).
+  Seven additional CLI tests were deselected. Five native fidelity tests
+  skipped because the runner could not find the `nft` executable.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output
+  identical to the [syntax baseline](reports/modular-batches.txt).
+  The same 27 cases were accepted and 60 rejected.
+
+## Batch 30-02 · 2026-12-22
+
+All [11 rate, burst and time-unit actions](doc/parser_bison.y#L3740)
+now populate [LimitStatement](nftables_lark/modular.py) for inline limits
+and named limit configurations. The rate is a packet count or byte count
+per interval. The unit is the interval in seconds, from 1 through 604800.
+The type distinguishes packet and byte limits. Inversion flags and both
+byte scales remain available.
+
+- Packet bursts default to five. Inline limits reject explicit zero at
+  the full burst clause before narrowing to 32 bits. Named configurations
+  follow Bison's separate `limit_config` action and accept zero.
+- Byte bursts default to zero. The rate and burst use independent binary
+  multipliers. Products follow unsigned 64-bit arithmetic and the final
+  burst field stores the low 32 bits.
+
+### Verification for 30-02
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,063 tests, including 28 [new limit cases](tests/test_modular_limits.py).
+  These cover all five intervals, default and explicit bursts, numeric
+  boundaries, diagnostics, named objects and an included meter inside
+  an anonymous chain through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output
+  identical to the [syntax baseline](reports/modular-batches.txt).
+  The same 27 cases were accepted and 60 rejected.
+
+## Batch 30-01 · 2026-12-22
+
+The [15 explicit actions and five forwarding productions](doc/compiler/semantic-batches.md#30-01--30_s2_stateful--15-actions)
+now project [typed stateful values](nftables_lark/modular.py).
+`RuleStatement.stateful` points to the same value exposed in source order
+by `ModularResult.stateful`. The latter also includes quota and limit
+configurations in named objects. Object references remain distinct.
+
+- Counters start at zero. Repeated packet and byte assignments independently
+  keep the final value. Connection counts narrow to 32 bits.
+- `time_specs` records milliseconds and source spans for shared durations,
+  including set timeouts and garbage collection intervals. Explicit zero
+  sets the last-used flag. Bare `last` and `last used never` leave it clear.
+- Quotas scale total and used bytes independently with unsigned 64-bit
+  arithmetic. Omitted usage defaults to zero. Only `over` inverts a quota
+  or rate limit. Limit byte scales are available now. Batch 30-02 still
+  owns rate and burst calculations, defaults and time units.
+
+### Verification for 30-01
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,035 tests, including 43 [new cases](tests/test_modular_stateful.py).
+  Coverage includes malformed durations, overflow and source spans,
+  named configurations, meter ownership and an included anonymous chain
+  through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output
+  identical to the [existing baseline](reports/modular-batches.txt).
+  The same 27 cases were accepted and 60 rejected.
 
 ## Batch 20-01 · 2026-12-22
 

@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
 """Extract and check the nftables first-token dispatcher around `base_cmd`.
 
-Bison's ``--graph`` output in ``doc/nftables-tokens-first-level.dot`` contains
-the complete LALR automaton.  State 1 (the state reached immediately after
-``input``) is the first-token dispatcher: every edge out of it is either a
-literal terminal, a nonterminal that expands to one, or the default reduction
-of ``family_spec: /* empty */`` on the identifier lookaheads ``string`` and
+Bison's ``--graph`` output for ``doc/parser_bison.y`` contains the complete
+LALR automaton.  State 1 (the state reached immediately after ``input``) is the
+first-token dispatcher: every edge out of it is either a literal terminal, a
+nonterminal that expands to one, or the default reduction of
+``family_spec: /* empty */`` on the identifier lookaheads ``string`` and
 ``last``.
 
-This tool reads that state, writes a human-readable report, and checks the
-runtime constants in ``nftables_lark/first_tokens.py`` against the automaton::
+This tool generates a temporary graph with Bison, writes a human-readable
+report, and checks the runtime constants in ``nftables_lark/first_tokens.py``
+against the automaton.  It never reads or rewrites the reference PNG or the
+hand-reviewed ``doc/nftables-tokens-first-level.dot`` diagram::
 
     python3 tools/first_tokens_base_cmd.py            # write first_tokens_base_cmd.{md,json}
-    python3 tools/first_tokens_base_cmd.py --check    # check runtime sets and bundled PNG
-    python3 tools/first_tokens_base_cmd.py --render-png  # regenerate the first-level PNG
+    python3 tools/first_tokens_base_cmd.py --check    # check runtime sets
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
-import struct
 import subprocess
 import sys
-import zlib
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DOT = REPO_ROOT / "doc" / "nftables-tokens-first-level.dot"
+DEFAULT_GRAMMAR = REPO_ROOT / "doc" / "parser_bison.y"
 DEFAULT_REPORTS = REPO_ROOT / "reports"
 RUNTIME_MODULE = REPO_ROOT / "nftables_lark" / "first_tokens.py"
 
@@ -42,9 +41,6 @@ DISPATCH_GROUPS = {
     "add_cmd": ("IMPLICIT_COMMAND_KEYWORDS", "Implicit commands"),
     "family_spec_explicit": ("FAMILY_KEYWORDS", "Explicit families"),
 }
-PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
-PNG_END = bytes.fromhex("0000000049454e44ae426082")
-PNG_FINGERPRINT_KEY = b"nftables-dispatch\0"
 
 STATE_RE = re.compile(r'^\s*(?:"(?P<redux>\d+R\d+)"|(?P<state>\d+))\s+\[label="(?P<label>.*)"\]')
 EDGE_RE = re.compile(r'^\s*(?P<source>\d+)\s+->\s+(?P<target>"[^"]+"|\d+)\s+\[(?P<attrs>.*)\]')
@@ -237,62 +233,12 @@ def check_runtime(analysis: dict, groups: dict[str, list[str]]) -> list[str]:
     return problems
 
 
-def diagram_dot(analysis: dict, groups: dict[str, list[str]]) -> bytes:
-    """Build a small first-level diagram from the full Bison graph."""
-    lines = [
-        "digraph first_tokens {",
-        '  graph [bgcolor="white", pad=0.2, rankdir=LR];',
-        '  node [shape=box, style="rounded", fontname="DejaVu Sans"];',
-        '  edge [color="#64748b"];',
-        f'  dispatch [label="Bison state {analysis["state"]}\\nFirst token", style="rounded,filled", fillcolor="#e2e8f0"];',
-    ]
-    branches = [
-        (title, groups[production]) for production, (_, title) in DISPATCH_GROUPS.items()
-    ]
-    branches.append(("Identifier fallback", sorted(identifier_lookaheads(analysis))))
-    if analysis["epsilon"]:
-        branches.append(("Parser recovery", ["error"]))
-    for index, (title, tokens) in enumerate(branches):
-        rows = [", ".join(tokens[offset:offset + 5]) for offset in range(0, len(tokens), 5)]
-        label = json.dumps("\n".join([title, *rows]))
-        lines.extend((f"  branch_{index} [label={label}];", f"  dispatch -> branch_{index};"))
-    return ("\n".join([*lines, "}", ""])).encode("utf-8")
-
-
-def fingerprint_chunk(diagram: bytes, png: bytes) -> bytes:
-    checksum = hashlib.sha256(diagram + png).hexdigest().encode("ascii")
-    data = b"tEXt" + PNG_FINGERPRINT_KEY + checksum
-    return struct.pack(">I", len(data) - 4) + data + struct.pack(">I", zlib.crc32(data))
-
-
-def check_png(path: Path, diagram: bytes) -> None:
-    png = path.read_bytes()
-    if not png.startswith(PNG_SIGNATURE) or not png.endswith(PNG_END):
-        raise ValueError(f"{path}: invalid PNG")
-    chunk_length = 12 + len(PNG_FINGERPRINT_KEY) + 64
-    start = len(png) - len(PNG_END) - chunk_length
-    end = len(png) - len(PNG_END)
-    original = png[:start] + PNG_END
-    if png[start:end] != fingerprint_chunk(diagram, original):
-        raise ValueError(f"{path}: PNG differs from the dispatcher diagram; run --render-png")
-
-
-def render_png(path: Path, diagram: bytes) -> None:
-    rendered = subprocess.run(
-        ["dot", "-Tpng"], input=diagram, capture_output=True, timeout=30,
-    )
-    if rendered.returncode != 0 or not rendered.stdout.endswith(PNG_END):
-        detail = rendered.stderr.decode(errors="replace").strip()
-        raise ValueError(f"Graphviz could not render the first-level PNG: {detail}")
-    png = rendered.stdout
-    path.write_bytes(png[:-len(PNG_END)] + fingerprint_chunk(diagram, png) + PNG_END)
-
-
-def markdown_report(analysis: dict, automaton: dict, problems: list[str]) -> str:
+def markdown_report(analysis: dict, automaton: dict, problems: list[str],
+                    source: str = "doc/parser_bison.y") -> str:
     lines = ["# nftables base_cmd and top-level first tokens", ""]
     lines.append(
-        "Extracted from `doc/nftables-tokens-first-level.dot` (Bison 3.8.2 graph, "
-        f"{len(automaton['states'])} states, {len(automaton['edges'])} edges)."
+        f"Generated from `{source}` with Bison 3.8.2 "
+        f"({len(automaton['states'])} states, {len(automaton['edges'])} edges)."
     )
     lines.append("")
     lines.append(f"Dispatcher state: **{analysis['state']}**")
@@ -345,41 +291,44 @@ def markdown_report(analysis: dict, automaton: dict, problems: list[str]) -> str
     return "\n".join(lines)
 
 
+def generate_automaton(grammar: Path, directory: Path) -> Path:
+    dot = directory / "parser_bison.dot"
+    result = subprocess.run(
+        ["bison", f"--graph={dot}", "-o", str(directory / "parser.c"), str(grammar)],
+        capture_output=True, text=True, timeout=120,
+    )
+    if result.returncode != 0:
+        raise SystemExit(f"Bison could not read {grammar}:\n{result.stderr.strip()}")
+    return dot
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dot", type=Path, default=DEFAULT_DOT, help="Bison DOT graph")
+    parser.add_argument("--grammar", type=Path, default=DEFAULT_GRAMMAR, help="Bison grammar source")
+    parser.add_argument("--dot", type=Path, help="optional pre-generated Bison --graph DOT")
     parser.add_argument("--reports", type=Path, default=DEFAULT_REPORTS, help="report directory")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true", help="check runtime constants and the bundled PNG")
-    mode.add_argument("--render-png", action="store_true", help="regenerate the PNG using Graphviz")
-    parser.add_argument("--png", type=Path, help="PNG path (defaults to the DOT path with a .png suffix)")
+    parser.add_argument("--check", action="store_true", help="check runtime constants against Bison")
     parser.add_argument("--quiet", action="store_true", help="do not print the report summary")
     args = parser.parse_args(argv)
 
-    automaton = parse_dot(args.dot)
+    with tempfile.TemporaryDirectory(prefix="nft-first-tokens-") as tempdir:
+        dot = args.dot or generate_automaton(args.grammar, Path(tempdir))
+        automaton = parse_dot(dot)
     state = first_token_state(automaton)
     analysis = analyse(automaton, state)
     groups = dispatch_groups(analysis)
     problems = check_runtime(analysis, groups)
+    source = str(args.dot) if args.dot else str(args.grammar.relative_to(REPO_ROOT))
 
-    png_path = args.png or args.dot.with_suffix(".png")
-    if args.render_png or (args.check and (args.png is not None or args.dot.resolve() == DEFAULT_DOT)):
-        try:
-            diagram = diagram_dot(analysis, groups)
-            if args.render_png:
-                render_png(png_path, diagram)
-            else:
-                check_png(png_path, diagram)
-        except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
-            problems.append(str(exc))
-
-    if not args.check and not args.render_png:
+    if not args.check:
         args.reports.mkdir(parents=True, exist_ok=True)
         markdown_path = args.reports / "first_tokens_base_cmd.md"
         json_path = args.reports / "first_tokens_base_cmd.json"
-        markdown_path.write_text(markdown_report(analysis, automaton, problems), encoding="utf-8")
+        markdown_path.write_text(
+            markdown_report(analysis, automaton, problems, source), encoding="utf-8"
+        )
         payload = {
-            "source": str(args.dot),
+            "source": source,
             "states": len(automaton["states"]),
             "edges": len(automaton["edges"]),
             "dispatcher_state": state,
@@ -402,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {problem}", file=sys.stderr)
         return 1
     if args.check and not args.quiet:
-        print("first-token checks passed against the Bison automaton")
+        print("first-token checks passed against the Bison parser")
     return 0
 
 

@@ -6,7 +6,9 @@ This is an analysis of the `nftables_lark/` package against these references.
 - `doc/scanner.l` (1,420 lines)
 - `doc/nftables.ebnf` (801 lines)
 - `doc/nftables-railroad-chart.xhtml.pdf`
-- `doc/nftables-tokens-first-level.dot` and the reference PNG (first-level design)
+- `doc/nftables-tokens-first-level.dot` and the reference PNG (first-level design;
+  the DOT is a hand-reviewed transcription and must not be modified by AI or
+  regenerated from Bison output)
 - `production_inventory.{csv,json}`
 - the egberts Vim syntax reference (`doc/Vimscript.url` →
   https://github.com/egberts/vim-syntax-nftables; local copy at

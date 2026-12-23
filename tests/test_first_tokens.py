@@ -139,9 +139,11 @@ def test_keyword_sets_are_partitioned():
 
 
 def test_reviewed_first_level_diagram_and_reference_png():
-    # Keep the original image unmodified. Review both files when changing the diagram.
-    pair = FIRST_LEVEL_PNG.with_suffix(".dot").read_bytes() + FIRST_LEVEL_PNG.read_bytes()
-    assert hashlib.sha256(pair).hexdigest() == "4caf1a5e633f39d8db6a21b49c193cb031a0f41ad9ca3723461de347a91e5474"
+    # Keep the reference image unmodified. Review both files when changing the diagram.
+    dot_bytes = FIRST_LEVEL_PNG.with_suffix(".dot").read_bytes()
+    assert b"NOT TO BE MODIFIED BY AI" in dot_bytes
+    pair = dot_bytes + FIRST_LEVEL_PNG.read_bytes()
+    assert hashlib.sha256(pair).hexdigest() == "ad23d71b3b4e593b7afef09f673757c4aa87eff00df6bd792ad32b16241334b7"
 
 
 @pytest.mark.parametrize(
