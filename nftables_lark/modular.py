@@ -714,16 +714,49 @@ class ConcatExpression:
     part_spans: tuple[SourceSpan, ...]
 
 
-# Productions awaiting their own action batches (e.g. hash_expr and
-# set_expr) retain the original subtree rather than losing its operands.
-_Value = _Expression | BinaryExpression | ConcatExpression | Tree
+@dataclass(frozen=True)
+class PrefixExpression:
+    prefix: _Value
+    prefix_len: int
+    span: SourceSpan
+    length_span: SourceSpan
+
+
+@dataclass(frozen=True)
+class RangeExpression:
+    left: _Value
+    right: _Value
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class SymbolRangeExpression(RangeExpression):
+    """RHS symbol endpoints await contextual resolution as a pair."""
+
+    left: CoreExpression
+    right: CoreExpression
 
 
 @dataclass(frozen=True)
 class MapExpression:
     key: _Value
-    mappings: CoreExpression | Tree
+    mappings: _Value
     span: SourceSpan
+
+
+# Productions awaiting their own action batches (e.g. hash_expr and
+# set_expr) retain the original subtree rather than losing its operands.
+_Value = (_Expression | BinaryExpression | ConcatExpression | PrefixExpression
+          | RangeExpression | MapExpression | Tree)
+
+
+@dataclass(frozen=True)
+class MatchExpression:
+    left: _Value
+    op: str
+    right: _Value
+    span: SourceSpan
+    operator_span: SourceSpan | None
 
 
 @dataclass(frozen=True)
@@ -873,7 +906,8 @@ class RuleStatement:
     stateful: _Stateful | None = None
     log: LogStatement | None = None
     reject: RejectStatement | None = None
-    statement_values: tuple[_Value | MapExpression, ...] = ()
+    statement_values: tuple[_Value, ...] = ()
+    match: MatchExpression | None = None
 
 
 @dataclass(slots=True)
@@ -899,6 +933,7 @@ class ModularCommand:
     body: Tree
     tokens: tuple[str, ...]
     span: SourceSpan
+    expression: _Value | None = None
 
 
 @dataclass(frozen=True)
@@ -1719,6 +1754,20 @@ class _Actions:
                 if op.type in _BINARY_OPS:
                     value = BinaryExpression(_BINARY_OPS[op.type], resolve(left), resolve(right),
                                              self.span(node), self.span(op))
+                elif node.data in {"prefix_stmt_expr", "prefix_rhs_expr"}:
+                    # prefix_expr_alloc takes unsigned int, not the uint64_t NUM.
+                    length = self.number(right) & 0xffffffff
+                    value = PrefixExpression(resolve(left), length, self.span(node), self.span(right))
+                elif node.data in {"range_stmt_expr", "range_rhs_expr"}:
+                    low, high = resolve(left), resolve(right)
+                    # Statement ranges always use range_expr_alloc. Only a
+                    # match RHS can select Bison's symbol_range_expr_alloc.
+                    symbolic = node.data == "range_rhs_expr" and all(
+                        isinstance(item, CoreExpression) and item.kind == "symbol"
+                        for item in (low, high)
+                    )
+                    constructor = SymbolRangeExpression if symbolic else RangeExpression
+                    value = constructor(low, high, self.span(node))
                 elif op.type == "MAP":
                     value = MapExpression(resolve(left), resolve(right), self.span(node))
                 else:
@@ -1733,6 +1782,21 @@ class _Actions:
                 value = node
             values[id(node)] = value
         return resolve(root)
+
+    def match_expression(self, relational):
+        left, part = relational.children
+        operator = _child(part.children, "relational_op")
+        op = "OP_IMPLICIT"
+        operator_span = None
+        if operator is not None:
+            token, = operator.children
+            op = {"NEQ_SYMBOL": "OP_NEQ", "NOT": "OP_NEG"}.get(token.type, "OP_" + token.type)
+            operator_span = self.span(token)
+        # Preserve masked lists as relational_rhs until their dedicated
+        # list-to-bitmask actions. A slash here is not a prefix length.
+        right = part.children[-1]
+        return MatchExpression(self.expression_value(left), op, self.expression_value(right),
+                               self.span(relational), operator_span)
 
     def verdict_map(self, node):
         key, _, mapping = node.children
@@ -1803,9 +1867,10 @@ class _Actions:
                 verdict, = expressions
             else:
                 verdict = self.verdict_map(value)
+        match = self.match_expression(body.children[0]) if body.data == "match_stmt" else None
         roots = self.statement_roots.get(id(node), ())
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
-                             tuple(self.operands(body)), expressions, verdict=verdict,
+                             tuple(self.operands(body)), expressions, verdict=verdict, match=match,
                              statement_values=tuple(self.expression_value(root) for root in roots),
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
@@ -2071,8 +2136,9 @@ class _Actions:
             base = line if line.data == "base_cmd" else line.children[0]
             if base.data == "base_cmd":
                 body = base.children[-1]
+                expression = self.expression_value(body.children[0]) if body.data == "describe_cmd" else None
                 yield ModularCommand(body.data.removesuffix("_cmd"), body,
-                                     tuple(_tokens(base)), self.span(line))
+                                     tuple(_tokens(base)), self.span(line), expression)
 
     def collect(self, commands):
         for entry in commands:
@@ -2159,7 +2225,9 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
                   max_errors=1) -> ModularResult:
     """Project commands in source order. Only resolve_includes=True reads include files.
 
-    The expressions tuple includes values and selectors. Set block initializers
+    The expressions tuple includes values and selectors. Structured roots
+    are available through statement_values, match and the expression field
+    on describe commands. Set block initializers
     are forwarded as literal set trees or references to bound variables.
 
     The default raises the first Lark syntax error. With max_errors > 1,
@@ -2173,8 +2241,8 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
         resolver.expand(tree, source_name)
         actions.token_sources = resolver.token_sources
     actions.bind(tree)
-    commands = tuple(actions.commands(tree))
     expressions = tuple(actions.project(tree))
+    commands = tuple(actions.commands(tree))
     declarations, rules = [], []
     for value in actions.collect(commands):
         if isinstance(value, ModularRule):

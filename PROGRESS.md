@@ -1,11 +1,40 @@
 # Project handoff · 2026-12-23
 
-**Batch 50-01 is complete on the opt-in modular path.** Resume with
-[50-02, statement maps, ranges and match expressions](doc/compiler/semantic-batches.md#50-02--50_s4_expr--27-actions).
+**Batch 50-02 is complete on the opt-in modular path.** Resume with
+[50-03, concatenations, maps and set elements](doc/compiler/semantic-batches.md#50-03--50_s4_expr--13-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 40-01. Batch 50-01
-is chat 1 of 5 in the new cycle.
+**Testing cadence.** The last broader non-CLI run was 40-01. Batch 50-02
+is chat 2 of 5 in this cycle.
+
+## Batch 50-02 · 2026-12-23
+
+The [27 actions and two forwarding productions](doc/compiler/semantic-batches.md#50-02--50_s4_expr--27-actions)
+use the [modular expression projection](nftables_lark/modular.py).
+
+- Assignment roots in `RuleStatement.statement_values` preserve direct
+  values, maps, prefixes and ranges. Prefix lengths are validated as
+  unsigned 64-bit numbers before narrowing to 32 bits. A statement range
+  always retains its two endpoints as a regular range.
+- `RuleStatement.match` exposes both operands, the comparison operator,
+  its optional source span and the full match span. Selectors, grouped
+  primaries, shifts and bitwise operators reuse the existing leaf objects.
+  A describe command exposes its root through `ModularCommand.expression`.
+- Match operands share prefix and range handling with the upcoming 50-03
+  batch. Two symbolic endpoints select `SymbolRangeExpression` on the
+  right-hand side. Hashes, set literals, statement lists and masked lists
+  retain their syntax trees pending their dedicated actions.
+
+### Verification for 50-02
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,199 tests, including 49 [new cases](tests/test_modular_matches.py).
+  They cover all selector families, precedence, bound maps, numeric
+  boundaries, invalid syntax and an included anonymous chain through
+  emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output
+  identical to the [syntax baseline](reports/modular-batches.txt).
+  The same 27 cases were accepted and 60 rejected.
 
 ## Batch 50-01 · 2026-12-23
 
