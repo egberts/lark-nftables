@@ -41,6 +41,10 @@ def _join(tokens) -> str:
         negative_dash = previous == "-" and _is_numericish(token)
         if not out:
             out = token
+        # A slash can be part of an identifier. Keep symbolic masks
+        # separate so syn / syn,ack cannot become the name syn/syn.
+        elif token == "/" and re.search(r"\w$", previous) and not _is_numericish(previous):
+            out += " / "
         elif (
             token in _TIGHT_BEFORE
             or previous in _TIGHT_AFTER

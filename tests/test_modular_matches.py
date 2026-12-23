@@ -138,8 +138,9 @@ def test_match_prefix_range_and_mask_forms_are_distinct():
     ports = rule_statement("tcp dport 80-90").match.right
     assert isinstance(ports, SymbolRangeExpression)
     assert (ports.left.value, ports.right.value) == ("80", "90")
-    mask = rule_statement("tcp flags syn / syn,ack").match.right
-    assert mask.data == "relational_rhs"
+    masked = rule_statement("tcp flags syn / syn,ack").match
+    assert masked.left.op == "OP_AND" and masked.left.right.op == "OP_OR"
+    assert masked.right.value == "syn"
 
 
 @pytest.mark.parametrize("body", [

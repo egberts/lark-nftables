@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from collections import ChainMap
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from difflib import get_close_matches
 from enum import IntEnum
 from functools import lru_cache
@@ -760,6 +760,10 @@ class SetElementExpression:
     key_span: SourceSpan
     options: Tree | None = None
     stateful: tuple[_Stateful, ...] = ()
+    timeout: int = 0
+    expiration: int = 0
+    comment: str | None = None
+    comment_span: SourceSpan | None = None
 
 
 @dataclass(frozen=True)
@@ -769,9 +773,24 @@ class SetExpression:
     data = "set_expr"  # Preserve the production tag on inline map operands.
 
 
+@dataclass(frozen=True)
+class ListExpression:
+    items: tuple[_Value, ...]
+    span: SourceSpan
+    comma_spans: tuple[SourceSpan, ...]
+
+    def as_bitmask(self):
+        # list_expr_to_binop puts each subsequent item on the left.
+        first, second, *rest = self.items
+        value = BinaryExpression("OP_OR", first, second, self.span, self.comma_spans[0])
+        for item, comma in zip(rest, self.comma_spans[1:], strict=True):
+            value = BinaryExpression("OP_OR", item, value, self.span, comma)
+        return value
+
+
 # Pending productions such as hash_expr retain their original subtree.
 _Value = (_Expression | BinaryExpression | ConcatExpression | PrefixExpression
-          | RangeExpression | MapExpression | MappingExpression | SetExpression | Tree)
+          | RangeExpression | MapExpression | MappingExpression | SetExpression | ListExpression | Tree)
 
 
 @dataclass(frozen=True)
@@ -781,16 +800,13 @@ class MatchExpression:
     right: _Value
     span: SourceSpan
     operator_span: SourceSpan | None
+    expression_span: SourceSpan
 
 
-@dataclass(frozen=True)
-class VerdictMapEntry:
-    key: _Value
+@dataclass(frozen=True, kw_only=True)
+class VerdictMapEntry(SetElementExpression):
     verdict: Verdict
-    span: SourceSpan
-    key_span: SourceSpan
     element_tokens: tuple[str, ...]
-    stateful: tuple[_Stateful, ...]
 
 
 @dataclass(frozen=True)
@@ -1134,11 +1150,19 @@ class _Actions:
                 stack.append((node, parent, True))
             if kind == "log_stmt":
                 self.logs[id(node)] = self.log_statement(node, scopes)
-            elif kind == "time_spec":
+            elif kind == "set_elem_expr_option" and node.children[0].type == "TIMEOUT":
+                # The numbered grammar uses time_spec for set_elem_time_spec.
+                # Only an element timeout permits NFT_NEVER_TIMEOUT.
+                spec = node.children[1]
+                if spec.children[0] == "never":
+                    self.time_specs[id(spec)] = TimeSpec(2**64 - 1, self.span(spec))
+            elif kind == "time_spec" and id(node) not in self.time_specs:
                 self.time_specs[id(node)] = self.time_spec(node)
             elif kind == "variable_expr":
                 self.reference(node, parent, scopes)
-            elif kind == "comment_spec":
+            elif kind == "comment_spec" or (
+                kind == "set_elem_expr_option" and node.children[0].type == "COMMENT"
+            ):
                 value = node.children[1]
                 if len(_text(value).encode("utf-8")) > _COMMENT_MAX_BYTES:
                     raise SemanticError(
@@ -1759,30 +1783,67 @@ class _Actions:
             else:
                 self.initializer_values.append(value)
 
+    def set_element(self, element, key, *, verdict=None):
+        alloc, *tail = element.children
+        options = _child(tail, "set_elem_expr_options")
+        timeout = expiration = 0
+        comment = comment_span = None
+        if options is not None:
+            for option in options.iter_subtrees_topdown():
+                if option.data != "set_elem_expr_option":
+                    continue
+                keyword, value = option.children
+                if keyword.type == "TIMEOUT":
+                    timeout = self.time_specs[id(value)].milliseconds
+                elif keyword.type == "EXPIRES":
+                    expiration = self.time_specs[id(value)].milliseconds
+                else:
+                    if comment is not None:
+                        raise SemanticError(
+                            "You can only specify this once. This statement is duplicated.",
+                            self.span(option),
+                        )
+                    comment, comment_span = _text(value), self.span(value)
+
+        # Only splice the two direct statement lists, in source order.
+        statements = tuple(
+            self.stateful[id(item.children[0])]
+            for group in (*alloc.children[1:], *tail) if group.data == "set_elem_stmt_list"
+            for item in group.iter_subtrees_topdown() if item.data == "set_elem_stmt"
+        )
+        fields = dict(key=key, span=self.span(element), key_span=self.span(alloc.children[0]),
+                      options=options, stateful=statements, timeout=timeout, expiration=expiration,
+                      comment=comment, comment_span=comment_span)
+        if verdict is not None:
+            return VerdictMapEntry(**fields, verdict=verdict, element_tokens=tuple(_tokens(element)))
+        return SetElementExpression(**fields)
+
     def set_member(self, node, resolve):
         _, element, *rest = node.children
         if element.data == "set_expr":
             return SetElementExpression(resolve(element), self.span(node), self.span(element))
-
-        key_node = element.children[0].children[0]
-        key = resolve(key_node)
+        value = self.set_element(element, resolve(element.children[0].children[0]))
         if len(rest) == 3:
-            # Bison replaces just the element's key. The mapping location
-            # covers the original element, before the colon and value.
+            # The mapping location covers the element before the colon.
             _, rhs, _ = rest
-            key = MappingExpression(key, resolve(rhs), self.span(element))
-        options = _child(element.children, "set_elem_expr_options")
-        # Pre-option statements belong to set_elem_expr_alloc, and the
-        # post-option list is appended to them by set_elem_expr.
-        stateful = tuple(self.stateful[id(item)] for item in element.iter_subtrees_topdown()
-                         if id(item) in self.stateful)
-        return SetElementExpression(key, self.span(element), self.span(key_node), options, stateful)
+            return replace(value, key=MappingExpression(value.key, resolve(rhs), value.span))
+        return value
 
     def expression_value(self, root):
         """Fold operator spines bottom-up, reusing the original projected leaves."""
         values = {}
 
         def resolve(node):
+            if node.data == "list_rhs_expr":
+                # Unwind only once, when the completed list is consumed.
+                items, commas = [], []
+                cursor = node
+                while cursor.data == "list_rhs_expr":
+                    cursor, comma, right = cursor.children
+                    items.append(values[id(right)])
+                    commas.append(self.span(comma))
+                items.append(values[id(cursor)])
+                return ListExpression(tuple(reversed(items)), self.span(node), tuple(reversed(commas)))
             # Only the outermost dot needs to allocate a concatenation.
             if id(node) in values:
                 return values[id(node)]
@@ -1867,11 +1928,22 @@ class _Actions:
             token, = operator.children
             op = {"NEQ_SYMBOL": "OP_NEQ", "NOT": "OP_NEG"}.get(token.type, "OP_" + token.type)
             operator_span = self.span(token)
-        # Preserve masked lists as relational_rhs until their dedicated
-        # list-to-bitmask actions. A slash here is not a prefix length.
-        right = part.children[-1]
-        return MatchExpression(self.expression_value(left), op, self.expression_value(right),
-                               self.span(relational), operator_span)
+        span = self.span(relational)
+        lhs = self.expression_value(left)
+        rhs = part.children[-1]
+        if len(rhs.children) == 3:
+            value, slash, mask = rhs.children
+            right = self.expression_value(value)
+            if isinstance(right, ListExpression):
+                right = right.as_bitmask()
+            bits = self.expression_value(mask).as_bitmask()
+            lhs = BinaryExpression("OP_AND", lhs, bits, span, self.span(slash))
+            expression_span = span
+        else:
+            right = self.expression_value(rhs)
+            # Bison uses @2 for explicit, unmasked relational expressions.
+            expression_span = operator_span or span
+        return MatchExpression(lhs, op, right, span, operator_span, expression_span)
 
     def verdict_map(self, node):
         key, _, mapping = node.children
@@ -1884,12 +1956,8 @@ class _Actions:
                     continue
                 _, element, _, verdict, _ = member.children
                 key_node = element.children[0].children[0]
-                stateful = tuple(self.stateful[id(item)] for item in element.iter_subtrees_topdown()
-                                 if id(item) in self.stateful)
-                entries.append(VerdictMapEntry(
-                    self.expression_value(key_node), self.projected[id(verdict)],
-                    self.span(element), self.span(key_node), tuple(_tokens(element)), stateful,
-                ))
+                entries.append(self.set_element(element, self.expression_value(key_node),
+                                                verdict=self.projected[id(verdict)]))
             mappings = VerdictMapSet(tuple(entries), self.span(mapping))
         return VerdictMapExpression(
             tuple(_tokens(key)), self.span(key), tuple(_tokens(mapping)), self.span(mapping),

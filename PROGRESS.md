@@ -1,11 +1,35 @@
 # Project handoff · 2026-12-23
 
-**Batch 50-03 is complete on the opt-in modular path.** Resume with
-[50-04, element options and relational expressions](doc/compiler/semantic-batches.md#50-04--50_s4_expr--24-actions).
+**Batch 50-04 is complete on the opt-in modular path.** Resume with
+[50-05, RHS operators, primary values and meta statements](doc/compiler/semantic-batches.md#50-05--50_s4_expr--34-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 40-01. Batch 50-03
-is chat 3 of 5 in this cycle.
+**Testing cadence.** This is chat 4 of 5 since the broader non-CLI run
+at 40-01. Run that suite again with 50-05.
+
+## Batch 50-04 · 2026-12-23
+
+The [24 actions and forwarding productions](doc/compiler/semantic-batches.md#50-04--50_s4_expr--24-actions)
+cover element options and relational expressions in the [modular parser](nftables_lark/modular.py).
+
+- Set elements and verdict-map entries expose timeout and expiration in
+  milliseconds, comment text and its source span. They retain raw options
+  and stateful statements in source order. Only element timeouts accept
+  `never` (UINT64_MAX). Duplicate and oversized comments raise located errors.
+- All eight relational forms preserve expression locations. Ordinary comma
+  lists keep their items and separators. Masked comparisons fold lists
+  with bitwise OR and apply the mask to the left operand with bitwise AND.
+- The [shared emitter](nftables_lark/emitter.py) keeps symbolic masks such
+  as `syn / syn,ack` separated so reparsing cannot absorb the slash into a name.
+
+### Verification for 50-04
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,257 tests, including 34 [new cases](tests/test_modular_element_options.py)
+  and an updated [mask assertion](tests/test_modular_matches.py).
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output byte-for-byte
+  identical to the [syntax baseline](reports/modular-batches.txt), with 27 accepted
+  and 60 rejected.
 
 ## Batch 50-03 · 2026-12-23
 
