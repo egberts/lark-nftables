@@ -630,6 +630,13 @@ _PAYLOAD_BASES = {
     "th": "PROTO_BASE_TRANSPORT_HDR", "ih": "PROTO_BASE_INNER_HDR",
 }
 
+# IPPROTO_* values used by primary_rhs_expr. REDIRECT is an ICMP type.
+_RHS_PROTOCOLS = {
+    "TCP": 6, "UDP": 17, "UDPLITE": 136, "ESP": 50, "AH": 51,
+    "ICMP": 1, "IGMP": 2, "ICMP6": 58, "GRE": 47, "COMP": 108,
+    "DCCP": 33, "SCTP": 132,
+}
+
 _NF_PROTOCOLS = {"IP": "NFPROTO_IPV4", "IP6": "NFPROTO_IPV6"}
 _ROUTE_KEYS = {
     "CLASSID": "NFT_RT_CLASSID", "NEXTHOP": "NFT_RT_NEXTHOP4",
@@ -931,6 +938,16 @@ _REJECT_CODES = {
 
 
 @dataclass(frozen=True)
+class MetaStatement:
+    kind: str
+    span: SourceSpan
+    key: str | None = None
+    value: _Value | None = None
+    object_type: str | None = None
+    flowtable: str | None = None
+
+
+@dataclass(frozen=True)
 class RuleStatement:
     kind: str
     tokens: tuple[str, ...]
@@ -948,6 +965,7 @@ class RuleStatement:
     reject: RejectStatement | None = None
     statement_values: tuple[_Value, ...] = ()
     match: MatchExpression | None = None
+    meta: MetaStatement | None = None
 
 
 @dataclass(slots=True)
@@ -1616,6 +1634,10 @@ class _Actions:
             name = str(first)
             target = self.core_value(node.children[1]) if len(node.children) > 1 else None
             return Verdict(name, _VERDICTS[name], target, span)
+        if node.data == "protocol_value":
+            if first.type == "REDIRECT":
+                return CoreExpression("constant", 5, span, "icmp_type", 8, "host")
+            return CoreExpression("constant", _RHS_PROTOCOLS[first.type], span, "inet_proto", 8, "host")
         if node.data == "boolean_expr":
             return CoreExpression("constant", first.children[0].type == "EXISTS", span,
                                   "boolean", 8, "host")
@@ -1759,7 +1781,7 @@ class _Actions:
                 "socket_expr", "tunnel_expr", "numgen_expr",
                 "xfrm_expr", "rt_expr", "ct_expr", "payload_raw_expr",
                 "symbol_expr", "set_ref_symbol_expr", "integer_expr",
-                "boolean_expr", "keyword_expr", "verdict_expr", "variable_expr",
+                "boolean_expr", "keyword_expr", "protocol_value", "verdict_expr", "variable_expr",
             }:
                 value = self.core_value(node)
                 if value is not None:
@@ -1912,8 +1934,6 @@ class _Actions:
                 value = resolve(children[1])
             elif node.data == "set_elem_key_expr" and children[0] == "*":
                 value = CoreExpression("wildcard", "*", self.span(node))
-            elif node.data == "protocol_value":
-                value = CoreExpression("symbol", str(children[0]), self.span(node))
             else:
                 value = node
             values[id(node)] = value
@@ -1982,6 +2002,19 @@ class _Actions:
                         if isinstance(item, Tree):
                             yield self.operand(item.children[0] if item.data == "queue_expr" else item)
 
+    def meta_statement(self, body, values):
+        span = self.span(body)
+        first = body.children[0]
+        if first == "notrack":
+            return MetaStatement("notrack", span)
+        if first == "flow":
+            return MetaStatement("flow_offload", span, flowtable=_text(body.children[-1]))
+        key = _meta_key(_meta_token(_child(body.children, "meta_key", "meta_key_unqualified")))
+        value, = values
+        if first == "meta" and key == "NFT_META_SECMARK" and not isinstance(value, CtExpression):
+            return MetaStatement("objref", span, key, value, object_type="NFT_OBJECT_SECMARK")
+        return MetaStatement("meta", span, key, value)
+
     def statement(self, node, family, table, command):
         body, = node.children
         # These wrapper productions forward their selected statement.
@@ -1995,11 +2028,9 @@ class _Actions:
         # A meter owns a single stmt, not another member of stmt_list.
         child = _child(body.children, "stmt")
         inner = self.statement(child, family, table, command) if child is not None else None
-        target = None
-        if body.data == "meta_stmt":
-            key = _child(body.children, "meta_key", "meta_key_unqualified")
-            if key is not None:  # NOTRACK and FLOW have no assignment target.
-                target = _meta_key(_meta_token(key))
+        roots = self.statement_roots.get(id(node), ())
+        values = tuple(self.expression_value(root) for root in roots)
+        meta = self.meta_statement(body, values) if body.data == "meta_stmt" else None
         ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
         expressions = tuple(self.by_statement[id(node)])
         verdict = None
@@ -2011,13 +2042,12 @@ class _Actions:
             else:
                 verdict = self.verdict_map(value)
         match = self.match_expression(body.children[0]) if body.data == "match_stmt" else None
-        roots = self.statement_roots.get(id(node), ())
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
                              tuple(self.operands(body)), expressions, verdict=verdict, match=match,
-                             statement_values=tuple(self.expression_value(root) for root in roots),
+                             statement_values=values, meta=meta,
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
-                             meta_key=target, ct_key=ct_key, ct_direction=direction)
+                             meta_key=meta.key if meta else None, ct_key=ct_key, ct_direction=direction)
 
     def rule(self, node, family, table, chain, command):
         # 10_base inlines rule_alloc. Only direct stmt children contribute

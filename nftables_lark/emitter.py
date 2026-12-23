@@ -43,7 +43,14 @@ def _join(tokens) -> str:
             out = token
         # A slash can be part of an identifier. Keep symbolic masks
         # separate so syn / syn,ack cannot become the name syn/syn.
-        elif token == "/" and re.search(r"\w$", previous) and not _is_numericish(previous):
+        # Rate units, however, retain their compact bytes/second spelling.
+        elif (
+            token == "/"
+            and re.search(r"\w$", previous)
+            and not _is_numericish(previous)
+            and not (previous in {"bytes", "kbytes", "mbytes"} and index >= 2
+                     and _is_numericish(items[index - 2]))
+        ):
             out += " / "
         elif (
             token in _TIGHT_BEFORE

@@ -1,11 +1,38 @@
 # Project handoff · 2026-12-23
 
-**Batch 50-04 is complete on the opt-in modular path.** Resume with
-[50-05, RHS operators, primary values and meta statements](doc/compiler/semantic-batches.md#50-05--50_s4_expr--34-actions).
+**Batch 50-05 is complete on the opt-in modular path.** Resume with
+[50-06, hashes, statement lists, CT and payload actions](doc/compiler/semantic-batches.md#50-06--50_s4_expr--18-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** This is chat 4 of 5 since the broader non-CLI run
-at 40-01. Run that suite again with 50-05.
+**Testing cadence.** The broader non-CLI suite ran at 50-05. Run it again
+after five more implementation chats unless requested sooner.
+
+## Batch 50-05 · 2026-12-23
+
+The [34 actions and one forwarding production](doc/compiler/semantic-batches.md#50-05--50_s4_expr--34-actions)
+now have coverage in the [modular parser](nftables_lark/modular.py).
+
+- Twelve bare protocol names yield 8-bit host-order `inet_proto` constants.
+  `redirect` yields ICMP type 5. Quoted names remain symbols. The same
+  projected leaves appear in statement expressions and structured RHS values.
+- Existing folds handle XOR, OR, grouping, concatenation and all seven
+  comparison operators. Regression cases check precedence and source spans.
+- `RuleStatement.meta` exposes assignments, notrack and both flow-offload
+  spellings. Qualified secmark assignments use a metadata write for a direct
+  CT expression and an `NFT_OBJECT_SECMARK` reference otherwise. The original
+  `meta_key` and `statement_values` remain available.
+- The broader run caught six rate formatting failures from 50-04. The
+  [emitter](nftables_lark/emitter.py) again joins byte-rate units such as
+  `kbytes/second` while preserving spaces around symbolic mask separators.
+
+### Verification for 50-05
+
+- All 34 [new regression cases](tests/test_modular_rhs_meta.py) passed.
+- `.venv/bin/python -B -m pytest -q -rs -p no:cacheprovider --tb=short --ignore=tests/test_cli.py -k 'not test_cli_'`
+  passed 2,549 tests after the emitter fix. Seven CLI tests were deselected.
+  Five native fidelity tests skipped because the runner could not find `nft`.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 50-04 · 2026-12-23
 
