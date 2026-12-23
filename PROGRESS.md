@@ -1,11 +1,35 @@
 # Project handoff · 2026-12-23
 
-**Batch 60-01 is complete on the opt-in modular path.** Resume with
-[70-01, XT, SYNPROXY, duplication, forwarding and queues](doc/compiler/semantic-batches.md#70-01--70_s6_misc--17-actions).
+**Batch 70-01 is complete on the opt-in modular path.** Resume with
+[70-02, queue arguments and TCP option stripping](doc/compiler/semantic-batches.md#70-02--70_s6_misc--7-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 50-05. Batch 60-01
-is chat 3 of 5 in this cycle.
+**Testing cadence.** This is chat 4 of 5 since the broader non-CLI run
+at 50-05. Run that suite again with 70-02.
+
+## Batch 70-01 · 2026-12-23
+
+The [17 actions and two forwarding productions](doc/compiler/semantic-batches.md#70-01--70_s6_misc--17-actions)
+are covered in the [modular parser](nftables_lark/modular.py).
+
+- XT compatibility statements raise Bison's unsupported-expression diagnostic
+  at the full statement. The shared SYNPROXY window scale check accepts 0–14
+  for both inline statements and named objects. Inline options accumulate flags,
+  narrow MSS to 16 bits and retain the last MSS and scale.
+- `RuleStatement.dup` and `.fwd` reuse structured destination and device
+  expressions. Forwarding records the explicit IPv4 or IPv6 family when present.
+- `RuleStatement.queue` exposes the target, flags and allocation span for
+  modern and legacy forms. Legacy `num` widens the target span without
+  changing the original leaf. The last number wins and flags accumulate.
+  This uses the queue argument, range and flag actions listed under 70-02.
+  Verify those against the existing tests before adding TCP option stripping.
+
+### Verification for 70-01
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,416 tests, including 34 [new cases](tests/test_modular_misc.py).
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 60-01 · 2026-12-23
 

@@ -1020,6 +1020,41 @@ class TproxyStatement:
     span: SourceSpan
 
 
+# nf_synproxy.h and nf_tables.h option masks.
+_SYNPROXY_FLAGS = {"MSS": 1, "WSCALE": 2, "SACK_PERM": 4, "TIMESTAMP": 8}
+_QUEUE_FLAGS = {"BYPASS": 1, "FANOUT": 2}
+
+
+@dataclass(frozen=True)
+class SynproxyStatement:
+    mss: int
+    wscale: int
+    flags: int
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class DupStatement:
+    to: _Value
+    dev: _Value | None
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class FwdStatement:
+    family: int
+    addr: _Value | None
+    dev: _Value
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class QueueStatement:
+    queue: _Value | None
+    flags: int
+    span: SourceSpan
+
+
 @dataclass(frozen=True)
 class RuleStatement:
     kind: str
@@ -1043,6 +1078,10 @@ class RuleStatement:
     payload: PayloadStatement | None = None
     nat: NatStatement | None = None
     tproxy: TproxyStatement | None = None
+    synproxy: SynproxyStatement | None = None
+    dup: DupStatement | None = None
+    fwd: FwdStatement | None = None
+    queue: QueueStatement | None = None
 
 
 @dataclass(slots=True)
@@ -1244,7 +1283,16 @@ class _Actions:
                 scopes = scopes.new_child()
             if opens or kind == "common_block":
                 stack.append((node, parent, True))
-            if kind == "log_stmt":
+            if kind == "xt_stmt":
+                raise SemanticError(
+                    "unsupported xtables compat expression, use iptables-nft with this ruleset",
+                    self.span(node),
+                )
+            if kind == "synproxy_wscale":
+                scale = node.children[1]
+                if self.number(scale) > 14:
+                    raise SemanticError("wscale must be in range 0-14", self.span(scale))
+            elif kind == "log_stmt":
                 self.logs[id(node)] = self.log_statement(node, scopes)
             elif kind == "set_elem_expr_option" and node.children[0].type == "TIMEOUT":
                 # The numbered grammar uses time_spec for set_elem_time_spec.
@@ -2025,7 +2073,7 @@ class _Actions:
                     # prefix_expr_alloc takes unsigned int, not the uint64_t NUM.
                     length = self.number(right) & 0xffffffff
                     value = PrefixExpression(resolve(left), length, self.span(node), self.span(right))
-                elif node.data in {"range_stmt_expr", "range_rhs_expr"}:
+                elif node.data in {"range_stmt_expr", "range_rhs_expr", "queue_stmt_expr_simple"}:
                     low, high = resolve(left), resolve(right)
                     # Statement ranges always use range_expr_alloc. Only a
                     # match RHS can select Bison's symbol_range_expr_alloc.
@@ -2163,6 +2211,37 @@ class _Actions:
         return NatStatement(_NAT_TYPES[str(keyword)], family, addr, proto, flags,
                             type_flags, self.span(keyword))
 
+    def synproxy_statement(self, body):
+        mss = wscale = flags = 0
+        for arg in body.iter_subtrees_topdown():
+            if arg.data != "synproxy_arg":
+                continue
+            first = arg.children[0]
+            if isinstance(first, Tree):  # shared synproxy_wscale production
+                wscale = self.number(first.children[1])
+                flags |= _SYNPROXY_FLAGS["WSCALE"]
+            else:
+                if first.type == "MSS":
+                    mss = self.number(arg.children[1]) & 0xffff
+                flags |= _SYNPROXY_FLAGS[first.type]
+        return SynproxyStatement(mss, wscale, flags, self.span(body.children[0]))
+
+    def queue_statement(self, body):
+        flags = 0
+        for flag in body.find_data("queue_stmt_flag"):
+            flags |= _QUEUE_FLAGS[flag.children[0].type]
+        compat = _child(body.children, "queue_stmt_compat")
+        if compat is None:
+            return QueueStatement(self.expression_value(body.children[-1]), flags, self.span(body))
+
+        # Legacy queue allocates at QUEUE. Each num replaces the previous
+        # target and widens its location without changing the original leaf.
+        target = None
+        for arg in compat.iter_subtrees_topdown():
+            if arg.data == "queue_stmt_arg" and len(arg.children) == 2:
+                target = replace(self.expression_value(arg.children[1]), span=self.span(arg))
+        return QueueStatement(target, flags, self.span(compat.children[0]))
+
     def statement(self, node, family, table, command):
         body, = node.children
         # These wrapper productions forward their selected statement.
@@ -2180,6 +2259,15 @@ class _Actions:
         values = tuple(self.expression_value(root) for root in roots)
         meta = self.meta_statement(body, values) if body.data == "meta_stmt" else None
         ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
+        synproxy = self.synproxy_statement(body) if body.data == "synproxy_stmt" else None
+        queue = self.queue_statement(body) if body.data == "queue_stmt" else None
+        dup = fwd = None
+        if body.data == "dup_stmt":
+            dup = DupStatement(values[0], values[1] if len(values) == 2 else None, self.span(body))
+        elif body.data == "fwd_stmt":
+            proto = _child(body.children, "nf_key_proto")
+            family_id = {"IP": 2, "IP6": 10}[proto.children[0].type] if proto else 0
+            fwd = FwdStatement(family_id, values[0] if proto else None, values[-1], self.span(body))
         nat = tproxy = None
         if body.data in {"nat_stmt", "masq_stmt", "redir_stmt"}:
             nat = self.nat_statement(body, values)
@@ -2208,7 +2296,7 @@ class _Actions:
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
                              tuple(self.operands(body)), expressions, verdict=verdict, match=match,
                              statement_values=values, meta=meta, ct=ct, payload=payload,
-                             nat=nat, tproxy=tproxy,
+                             nat=nat, tproxy=tproxy, synproxy=synproxy, queue=queue, dup=dup, fwd=fwd,
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=meta.key if meta else None, ct_key=ct_key, ct_direction=direction)
