@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 from difflib import get_close_matches
 from enum import IntEnum
 from functools import lru_cache
+from itertools import groupby
 from pathlib import Path
 
 from lark import Lark, Token, Tree, UnexpectedInput
@@ -1162,12 +1163,43 @@ class ModularRule(Rule):
 
 
 @dataclass(frozen=True)
+class CommandHandle:
+    family: str
+    table: str
+    name: str | None
+    span: SourceSpan
+    handle: int | None = None
+    position: int | None = None
+    index: int | None = None
+    selector_span: SourceSpan | None = None
+
+
+@dataclass(frozen=True)
+class CommandBlock:
+    handle: CommandHandle
+    body: Tree
+    members: tuple[Declaration | ModularRule, ...]
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
 class ModularCommand:
     verb: str
     body: Tree
     tokens: tuple[str, ...]
     span: SourceSpan
     expression: _Value | None = None
+    object_type: str | None = None
+    handle: CommandHandle | None = None
+    payload: CommandBlock | ObjectDecl | ModularRule | SetExpression | CoreExpression | None = None
+    allocation_span: SourceSpan | None = None
+
+
+def _element_target(command):
+    if command.verb == "add" and isinstance(command.payload, SetExpression):
+        handle = command.handle
+        return handle.family, handle.table, handle.name
+    return None
 
 
 @dataclass(frozen=True)
@@ -1184,6 +1216,23 @@ class ModularResult:
     set_expressions: tuple[SetExpression, ...] = ()
     initializer_values: tuple[_Value, ...] = ()
     hashes: tuple[HashExpression, ...] = ()
+
+    @property
+    def effective_commands(self):
+        """Collapse adjacent literal element additions, retaining the first location."""
+        commands = []
+        for target, group in groupby(self.commands, _element_target):
+            if target is None:
+                commands.extend(group)
+                continue
+            first = next(group)
+            elements = list(first.payload.elements)
+            for entry in group:
+                elements.extend(entry.payload.elements)
+            if len(elements) != len(first.payload.elements):
+                first = replace(first, payload=replace(first.payload, elements=tuple(elements)))
+            commands.append(first)
+        return tuple(commands)
 
 
 _KINDS = {
@@ -2682,33 +2731,85 @@ class _Actions:
                 yield ModularCommand(body.data.removesuffix("_cmd"), body,
                                      tuple(_tokens(base)), self.span(line), expression)
 
-    def collect(self, commands):
-        for entry in commands:
-            cmd = entry.body
-            if cmd.data not in {"add_cmd", "create_cmd", "delete_cmd", "destroy_cmd",
-                                "insert_cmd", "replace_cmd"}:
-                continue
-            command = cmd.data.removesuffix("_cmd")
-            rule = _child(cmd.children, "rule")
-            if rule is not None:
-                position = _child(cmd.children, "rule_position", "ruleid_spec")
-                chain = position.children[0]
-                spec = chain.children[0]
+    def command_handle(self, spec):
+        selector = None
+        if spec.data in {"rule_position", "ruleid_spec"}:
+            target = spec.children[0]
+            if len(spec.children) > 1:
+                selector = spec.children[1]
+        else:
+            target = spec
+        table = target if target.data == "table_spec" else target.children[0]
+        family, ident = table.children
+        name = None if target is table else _text(target.children[1])
+        handle = CommandHandle((_tokens(family) or ["ip"])[0], _text(ident), name, self.span(spec))
+        if selector is None:
+            return handle
+        number = selector.children[1]
+        value = self.number(number)
+        location = self.span(number if selector.data == "handle_spec" else selector)
+        if spec.data == "ruleid_spec":
+            return replace(handle, handle=value, selector_span=location)
+        if selector.data == "index_spec":
+            # Bison reserves zero for an omitted index.
+            return replace(handle, index=(value + 1) & 0xffffffffffffffff, selector_span=location)
+        return replace(handle, position=value, selector_span=location)
+
+    def collect(self, entry):
+        """Project one command and share its members with the flat inventories."""
+        cmd = entry.body
+        if entry.verb not in {"add", "create", "delete", "destroy", "insert", "replace"}:
+            return entry, ()
+        row = cmd.children
+        spec = _child(row, "rule_position", "ruleid_spec", "table_spec", "obj_spec",
+                      "chain_spec", "flowtable_spec", "set_spec")
+        if spec is None:
+            return entry, ()
+        handle = self.command_handle(spec)
+        scope = handle.family, handle.table
+        rule = _child(row, "rule")
+        if rule is not None:
+            payload = self.rule(rule, *scope, handle.name, entry.verb)
+            members = (payload,)
+            kind = "RULE"
+        else:
+            block = _child(row, "table_block")
+            rows = _members(block) if block is not None else [row]
+            members = tuple(value for items in rows for value in self.declaration(items, *scope, entry.verb))
+        if entry.verb not in {"add", "replace"}:
+            return entry, members
+        location = self.span(cmd)
+        if rule is None:
+            kind = row[0].type
+            if spec.data == "obj_spec":
+                if kind == "CT":
+                    kind = {"HELPER": "CT_HELPER", "TIMEOUT": "CT_TIMEOUT",
+                            "EXPECTATION": "CT_EXPECT", "COUNT": "CONNLIMIT"}[row[1].type]
+                if members:
+                    payload = members[0].value
+                else:
+                    config = next((item for item in row if isinstance(item, Tree)
+                                   and item.data.endswith(("_block", "_config"))), None)
+                    name = "ct " + str(row[1]) if row[0].type == "CT" else str(row[0])
+                    payload = (self.object(handle.name, name, config, location) if config is not None
+                               else ObjectDecl(name, handle.name, [], location))
+                    members = (Declaration(*scope, payload, entry.verb),)
+            elif kind == "ELEMENT":
+                kind = "ELEMENTS"
+                payload = self.expression_value(_child(row, "set_block_expr"))
             else:
-                spec = _child(cmd.children, "table_spec", "obj_spec", "chain_spec", "flowtable_spec", "set_spec")
-            if spec is None:
-                continue
-            if spec.data != "table_spec":
-                spec = spec.children[0]
-            family, table = spec.children
-            scope = (_tokens(family) or ["ip"])[0], _text(table)
-            if rule is not None:
-                yield self.rule(rule, *scope, _text(chain.children[1]), command)
-                continue
-            block = _child(cmd.children, "table_block")
-            rows = _members(block) if block is not None else [cmd.children]
-            for row in rows:
-                yield from self.declaration(row, *scope, command)
+                if kind == "MAP":
+                    kind = "SET"
+                block = _child(row, "table_block", "chain_block", "set_block", "map_block", "flowtable_block")
+                payload = None
+                if block is not None:
+                    opening = next(item for item in row if item == "{")
+                    end = self.span(block) if block.children else self.span(opening)
+                    span = SourceSpan(opening.end_line, opening.end_column,
+                                      end.end_line, end.end_column, location.source_name)
+                    payload = CommandBlock(handle, block, members, span)
+        return replace(entry, object_type="CMD_OBJ_" + kind, handle=handle,
+                       payload=payload, allocation_span=location), members
 
 
 class ModularSyntaxError(ValueError):
@@ -2785,15 +2886,17 @@ def parse_modular(text: str, source_name: str | None = None, *, resolve_includes
         actions.token_sources = resolver.token_sources
     actions.bind(tree)
     expressions = tuple(actions.project(tree))
-    commands = tuple(actions.commands(tree))
-    declarations, rules = [], []
-    for value in actions.collect(commands):
-        if isinstance(value, ModularRule):
-            rules.append(value)
-        else:
-            declarations.append(value)
+    commands, declarations, rules = [], [], []
+    for entry in actions.commands(tree):
+        command, members = actions.collect(entry)
+        commands.append(command)
+        for value in members:
+            if isinstance(value, ModularRule):
+                rules.append(value)
+            else:
+                declarations.append(value)
     return ModularResult(tree, tuple(declarations), tuple(rules), tuple(actions.variables.values()),
-                         expressions, commands, tuple(actions.set_blocks),
+                         expressions, tuple(commands), tuple(actions.set_blocks),
                          tuple(actions.time_specs.values()), tuple(actions.stateful.values()),
                          tuple(actions.set_expressions), tuple(actions.initializer_values),
                          tuple(actions.hashes))

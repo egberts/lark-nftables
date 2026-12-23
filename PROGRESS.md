@@ -1,12 +1,37 @@
 # Project handoff · 2026-12-23
 
-**Batch 80-02 is complete on the opt-in modular path.** Resume with
-[90-02, add and replace commands](doc/compiler/semantic-batches.md#90-02--90_s8_top--27-actions).
-Batch 90-01 already provides command ordering. The default parser and grammar
-files are unchanged.
+**Batch 90-02 is complete on the opt-in modular path.** Resume with
+[90-03, create and insert commands](doc/compiler/semantic-batches.md#90-03--90_s8_top--20-actions).
+The default parser and grammar files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 70-02. Batch 80-02
-is chat 2 of 5 in this cycle.
+**Testing cadence.** The last broader non-CLI run was 70-02. Batch 90-02
+is chat 3 of 5 in this cycle.
+
+## Batch 90-02 · 2026-12-23
+
+The [26 add actions and one replace action](doc/compiler/semantic-batches.md#90-02--90_s8_top--27-actions)
+now expose command allocations in the [modular parser](nftables_lark/modular.py).
+
+- Add and replace entries carry a native command object type, scoped handle,
+  payload and allocation span. The allocation starts at the command body.
+  The existing source span and tokens retain any explicit verb.
+- An add-rule handle selects a position. A replace-rule handle identifies
+  the rule. Index values use Bison's one-based internal representation.
+- Bare tables and chains have no payload. Braced forms retain their block
+  tree, location and projected members, including empty blocks. Maps use
+  CMD_OBJ_SET. Rule and object payloads share instances with the flat
+  inventories. Named object configurations retain their token statements.
+- `commands` preserves each source command. `effective_commands` merges
+  adjacent literal element additions for the same family, table and set.
+  It keeps the first command's tokens and location and combines the payload
+  in order, preserving individual element spans. Variables break a group.
+
+### Verification for 90-02
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,531 tests, including 37 [new cases](tests/test_modular_add.py).
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 80-02 · 2026-12-23
 
