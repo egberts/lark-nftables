@@ -1,11 +1,35 @@
 # Project handoff · 2026-12-23
 
-**Batch 70-02 is complete on the opt-in modular path.** Resume with
-[80-01, subchains, stateful statements and object references](doc/compiler/semantic-batches.md#80-01--80_s7_sets--15-actions).
+**Batch 80-01 is complete on the opt-in modular path.** Resume with
+[80-02, dynamic sets, maps, meters and element options](doc/compiler/semantic-batches.md#80-02--80_s7_sets--17-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The broader non-CLI suite ran at 70-02. Run it again
-after five more implementation chats unless requested sooner.
+**Testing cadence.** The last broader non-CLI run was 70-02. Batch 80-01
+is chat 1 of 5 in this cycle.
+
+## Batch 80-01 · 2026-12-23
+
+The [15 actions and two forwarding productions](doc/compiler/semantic-batches.md#80-01--80_s7_sets--15-actions)
+now expose structured statements in the [modular parser](nftables_lark/modular.py).
+
+- `RuleStatement.chain` links the anonymous jump or goto verdict to its
+  ordered rules and block location, including empty blocks. The original
+  `rules` tuple remains available. Anonymous IDs start at 1 for each parse
+  and are assigned before descending into nested chains. They are local
+  references and cannot identify chains across parses.
+- `RuleStatement.objref` exposes the native object type and reuses the bound
+  statement expression for all eight reference forms, including CT timeout,
+  expectation and count.
+- `RuleStatement.stateful_list` holds the ordered stateful actions owned by
+  a dynamic set or map statement. Repeated actions remain distinct. Reuse
+  this tuple when projecting updates in 80-02.
+
+### Verification for 80-01
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,469 tests, including 24 [new cases](tests/test_modular_subchains.py).
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 70-02 · 2026-12-23
 

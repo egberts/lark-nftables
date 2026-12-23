@@ -138,6 +138,7 @@ class Verdict:
     target: CoreExpression | None
     span: SourceSpan
     constant: bool = True
+    chain_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -1061,6 +1062,30 @@ class QueueStatement:
     span: SourceSpan
 
 
+_OBJECT_REFERENCES = {
+    "counter": "NFT_OBJECT_COUNTER", "limit": "NFT_OBJECT_LIMIT",
+    "quota": "NFT_OBJECT_QUOTA", "synproxy": "NFT_OBJECT_SYNPROXY",
+    "tunnel": "NFT_OBJECT_TUNNEL", "timeout": "NFT_OBJECT_CT_TIMEOUT",
+    "expectation": "NFT_OBJECT_CT_EXPECT", "count": "NFT_OBJECT_CONNLIMIT",
+}
+
+
+@dataclass(frozen=True)
+class ObjectReferenceStatement:
+    object_type: str
+    expr: _Value
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class ChainStatement:
+    chain_id: int
+    expr: Verdict
+    rules: tuple[ModularRule, ...]
+    block_span: SourceSpan
+    span: SourceSpan
+
+
 @dataclass(frozen=True)
 class RuleStatement:
     kind: str
@@ -1089,6 +1114,9 @@ class RuleStatement:
     fwd: FwdStatement | None = None
     queue: QueueStatement | None = None
     optstrip: OptstripStatement | None = None
+    objref: ObjectReferenceStatement | None = None
+    chain: ChainStatement | None = None
+    stateful_list: tuple[_Stateful, ...] = ()
 
 
 @dataclass(slots=True)
@@ -1257,6 +1285,7 @@ class _ModularIncludes(IncludeResolver):
 class _Actions:
     def __init__(self, source):
         self.source = source
+        self.anonymous_chain_count = 0
         self.token_sources = {}
         self.variables: dict[int, Variable] = {}
         self.initializers: dict[int, CoreExpression] = {}
@@ -2254,21 +2283,45 @@ class _Actions:
                 target = replace(self.expression_value(arg.children[1]), span=self.span(arg))
         return QueueStatement(target, flags, self.span(compat.children[0]))
 
+    def chain_statement(self, body, family, table, command):
+        kind, opening, block, _ = body.children
+        # Allocate before descending so nested anonymous chains have distinct,
+        # deterministic IDs within the parse.
+        self.anonymous_chain_count += 1
+        chain_id = self.anonymous_chain_count
+        span = self.span(body)
+        name = str(kind.children[0])
+        expr = Verdict(name, _VERDICTS[name], None, span, chain_id=chain_id)
+        rules = tuple(self.rule(child, family, table, None, command)
+                      for child in block.children if child.data == "rule")
+        # Bison's empty production starts just after the opening brace.
+        end = self.span(block) if block.children else self.span(opening)
+        block_span = SourceSpan(opening.end_line, opening.end_column,
+                                end.end_line, end.end_column, span.source_name)
+        return ChainStatement(chain_id, expr, rules, block_span, span)
+
     def statement(self, node, family, table, command):
         body, = node.children
         # These wrapper productions forward their selected statement.
         if body.data in {"stateful_stmt", "objref_stmt"}:
             body, = body.children
-        block = _child(body.children, "subchain_block")
-        nested = () if block is None else tuple(
-            self.rule(child, family, table, None, command)
-            for child in block.children if isinstance(child, Tree) and child.data == "rule"
+        chain = self.chain_statement(body, family, table, command) if body.data == "chain_stmt" else None
+        nested = chain.rules if chain else ()
+        group = _child(body.children, "stateful_stmt_list")
+        stateful_list = () if group is None else tuple(
+            self.stateful[id(item.children[0])]
+            for item in group.iter_subtrees_topdown() if item.data == "stateful_stmt"
         )
         # A meter owns a single stmt, not another member of stmt_list.
         child = _child(body.children, "stmt")
         inner = self.statement(child, family, table, command) if child is not None else None
         roots = self.statement_roots.get(id(node), ())
         values = tuple(self.expression_value(root) for root in roots)
+        objref = None
+        if body.data.startswith("objref_stmt_"):
+            key = body.children[1] if body.data == "objref_stmt_ct" else body.children[0]
+            expr, = values
+            objref = ObjectReferenceStatement(_OBJECT_REFERENCES[str(key)], expr, self.span(body))
         meta = self.meta_statement(body, values) if body.data == "meta_stmt" else None
         ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
         synproxy = self.synproxy_statement(body) if body.data == "synproxy_stmt" else None
@@ -2312,7 +2365,7 @@ class _Actions:
                              tuple(self.operands(body)), expressions, verdict=verdict, match=match,
                              statement_values=values, meta=meta, ct=ct, payload=payload,
                              nat=nat, tproxy=tproxy, synproxy=synproxy, queue=queue, dup=dup, fwd=fwd,
-                             optstrip=optstrip,
+                             optstrip=optstrip, objref=objref, chain=chain, stateful_list=stateful_list,
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=meta.key if meta else None, ct_key=ct_key, ct_direction=direction)
