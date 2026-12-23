@@ -993,6 +993,33 @@ class PayloadStatement:
     span: SourceSpan
 
 
+# nft_nat_etypes, nf_nat.h range flags and statement.h type flags.
+_NAT_TYPES = {"snat": 0, "dnat": 1, "masquerade": 2, "redirect": 3}
+_NAT_FLAGS = {"RANDOM": 4, "PERSISTENT": 8, "FULLY_RANDOM": 16}
+_NAT_NETMAP = 64
+_NAT_PREFIX = 2
+_NAT_CONCAT = 4
+
+
+@dataclass(frozen=True)
+class NatStatement:
+    type: int
+    family: int
+    addr: _Value | None
+    proto: _Value | None
+    flags: int
+    type_flags: int
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class TproxyStatement:
+    family: int
+    addr: _Value | None
+    port: _Value | None
+    span: SourceSpan
+
+
 @dataclass(frozen=True)
 class RuleStatement:
     kind: str
@@ -1014,6 +1041,8 @@ class RuleStatement:
     meta: MetaStatement | None = None
     ct: CtStatement | None = None
     payload: PayloadStatement | None = None
+    nat: NatStatement | None = None
+    tproxy: TproxyStatement | None = None
 
 
 @dataclass(slots=True)
@@ -2095,6 +2124,45 @@ class _Actions:
             return MetaStatement("objref", span, key, value, object_type="NFT_OBJECT_SECMARK")
         return MetaStatement("meta", span, key, value)
 
+    @staticmethod
+    def translation_target(args, values):
+        # Inspect only the argument production. A map inside an address
+        # can contain its own family keywords, colons and statement values.
+        proto = _child(args, "nf_key_proto")
+        family = {"IP": 2, "IP6": 10}[proto.children[0].type] if proto else 0
+        if len(values) == 2:
+            return family, values[0], values[1]
+        if ":" in args:
+            return family, None, values[0]
+        return family, values[0], None
+
+    def nat_statement(self, body, values):
+        alloc, *tail = body.children
+        keyword = alloc.children[0] if isinstance(alloc, Tree) else alloc
+        args = tail[0].children if tail else []
+        flags_node = _child(args, "nf_nat_flags")
+        family = flags = type_flags = 0
+        addr = proto = None
+        if body.data == "nat_stmt":
+            # Each recursive nat_stmt_args assigns flags, so the outermost
+            # group replaces earlier groups, including a prefix's NETMAP.
+            while isinstance(args[0], Tree) and args[0].data == "nat_stmt_args":
+                args = args[0].children
+            family, addr, proto = self.translation_target(args, values)
+            if "addr" in args:
+                type_flags = _NAT_CONCAT
+            elif "prefix" in args:
+                type_flags, flags = _NAT_PREFIX, _NAT_NETMAP
+        elif values:
+            proto, = values  # Both redirect spellings and masquerade target ports.
+        if flags_node is not None:
+            flags = 0
+            for flag in flags_node.find_data("nf_nat_flag"):
+                flags |= _NAT_FLAGS[flag.children[0].type]
+        # Bison allocates NAT at the keyword and TPROXY at the full statement.
+        return NatStatement(_NAT_TYPES[str(keyword)], family, addr, proto, flags,
+                            type_flags, self.span(keyword))
+
     def statement(self, node, family, table, command):
         body, = node.children
         # These wrapper productions forward their selected statement.
@@ -2112,6 +2180,11 @@ class _Actions:
         values = tuple(self.expression_value(root) for root in roots)
         meta = self.meta_statement(body, values) if body.data == "meta_stmt" else None
         ct_key, direction = self.ct_key(body) if body.data == "ct_stmt" else (None, None)
+        nat = tproxy = None
+        if body.data in {"nat_stmt", "masq_stmt", "redir_stmt"}:
+            nat = self.nat_statement(body, values)
+        elif body.data == "tproxy_stmt":
+            tproxy = TproxyStatement(*self.translation_target(body.children, values), self.span(body))
         ct = payload = None
         if body.data == "ct_stmt":
             helper = ct_key == "NFT_CT_HELPER" and direction == -1
@@ -2135,6 +2208,7 @@ class _Actions:
         return RuleStatement(str(body.data), tuple(_tokens(body)), self.span(body), nested, inner,
                              tuple(self.operands(body)), expressions, verdict=verdict, match=match,
                              statement_values=values, meta=meta, ct=ct, payload=payload,
+                             nat=nat, tproxy=tproxy,
                              stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=meta.key if meta else None, ct_key=ct_key, ct_direction=direction)

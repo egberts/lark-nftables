@@ -1,11 +1,37 @@
 # Project handoff · 2026-12-23
 
-**Batch 50-07 is complete on the opt-in modular path.** Resume with
-[60-01, NAT, TPROXY, masquerade and redirect](doc/compiler/semantic-batches.md#60-01--60_s5_nat--34-actions).
+**Batch 60-01 is complete on the opt-in modular path.** Resume with
+[70-01, XT, SYNPROXY, duplication, forwarding and queues](doc/compiler/semantic-batches.md#70-01--70_s6_misc--17-actions).
 The default parser and grammar files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 50-05. Batch 50-07
-is chat 2 of 5 in this cycle.
+**Testing cadence.** The last broader non-CLI run was 50-05. Batch 60-01
+is chat 3 of 5 in this cycle.
+
+## Batch 60-01 · 2026-12-23
+
+The [34 actions and three forwarding productions](doc/compiler/semantic-batches.md#60-01--60_s5_nat--34-actions)
+now expose NAT and TPROXY targets through the [modular parser](nftables_lark/modular.py).
+
+- `RuleStatement.nat` records the native type (0 SNAT, 1 DNAT, 2 masquerade,
+  3 redirect), family, address, protocol or port expression, range flags and
+  type flags. Its span covers the allocating keyword. The enclosing statement
+  retains the full location.
+- `RuleStatement.tproxy` exposes the address and port separately and retains
+  the full statement span. Both projections reuse `statement_values` and
+  preserve an unspecified family (0) unless given IP (2) or IP6 (10).
+- Comma-separated flags combine with bitwise OR. A subsequent flag group
+  replaces the previous mask, including NETMAP on a prefix. The prefix type
+  flag remains set. Address-port concatenation sets the concat flag. The
+  interval productions assign the address without setting a type flag.
+
+### Verification for 60-01
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,382 tests, including 40 [new cases](tests/test_modular_nat.py).
+  These cover all target forms, flag combinations, invalid syntax, a map
+  containing a colon and an included anonymous chain through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 50-07 · 2026-12-23
 
