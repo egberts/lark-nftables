@@ -1086,6 +1086,29 @@ class ChainStatement:
     span: SourceSpan
 
 
+# enum nft_dynset_ops in nf_tables.h
+_DYNSET_OPS = {"ADD": 0, "UPDATE": 1, "DELETE": 2}
+
+
+@dataclass(frozen=True)
+class DynamicSetStatement:
+    op: int
+    set: _Value
+    key: SetElementExpression
+    data: SetElementExpression | None
+    stateful: tuple[_Stateful, ...]
+    span: SourceSpan
+
+
+@dataclass(frozen=True)
+class MeterStatement:
+    name: str
+    size: int
+    key: SetElementExpression
+    stmt: RuleStatement
+    span: SourceSpan
+
+
 @dataclass(frozen=True)
 class RuleStatement:
     kind: str
@@ -1117,6 +1140,8 @@ class RuleStatement:
     objref: ObjectReferenceStatement | None = None
     chain: ChainStatement | None = None
     stateful_list: tuple[_Stateful, ...] = ()
+    dynamic: DynamicSetStatement | None = None
+    meter: MeterStatement | None = None
 
 
 @dataclass(slots=True)
@@ -1341,7 +1366,7 @@ class _Actions:
             elif kind == "variable_expr":
                 self.reference(node, parent, scopes)
             elif kind == "comment_spec" or (
-                kind == "set_elem_expr_option" and node.children[0].type == "COMMENT"
+                kind in {"set_elem_expr_option", "set_elem_option"} and node.children[0].type == "COMMENT"
             ):
                 value = node.children[1]
                 if len(_text(value).encode("utf-8")) > _COMMENT_MAX_BYTES:
@@ -1995,12 +2020,12 @@ class _Actions:
 
     def set_element(self, element, key, *, verdict=None):
         alloc, *tail = element.children
-        options = _child(tail, "set_elem_expr_options")
+        options = _child(tail, "set_elem_expr_options", "set_elem_options")
         timeout = expiration = 0
         comment = comment_span = None
         if options is not None:
             for option in options.iter_subtrees_topdown():
-                if option.data != "set_elem_expr_option":
+                if option.data not in {"set_elem_expr_option", "set_elem_option"}:
                     continue
                 keyword, value = option.children
                 if keyword.type == "TIMEOUT":
@@ -2021,7 +2046,10 @@ class _Actions:
             for group in (*alloc.children[1:], *tail) if group.data == "set_elem_stmt_list"
             for item in group.iter_subtrees_topdown() if item.data == "set_elem_stmt"
         )
-        fields = dict(key=key, span=self.span(element), key_span=self.span(alloc.children[0]),
+        # Dynamic set/map elements keep @1. Meter keys extend through their options.
+        key_span = self.span(alloc.children[0])
+        location = key_span if element.data == "set_elem_expr_stmt" else self.span(element)
+        fields = dict(key=key, span=location, key_span=key_span,
                       options=options, stateful=statements, timeout=timeout, expiration=expiration,
                       comment=comment, comment_span=comment_span)
         if verdict is not None:
@@ -2283,6 +2311,18 @@ class _Actions:
                 target = replace(self.expression_value(arg.children[1]), span=self.span(arg))
         return QueueStatement(target, flags, self.span(compat.children[0]))
 
+    def statement_element(self, element):
+        alloc = element.children[0]
+        return self.set_element(element, self.expression_value(alloc.children[0]))
+
+    def dynamic_statement(self, body, stateful):
+        op = _child(body.children, "set_stmt_op").children[0]
+        target = self.expression_value(_child(body.children, "set_ref_expr"))
+        key, *data = (self.statement_element(item) for item in body.children
+                      if isinstance(item, Tree) and item.data == "set_elem_expr_stmt")
+        return DynamicSetStatement(_DYNSET_OPS[op.type], target, key, data[0] if data else None,
+                                   stateful, self.span(body))
+
     def chain_statement(self, body, family, table, command):
         kind, opening, block, _ = body.children
         # Allocate before descending so nested anonymous chains have distinct,
@@ -2312,9 +2352,15 @@ class _Actions:
             self.stateful[id(item.children[0])]
             for item in group.iter_subtrees_topdown() if item.data == "stateful_stmt"
         )
-        # A meter owns a single stmt, not another member of stmt_list.
-        child = _child(body.children, "stmt")
-        inner = self.statement(child, family, table, command) if child is not None else None
+        dynamic = meter = inner = None
+        if body.data in {"set_stmt", "map_stmt"}:
+            dynamic = self.dynamic_statement(body, stateful_list)
+        elif body.data == "meter_stmt":
+            # A meter owns one nested statement. Its size is a uint32_t.
+            size = self.number(body.children[3]) & 0xffffffff if body.children[2] == "size" else 0
+            key = self.statement_element(_child(body.children, "meter_key_expr"))
+            inner = self.statement(_child(body.children, "stmt"), family, table, command)
+            meter = MeterStatement(_text(body.children[1]), size, key, inner, self.span(body))
         roots = self.statement_roots.get(id(node), ())
         values = tuple(self.expression_value(root) for root in roots)
         objref = None
@@ -2366,7 +2412,7 @@ class _Actions:
                              statement_values=values, meta=meta, ct=ct, payload=payload,
                              nat=nat, tproxy=tproxy, synproxy=synproxy, queue=queue, dup=dup, fwd=fwd,
                              optstrip=optstrip, objref=objref, chain=chain, stateful_list=stateful_list,
-                             stateful=self.stateful.get(id(body)),
+                             dynamic=dynamic, meter=meter, stateful=self.stateful.get(id(body)),
                              log=self.logs.get(id(body)), reject=self.rejects.get(id(body)),
                              meta_key=meta.key if meta else None, ct_key=ct_key, ct_direction=direction)
 

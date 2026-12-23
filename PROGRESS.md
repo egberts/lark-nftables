@@ -1,11 +1,37 @@
 # Project handoff · 2026-12-23
 
-**Batch 80-01 is complete on the opt-in modular path.** Resume with
-[80-02, dynamic sets, maps, meters and element options](doc/compiler/semantic-batches.md#80-02--80_s7_sets--17-actions).
-The default parser and grammar files are unchanged.
+**Batch 80-02 is complete on the opt-in modular path.** Resume with
+[90-02, add and replace commands](doc/compiler/semantic-batches.md#90-02--90_s8_top--27-actions).
+Batch 90-01 already provides command ordering. The default parser and grammar
+files are unchanged.
 
-**Testing cadence.** The last broader non-CLI run was 70-02. Batch 80-01
-is chat 1 of 5 in this cycle.
+**Testing cadence.** The last broader non-CLI run was 70-02. Batch 80-02
+is chat 2 of 5 in this cycle.
+
+## Batch 80-02 · 2026-12-23
+
+The [17 actions and forwarding production](doc/compiler/semantic-batches.md#80-02--80_s7_sets--17-actions)
+complete the planned 80-series batches in the [modular parser](nftables_lark/modular.py).
+
+- `RuleStatement.dynamic` exposes the operation (0 add, 1 update, 2 delete),
+  set reference, key, optional map data and the ordered stateful tuple from
+  80-01. Key and data options are independent.
+- `RuleStatement.meter` records the name, unsigned 32-bit size (default zero),
+  key and nested statement. The statement is shared with `inner`. Meter key
+  spans include options. Dynamic set and map elements retain the key span.
+- Dynamic timeouts and expiration use ordinary time specifications, so
+  `never` remains specific to literal element timeouts. Repeated times use
+  the final value. Duplicate comments and comments over 128 UTF-8 bytes
+  produce located errors.
+
+### Verification for 80-02
+
+- `.venv/bin/python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_modular*.py`
+  passed all 1,494 tests, including 25 [new cases](tests/test_modular_dynamic.py).
+  Coverage includes both set syntaxes, bound targets, map options, meter
+  size conversion and an included nested update through emission and reparsing.
+- `.venv/bin/python -B tools/batch_grammar.py` returned 1 with output identical
+  to the [syntax baseline](reports/modular-batches.txt), 27 accepted and 60 rejected.
 
 ## Batch 80-01 · 2026-12-23
 
