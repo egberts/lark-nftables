@@ -1165,7 +1165,7 @@ class ModularRule(Rule):
 @dataclass(frozen=True)
 class CommandHandle:
     family: str
-    table: str
+    table: str | None
     name: str | None
     span: SourceSpan
     handle: int | None = None
@@ -1196,9 +1196,9 @@ class ModularCommand:
 
 
 def _element_target(command):
-    if command.verb == "add" and isinstance(command.payload, SetExpression):
+    if command.verb in {"add", "create"} and isinstance(command.payload, SetExpression):
         handle = command.handle
-        return handle.family, handle.table, handle.name
+        return command.verb, handle.family, handle.table, handle.name
     return None
 
 
@@ -1219,7 +1219,7 @@ class ModularResult:
 
     @property
     def effective_commands(self):
-        """Collapse adjacent literal element additions, retaining the first location."""
+        """Merge adjacent literal elements with the same operation and target."""
         commands = []
         for target, group in groupby(self.commands, _element_target):
             if target is None:
@@ -2732,6 +2732,17 @@ class _Actions:
                                      tuple(_tokens(base)), self.span(line), expression)
 
     def command_handle(self, spec):
+        if spec.data.endswith("_or_id_spec"):
+            spec, = spec.children
+        if spec.data.endswith("id_spec") and spec.data != "ruleid_spec":
+            scope, _, number = spec.children
+            if spec.data == "tableid_spec":
+                family, table = scope, None
+            else:
+                family, ident = scope.children
+                table = _text(ident)
+            return CommandHandle((_tokens(family) or ["ip"])[0], table, None, self.span(spec),
+                                 handle=self.number(number), selector_span=self.span(number))
         selector = None
         if spec.data in {"rule_position", "ruleid_spec"}:
             target = spec.children[0]
@@ -2761,6 +2772,10 @@ class _Actions:
         if entry.verb not in {"add", "create", "delete", "destroy", "insert", "replace"}:
             return entry, ()
         row = cmd.children
+        forwarded = _child(row, "table_or_id_spec", "chain_or_id_spec", "set_or_id_spec", "obj_or_id_spec")
+        if forwarded is not None:
+            # Delete/destroy allocations follow in 90-04.
+            return replace(entry, handle=self.command_handle(forwarded)), ()
         spec = _child(row, "rule_position", "ruleid_spec", "table_spec", "obj_spec",
                       "chain_spec", "flowtable_spec", "set_spec")
         if spec is None:
@@ -2776,7 +2791,7 @@ class _Actions:
             block = _child(row, "table_block")
             rows = _members(block) if block is not None else [row]
             members = tuple(value for items in rows for value in self.declaration(items, *scope, entry.verb))
-        if entry.verb not in {"add", "replace"}:
+        if entry.verb in {"delete", "destroy"}:
             return entry, members
         location = self.span(cmd)
         if rule is None:
